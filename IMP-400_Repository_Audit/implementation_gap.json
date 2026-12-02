@@ -1,0 +1,139 @@
+{
+  "audit_id": "IMP-400",
+  "head": "947a0161f121d3362499afbe68bcb4b26e0cd360",
+  "end_to_end_closed_loop": false,
+  "retained_revision_items": [
+    {
+      "id": "U-01",
+      "priority": "P0",
+      "issue": "补丁执行后缺少完整候选世界领域模型校验",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/patch_processor.py:apply_bundle_to_candidate",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-602",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-02",
+      "priority": "P0",
+      "issue": "Scheduler 接受缺少必要输出的任务结果",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/scheduler.py:execute_task_plan_waves",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-801",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-03",
+      "priority": "P0",
+      "issue": "Scheduler 未完整检查实际 Task ID、Agent ID 和写入权限",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/scheduler.py:execute_task_plan_waves",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-801",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-04",
+      "priority": "P0",
+      "issue": "ADD_OPERATION 可以覆盖受保护的已有操作",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/repair_engine.py:apply_repair_patch_to_bundle",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-901",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-05",
+      "priority": "P1",
+      "issue": "必要任务可以通过修改为可选任务规避修复",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/repair_engine.py:check_intent_preservation_gate",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-901",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-06",
+      "priority": "P1",
+      "issue": "RQ2 场景内部 TaskPlan 等契约迁移不完整",
+      "location": "docs/Task_3.10_Unified_Architecture/migration/migrated_datasets/**/rq2/*.json",
+      "present_in_repository": true,
+      "invalid_task_plan_count": 10,
+      "invalid_task_plan_total": 10,
+      "implementation_task": "IMP-1001",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-07",
+      "priority": "P2",
+      "issue": "波次调度参考实现尚未实现真实并发",
+      "location": "docs/Task_3.10_Unified_Architecture/contracts/engine/scheduler.py:execute_task_plan_waves",
+      "present_in_repository": true,
+      "present_in_running_game_loop": false,
+      "implementation_task": "IMP-801",
+      "fixed_in_this_audit": false
+    },
+    {
+      "id": "U-08",
+      "priority": "P2",
+      "issue": "部分验证及迁移脚本依赖本机绝对路径",
+      "location": [
+        "docs/Task_3.10_Unified_Architecture/migration/migrate_experiment_datasets.py",
+        "docs/Task_3.10_Unified_Architecture/scripts/verify_issue_traceability.py",
+        "docs/Task_3.10_Unified_Architecture/migration/migration_report.json"
+      ],
+      "present_in_repository": true,
+      "implementation_task": "IMP-601",
+      "fixed_in_this_audit": false
+    }
+  ],
+  "product_gaps": [
+    {
+      "id": "G-01",
+      "gap": "Godot cannot export an S1 WorldContext",
+      "task": "IMP-401",
+      "blocks_vertical_slice": true
+    },
+    {
+      "id": "G-02",
+      "gap": "No production Python package or HTTP service",
+      "task": "IMP-601",
+      "blocks_vertical_slice": true
+    },
+    {
+      "id": "G-03",
+      "gap": "No atomic patch apply or version compare in Godot",
+      "task": "IMP-501",
+      "blocks_vertical_slice": true
+    },
+    {
+      "id": "G-04",
+      "gap": "No LLM client or recorded model response",
+      "task": "IMP-602",
+      "blocks_vertical_slice": true
+    },
+    {
+      "id": "G-05",
+      "gap": "Player cannot interact with generated content",
+      "task": "IMP-701",
+      "blocks_vertical_slice": true
+    }
+  ],
+  "master_issue_register": {
+    "source": "docs/Task_3.10_Unified_Architecture/machine_readable/master_issue_register.json",
+    "count": 28,
+    "ids": "MI-001 to MI-028",
+    "task_3_8_audit_issues_mapped": "23/23",
+    "note": "Register statuses such as Unit-tested describe the design-time reference engine, not Godot integration."
+  },
+  "reuse_do_not_rewrite": [
+    "player controller and state machine",
+    "scene manager and level exits",
+    "dialogue manager static playback",
+    "fixed inventory API",
+    "v1.2.0 pydantic models and 22 schemas",
+    "canonical hash and patch pure functions",
+    "metric functions"
+  ]
+}

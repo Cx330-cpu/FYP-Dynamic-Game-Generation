@@ -1,0 +1,112 @@
+{
+  "audit_id": "IMP-400",
+  "research_design_changed": false,
+  "next_primary_task": "IMP-601",
+  "status_enum": [
+    "Already Completed",
+    "Partially Completed",
+    "Ready to Start",
+    "Blocked",
+    "Requires Adaptation",
+    "Requires Verification"
+  ],
+  "tasks": [
+    {
+      "task_id": "IMP-400",
+      "title": "Repository Inspection & As-is Audit",
+      "status": "Already Completed",
+      "evidence": "IMP-400_Repository_Audit/",
+      "production_code_changed": false
+    },
+    {
+      "task_id": "IMP-401",
+      "title": "Godot WorldRegistry, StateExporter & Canonical Hash",
+      "status": "Ready to Start",
+      "prerequisite_status": "IMP-400 satisfied by this audit",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "note": "Still required in full. Project existing inventory and scenes. Do not invent missing NPC or quest data."
+    },
+    {
+      "task_id": "IMP-501",
+      "title": "Godot loaders, atomic applier, HTTP client",
+      "status": "Blocked",
+      "blocked_by": ["IMP-401", "IMP-601"],
+      "reuse_decision": "ADAPT_EXISTING"
+    },
+    {
+      "task_id": "IMP-601",
+      "title": "Python v1.2 contracts, patch processor, hash service",
+      "status": "Ready to Start",
+      "also": "Requires Adaptation",
+      "reuse_decision": "ADAPT_EXISTING",
+      "note": "Reference implementation is tested. Production package does not exist. Handle U-08 during the port."
+    },
+    {
+      "task_id": "IMP-602",
+      "title": "Layer A validator, model client, budget",
+      "status": "Blocked",
+      "blocked_by": ["IMP-601"],
+      "reuse_decision": "ADAPT_EXISTING",
+      "open_defects": ["U-01"]
+    },
+    {
+      "task_id": "IMP-701",
+      "title": "Single-agent baseline and vertical slice",
+      "status": "Blocked",
+      "blocked_by": ["IMP-501", "IMP-602"],
+      "reuse_decision": "NEW_IMPLEMENTATION"
+    },
+    {
+      "task_id": "IMP-801",
+      "title": "Dependency extractor, manager, scheduler",
+      "status": "Blocked",
+      "blocked_by": ["IMP-602"],
+      "reuse_decision": "ADAPT_EXISTING",
+      "open_defects": ["U-02", "U-03", "U-07"]
+    },
+    {
+      "task_id": "IMP-802",
+      "title": "Three specialist agents and aggregator",
+      "status": "Blocked",
+      "blocked_by": ["IMP-801"],
+      "reuse_decision": "NEW_IMPLEMENTATION"
+    },
+    {
+      "task_id": "IMP-901",
+      "title": "Semantic critic, scope enforcer, intent gate",
+      "status": "Blocked",
+      "blocked_by": ["IMP-602", "IMP-802"],
+      "reuse_decision": "ADAPT_EXISTING",
+      "open_defects": ["U-04", "U-05"]
+    },
+    {
+      "task_id": "IMP-902",
+      "title": "Bounded repair loop and R1/R2/R3",
+      "status": "Blocked",
+      "blocked_by": ["IMP-901"],
+      "reuse_decision": "NEW_IMPLEMENTATION"
+    },
+    {
+      "task_id": "IMP-1001",
+      "title": "Experiment runner, GT isolation, metrics",
+      "status": "Blocked",
+      "blocked_by": ["IMP-701", "IMP-802", "IMP-902"],
+      "reuse_decision": "ADAPT_EXISTING",
+      "open_defects": ["U-06"]
+    },
+    {
+      "task_id": "IMP-1002",
+      "title": "Pilot and formal evaluation",
+      "status": "Blocked",
+      "blocked_by": ["IMP-1001", "DEC-U10", "MI-024"],
+      "reuse_decision": "NEW_IMPLEMENTATION"
+    },
+    {
+      "task_id": "IMP-1101",
+      "title": "Seven-domain polish and demo",
+      "status": "Blocked",
+      "blocked_by": ["IMP-501", "IMP-1002"],
+      "reuse_decision": "ADAPT_EXISTING"
+    }
+  ]
+}

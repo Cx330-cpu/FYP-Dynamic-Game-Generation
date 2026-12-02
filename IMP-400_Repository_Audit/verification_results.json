@@ -1,0 +1,107 @@
+{
+  "audit_id": "IMP-400",
+  "head": "947a0161f121d3362499afbe68bcb4b26e0cd360",
+  "working_tree_after_audit": "clean except new IMP-400_Repository_Audit deliverable",
+  "source_modified": false,
+  "real_llm_executed": false,
+  "runs": [
+    {
+      "kind": "Executed Unit Test",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3.14 -m unittest discover -s docs/Task_3.10_Unified_Architecture/tests -p test_*.py",
+      "environment": "Python 3.14.9, Pydantic 2.14.1",
+      "exit_code": 0,
+      "pass_count": 34,
+      "fail_count": 0,
+      "error_count": 0,
+      "skipped_count": 0,
+      "scope": "reference engine under docs, not the game"
+    },
+    {
+      "kind": "Static Verification",
+      "command": "python3.14 docs/Task_3.10_Unified_Architecture/scripts/validate_contracts.py",
+      "exit_code": 0,
+      "result": "22/22 schemas match"
+    },
+    {
+      "kind": "Executed Integration Test",
+      "command": "python3.14 docs/Task_3.10_Unified_Architecture/scripts/validate_examples.py",
+      "exit_code": 0,
+      "result": "27/27 examples validated"
+    },
+    {
+      "kind": "Executed Integration Test",
+      "command": "python3.14 docs/Task_3.10_Unified_Architecture/scripts/verify_migration.py",
+      "exit_code": 0,
+      "result": "worlds 3/3, scenarios 18/18, ground truths 18/18"
+    },
+    {
+      "kind": "Executed Integration Test",
+      "command": "python3.14 docs/Task_3.10_Unified_Architecture/scripts/replay_end_to_end_example.py",
+      "exit_code": 0,
+      "result": "fixture repair replay hash matched and rejection preserved S1"
+    },
+    {
+      "kind": "Static Verification",
+      "command": "python3.14 docs/Task_3.10_Unified_Architecture/scripts/verify_issue_traceability.py",
+      "exit_code": 0,
+      "result": "28 master issues, 23/23 Task 3.8 audit issues mapped",
+      "caveat": "Passes because the hard-coded absolute path exists on this machine (U-08)."
+    },
+    {
+      "kind": "Static Verification",
+      "command": "TaskPlan.model_validate on 10 RQ2 original_task_plan objects",
+      "exit_code": 0,
+      "pass_count": 0,
+      "fail_count": 10,
+      "error_count": 0,
+      "result": "10/10 invalid"
+    },
+    {
+      "kind": "Executed Godot Runtime Test",
+      "name": "historical phase1 suite",
+      "source": "fyp/results/phase1/test_results.json",
+      "executed_by_this_audit": false,
+      "recorded_head": "c3f7cabf326efc32ee13f02e4cb84eee86487c1e",
+      "recorded_at": "2026-12-01T12:03:41Z",
+      "godot": "4.3.stable.official.77dcf97d8",
+      "pass_count": 56,
+      "fail_count": 4,
+      "error_count": 0,
+      "not_implemented_count": 5,
+      "manual_required_count": 4,
+      "not_verified_count": 1,
+      "total": 70
+    },
+    {
+      "kind": "Executed Godot Runtime Test",
+      "name": "official runner against current worktree bytes and upstream file list",
+      "command": "python3 fyp/tests/original_game/run_tests.py --godot ~/Downloads/Godot.app/Contents/MacOS/Godot --output /tmp/imp400-godot-rerun-20261202-234619",
+      "exit_code": 1,
+      "pass_count": 7,
+      "fail_count": 3,
+      "error_count": 50,
+      "not_implemented_count": 5,
+      "manual_required_count": 4,
+      "not_verified_count": 1,
+      "interpretation": "Invalid isolation. New Chinese font files are outside the upstream-original file list, so scenes fail to load. Not evidence that the full HEAD project is broken."
+    },
+    {
+      "kind": "Executed Godot Runtime Test",
+      "name": "full HEAD disposable copy smoke",
+      "command": "Godot --headless --path /tmp/imp400-full-head --import --quit && Godot --headless --path /tmp/imp400-full-head --quit-after 120",
+      "import_exit_code": 0,
+      "boot_exit_code": 0,
+      "game_boot_script_errors": 0,
+      "exit_resource_leak": "1 resources still in use at exit",
+      "functional_cases_executed": 0
+    }
+  ],
+  "not_executed": [
+    "docs/Task_3.10_Unified_Architecture/scripts/run_all_checks.py because it rewrites machine_readable/verification_results.json",
+    "docs/Task_3.10_Unified_Architecture/scripts/build_examples.py",
+    "docs/Task_3.10_Unified_Architecture/scripts/generate_registers_and_tasks.py",
+    "real LLM API calls",
+    "FastAPI server",
+    "full 47 gameplay probes on the localized HEAD"
+  ]
+}

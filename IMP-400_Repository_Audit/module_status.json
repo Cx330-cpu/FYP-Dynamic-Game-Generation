@@ -1,0 +1,164 @@
+{
+  "audit_id": "IMP-400",
+  "contract_version": "1.2.0",
+  "head": "947a0161f121d3362499afbe68bcb4b26e0cd360",
+  "status_enum": [
+    "IMPLEMENTED_AND_VERIFIED",
+    "IMPLEMENTED_NOT_VERIFIED",
+    "PARTIALLY_IMPLEMENTED",
+    "PROTOTYPE_ONLY",
+    "SCAFFOLD_ONLY",
+    "NOT_IMPLEMENTED",
+    "BLOCKED",
+    "NOT_VERIFIED"
+  ],
+  "modules": [
+    {
+      "module_id": "MOD-L1-01",
+      "name": "WorldRegistry & StateExporter",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": ["Scripts/Helpers/Globals.gd"],
+      "evidence": "Inventory exists. No world version, registry, or exporter."
+    },
+    {
+      "module_id": "MOD-L1-02",
+      "name": "PlayerObservationRecorder & CheckpointController",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": ["Scripts/Entities/Interactables/level_exit.gd"],
+      "evidence": "Local signals only. No HTTP client in game scripts."
+    },
+    {
+      "module_id": "MOD-L1-03",
+      "name": "ContentLoader & AtomicPatchApplier",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["Scripts/Levels/secret_coins.gd", "addons/dialogue_manager/dialogue_manager.gd"],
+      "evidence": "Preset instantiation and plugin runtime resources. No patch applier."
+    },
+    {
+      "module_id": "MOD-L1-04",
+      "name": "Domain Runtimes",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["Scripts/Entities", "Scripts/epilogue_controller.gd", "Dialogues"],
+      "evidence": "Static combat, items, dialogue, and scene triggers. No NPC or quest runtime."
+    },
+    {
+      "module_id": "MOD-L2-01",
+      "name": "FastAPI Interface & Contract Validator",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/models"],
+      "evidence": "Models verified. No FastAPI application."
+    },
+    {
+      "module_id": "MOD-L2-02",
+      "name": "WorldContextBuilder & DependencyExtractor",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/models/coordination.py"],
+      "evidence": "Graph type exists. No extractor."
+    },
+    {
+      "module_id": "MOD-L2-03",
+      "name": "ModelClient, ExecutionBudget & ProvenanceLogger",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/models/coordination.py"],
+      "evidence": "Trace record fields exist. No client or budget enforcer."
+    },
+    {
+      "module_id": "MOD-L2-04",
+      "name": "PatchProcessor & CanonicalHasher",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/engine/patch_processor.py"],
+      "evidence": "Unit-tested reference. Candidate dict is not revalidated as WorldSnapshot."
+    },
+    {
+      "module_id": "MOD-L3-01",
+      "name": "LLMManager",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": [],
+      "evidence": "AgentId enum only."
+    },
+    {
+      "module_id": "MOD-L3-02",
+      "name": "TaskPlanValidator & RuleBasedScheduler",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/engine/scheduler.py"],
+      "evidence": "DAG checks pass tests. Output contract, identity, and concurrency gaps remain."
+    },
+    {
+      "module_id": "MOD-L3-03",
+      "name": "SpecialisedAgents & OutputAggregator",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": [],
+      "evidence": "No agent classes."
+    },
+    {
+      "module_id": "MOD-L4-01",
+      "name": "SharedValidator",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/engine/validator.py"],
+      "evidence": "Layer A reference tests pass. Semantic mode is mock or injected."
+    },
+    {
+      "module_id": "MOD-L4-02",
+      "name": "RepairController, ScopeEnforcer & IntentGate",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/engine/repair_engine.py"],
+      "evidence": "Scope and intent tests pass. No repair loop. U-04 and U-05 remain."
+    },
+    {
+      "module_id": "MOD-L5-01",
+      "name": "SingleAgentBaseline & ArchitectureAdapters",
+      "status": "NOT_IMPLEMENTED",
+      "reuse_decision": "NEW_IMPLEMENTATION",
+      "existing_files": ["docs/Task_3.9_Research/configs"],
+      "evidence": "JSON configs only."
+    },
+    {
+      "module_id": "MOD-L5-02",
+      "name": "ScenarioLoader, GT-Isolator & ExperimentRunner",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/migration/migrated_datasets"],
+      "evidence": "18 scenarios migrated. No runner. RQ2 TaskPlans fail v1.2.0 validation."
+    },
+    {
+      "module_id": "MOD-L5-03",
+      "name": "IndependentOracle & MetricsCalculator",
+      "status": "PROTOTYPE_ONLY",
+      "reuse_decision": "ADAPT_EXISTING",
+      "existing_files": ["docs/Task_3.10_Unified_Architecture/contracts/engine/metrics_and_isolation.py"],
+      "evidence": "Metric functions pass unit tests and are not wired to a runner."
+    }
+  ],
+  "game_foundation": {
+    "player_movement": "IMPLEMENTED_AND_VERIFIED",
+    "collision": "IMPLEMENTED_AND_VERIFIED",
+    "camera": "IMPLEMENTED_NOT_VERIFIED",
+    "combat": "IMPLEMENTED_AND_VERIFIED",
+    "enemy_ai": "PARTIALLY_IMPLEMENTED",
+    "animation": "PARTIALLY_IMPLEMENTED",
+    "scene_transition": "IMPLEMENTED_AND_VERIFIED",
+    "save_load": "NOT_IMPLEMENTED"
+  },
+  "content_domains": {
+    "world_and_map": "PARTIALLY_IMPLEMENTED",
+    "npc_and_character": "NOT_IMPLEMENTED",
+    "narrative_and_dialogue": "PARTIALLY_IMPLEMENTED",
+    "quest_and_objective": "NOT_IMPLEMENTED",
+    "combat_and_enemy": "PARTIALLY_IMPLEMENTED",
+    "item_and_reward": "PARTIALLY_IMPLEMENTED",
+    "world_event": "NOT_IMPLEMENTED"
+  }
+}

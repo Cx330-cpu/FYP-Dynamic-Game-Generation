@@ -1,0 +1,107 @@
+{
+  "audit_id": "IMP-400",
+  "contract_version": "1.2.0",
+  "authoritative_models": "docs/Task_3.10_Unified_Architecture/contracts/models",
+  "schema_sync": "22/22 exact match on Python 3.14.9 and Pydantic 2.14.1",
+  "contracts": [
+    {
+      "contract": "WorldSnapshot",
+      "game_implementation": "scene tree plus Globals.Inventory plus per-node Health",
+      "reference_implementation": "contracts/models/world.py:WorldSnapshot",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Project inventory, scene id, position, and health into a new exporter. Keep existing fields."
+    },
+    {
+      "contract": "WorldContext",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/world.py:WorldContext",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Assemble from the exporter and a real player observation."
+    },
+    {
+      "contract": "PlayerObservation",
+      "game_implementation": "inventory_changed, Health signals, dialogue_ended",
+      "reference_implementation": "contracts/models/world.py:PlayerObservation",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Record existing signals into the contract object."
+    },
+    {
+      "contract": "ContentOperation",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/coordination.py:ContentOperation",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "New operation type. Chest enums stay as gameplay mechanics."
+    },
+    {
+      "contract": "RuntimeAdjustment",
+      "game_implementation": "direct Inventory and node writes",
+      "reference_implementation": "contracts/models/coordination.py:RuntimeAdjustment",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Map keys, coins, orbs, and weapon flags onto runtime_state paths."
+    },
+    {
+      "contract": "ContentUpdateBundle",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/coordination.py:ContentUpdateBundle",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "New bundle. Commit only after version and hash match."
+    },
+    {
+      "contract": "TaskPlan",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/coordination.py:TaskPlan; RQ2 fixtures contain stubs",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Partially Compatible",
+      "required_adaptation": "Model is complete. Ten RQ2 original_task_plan objects fail validation and need IMP-1001."
+    },
+    {
+      "contract": "AgentOutput",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/coordination.py:AgentOutput",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Type is usable. Scheduler does not yet enforce produced outputs."
+    },
+    {
+      "contract": "ValidationReport",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/validation_repair.py:ValidationReport",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Partially Compatible",
+      "required_adaptation": "Type is usable. Candidate worlds are not fully revalidated against the domain model (U-01)."
+    },
+    {
+      "contract": "RepairPlan",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/models/validation_repair.py:RepairPlan",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Fully Compatible",
+      "required_adaptation": "Type is usable. No repair loop calls it."
+    },
+    {
+      "contract": "RepairPatch",
+      "game_implementation": "none",
+      "reference_implementation": "contracts/engine/repair_engine.py",
+      "target": "v1.2.0",
+      "game_compatibility": "Not Implemented",
+      "reference_compatibility": "Partially Compatible",
+      "required_adaptation": "ADD_OPERATION can overwrite an existing op_id (U-04). Changing optional to true evades required-quest removal checks (U-05)."
+    }
+  ]
+}
