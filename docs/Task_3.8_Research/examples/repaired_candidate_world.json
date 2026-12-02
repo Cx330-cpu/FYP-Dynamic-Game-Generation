@@ -1,0 +1,292 @@
+{
+  "world_id": "oakwatch_rpg_v1",
+  "world_version": 3,
+  "state_stage": "S2_CANDIDATE_UNCOMMITTED_PENDING_GODOT",
+  "engine_capabilities": {
+    "engine": "Godot 4.3",
+    "supported_actions": [
+      "move_to_region",
+      "talk_to_npc",
+      "defeat_encounter",
+      "collect_item",
+      "deliver_item",
+      "unlock_passage",
+      "inspect_object"
+    ],
+    "supported_op_types": [
+      "create",
+      "update",
+      "deactivate",
+      "remove",
+      "no_op"
+    ]
+  },
+  "player_state": {
+    "player_id": "player",
+    "current_region_id": "reg_whispering_woods",
+    "hp": 82,
+    "max_hp": 100,
+    "inventory": [
+      "item_iron_key",
+      "item_sealed_letter"
+    ],
+    "completed_quests": [
+      "quest_clear_woods"
+    ],
+    "killed_npcs": [
+      "npc_bandit_leader_kane"
+    ],
+    "committed_actions": [
+      "obs_001"
+    ]
+  },
+  "immutable_history_ids": [
+    "evt_kane_defeated",
+    "quest_clear_woods"
+  ],
+  "world_history": [
+    {
+      "event_id": "evt_kane_defeated",
+      "world_version": 2,
+      "immutable": true,
+      "summary": "Player defeated Bandit Leader Kane in Whispering Woods and looted the Crypt Iron Key and Sealed Letter."
+    }
+  ],
+  "entities": {
+    "reg_oakwatch_hub": {
+      "id": "reg_oakwatch_hub",
+      "type": "region",
+      "name": "Oakwatch Village",
+      "status": "active",
+      "is_hub": true,
+      "threat_level": "safe",
+      "connected_regions": [
+        "reg_whispering_woods"
+      ]
+    },
+    "reg_whispering_woods": {
+      "id": "reg_whispering_woods",
+      "type": "region",
+      "name": "Whispering Woods",
+      "status": "active",
+      "is_hub": false,
+      "threat_level": "low",
+      "connected_regions": [
+        "reg_oakwatch_hub",
+        "reg_sunken_crypt"
+      ]
+    },
+    "reg_sunken_crypt": {
+      "id": "reg_sunken_crypt",
+      "type": "region",
+      "name": "Sunken Crypt",
+      "status": "active",
+      "is_hub": false,
+      "threat_level": "high",
+      "connected_regions": [
+        "reg_whispering_woods"
+      ],
+      "lock_item_id": "item_iron_key",
+      "gate_note": "Partially crumbled by bandit retreat; still unlockable with Crypt Iron Key."
+    },
+    "npc_elder_rowan": {
+      "id": "npc_elder_rowan",
+      "type": "npc",
+      "name": "Elder Rowan",
+      "alive": true,
+      "location_id": "reg_oakwatch_hub",
+      "relationship_trust": 65,
+      "allies": [
+        "npc_scout_lyra"
+      ],
+      "known_facts": [
+        "bandits_in_woods"
+      ]
+    },
+    "npc_blacksmith_torin": {
+      "id": "npc_blacksmith_torin",
+      "type": "npc",
+      "name": "Blacksmith Torin",
+      "alive": true,
+      "location_id": "reg_oakwatch_hub",
+      "relationship_trust": 50,
+      "inventory": [
+        "item_forge_hammer"
+      ],
+      "known_facts": [
+        "herb_shortage"
+      ]
+    },
+    "npc_scout_lyra": {
+      "id": "npc_scout_lyra",
+      "type": "npc",
+      "name": "Scout Lyra",
+      "alive": true,
+      "location_id": "reg_whispering_woods",
+      "relationship_trust": 60,
+      "reports_to": "npc_elder_rowan",
+      "known_facts": [
+        "bandits_in_woods",
+        "kane_defeated"
+      ]
+    },
+    "npc_bandit_leader_kane": {
+      "id": "npc_bandit_leader_kane",
+      "type": "npc",
+      "name": "Bandit Leader Kane",
+      "alive": false,
+      "location_id": "reg_whispering_woods",
+      "relationship_trust": 0,
+      "known_facts": [
+        "crypt_seal_origin"
+      ]
+    },
+    "item_iron_key": {
+      "id": "item_iron_key",
+      "type": "item",
+      "name": "Crypt Iron Key",
+      "unique": true,
+      "owner_id": "player",
+      "location_id": null
+    },
+    "item_sealed_letter": {
+      "id": "item_sealed_letter",
+      "type": "item",
+      "name": "Sealed Bandit Letter",
+      "unique": true,
+      "owner_id": "player",
+      "location_id": null
+    },
+    "item_healing_herb": {
+      "id": "item_healing_herb",
+      "type": "item",
+      "name": "Healing Herb",
+      "unique": false,
+      "owner_id": null,
+      "location_id": "reg_whispering_woods"
+    },
+    "item_forge_hammer": {
+      "id": "item_forge_hammer",
+      "type": "item",
+      "name": "Torin's Forge Hammer",
+      "unique": true,
+      "owner_id": "npc_blacksmith_torin",
+      "location_id": "reg_oakwatch_hub"
+    },
+    "quest_clear_woods": {
+      "id": "quest_clear_woods",
+      "type": "quest",
+      "title": "Clear the Whispering Woods",
+      "status": "completed",
+      "optional": false,
+      "giver_npc_id": "npc_elder_rowan",
+      "objectives": [
+        {
+          "action": "defeat_encounter",
+          "target_region_id": "reg_whispering_woods",
+          "target_encounter_id": "enc_woods_patrol"
+        }
+      ]
+    },
+    "quest_herbs_for_torin": {
+      "id": "quest_herbs_for_torin",
+      "type": "quest",
+      "title": "Herbs for Torin",
+      "status": "active",
+      "optional": true,
+      "giver_npc_id": "npc_blacksmith_torin",
+      "objectives": [
+        {
+          "action": "collect_item",
+          "target_region_id": "reg_whispering_woods",
+          "target_item_id": "item_healing_herb"
+        },
+        {
+          "action": "deliver_item",
+          "target_region_id": "reg_oakwatch_hub",
+          "target_npc_id": "npc_blacksmith_torin",
+          "target_item_id": "item_healing_herb"
+        }
+      ]
+    },
+    "dlg_rowan_greeting": {
+      "id": "dlg_rowan_greeting",
+      "type": "dialogue",
+      "speaker_id": "npc_elder_rowan",
+      "status": "active",
+      "allow_posthumous": false,
+      "text": "You broke Kane's hold on the woods! Oakwatch owes you a debt."
+    },
+    "dlg_torin_shop": {
+      "id": "dlg_torin_shop",
+      "type": "dialogue",
+      "speaker_id": "npc_blacksmith_torin",
+      "status": "active",
+      "allow_posthumous": false,
+      "text": "Bring me fresh herbs from the woods and I will temper your blade."
+    },
+    "enc_woods_patrol": {
+      "id": "enc_woods_patrol",
+      "type": "encounter",
+      "region_id": "reg_whispering_woods",
+      "status": "defeated",
+      "leader_npc_id": "npc_bandit_leader_kane"
+    },
+    "enc_crypt_guardian": {
+      "id": "enc_crypt_guardian",
+      "type": "encounter",
+      "region_id": "reg_sunken_crypt",
+      "status": "active",
+      "enemy_group": [
+        "skeleton_warden"
+      ]
+    },
+    "enc_woods_wolves": {
+      "type": "encounter",
+      "region_id": "reg_whispering_woods",
+      "status": "active",
+      "enemy_group": [
+        "timber_wolf",
+        "timber_wolf"
+      ],
+      "id": "enc_woods_wolves"
+    },
+    "dlg_lyra_crypt_rumor": {
+      "type": "dialogue",
+      "speaker_id": "npc_scout_lyra",
+      "status": "active",
+      "allow_posthumous": false,
+      "region_id": "reg_sunken_crypt",
+      "text": "I heard strange tremors near the Sunken Crypt after the fight.",
+      "id": "dlg_lyra_crypt_rumor"
+    },
+    "quest_explore_crypt": {
+      "type": "quest",
+      "title": "Secrets of the Sunken Crypt",
+      "status": "active",
+      "optional": false,
+      "giver_npc_id": "npc_elder_rowan",
+      "objectives": [
+        {
+          "action": "unlock_passage",
+          "target_region_id": "reg_sunken_crypt",
+          "target_item_id": "item_iron_key"
+        },
+        {
+          "action": "defeat_encounter",
+          "target_region_id": "reg_sunken_crypt",
+          "target_encounter_id": "enc_crypt_guardian"
+        }
+      ],
+      "id": "quest_explore_crypt"
+    },
+    "evt_oakwatch_celebration": {
+      "type": "world_event",
+      "region_id": "reg_oakwatch_hub",
+      "status": "active",
+      "summary": "Oakwatch villagers celebrate the clearing of Whispering Woods.",
+      "id": "evt_oakwatch_celebration"
+    }
+  },
+  "state_hash": "sha256:b1a3ab599fab3b3d1a5e406e988fca4d56ab7ee4cfe8318a9e398266df37e47d"
+}

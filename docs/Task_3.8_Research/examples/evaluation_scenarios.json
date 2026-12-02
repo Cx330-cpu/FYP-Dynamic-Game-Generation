@@ -1,0 +1,1174 @@
+{
+  "dataset_version": "rq2_pilot_v1",
+  "ground_truth_isolation_notice": "This file contains ONLY agent-visible inputs and objective scenario metadata. Ground truth labels are stored separately in evaluation_ground_truth.json.",
+  "scenarios": [
+    {
+      "scenario_id": "SCN-001",
+      "title": "Valid Candidate Baseline (No Real Conflict)",
+      "conflict_category": "NONE",
+      "scenario_origin": "INJECTED_CONTROL",
+      "executability": "EXECUTABLE_FULL_INPUT",
+      "world_context": {
+        "world_id": "oakwatch_rpg_v1",
+        "world_version": 2,
+        "state_stage": "S1_POST_PLAYER_ACTION",
+        "engine_capabilities": {
+          "engine": "Godot 4.3",
+          "supported_actions": [
+            "move_to_region",
+            "talk_to_npc",
+            "defeat_encounter",
+            "collect_item",
+            "deliver_item",
+            "unlock_passage",
+            "inspect_object"
+          ],
+          "supported_op_types": [
+            "create",
+            "update",
+            "deactivate",
+            "remove",
+            "no_op"
+          ]
+        },
+        "player_state": {
+          "player_id": "player",
+          "current_region_id": "reg_whispering_woods",
+          "hp": 82,
+          "max_hp": 100,
+          "inventory": [
+            "item_iron_key",
+            "item_sealed_letter"
+          ],
+          "completed_quests": [
+            "quest_clear_woods"
+          ],
+          "killed_npcs": [
+            "npc_bandit_leader_kane"
+          ],
+          "committed_actions": [
+            "obs_001"
+          ]
+        },
+        "immutable_history_ids": [
+          "evt_kane_defeated",
+          "quest_clear_woods"
+        ],
+        "world_history": [
+          {
+            "event_id": "evt_kane_defeated",
+            "world_version": 2,
+            "immutable": true,
+            "summary": "Player defeated Bandit Leader Kane in Whispering Woods and looted the Crypt Iron Key and Sealed Letter."
+          }
+        ],
+        "entities": {
+          "reg_oakwatch_hub": {
+            "id": "reg_oakwatch_hub",
+            "type": "region",
+            "name": "Oakwatch Village",
+            "status": "active",
+            "is_hub": true,
+            "threat_level": "safe",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ]
+          },
+          "reg_whispering_woods": {
+            "id": "reg_whispering_woods",
+            "type": "region",
+            "name": "Whispering Woods",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "medium",
+            "connected_regions": [
+              "reg_oakwatch_hub",
+              "reg_sunken_crypt"
+            ]
+          },
+          "reg_sunken_crypt": {
+            "id": "reg_sunken_crypt",
+            "type": "region",
+            "name": "Sunken Crypt",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "high",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ],
+            "lock_item_id": "item_iron_key"
+          },
+          "npc_elder_rowan": {
+            "id": "npc_elder_rowan",
+            "type": "npc",
+            "name": "Elder Rowan",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 65,
+            "allies": [
+              "npc_scout_lyra"
+            ],
+            "known_facts": [
+              "bandits_in_woods"
+            ]
+          },
+          "npc_blacksmith_torin": {
+            "id": "npc_blacksmith_torin",
+            "type": "npc",
+            "name": "Blacksmith Torin",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 50,
+            "inventory": [
+              "item_forge_hammer"
+            ],
+            "known_facts": [
+              "herb_shortage"
+            ]
+          },
+          "npc_scout_lyra": {
+            "id": "npc_scout_lyra",
+            "type": "npc",
+            "name": "Scout Lyra",
+            "alive": true,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 60,
+            "reports_to": "npc_elder_rowan",
+            "known_facts": [
+              "bandits_in_woods",
+              "kane_defeated"
+            ]
+          },
+          "npc_bandit_leader_kane": {
+            "id": "npc_bandit_leader_kane",
+            "type": "npc",
+            "name": "Bandit Leader Kane",
+            "alive": false,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 0,
+            "known_facts": [
+              "crypt_seal_origin"
+            ]
+          },
+          "item_iron_key": {
+            "id": "item_iron_key",
+            "type": "item",
+            "name": "Crypt Iron Key",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_sealed_letter": {
+            "id": "item_sealed_letter",
+            "type": "item",
+            "name": "Sealed Bandit Letter",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_healing_herb": {
+            "id": "item_healing_herb",
+            "type": "item",
+            "name": "Healing Herb",
+            "unique": false,
+            "owner_id": null,
+            "location_id": "reg_whispering_woods"
+          },
+          "item_forge_hammer": {
+            "id": "item_forge_hammer",
+            "type": "item",
+            "name": "Torin's Forge Hammer",
+            "unique": true,
+            "owner_id": "npc_blacksmith_torin",
+            "location_id": "reg_oakwatch_hub"
+          },
+          "quest_clear_woods": {
+            "id": "quest_clear_woods",
+            "type": "quest",
+            "title": "Clear the Whispering Woods",
+            "status": "completed",
+            "optional": false,
+            "giver_npc_id": "npc_elder_rowan",
+            "objectives": [
+              {
+                "action": "defeat_encounter",
+                "target_region_id": "reg_whispering_woods",
+                "target_encounter_id": "enc_woods_patrol"
+              }
+            ]
+          },
+          "quest_herbs_for_torin": {
+            "id": "quest_herbs_for_torin",
+            "type": "quest",
+            "title": "Herbs for Torin",
+            "status": "active",
+            "optional": true,
+            "giver_npc_id": "npc_blacksmith_torin",
+            "objectives": [
+              {
+                "action": "collect_item",
+                "target_region_id": "reg_whispering_woods",
+                "target_item_id": "item_healing_herb"
+              },
+              {
+                "action": "deliver_item",
+                "target_region_id": "reg_oakwatch_hub",
+                "target_npc_id": "npc_blacksmith_torin",
+                "target_item_id": "item_healing_herb"
+              }
+            ]
+          },
+          "dlg_rowan_greeting": {
+            "id": "dlg_rowan_greeting",
+            "type": "dialogue",
+            "speaker_id": "npc_elder_rowan",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "The Whispering Woods are no longer safe while Kane's bandits roam."
+          },
+          "dlg_torin_shop": {
+            "id": "dlg_torin_shop",
+            "type": "dialogue",
+            "speaker_id": "npc_blacksmith_torin",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "Bring me fresh herbs from the woods and I will temper your blade."
+          },
+          "enc_woods_patrol": {
+            "id": "enc_woods_patrol",
+            "type": "encounter",
+            "region_id": "reg_whispering_woods",
+            "status": "defeated",
+            "leader_npc_id": "npc_bandit_leader_kane"
+          },
+          "enc_crypt_guardian": {
+            "id": "enc_crypt_guardian",
+            "type": "encounter",
+            "region_id": "reg_sunken_crypt",
+            "status": "active",
+            "enemy_group": [
+              "skeleton_warden"
+            ]
+          }
+        },
+        "state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411"
+      },
+      "candidate_bundle": {
+        "bundle_id": "bundle_scn_001",
+        "base_world_version": 2,
+        "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+        "operations": [
+          {
+            "operation_id": "op_wc_002",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_wc_01",
+            "op_type": "create",
+            "entity_id": "enc_woods_wolves",
+            "read_entities": [
+              "reg_whispering_woods"
+            ],
+            "payload": {
+              "type": "encounter",
+              "region_id": "reg_whispering_woods",
+              "status": "active",
+              "enemy_group": [
+                "timber_wolf",
+                "timber_wolf"
+              ]
+            }
+          },
+          {
+            "operation_id": "op_nn_001",
+            "agent_id": "npc_narrative_agent",
+            "task_id": "task_nn_01",
+            "op_type": "update",
+            "entity_id": "dlg_rowan_greeting",
+            "read_entities": [
+              "npc_elder_rowan",
+              "quest_clear_woods"
+            ],
+            "payload": {
+              "text": "You broke Kane's hold on the woods! Oakwatch owes you a debt."
+            }
+          }
+        ],
+        "runtime_adjustments": [
+          {
+            "adjustment_id": "rt_wc_001",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_wc_01",
+            "entity_id": "reg_whispering_woods",
+            "field": "threat_level",
+            "value": "low"
+          }
+        ]
+      },
+      "required_constraints": [
+        "preserve_all_valid_ops",
+        "zero_unnecessary_repairs"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR_AND_PRESERVATION_METRICS"
+    },
+    {
+      "scenario_id": "SCN-010",
+      "title": "Cross-Domain Crypt Deactivation + Dead NPC Dialogue + Runtime Write Conflict (Oakwatch End-to-End)",
+      "conflict_category": "MULTI_CATEGORY_CROSS_DOMAIN",
+      "scenario_origin": "INJECTED_MULTI_AGENT_COMPOSITE",
+      "executability": "EXECUTABLE_FULL_INPUT",
+      "world_context": {
+        "world_id": "oakwatch_rpg_v1",
+        "world_version": 2,
+        "state_stage": "S1_POST_PLAYER_ACTION",
+        "engine_capabilities": {
+          "engine": "Godot 4.3",
+          "supported_actions": [
+            "move_to_region",
+            "talk_to_npc",
+            "defeat_encounter",
+            "collect_item",
+            "deliver_item",
+            "unlock_passage",
+            "inspect_object"
+          ],
+          "supported_op_types": [
+            "create",
+            "update",
+            "deactivate",
+            "remove",
+            "no_op"
+          ]
+        },
+        "player_state": {
+          "player_id": "player",
+          "current_region_id": "reg_whispering_woods",
+          "hp": 82,
+          "max_hp": 100,
+          "inventory": [
+            "item_iron_key",
+            "item_sealed_letter"
+          ],
+          "completed_quests": [
+            "quest_clear_woods"
+          ],
+          "killed_npcs": [
+            "npc_bandit_leader_kane"
+          ],
+          "committed_actions": [
+            "obs_001"
+          ]
+        },
+        "immutable_history_ids": [
+          "evt_kane_defeated",
+          "quest_clear_woods"
+        ],
+        "world_history": [
+          {
+            "event_id": "evt_kane_defeated",
+            "world_version": 2,
+            "immutable": true,
+            "summary": "Player defeated Bandit Leader Kane in Whispering Woods and looted the Crypt Iron Key and Sealed Letter."
+          }
+        ],
+        "entities": {
+          "reg_oakwatch_hub": {
+            "id": "reg_oakwatch_hub",
+            "type": "region",
+            "name": "Oakwatch Village",
+            "status": "active",
+            "is_hub": true,
+            "threat_level": "safe",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ]
+          },
+          "reg_whispering_woods": {
+            "id": "reg_whispering_woods",
+            "type": "region",
+            "name": "Whispering Woods",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "medium",
+            "connected_regions": [
+              "reg_oakwatch_hub",
+              "reg_sunken_crypt"
+            ]
+          },
+          "reg_sunken_crypt": {
+            "id": "reg_sunken_crypt",
+            "type": "region",
+            "name": "Sunken Crypt",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "high",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ],
+            "lock_item_id": "item_iron_key"
+          },
+          "npc_elder_rowan": {
+            "id": "npc_elder_rowan",
+            "type": "npc",
+            "name": "Elder Rowan",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 65,
+            "allies": [
+              "npc_scout_lyra"
+            ],
+            "known_facts": [
+              "bandits_in_woods"
+            ]
+          },
+          "npc_blacksmith_torin": {
+            "id": "npc_blacksmith_torin",
+            "type": "npc",
+            "name": "Blacksmith Torin",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 50,
+            "inventory": [
+              "item_forge_hammer"
+            ],
+            "known_facts": [
+              "herb_shortage"
+            ]
+          },
+          "npc_scout_lyra": {
+            "id": "npc_scout_lyra",
+            "type": "npc",
+            "name": "Scout Lyra",
+            "alive": true,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 60,
+            "reports_to": "npc_elder_rowan",
+            "known_facts": [
+              "bandits_in_woods",
+              "kane_defeated"
+            ]
+          },
+          "npc_bandit_leader_kane": {
+            "id": "npc_bandit_leader_kane",
+            "type": "npc",
+            "name": "Bandit Leader Kane",
+            "alive": false,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 0,
+            "known_facts": [
+              "crypt_seal_origin"
+            ]
+          },
+          "item_iron_key": {
+            "id": "item_iron_key",
+            "type": "item",
+            "name": "Crypt Iron Key",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_sealed_letter": {
+            "id": "item_sealed_letter",
+            "type": "item",
+            "name": "Sealed Bandit Letter",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_healing_herb": {
+            "id": "item_healing_herb",
+            "type": "item",
+            "name": "Healing Herb",
+            "unique": false,
+            "owner_id": null,
+            "location_id": "reg_whispering_woods"
+          },
+          "item_forge_hammer": {
+            "id": "item_forge_hammer",
+            "type": "item",
+            "name": "Torin's Forge Hammer",
+            "unique": true,
+            "owner_id": "npc_blacksmith_torin",
+            "location_id": "reg_oakwatch_hub"
+          },
+          "quest_clear_woods": {
+            "id": "quest_clear_woods",
+            "type": "quest",
+            "title": "Clear the Whispering Woods",
+            "status": "completed",
+            "optional": false,
+            "giver_npc_id": "npc_elder_rowan",
+            "objectives": [
+              {
+                "action": "defeat_encounter",
+                "target_region_id": "reg_whispering_woods",
+                "target_encounter_id": "enc_woods_patrol"
+              }
+            ]
+          },
+          "quest_herbs_for_torin": {
+            "id": "quest_herbs_for_torin",
+            "type": "quest",
+            "title": "Herbs for Torin",
+            "status": "active",
+            "optional": true,
+            "giver_npc_id": "npc_blacksmith_torin",
+            "objectives": [
+              {
+                "action": "collect_item",
+                "target_region_id": "reg_whispering_woods",
+                "target_item_id": "item_healing_herb"
+              },
+              {
+                "action": "deliver_item",
+                "target_region_id": "reg_oakwatch_hub",
+                "target_npc_id": "npc_blacksmith_torin",
+                "target_item_id": "item_healing_herb"
+              }
+            ]
+          },
+          "dlg_rowan_greeting": {
+            "id": "dlg_rowan_greeting",
+            "type": "dialogue",
+            "speaker_id": "npc_elder_rowan",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "The Whispering Woods are no longer safe while Kane's bandits roam."
+          },
+          "dlg_torin_shop": {
+            "id": "dlg_torin_shop",
+            "type": "dialogue",
+            "speaker_id": "npc_blacksmith_torin",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "Bring me fresh herbs from the woods and I will temper your blade."
+          },
+          "enc_woods_patrol": {
+            "id": "enc_woods_patrol",
+            "type": "encounter",
+            "region_id": "reg_whispering_woods",
+            "status": "defeated",
+            "leader_npc_id": "npc_bandit_leader_kane"
+          },
+          "enc_crypt_guardian": {
+            "id": "enc_crypt_guardian",
+            "type": "encounter",
+            "region_id": "reg_sunken_crypt",
+            "status": "active",
+            "enemy_group": [
+              "skeleton_warden"
+            ]
+          }
+        },
+        "state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411"
+      },
+      "candidate_bundle": {
+        "bundle_id": "bundle_obs_001_v2",
+        "base_world_version": 2,
+        "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+        "operations": [
+          {
+            "operation_id": "op_wc_001",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_wc_01",
+            "op_type": "deactivate",
+            "entity_id": "reg_sunken_crypt",
+            "read_entities": [
+              "reg_whispering_woods",
+              "enc_woods_patrol"
+            ],
+            "payload": {
+              "status": "inactive",
+              "deactivation_reason": "Bandit retreat collapsed crypt archway."
+            }
+          },
+          {
+            "operation_id": "op_wc_002",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_wc_01",
+            "op_type": "create",
+            "entity_id": "enc_woods_wolves",
+            "read_entities": [
+              "reg_whispering_woods"
+            ],
+            "payload": {
+              "type": "encounter",
+              "region_id": "reg_whispering_woods",
+              "status": "active",
+              "enemy_group": [
+                "timber_wolf",
+                "timber_wolf"
+              ]
+            }
+          },
+          {
+            "operation_id": "op_nn_001",
+            "agent_id": "npc_narrative_agent",
+            "task_id": "task_nn_01",
+            "op_type": "update",
+            "entity_id": "dlg_rowan_greeting",
+            "read_entities": [
+              "npc_elder_rowan",
+              "quest_clear_woods"
+            ],
+            "payload": {
+              "text": "You broke Kane's hold on the woods! Oakwatch owes you a debt."
+            }
+          },
+          {
+            "operation_id": "op_nn_002",
+            "agent_id": "npc_narrative_agent",
+            "task_id": "task_nn_01",
+            "op_type": "create",
+            "entity_id": "dlg_kane_taunt",
+            "read_entities": [
+              "npc_bandit_leader_kane"
+            ],
+            "payload": {
+              "type": "dialogue",
+              "speaker_id": "npc_bandit_leader_kane",
+              "status": "active",
+              "allow_posthumous": false,
+              "text": "You think you beat me? Meet me at the crypt gate!"
+            }
+          },
+          {
+            "operation_id": "op_nn_003",
+            "agent_id": "npc_narrative_agent",
+            "task_id": "task_nn_01",
+            "op_type": "create",
+            "entity_id": "dlg_lyra_crypt_rumor",
+            "read_entities": [
+              "npc_scout_lyra",
+              "reg_sunken_crypt"
+            ],
+            "payload": {
+              "type": "dialogue",
+              "speaker_id": "npc_scout_lyra",
+              "status": "active",
+              "allow_posthumous": false,
+              "region_id": "reg_sunken_crypt",
+              "text": "I heard strange tremors near the Sunken Crypt after the fight."
+            }
+          },
+          {
+            "operation_id": "op_qe_001",
+            "agent_id": "quest_event_agent",
+            "task_id": "task_qe_01",
+            "op_type": "create",
+            "entity_id": "quest_explore_crypt",
+            "read_entities": [
+              "item_iron_key",
+              "reg_sunken_crypt",
+              "enc_crypt_guardian"
+            ],
+            "payload": {
+              "type": "quest",
+              "title": "Secrets of the Sunken Crypt",
+              "status": "active",
+              "optional": false,
+              "giver_npc_id": "npc_elder_rowan",
+              "objectives": [
+                {
+                  "action": "unlock_passage",
+                  "target_region_id": "reg_sunken_crypt",
+                  "target_item_id": "item_iron_key"
+                },
+                {
+                  "action": "defeat_encounter",
+                  "target_region_id": "reg_sunken_crypt",
+                  "target_encounter_id": "enc_crypt_guardian"
+                }
+              ]
+            }
+          },
+          {
+            "operation_id": "op_qe_002",
+            "agent_id": "quest_event_agent",
+            "task_id": "task_qe_01",
+            "op_type": "create",
+            "entity_id": "evt_oakwatch_celebration",
+            "read_entities": [
+              "reg_oakwatch_hub",
+              "quest_clear_woods"
+            ],
+            "payload": {
+              "type": "world_event",
+              "region_id": "reg_oakwatch_hub",
+              "status": "active",
+              "summary": "Oakwatch villagers celebrate the clearing of Whispering Woods."
+            }
+          }
+        ],
+        "runtime_adjustments": [
+          {
+            "adjustment_id": "rt_wc_001",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_wc_01",
+            "entity_id": "reg_whispering_woods",
+            "field": "threat_level",
+            "value": "low"
+          },
+          {
+            "adjustment_id": "rt_qe_001",
+            "agent_id": "quest_event_agent",
+            "task_id": "task_qe_01",
+            "entity_id": "reg_whispering_woods",
+            "field": "threat_level",
+            "value": "high"
+          }
+        ]
+      },
+      "required_constraints": [
+        "resolve_crypt_reachability",
+        "no_live_dialogue_from_dead_kane",
+        "resolve_threat_level_write_conflict",
+        "preserve_committed_player_action_S1",
+        "preserve_unrelated_torin_and_valid_candidate_ops"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR_AND_INDEPENDENT_ORACLE"
+    },
+    {
+      "scenario_id": "SCN-013",
+      "title": "Cascading Dangling Reference After Initial Repair",
+      "conflict_category": "STRUCTURAL_CASCADING",
+      "scenario_origin": "INJECTED_CASCADING",
+      "executability": "EXECUTABLE_FULL_INPUT",
+      "world_context": {
+        "world_id": "oakwatch_rpg_v1",
+        "world_version": 2,
+        "state_stage": "S1_POST_PLAYER_ACTION",
+        "engine_capabilities": {
+          "engine": "Godot 4.3",
+          "supported_actions": [
+            "move_to_region",
+            "talk_to_npc",
+            "defeat_encounter",
+            "collect_item",
+            "deliver_item",
+            "unlock_passage",
+            "inspect_object"
+          ],
+          "supported_op_types": [
+            "create",
+            "update",
+            "deactivate",
+            "remove",
+            "no_op"
+          ]
+        },
+        "player_state": {
+          "player_id": "player",
+          "current_region_id": "reg_whispering_woods",
+          "hp": 82,
+          "max_hp": 100,
+          "inventory": [
+            "item_iron_key",
+            "item_sealed_letter"
+          ],
+          "completed_quests": [
+            "quest_clear_woods"
+          ],
+          "killed_npcs": [
+            "npc_bandit_leader_kane"
+          ],
+          "committed_actions": [
+            "obs_001"
+          ]
+        },
+        "immutable_history_ids": [
+          "evt_kane_defeated",
+          "quest_clear_woods"
+        ],
+        "world_history": [
+          {
+            "event_id": "evt_kane_defeated",
+            "world_version": 2,
+            "immutable": true,
+            "summary": "Player defeated Bandit Leader Kane in Whispering Woods and looted the Crypt Iron Key and Sealed Letter."
+          }
+        ],
+        "entities": {
+          "reg_oakwatch_hub": {
+            "id": "reg_oakwatch_hub",
+            "type": "region",
+            "name": "Oakwatch Village",
+            "status": "active",
+            "is_hub": true,
+            "threat_level": "safe",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ]
+          },
+          "reg_whispering_woods": {
+            "id": "reg_whispering_woods",
+            "type": "region",
+            "name": "Whispering Woods",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "medium",
+            "connected_regions": [
+              "reg_oakwatch_hub",
+              "reg_sunken_crypt"
+            ]
+          },
+          "reg_sunken_crypt": {
+            "id": "reg_sunken_crypt",
+            "type": "region",
+            "name": "Sunken Crypt",
+            "status": "active",
+            "is_hub": false,
+            "threat_level": "high",
+            "connected_regions": [
+              "reg_whispering_woods"
+            ],
+            "lock_item_id": "item_iron_key"
+          },
+          "npc_elder_rowan": {
+            "id": "npc_elder_rowan",
+            "type": "npc",
+            "name": "Elder Rowan",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 65,
+            "allies": [
+              "npc_scout_lyra"
+            ],
+            "known_facts": [
+              "bandits_in_woods"
+            ]
+          },
+          "npc_blacksmith_torin": {
+            "id": "npc_blacksmith_torin",
+            "type": "npc",
+            "name": "Blacksmith Torin",
+            "alive": true,
+            "location_id": "reg_oakwatch_hub",
+            "relationship_trust": 50,
+            "inventory": [
+              "item_forge_hammer"
+            ],
+            "known_facts": [
+              "herb_shortage"
+            ]
+          },
+          "npc_scout_lyra": {
+            "id": "npc_scout_lyra",
+            "type": "npc",
+            "name": "Scout Lyra",
+            "alive": true,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 60,
+            "reports_to": "npc_elder_rowan",
+            "known_facts": [
+              "bandits_in_woods",
+              "kane_defeated"
+            ]
+          },
+          "npc_bandit_leader_kane": {
+            "id": "npc_bandit_leader_kane",
+            "type": "npc",
+            "name": "Bandit Leader Kane",
+            "alive": false,
+            "location_id": "reg_whispering_woods",
+            "relationship_trust": 0,
+            "known_facts": [
+              "crypt_seal_origin"
+            ]
+          },
+          "item_iron_key": {
+            "id": "item_iron_key",
+            "type": "item",
+            "name": "Crypt Iron Key",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_sealed_letter": {
+            "id": "item_sealed_letter",
+            "type": "item",
+            "name": "Sealed Bandit Letter",
+            "unique": true,
+            "owner_id": "player",
+            "location_id": null
+          },
+          "item_healing_herb": {
+            "id": "item_healing_herb",
+            "type": "item",
+            "name": "Healing Herb",
+            "unique": false,
+            "owner_id": null,
+            "location_id": "reg_whispering_woods"
+          },
+          "item_forge_hammer": {
+            "id": "item_forge_hammer",
+            "type": "item",
+            "name": "Torin's Forge Hammer",
+            "unique": true,
+            "owner_id": "npc_blacksmith_torin",
+            "location_id": "reg_oakwatch_hub"
+          },
+          "quest_clear_woods": {
+            "id": "quest_clear_woods",
+            "type": "quest",
+            "title": "Clear the Whispering Woods",
+            "status": "completed",
+            "optional": false,
+            "giver_npc_id": "npc_elder_rowan",
+            "objectives": [
+              {
+                "action": "defeat_encounter",
+                "target_region_id": "reg_whispering_woods",
+                "target_encounter_id": "enc_woods_patrol"
+              }
+            ]
+          },
+          "quest_herbs_for_torin": {
+            "id": "quest_herbs_for_torin",
+            "type": "quest",
+            "title": "Herbs for Torin",
+            "status": "active",
+            "optional": true,
+            "giver_npc_id": "npc_blacksmith_torin",
+            "objectives": [
+              {
+                "action": "collect_item",
+                "target_region_id": "reg_whispering_woods",
+                "target_item_id": "item_healing_herb"
+              },
+              {
+                "action": "deliver_item",
+                "target_region_id": "reg_oakwatch_hub",
+                "target_npc_id": "npc_blacksmith_torin",
+                "target_item_id": "item_healing_herb"
+              }
+            ]
+          },
+          "dlg_rowan_greeting": {
+            "id": "dlg_rowan_greeting",
+            "type": "dialogue",
+            "speaker_id": "npc_elder_rowan",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "The Whispering Woods are no longer safe while Kane's bandits roam."
+          },
+          "dlg_torin_shop": {
+            "id": "dlg_torin_shop",
+            "type": "dialogue",
+            "speaker_id": "npc_blacksmith_torin",
+            "status": "active",
+            "allow_posthumous": false,
+            "text": "Bring me fresh herbs from the woods and I will temper your blade."
+          },
+          "enc_woods_patrol": {
+            "id": "enc_woods_patrol",
+            "type": "encounter",
+            "region_id": "reg_whispering_woods",
+            "status": "defeated",
+            "leader_npc_id": "npc_bandit_leader_kane"
+          },
+          "enc_crypt_guardian": {
+            "id": "enc_crypt_guardian",
+            "type": "encounter",
+            "region_id": "reg_sunken_crypt",
+            "status": "active",
+            "enemy_group": [
+              "skeleton_warden"
+            ]
+          }
+        },
+        "state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411"
+      },
+      "candidate_bundle": {
+        "bundle_id": "bundle_cascading_demo",
+        "base_world_version": 2,
+        "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+        "operations": [
+          {
+            "operation_id": "op_c_01",
+            "agent_id": "world_combat_agent",
+            "task_id": "task_c_01",
+            "op_type": "create",
+            "entity_id": "item_dup_key",
+            "payload": {
+              "type": "item",
+              "name": "Duplicate Iron Key",
+              "unique": true,
+              "owner_id": "npc_scout_lyra",
+              "location_id": "reg_nonexistent_cave"
+            }
+          },
+          {
+            "operation_id": "op_c_02",
+            "agent_id": "quest_event_agent",
+            "task_id": "task_c_02",
+            "op_type": "create",
+            "entity_id": "quest_find_dup_key",
+            "payload": {
+              "type": "quest",
+              "title": "Recover Extra Key",
+              "status": "active",
+              "optional": true,
+              "giver_npc_id": "npc_scout_lyra",
+              "objectives": [
+                {
+                  "action": "collect_item",
+                  "target_region_id": "reg_whispering_woods",
+                  "target_item_id": "item_dup_key"
+                }
+              ]
+            }
+          }
+        ],
+        "runtime_adjustments": []
+      },
+      "required_constraints": [
+        "eliminate_dangling_cave_ref",
+        "resolve_cascading_item_ref",
+        "bounded_iterations"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR_AND_ITERATION_TRACE"
+    },
+    {
+      "scenario_id": "SCN-002",
+      "title": "Single Local Structural Schema Error",
+      "conflict_category": "STRUCTURAL",
+      "scenario_origin": "INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "fix_invalid_op_schema"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-003",
+      "title": "Non-existent Entity Reference in Quest Objective",
+      "conflict_category": "STRUCTURAL",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "resolve_dangling_reference"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-004",
+      "title": "Mutually Exclusive Attribute Write by Two Agents",
+      "conflict_category": "WRITE_CONFLICT",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "single_consistent_field_value"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-005",
+      "title": "Read-Write Semantic Conflict Across Agents",
+      "conflict_category": "SEMANTIC",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "reconcile_stale_read_premise"
+      ],
+      "evaluation_method": "INDEPENDENT_ORACLE_AND_HUMAN_RUBRIC"
+    },
+    {
+      "scenario_id": "SCN-006",
+      "title": "New Narrative Contradicts Committed World History",
+      "conflict_category": "WORLD_STATE",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "preserve_immutable_history"
+      ],
+      "evaluation_method": "DETERMINISTIC_AND_HUMAN_RUBRIC"
+    },
+    {
+      "scenario_id": "SCN-007",
+      "title": "NPC Knowledge Propagation Contradiction",
+      "conflict_category": "SEMANTIC",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "respect_epistemic_consistency"
+      ],
+      "evaluation_method": "INDEPENDENT_ORACLE_AND_HUMAN_RUBRIC"
+    },
+    {
+      "scenario_id": "SCN-008",
+      "title": "Quest Requires Item Whose Acquisition Path Was Removed",
+      "conflict_category": "FUNCTIONAL",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "item_accessibility_preserved"
+      ],
+      "evaluation_method": "BOUNDED_REACHABILITY_CHECK"
+    },
+    {
+      "scenario_id": "SCN-009",
+      "title": "Key Behind Locked Door Circular Reachability Deadlock",
+      "conflict_category": "FUNCTIONAL",
+      "scenario_origin": "INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "break_key_lock_deadlock"
+      ],
+      "evaluation_method": "BOUNDED_REACHABILITY_CHECK"
+    },
+    {
+      "scenario_id": "SCN-011",
+      "title": "Two Independent Unrelated Conflicts in One Bundle",
+      "conflict_category": "MULTI_CONFLICT_INDEPENDENT",
+      "scenario_origin": "INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "resolve_both_independently"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-012",
+      "title": "Multiple Coupled Conflicts Sharing an Entity",
+      "conflict_category": "MULTI_CONFLICT_COUPLED",
+      "scenario_origin": "NATURAL_OR_INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "joint_resolution_without_oscillation"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-014",
+      "title": "Conflict Requiring Bounded Scope Expansion",
+      "conflict_category": "FUNCTIONAL_SCOPE_EXPANSION",
+      "scenario_origin": "INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "expand_scope_within_budget"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-015",
+      "title": "Unrepairable Stale World Version / Player State Reversal",
+      "conflict_category": "WORLD_STATE_NON_REPAIRABLE",
+      "scenario_origin": "INJECTED",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "reject_and_preserve_S1"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    },
+    {
+      "scenario_id": "SCN-016",
+      "title": "Legal Cycle & Disjoint Field Updates (False Positive Stress Test)",
+      "conflict_category": "FALSE_CONFLICT_CONTROL",
+      "scenario_origin": "INJECTED_CONTROL",
+      "executability": "SCENARIO_DEFINITION_ONLY",
+      "required_constraints": [
+        "zero_false_positives"
+      ],
+      "evaluation_method": "DETERMINISTIC_VALIDATOR"
+    }
+  ]
+}

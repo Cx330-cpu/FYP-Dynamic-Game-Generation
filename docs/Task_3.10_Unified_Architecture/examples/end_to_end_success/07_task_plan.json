@@ -1,0 +1,93 @@
+{
+  "contract_version": "1.2.0",
+  "plan_id": "plan_e2e_001",
+  "request_id": "req_e2e_oakwatch_001",
+  "base_world_version": 2,
+  "base_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+  "no_update_needed": false,
+  "replan_count": 0,
+  "temp_id_preallocations": [
+    {
+      "temp_id": "$tmp_quest_smuggler_trail",
+      "domain": "quests",
+      "owner_task_id": "t_03",
+      "summary": "Optional follow-up quest offered after peaceful truce with Kestrel."
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "t_01",
+      "agent_id": "agent_world_combat",
+      "objective": "Deactivate obsolete bandit ambush encounter enc_ruins_bandits.",
+      "depends_on": [],
+      "required_inputs": [],
+      "produced_outputs": [
+        "enc_ruins_bandits_deactivated"
+      ],
+      "read_set": [
+        "enc_ruins_bandits",
+        "npc_bandit_kestrel"
+      ],
+      "write_set": [
+        "encounters.enc_ruins_bandits"
+      ],
+      "allowed_domains": [
+        "regions",
+        "encounters",
+        "items"
+      ],
+      "expected_output_contract": "AgentOutput",
+      "status": "pending"
+    },
+    {
+      "task_id": "t_02",
+      "agent_id": "agent_npc_narrative",
+      "objective": "Update Scout Maren's watch dialogue to acknowledge the peaceful deal.",
+      "depends_on": [],
+      "required_inputs": [],
+      "produced_outputs": [
+        "dlg_maren_watch_updated"
+      ],
+      "read_set": [
+        "npc_scout_maren",
+        "dlg_maren_watch"
+      ],
+      "write_set": [
+        "dialogues.dlg_maren_watch"
+      ],
+      "allowed_domains": [
+        "npcs",
+        "dialogues"
+      ],
+      "expected_output_contract": "AgentOutput",
+      "status": "pending"
+    },
+    {
+      "task_id": "t_03",
+      "agent_id": "agent_quest_event",
+      "objective": "Create optional follow-up quest $tmp_quest_smuggler_trail.",
+      "depends_on": [
+        "t_01"
+      ],
+      "required_inputs": [
+        "$t_01.enc_ruins_bandits_deactivated"
+      ],
+      "produced_outputs": [
+        "quest_smuggler_trail_created"
+      ],
+      "read_set": [
+        "reg_sunken_crypt",
+        "npc_bandit_kestrel"
+      ],
+      "write_set": [
+        "quests.$tmp_quest_smuggler_trail"
+      ],
+      "allowed_domains": [
+        "quests",
+        "world_events"
+      ],
+      "expected_output_contract": "AgentOutput",
+      "status": "pending"
+    }
+  ]
+}

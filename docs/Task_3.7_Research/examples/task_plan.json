@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "plan_0002",
+  "observation_id": "obs_0002",
+  "base_world_version": 2,
+  "base_state_hash": "sha256:a545a78ee9fecff0c0f1a4d42793216d9ac71e0d512a8ef931167d4960ba3e2c",
+  "no_update_needed": false,
+  "preallocated_ids": {
+    "$tmp_reg_smuggler_shrine": {
+      "domain": "regions",
+      "name": "Sunken Smuggler Shrine"
+    },
+    "$tmp_item_sunstone_key": {
+      "domain": "items",
+      "name": "Sunstone Key"
+    },
+    "$tmp_enc_shrine_warden": {
+      "domain": "encounters",
+      "name": "Shrine Wardens"
+    },
+    "$tmp_dlg_rowan_truce": {
+      "domain": "dialogues",
+      "name": "Rowan Truce Reaction"
+    },
+    "$tmp_dlg_kestrel_ally": {
+      "domain": "dialogues",
+      "name": "Kestrel Post-Deal"
+    },
+    "$tmp_quest_shrine_pact": {
+      "domain": "quests",
+      "name": "The Smuggler's Bargain"
+    },
+    "$tmp_evt_truce_rumor": {
+      "domain": "world_events",
+      "name": "Rumors of a Bandit Truce"
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "task_01",
+      "assigned_agent": "agent_world_combat",
+      "objective": "Create Sunken Smuggler Shrine region, Sunstone Key item, Shrine Warden encounter; add shrine exit to Whispering Ruins; deactivate enc_ruins_bandits.",
+      "target_domains": [
+        "regions",
+        "items",
+        "encounters"
+      ],
+      "read_set": [
+        "reg_whispering_ruins",
+        "enc_ruins_bandits",
+        "npc_bandit_kestrel"
+      ],
+      "write_set": [
+        "reg_whispering_ruins",
+        "enc_ruins_bandits"
+      ],
+      "creates_temp_ids": [
+        "$tmp_reg_smuggler_shrine",
+        "$tmp_item_sunstone_key",
+        "$tmp_enc_shrine_warden"
+      ],
+      "depends_on": [],
+      "expected_outputs": [
+        "$tmp_reg_smuggler_shrine",
+        "$tmp_item_sunstone_key",
+        "$tmp_enc_shrine_warden"
+      ],
+      "max_retries": 2,
+      "timeout_sec": 60
+    },
+    {
+      "task_id": "task_02",
+      "assigned_agent": "agent_npc_narrative",
+      "objective": "Create truce dialogues for Elder Rowan and Captain Kestrel, update their active_dialogue_id and Kestrel's role/disposition.",
+      "target_domains": [
+        "npcs",
+        "dialogues"
+      ],
+      "read_set": [
+        "npc_elder_rowan",
+        "npc_bandit_kestrel",
+        "dlg_rowan_intro",
+        "dlg_kestrel_confront",
+        "item_ancient_seal"
+      ],
+      "write_set": [
+        "npc_elder_rowan",
+        "npc_bandit_kestrel"
+      ],
+      "creates_temp_ids": [
+        "$tmp_dlg_rowan_truce",
+        "$tmp_dlg_kestrel_ally"
+      ],
+      "depends_on": [],
+      "expected_outputs": [
+        "$tmp_dlg_rowan_truce",
+        "$tmp_dlg_kestrel_ally"
+      ],
+      "max_retries": 2,
+      "timeout_sec": 60
+    },
+    {
+      "task_id": "task_03",
+      "assigned_agent": "agent_quest_event",
+      "objective": "Create executable quest $tmp_quest_shrine_pact binding to the newly created shrine, warden encounter, and Sunstone Key.",
+      "target_domains": [
+        "quests"
+      ],
+      "read_set": [
+        "npc_bandit_kestrel",
+        "quest_recover_seal"
+      ],
+      "write_set": [],
+      "creates_temp_ids": [
+        "$tmp_quest_shrine_pact"
+      ],
+      "depends_on": [
+        {
+          "upstream_task_id": "task_01",
+          "dep_type": "data_dependency",
+          "required_outputs": [
+            "$tmp_reg_smuggler_shrine",
+            "$tmp_item_sunstone_key",
+            "$tmp_enc_shrine_warden"
+          ]
+        }
+      ],
+      "expected_outputs": [
+        "$tmp_quest_shrine_pact"
+      ],
+      "max_retries": 2,
+      "timeout_sec": 60
+    },
+    {
+      "task_id": "task_04",
+      "assigned_agent": "agent_quest_event",
+      "objective": "Create world event $tmp_evt_truce_rumor reflecting Kestrel's truce and the newly revealed shrine.",
+      "target_domains": [
+        "world_events"
+      ],
+      "read_set": [
+        "reg_hub_oakwatch",
+        "reg_whispering_ruins",
+        "npc_elder_rowan",
+        "npc_bandit_kestrel"
+      ],
+      "write_set": [],
+      "creates_temp_ids": [
+        "$tmp_evt_truce_rumor"
+      ],
+      "depends_on": [
+        {
+          "upstream_task_id": "task_01",
+          "dep_type": "lifecycle_order",
+          "required_outputs": [
+            "$tmp_reg_smuggler_shrine"
+          ]
+        },
+        {
+          "upstream_task_id": "task_02",
+          "dep_type": "semantic_coordination",
+          "required_outputs": [
+            "$tmp_dlg_rowan_truce",
+            "$tmp_dlg_kestrel_ally"
+          ]
+        }
+      ],
+      "expected_outputs": [
+        "$tmp_evt_truce_rumor"
+      ],
+      "max_retries": 2,
+      "timeout_sec": 60
+    }
+  ]
+}

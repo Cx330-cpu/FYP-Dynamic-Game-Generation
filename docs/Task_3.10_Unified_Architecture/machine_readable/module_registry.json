@@ -1,0 +1,175 @@
+{
+  "contract_version": "1.2.0",
+  "total": 16,
+  "modules": [
+    {
+      "module_id": "MOD-L1-01",
+      "layer": "Layer 1 — Godot Game Runtime",
+      "name": "WorldRegistry & StateExporter",
+      "ownership": "Authoritative S0/S1/S2 WorldSnapshot in Godot",
+      "type": "Engineering Infrastructure",
+      "dependencies": []
+    },
+    {
+      "module_id": "MOD-L1-02",
+      "layer": "Layer 1 — Godot Game Runtime",
+      "name": "PlayerObservationRecorder & CheckpointController",
+      "ownership": "Player action capture, HTTP lifecycle, stale version guard",
+      "type": "Engineering Infrastructure",
+      "dependencies": [
+        "MOD-L1-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L1-03",
+      "layer": "Layer 1 — Godot Game Runtime",
+      "name": "ContentLoader & AtomicPatchApplier",
+      "ownership": "Preflight, staging, atomic commit, rollback on Godot scene tree",
+      "type": "Engineering Infrastructure",
+      "dependencies": [
+        "MOD-L1-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L1-04",
+      "layer": "Layer 1 — Godot Game Runtime",
+      "name": "Domain Runtimes (Region/NPC/Dialogue/Quest/Combat/Event)",
+      "ownership": "Executing fixed mechanics & declarative Condition/Effect primitives",
+      "type": "Engineering Infrastructure",
+      "dependencies": [
+        "MOD-L1-01",
+        "MOD-L1-03"
+      ]
+    },
+    {
+      "module_id": "MOD-L2-01",
+      "layer": "Layer 2 — Shared Infrastructure",
+      "name": "FastAPI Interface & Contract Validator",
+      "ownership": "Local HTTP REST API, Pydantic v2 v1.2 contracts",
+      "type": "Engineering Infrastructure",
+      "dependencies": []
+    },
+    {
+      "module_id": "MOD-L2-02",
+      "layer": "Layer 2 — Shared Infrastructure",
+      "name": "WorldContextBuilder & DependencyExtractor",
+      "ownership": "Full WorldContext assembly & deterministic explicit ContentDependencyGraph",
+      "type": "Research + Infrastructure",
+      "dependencies": [
+        "MOD-L2-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L2-03",
+      "layer": "Layer 2 — Shared Infrastructure",
+      "name": "ModelClient, ExecutionBudget & ProvenanceLogger",
+      "ownership": "LLM API abstraction, unified resource caps, structured trace logging",
+      "type": "Engineering Infrastructure",
+      "dependencies": [
+        "MOD-L2-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L2-04",
+      "layer": "Layer 2 — Shared Infrastructure",
+      "name": "PatchProcessor & CanonicalHasher",
+      "ownership": "Pure-function S1->Candidate projection, $tmp_* two-phase resolution, SHA-256",
+      "type": "Engineering Infrastructure",
+      "dependencies": [
+        "MOD-L2-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L3-01",
+      "layer": "Layer 3 — RQ1 Coordination",
+      "name": "LLMManager (Impact & Task Planner)",
+      "ownership": "Hybrid impact identification, TaskPlan DAG & RepairScope/Plan reasoning",
+      "type": "Research Contribution (RQ1/RQ2)",
+      "dependencies": [
+        "MOD-L2-02",
+        "MOD-L2-03"
+      ]
+    },
+    {
+      "module_id": "MOD-L3-02",
+      "layer": "Layer 3 — RQ1 Coordination",
+      "name": "TaskPlanValidator & RuleBasedScheduler",
+      "ownership": "Mandatory DAG validation, wave execution, upstream verification, max-1 replan",
+      "type": "Research Contribution (RQ1)",
+      "dependencies": [
+        "MOD-L2-01",
+        "MOD-L3-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L3-03",
+      "layer": "Layer 3 — RQ1 Coordination",
+      "name": "SpecialisedAgents & OutputAggregator",
+      "ownership": "3 domain agents + conflict-detecting aggregation into ContentUpdateBundle",
+      "type": "Research Contribution (RQ1)",
+      "dependencies": [
+        "MOD-L2-03",
+        "MOD-L2-04",
+        "MOD-L3-02"
+      ]
+    },
+    {
+      "module_id": "MOD-L4-01",
+      "layer": "Layer 4 — RQ2 Validation & Repair",
+      "name": "SharedValidator (Layer A Deterministic/Functional + Layer B Semantic)",
+      "ownership": "ConflictRecord generation & ValidationReport without mutating candidate",
+      "type": "Research Contribution (RQ2)",
+      "dependencies": [
+        "MOD-L2-03",
+        "MOD-L2-04"
+      ]
+    },
+    {
+      "module_id": "MOD-L4-02",
+      "layer": "Layer 4 — RQ2 Validation & Repair",
+      "name": "RepairController, ScopeEnforcer & IntentGate",
+      "ownership": "Bounded repair loop, two-stage pre/post-diff scope enforcement, full revalidation",
+      "type": "Research Contribution (RQ2)",
+      "dependencies": [
+        "MOD-L2-04",
+        "MOD-L3-01",
+        "MOD-L3-02",
+        "MOD-L3-03",
+        "MOD-L4-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L5-01",
+      "layer": "Layer 5 — Research Evaluation",
+      "name": "SingleAgentBaseline & ArchitectureAdapters",
+      "ownership": "Fair G1/G4/R1/R2/R3 (+optional ablations) adapters on shared infra",
+      "type": "Research Evaluation",
+      "dependencies": [
+        "MOD-L2-01",
+        "MOD-L2-03",
+        "MOD-L3-03",
+        "MOD-L4-02"
+      ]
+    },
+    {
+      "module_id": "MOD-L5-02",
+      "layer": "Layer 5 — Research Evaluation",
+      "name": "ScenarioLoader, GT-Isolator & ExperimentRunner",
+      "ownership": "Frozen E0-E3 execution, strict GT isolation, reproducible run recording",
+      "type": "Research Evaluation",
+      "dependencies": [
+        "MOD-L5-01"
+      ]
+    },
+    {
+      "module_id": "MOD-L5-03",
+      "layer": "Layer 5 — Research Evaluation",
+      "name": "IndependentOracle & MetricsCalculator",
+      "ownership": "Offline Layer C evaluation, corrected F1, dual-track RSR/CVOPR/EVCPR, paired stats",
+      "type": "Research Evaluation",
+      "dependencies": [
+        "MOD-L5-02"
+      ]
+    }
+  ]
+}

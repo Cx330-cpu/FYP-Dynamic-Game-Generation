@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1.0-task3.9-bridge",
+  "architecture_id": "R1",
+  "experiment_id": "E2B_RQ2_REPAIR",
+  "research_question": "RQ2",
+  "inclusion_status": "PILOT_REQUIRED",
+  "model_id": "TBD_PRIMARY_MODEL",
+  "model_version": "TBD_EXACT_SNAPSHOT_ID",
+  "prompt_version": "v1.0-frozen-tbd",
+  "temperature": 0.2,
+  "random_seed_if_supported": null,
+  "max_tokens": 4096,
+  "timeout_seconds": 60,
+  "retry_policy": {
+    "api_transient_retries": 2,
+    "backoff_seconds": [
+      2,
+      5
+    ],
+    "format_correction_retries": 1,
+    "count_api_retries_as_quality_failure": false
+  },
+  "concurrency_limit": 3,
+  "max_llm_calls": 3,
+  "rq2_repair_enabled": true,
+  "repair_policy": {
+    "enabled": true,
+    "repair_mode": "GLOBAL_REGENERATION",
+    "max_repair_iterations": 3,
+    "max_scope_expansions": 0,
+    "global_regeneration_fallback": false,
+    "termination_policy": "STOP_ON_VALID_OR_BUDGET_EXHAUSTED"
+  },
+  "shared_safety_constraints": {
+    "immutable_history_enforced": true,
+    "player_outcome_protection_enforced": true,
+    "authoritative_world_version_required": true,
+    "valid_content_update_bundle_contract": true,
+    "basic_write_permission_enforced": true,
+    "engine_compatibility_enforced": true,
+    "functional_constraints_enforced": true,
+    "ground_truth_isolation_enforced": true
+  },
+  "validation_policy": {
+    "runtime_validator": "COMMON_LAYER_A_DETERMINISTIC_AND_OPTIONAL_LAYER_B",
+    "deduplicate_conflicts": true
+  },
+  "independent_evaluation_policy": {
+    "oracle_enabled": true,
+    "ground_truth_access": "OFFLINE_ORACLE_ONLY"
+  },
+  "architecture_specific_variables": {
+    "receives_frozen_candidate": true,
+    "receives_common_conflict_report": true,
+    "explicit_dependency_assistance": false,
+    "deterministic_scope_enforcement": false
+  }
+}

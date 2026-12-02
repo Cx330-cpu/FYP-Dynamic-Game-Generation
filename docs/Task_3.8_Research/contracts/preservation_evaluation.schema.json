@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/preservation_evaluation.schema.json",
+  "title": "PreservationEvaluation",
+  "description": "Independent evaluation record separating existing valid content preservation from candidate valid content preservation, jointly reported with repair success.",
+  "type": "object",
+  "required": [
+    "evaluation_id",
+    "scenario_id",
+    "method_name",
+    "repair_success",
+    "final_valid",
+    "candidate_rejected",
+    "existing_content_metrics",
+    "candidate_content_metrics",
+    "unnecessary_modification_rate",
+    "joint_success_preservation_score"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "evaluation_id": { "type": "string", "minLength": 1 },
+    "scenario_id": { "type": "string", "minLength": 1 },
+    "method_name": { "type": "string", "minLength": 1 },
+    "repair_success": { "type": "boolean" },
+    "final_valid": { "type": "boolean" },
+    "candidate_rejected": { "type": "boolean" },
+    "existing_content_metrics": {
+      "type": "object",
+      "required": ["v_existing_original", "v_existing_preserved", "modified_existing", "removed_existing", "evcpr", "zero_denominator_status"],
+      "additionalProperties": false,
+      "properties": {
+        "v_existing_original": { "type": "array", "items": { "type": "string" } },
+        "v_existing_preserved": { "type": "array", "items": { "type": "string" } },
+        "modified_existing": { "type": "array", "items": { "type": "string" } },
+        "removed_existing": { "type": "array", "items": { "type": "string" } },
+        "evcpr": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "zero_denominator_status": { "type": "string", "enum": ["OK", "NOT_APPLICABLE_EMPTY_SET"] }
+      }
+    },
+    "candidate_content_metrics": {
+      "type": "object",
+      "required": ["v_candidate_original", "v_candidate_preserved", "modified_candidate", "removed_candidate", "newly_added_candidate", "cvopr", "zero_denominator_status"],
+      "additionalProperties": false,
+      "properties": {
+        "v_candidate_original": { "type": "array", "items": { "type": "string" } },
+        "v_candidate_preserved": { "type": "array", "items": { "type": "string" } },
+        "modified_candidate": { "type": "array", "items": { "type": "string" } },
+        "removed_candidate": { "type": "array", "items": { "type": "string" } },
+        "newly_added_candidate": { "type": "array", "items": { "type": "string" } },
+        "cvopr": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "zero_denominator_status": { "type": "string", "enum": ["OK", "NOT_APPLICABLE_EMPTY_SET"] }
+      }
+    },
+    "unnecessary_modification_rate": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "joint_success_preservation_score": { "type": "number", "minimum": 0, "maximum": 1 },
+    "reward_hacking_flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

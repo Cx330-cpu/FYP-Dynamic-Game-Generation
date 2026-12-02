@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/repair_scope.schema.json",
+  "title": "RepairScopeAnalysis",
+  "description": "Separates conflict location, failure attribution, candidate inspection scope, proposed repair scope, and preservation scope.",
+  "type": "object",
+  "required": [
+    "scope_id",
+    "bundle_id",
+    "world_version",
+    "direct_conflict_locations",
+    "failure_attributions",
+    "candidate_inspection_scope",
+    "proposed_repair_scope",
+    "preservation_scope",
+    "dependency_evidence",
+    "uncertain_dependencies"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "scope_id": { "type": "string", "minLength": 1 },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "world_version": { "type": "integer", "minimum": 1 },
+    "direct_conflict_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "entity_ids", "operation_ids"],
+        "additionalProperties": false,
+        "properties": {
+          "conflict_id": { "type": "string", "pattern": "^CONF-[0-9]{3,}$" },
+          "entity_ids": { "type": "array", "items": { "type": "string" } },
+          "operation_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "failure_attributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "suspected_agent", "suspected_task", "suspected_operation", "attribution_basis"],
+        "additionalProperties": false,
+        "properties": {
+          "conflict_id": { "type": "string", "pattern": "^CONF-[0-9]{3,}$" },
+          "suspected_agent": { "type": "string" },
+          "suspected_task": { "type": "string" },
+          "suspected_operation": { "type": "string" },
+          "attribution_basis": { "type": "string" }
+        }
+      }
+    },
+    "candidate_inspection_scope": {
+      "type": "object",
+      "required": ["entities", "operations", "max_hops"],
+      "additionalProperties": false,
+      "properties": {
+        "entities": { "type": "array", "items": { "type": "string" } },
+        "operations": { "type": "array", "items": { "type": "string" } },
+        "max_hops": { "type": "integer", "minimum": 0, "maximum": 3 }
+      }
+    },
+    "proposed_repair_scope": {
+      "type": "object",
+      "required": ["granularity", "target_operations", "target_entities", "selection_rationale"],
+      "additionalProperties": false,
+      "properties": {
+        "granularity": { "type": "string", "enum": ["OPERATION_LEVEL", "ENTITY_LEVEL", "TASK_LEVEL"] },
+        "target_operations": { "type": "array", "items": { "type": "string" } },
+        "target_entities": { "type": "array", "items": { "type": "string" } },
+        "selection_rationale": { "type": "string", "minLength": 1 }
+      }
+    },
+    "preservation_scope": {
+      "type": "object",
+      "required": ["dependent_but_valid_entities", "dependent_but_valid_operations", "unrelated_valid_entities", "unrelated_valid_operations", "immutable_history_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "dependent_but_valid_entities": { "type": "array", "items": { "type": "string" } },
+        "dependent_but_valid_operations": { "type": "array", "items": { "type": "string" } },
+        "unrelated_valid_entities": { "type": "array", "items": { "type": "string" } },
+        "unrelated_valid_operations": { "type": "array", "items": { "type": "string" } },
+        "immutable_history_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dependency_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_id", "to_id", "dependency_type", "hop_distance", "action_decision"],
+        "additionalProperties": false,
+        "properties": {
+          "from_id": { "type": "string" },
+          "to_id": { "type": "string" },
+          "dependency_type": { "type": "string", "enum": ["CONTENT_EXPLICIT", "CONTENT_SEMANTIC", "TASK_DEPENDENCY", "FUNCTIONAL_DEPENDENCY"] },
+          "hop_distance": { "type": "integer", "minimum": 1 },
+          "action_decision": { "type": "string", "enum": ["REPAIR", "INSPECT_AND_PRESERVE", "DEFER"] }
+        }
+      }
+    },
+    "uncertain_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from_id", "to_id", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "from_id": { "type": "string" },
+          "to_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

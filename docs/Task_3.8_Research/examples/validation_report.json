@@ -1,0 +1,148 @@
+{
+  "report_id": "val_bundle_obs_001_v2_v2",
+  "bundle_id": "bundle_obs_001_v2",
+  "world_version": 2,
+  "world_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+  "overall_valid": false,
+  "deterministic_valid": false,
+  "semantic_status": "SKIPPED",
+  "checks_executed": [
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "world_version_and_hash_integrity",
+      "passed": true,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Verified base_world_version and canonical SHA-256 state_hash against S1."
+    },
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "operation_structural_schema",
+      "passed": true,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Checked 7 operations for valid op_type, entity_id, and uniqueness."
+    },
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "immutable_history_and_player_protection",
+      "passed": true,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Verified S1 immutable history, killed NPCs, and committed player state."
+    },
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "write_and_runtime_adjustment_conflicts",
+      "passed": false,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Checked field-level writes across 7 ops and 2 runtime adjustments."
+    },
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "referential_integrity_with_cycle_tolerance",
+      "passed": true,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Two-phase entity reference check; legal entity reference cycles are permitted."
+    },
+    {
+      "layer": "LAYER_A_DETERMINISTIC",
+      "check_name": "world_state_entity_invariants",
+      "passed": false,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "Verified alive-speaker invariant and unique-item single-ownership invariant."
+    },
+    {
+      "layer": "LAYER_A_FUNCTIONAL",
+      "check_name": "bounded_spatial_and_objective_reachability",
+      "passed": false,
+      "mode": "REAL_DETERMINISTIC",
+      "details": "BFS from player region found 2 reachable active regions."
+    }
+  ],
+  "conflicts": [
+    "CONF-001",
+    "CONF-002",
+    "CONF-003"
+  ],
+  "warnings": [],
+  "read_write_overlaps": [
+    {
+      "entity_id": "reg_whispering_woods",
+      "reader_operation": "op_wc_001",
+      "writer_operation": "rt_wc_001",
+      "field_path": "reg_whispering_woods.threat_level",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_whispering_woods",
+      "reader_operation": "op_wc_001",
+      "writer_operation": "rt_qe_001",
+      "field_path": "reg_whispering_woods.threat_level",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_whispering_woods",
+      "reader_operation": "op_wc_002",
+      "writer_operation": "rt_wc_001",
+      "field_path": "reg_whispering_woods.threat_level",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_whispering_woods",
+      "reader_operation": "op_wc_002",
+      "writer_operation": "rt_qe_001",
+      "field_path": "reg_whispering_woods.threat_level",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_nn_003",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.status",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_nn_003",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.status",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_nn_003",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.deactivation_reason",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_qe_001",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.status",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_qe_001",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.status",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    },
+    {
+      "entity_id": "reg_sunken_crypt",
+      "reader_operation": "op_qe_001",
+      "writer_operation": "op_wc_001",
+      "field_path": "reg_sunken_crypt.deactivation_reason",
+      "is_conflict": false,
+      "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+    }
+  ]
+}

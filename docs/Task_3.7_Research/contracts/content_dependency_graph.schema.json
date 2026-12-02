@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ContentDependencyGraph",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "base_world_version",
+    "base_state_hash",
+    "nodes",
+    "edges"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "base_world_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "base_state_hash": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "legal_cycles_documented": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "node_id",
+          "domain",
+          "status"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string",
+            "enum": [
+              "regions",
+              "npcs",
+              "items",
+              "dialogues",
+              "quests",
+              "encounters",
+              "world_events",
+              "world_flags"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "inactive",
+              "archived"
+            ]
+          },
+          "managed_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "edge_id",
+          "source_id",
+          "target_id",
+          "relation_type",
+          "dependency_class",
+          "change_sensitivity",
+          "evidence_status",
+          "source_field"
+        ],
+        "properties": {
+          "edge_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "relation_type": {
+            "type": "string"
+          },
+          "dependency_class": {
+            "type": "string",
+            "enum": [
+              "content",
+              "functional"
+            ]
+          },
+          "change_sensitivity": {
+            "type": "string",
+            "enum": [
+              "functional_prereq",
+              "structural_ref",
+              "narrative_context",
+              "soft_association"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "confirmed_explicit",
+              "candidate_semantic"
+            ]
+          },
+          "source_field": {
+            "type": "string"
+          },
+          "evidence_quote": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

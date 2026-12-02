@@ -1,0 +1,30 @@
+{
+  "policy_id": "pol_quest_v1",
+  "name": "Quest-Oriented High-Level Policy",
+  "contract_version": "1.1.0-task3.9-bridge",
+  "max_turns": 5,
+  "initial_world_ref": "datasets/worlds/world_oakwatch_001.json",
+  "implementation_status": "POLICY_SPECIFICATION_ONLY_PENDING_GODOT_ADAPTER",
+  "priority_rules": [
+    {
+      "priority": 1,
+      "goal": "complete_available_active_quest_objective",
+      "fallback": "travel_toward_active_quest_region"
+    },
+    {
+      "priority": 2,
+      "goal": "turn_in_completed_quest_to_giver",
+      "fallback": "accept_available_quest_from_living_npc"
+    },
+    {
+      "priority": 3,
+      "goal": "talk_to_quest_giver_npc",
+      "fallback": "record_no_legal_action"
+    }
+  ],
+  "termination_conditions": [
+    "turn_count >= 5",
+    "all_active_quests_completed",
+    "consecutive_policy_blocked >= 2"
+  ]
+}

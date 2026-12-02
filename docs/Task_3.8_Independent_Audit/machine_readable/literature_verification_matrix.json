@@ -1,0 +1,168 @@
+{
+  "audit_date": "2026-12-02",
+  "total_claims_verified": 18,
+  "matrix": [
+    {
+      "claim_id": "LIT-C01",
+      "source": "ALAS — Geng & Chang (arXiv:2511.03094v1, Nov 2025)",
+      "original_claim": "Validator Isolation + LCRP achieves 83.7% aggregated success, -52.3% tokens, -60.9% cost, 1.82x speedup; ALAS(GPT-4o)=66.7% vs GPT-4o single-agent=68.9%; LCRP is NP-hard.",
+      "actual_evidence": "Verified on arXiv:2511.03094v1 HTML/Abstract: 83.7% success, 1.82x faster, Table 14 shows -52.3% tokens and -60.9% cost ($0.5366->$0.2100), while Abstract states 'reducing token usage by 60%'. ALAS(GPT-4o) vs Single GPT-4o 68.9% verified in Table 3 snippet. Code not publicly released.",
+      "verification_status": "PARTIALLY VERIFIED",
+      "applicability": "High for architecture pattern (validator isolation + bounded local repair), Low for direct algorithm transfer (JSSP is deterministic formal scheduling, not open narrative RPG).",
+      "correction": "Explicitly note ALAS's internal discrepancy between Abstract (60% token reduction) and Table 14 (-52.3% tokens / -60.9% cost). Clarify ALAS preserves executed/scheduled WIP tasks, not open-ended semantic game content."
+    },
+    {
+      "claim_id": "LIT-C02",
+      "source": "CoAgent — Lyu et al. (arXiv:2606.15376v1, Jun 2026)",
+      "original_claim": "Distinguishes wr/ww/rw; MTPO one-way pre-order prevents livelock; advisory notification + selective self-healing beats 2PL (0.81 deadlocks/trial, 1.04x) and OCC (0.95 aborts/trial, 0.93x, 1.83x token); uncoordinated passes 13%; ~5% self-healing error.",
+      "actual_evidence": "Verified verbatim on arXiv:2606.15376v1 HTML & Abstract: MTPO, 2PL 0.81 deadlocks/trial, OCC 0.95 aborts/trial & 1.83x token cost, uncoordinated 13% pass rate. Preprint, no public code URL found.",
+      "verification_status": "VERIFIED",
+      "applicability": "Conceptual only (RW overlap != semantic conflict; selective repair > OCC abort). Not directly portable because CoAgent targets live non-buffered concurrent tool calls with 3-phase Saga Undo, whereas this FYP stages candidate patches against frozen S1.",
+      "correction": "None required on numbers; maintain clear distinction between live concurrency control and offline candidate-patch repair."
+    },
+    {
+      "claim_id": "LIT-C03",
+      "source": "Marchezan et al. (SoSyM 2022, DOI:10.1007/s10270-022-00996-0)",
+      "original_claim": "Repair Trees focus on immediate cause of inconsistency, filter immutable metamodel elements, and show minimal-cardinality repair is not always optimal due to side effects.",
+      "actual_evidence": "Verified via Springer/Semantic Scholar/Dynatrace Research metadata: published April 2022 in Software and Systems Modeling, authors Luciano Marchezan, Roland Kretschmer, Wesley K. G. Assunção, Alexander Reder, Alexander Egyed.",
+      "verification_status": "VERIFIED",
+      "applicability": "High conceptual foundation for repair scope and non-minimality; formal UML/OCL repair trees cannot directly parse natural-language RPG narrative.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C04",
+      "source": "Kretschmer et al. (SoSyM 2021, DOI:10.1007/s10270-020-00823-4)",
+      "original_claim": "Distinguishes errors from incomplete change propagation; repairs must respect original change intention rather than reverting prior valid changes.",
+      "actual_evidence": "Verified via ResearchGate/HAL/Springer metadata: Software and Systems Modeling (2021) 20:539-555, published online Aug 2020.",
+      "verification_status": "VERIFIED",
+      "applicability": "High conceptual basis for S1 player-action protection and intent preservation.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C05",
+      "source": "Who&When — Zhang et al. (ICML 2025, PMLR 267:76583-76599, arXiv:2505.00212)",
+      "original_claim": "127 MAS failure logs; best automated attribution achieves 53.5% agent accuracy and 14.2% decisive step accuracy; even o1 and DeepSeek-R1 fail practical usability.",
+      "actual_evidence": "Verified verbatim on arXiv:2505.00212 & PMLR v267/zhang25cq: 127 MAS logs, 53.5% agent accuracy, 14.2% step accuracy, o1 & DeepSeek-R1 fail usability. Official repo URL github.com/mingyin1/Agents_Failure_Attribution confirmed in PMLR metadata (repo source itself not inspected).",
+      "verification_status": "VERIFIED",
+      "applicability": "Very high: directly justifies mandatory structured provenance on every operation.",
+      "correction": "Ensure PoC validator actually enforces mandatory provenance (see P1-005)."
+    },
+    {
+      "claim_id": "LIT-C06",
+      "source": "MAST — Cemri et al. (arXiv:2503.13657, NeurIPS 2025 D&B)",
+      "original_claim": "1,600+ traces, 3 categories / 14 failure modes (FC1 System Design 41.77%, FC2 Inter-Agent Misalignment 36.94%, FC3 Task Verification 21.3%); GitHub repo a70542e.",
+      "actual_evidence": "Verified on arXiv:2503.13657, OpenReview, HuggingFace mcemri/MAST-Data (1,642 traces, 14 modes across 3 categories), and GitHub multi-agent-systems-failure-taxonomy/MAST.",
+      "verification_status": "VERIFIED",
+      "applicability": "Medium-High: correctly distinguished from domain-specific RPG content conflicts.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C07",
+      "source": "LLM-Modulo — Kambhampati et al. (ICML 2024, PMLR 235)",
+      "original_claim": "Position paper arguing LLMs cannot reliably self-verify or plan autonomously and should pair with external symbolic critics.",
+      "actual_evidence": "Verified ICML 2024 Position Paper (PMLR 235:22895-22907); Task 3.8 accurately grades it as E2 (Position Paper, not empirical proof).",
+      "verification_status": "VERIFIED",
+      "applicability": "High architectural guidance for Layer A deterministic verification.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C08",
+      "source": "Plan Stability — Fox et al. (ICAPS 2006)",
+      "original_claim": "Defines plan stability via symmetric action difference D(pi0, pi1); demonstrates LPG-adapt local plan repair is more stable and faster than replanning from scratch.",
+      "actual_evidence": "Verified classic ICAPS 2006 paper (Fox, Gerevini, Long, Serina).",
+      "verification_status": "VERIFIED",
+      "applicability": "High theoretical foundation for UMR and preservation evaluation.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C09",
+      "source": "G-KMS — Rahman, Yu, Cho (Systems 14(2):175, Feb 2026, DOI:10.3390/systems14020175)",
+      "original_claim": "Schema-governed LLM pipeline on 2D Unity RPG; ablation removing deterministic normalization causes validation pass rate to drop to 0%.",
+      "actual_evidence": "Verified verbatim on MDPI Systems 14(2):175: 'Final Generator (without Normalization), 100, 100%, 0%, Removing normalization under identical prompt and schema constraints leads to a complete loss of semantic validity'.",
+      "verification_status": "VERIFIED",
+      "applicability": "High for justifying a scoped deterministic Normalizer.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C10",
+      "source": "IVIE — Vaucher et al. (arXiv:2606.13348v1, Jun 2026; GitHub micaelavaucher/IVIE)",
+      "original_claim": "4-stage neuro-symbolic IF generation with Pydantic + DFS + Correction/Rejection (max 3); Inspiration mode 4/8 failed (2/8 unassigned item location); '3/16 被玩家越狱绕过' (3/16 worlds jailbroken/bypassed by players); GitHub GPL-3.0 commit a6e35e7.",
+      "actual_evidence": "Verified on arXiv:2606.13348v1 HTML & GitHub: 4-stage pipeline, Generate 8/8 vs Inspiration 4/8 (2 worlds had required items with no assigned location), GitHub GPL-3.0 commit a6e35e7. HOWEVER, '3/16 (18.75%)' in the paper refers to worlds that EXCEEDED CONFIGURED SIZE PARAMETERS, NOT player jailbreak/bypass! Puzzle bypass is noted qualitatively ('LLM inconsistencies occasionally bypass puzzle constraints').",
+      "verification_status": "CONTRADICTED",
+      "applicability": "Very high for motivating bounded reachability limits.",
+      "correction": "Fix 3/16 misattribution in Docs 00, 01, and 08: state that 3/16 worlds exceeded configured size parameters, while LLM puzzle-constraint bypass was observed qualitatively."
+    },
+    {
+      "claim_id": "LIT-C11",
+      "source": "KLPEG — Mu et al. (arXiv:2511.02534v1, Nov 2025 / IEICE 2026)",
+      "original_claim": "Knowledge graph multi-hop dependency reasoning locates game update impact regions in Overcooked and Minecraft, completing playtesting in fewer steps.",
+      "actual_evidence": "Verified on arXiv:2511.02534v1 HTML: Overcooked and Minecraft, multi-hop KG reasoning over update logs to locate impacted functionalities.",
+      "verification_status": "VERIFIED",
+      "applicability": "Medium-High: supports using dependency graphs to narrow inspection scope.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C12",
+      "source": "LLMEGQT — Mu et al. (arXiv:2611.41413v1, Nov 30, 2026)",
+      "original_claim": "LLM sub-goal decomposition + online planning for automated game quest testing across 3 game environments; brand-new unrefereed preprint.",
+      "actual_evidence": "Verified on arXiv:2611.41413v1 PDF snippet (submitted 30 Nov 2026).",
+      "verification_status": "VERIFIED",
+      "applicability": "Low for online FYP repair loop (correctly excluded by Task 3.8).",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C13",
+      "source": "CRT — Jlassi, Hasan, Chehab (arXiv:2611.41382v1, Nov 30, 2026)",
+      "original_claim": "Deterministic zero-LLM middleware with extra='forbid', oscillation detection, exclusion of agent-reported confidence, and abstention; lowers incorrect-overwrite rate by 67.8% on QACC and 45.3% on MSM.",
+      "actual_evidence": "Verified verbatim on arXiv:2611.41382v1 HTML: extra='forbid', agent-reported confidence excluded, abstention, 67.8% on QACC and 45.3% on MSM.",
+      "verification_status": "VERIFIED",
+      "applicability": "High for strict schema, oscillation detection, and non-reliance on LLM self-reported confidence.",
+      "correction": "Note preprint status (Nov 30, 2026)."
+    },
+    {
+      "claim_id": "LIT-C14",
+      "source": "MAMI — Zhang et al. (arXiv:2611.22245, Nov 2026)",
+      "original_claim": "Multi-agent delegation raises retrieval of both conflicting claims from 50.2% to 68.7%, yet conflict detection drops from 16.2% to 13.2% due to split worker contexts.",
+      "actual_evidence": "Verified verbatim on arXiv:2611.22245v1 HTML: 50.2%->68.7% retrieval, 16.2%->13.2% conflict detection in Harvey LAB document review.",
+      "verification_status": "VERIFIED",
+      "applicability": "High: motivates unified validation on aggregated ContentUpdateBundle.",
+      "correction": "Minor date note: v1 submitted Nov 17, 2026 (Task 3.8 cites v2 Nov 18, 2026)."
+    },
+    {
+      "claim_id": "LIT-C15",
+      "source": "Marchezan et al. (SoSyM, Apr 2026, DOI:10.1007/s10270-026-01365-x)",
+      "original_claim": "Across 27 CRs, 79% of inconsistencies exhibit dependencies; high-priority repairs resolve 90 inconsistencies on average while low-priority repairs introduce 11 new inconsistencies.",
+      "actual_evidence": "Verified verbatim on ResearchGate publication 403456385 & Marchezan's publication page (Software and Systems Modeling, 2026).",
+      "verification_status": "VERIFIED",
+      "applicability": "High for coupled-conflict clustering and side-effect awareness.",
+      "correction": "Cite formal SoSyM 2026 DOI (10.1007/s10270-026-01365-x) rather than only ResearchGate."
+    },
+    {
+      "claim_id": "LIT-C16",
+      "source": "LatticeMind — Zhou et al. (EMNLP 2026:35653-35672, arXiv:2608.08236)",
+      "original_claim": "Conflict-aware structured memory combining cheap symbolic checks with LLM reconciliation.",
+      "actual_evidence": "Verified on ACL Anthology 2026.emnlp-main.1564 & arXiv:2608.08236.",
+      "verification_status": "VERIFIED",
+      "applicability": "Medium-High: reinforces symbolic-first + targeted LLM reconciliation pattern.",
+      "correction": "None."
+    },
+    {
+      "claim_id": "LIT-C17",
+      "source": "QuestGuard — Souza (CBSoft 2026 SE4Games Workshop)",
+      "original_claim": "Quality gates and diversity-aware repair for reliable LLM-generated game quests.",
+      "actual_evidence": "Verified on CBSoft 2026 accepted workshop papers list and PDF link.",
+      "verification_status": "VERIFIED",
+      "applicability": "Medium: related game-quest repair work; full paper text not deeply analyzed in Task 3.8.",
+      "correction": "Compare explicitly against QuestGuard in thesis Related Work if quest-level repair is highlighted."
+    },
+    {
+      "claim_id": "LIT-C18",
+      "source": "Arcane Quest (GitHub HarshNarayanJha/arcane-quest)",
+      "original_claim": "Godot 4 2D adventure base, GPL-3.0, commit b829118, GDScript 96.2% / C# 3.8%.",
+      "actual_evidence": "Verified verbatim on GitHub HarshNarayanJha/arcane-quest: GPL-3.0, commit b829118, GDScript 96.2% / C# 3.8%. Meanwhile github.com/Cx330-cpu/FYP-Dynamic-Game-Generation returned no public index (Blocked/Private confirmed).",
+      "verification_status": "VERIFIED",
+      "applicability": "Direct Reuse as game base.",
+      "correction": "Note GPL-3.0 copyleft licensing implications if project code is redistributed."
+    }
+  ]
+}

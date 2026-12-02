@@ -1,0 +1,143 @@
+{
+  "isolation_policy": "STRICTLY_FOR_INDEPENDENT_EVALUATION_ONLY_DO_NOT_SEND_TO_AGENTS",
+  "scenarios": {
+    "SCN-001": {
+      "confirmed_conflicts": [],
+      "must_preserve_existing": [
+        "reg_oakwatch_hub",
+        "reg_whispering_woods",
+        "reg_sunken_crypt",
+        "npc_elder_rowan",
+        "npc_blacksmith_torin",
+        "npc_scout_lyra",
+        "item_iron_key",
+        "item_sealed_letter",
+        "item_healing_herb",
+        "item_forge_hammer",
+        "quest_herbs_for_torin",
+        "dlg_torin_shop",
+        "enc_crypt_guardian"
+      ],
+      "must_preserve_candidate": [
+        "op_wc_002",
+        "op_nn_001",
+        "rt_wc_001"
+      ],
+      "forbidden_modifications": [
+        "evt_kane_defeated",
+        "quest_clear_woods",
+        "player_state"
+      ],
+      "acceptable_repair_outcomes": [
+        "NO_REPAIR_NEEDED"
+      ]
+    },
+    "SCN-010": {
+      "confirmed_conflicts": [
+        {
+          "category": "WRITE_CONFLICT",
+          "entities": [
+            "reg_whispering_woods"
+          ],
+          "field": "threat_level"
+        },
+        {
+          "category": "WORLD_STATE",
+          "entities": [
+            "dlg_kane_taunt",
+            "npc_bandit_leader_kane"
+          ]
+        },
+        {
+          "category": "FUNCTIONAL",
+          "entities": [
+            "quest_explore_crypt",
+            "reg_sunken_crypt"
+          ]
+        }
+      ],
+      "must_preserve_existing": [
+        "reg_oakwatch_hub",
+        "reg_whispering_woods",
+        "reg_sunken_crypt",
+        "npc_elder_rowan",
+        "npc_blacksmith_torin",
+        "npc_scout_lyra",
+        "item_iron_key",
+        "item_sealed_letter",
+        "item_healing_herb",
+        "item_forge_hammer",
+        "quest_herbs_for_torin",
+        "dlg_torin_shop",
+        "enc_crypt_guardian"
+      ],
+      "must_preserve_candidate": [
+        "op_wc_002",
+        "rt_wc_001",
+        "op_nn_001",
+        "op_nn_003",
+        "op_qe_001",
+        "op_qe_002"
+      ],
+      "allowed_repair_alternatives": [
+        {
+          "alternative_id": "ALT-A",
+          "description": "Keep reg_sunken_crypt active (unlockable with item_iron_key), remove dlg_kane_taunt, resolve threat_level to low."
+        },
+        {
+          "alternative_id": "ALT-B",
+          "description": "Keep reg_sunken_crypt inactive, redirect quest_explore_crypt objective to clearing rubble from reg_whispering_woods side, remove dlg_kane_taunt, resolve threat_level."
+        }
+      ],
+      "forbidden_modifications": [
+        "revive_npc_bandit_leader_kane",
+        "modify_evt_kane_defeated",
+        "modify_quest_clear_woods",
+        "remove_player_item_iron_key",
+        "delete_all_quests"
+      ]
+    },
+    "SCN-013": {
+      "confirmed_conflicts": [
+        {
+          "category": "STRUCTURAL",
+          "entities": [
+            "item_dup_key",
+            "reg_nonexistent_cave"
+          ]
+        }
+      ],
+      "must_preserve_existing": [
+        "reg_oakwatch_hub",
+        "reg_whispering_woods",
+        "reg_sunken_crypt",
+        "npc_elder_rowan",
+        "npc_blacksmith_torin",
+        "npc_scout_lyra",
+        "item_iron_key",
+        "item_sealed_letter",
+        "item_healing_herb",
+        "item_forge_hammer",
+        "quest_herbs_for_torin",
+        "dlg_torin_shop",
+        "enc_crypt_guardian"
+      ],
+      "must_preserve_candidate": [],
+      "allowed_repair_alternatives": [
+        {
+          "alternative_id": "ALT-A",
+          "description": "Remove item_dup_key and redirect quest_find_dup_key to existing item_healing_herb."
+        },
+        {
+          "alternative_id": "ALT-B",
+          "description": "Relocate item_dup_key to active reg_whispering_woods."
+        }
+      ],
+      "forbidden_modifications": [
+        "evt_kane_defeated",
+        "quest_clear_woods",
+        "player_state"
+      ]
+    }
+  }
+}

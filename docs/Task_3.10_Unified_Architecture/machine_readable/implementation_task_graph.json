@@ -1,0 +1,199 @@
+{
+  "contract_version": "1.2.0",
+  "total": 13,
+  "tasks": [
+    {
+      "task_id": "IMP-400",
+      "phase": "Phase 4",
+      "title": "Repository Inspection & As-is Architecture Audit",
+      "prerequisites": [],
+      "blocking_for": [
+        "IMP-401",
+        "IMP-501",
+        "IMP-601"
+      ],
+      "status": "READY_TO_START",
+      "parallelizable": false,
+      "summary": "Inspect Cx330-cpu/FYP-Dynamic-Game-Generation (commit, Godot settings, autoloads, existing scenes/backend) and map As-is -> Target."
+    },
+    {
+      "task_id": "IMP-401",
+      "phase": "Phase 4",
+      "title": "Godot Core WorldRegistry, StateExporter & Canonical Hash",
+      "prerequisites": [
+        "IMP-400"
+      ],
+      "blocking_for": [
+        "IMP-501"
+      ],
+      "status": "PENDING_REPO_INSPECTION",
+      "parallelizable": true,
+      "summary": "Implement Godot WorldRegistry for 7 domains, S0/S1 export, and cross-language hash test vectors."
+    },
+    {
+      "task_id": "IMP-501",
+      "phase": "Phase 5",
+      "title": "Godot Dynamic Content Loaders, AtomicPatchApplier & Checkpoint HTTP Client",
+      "prerequisites": [
+        "IMP-401",
+        "IMP-601"
+      ],
+      "blocking_for": [
+        "IMP-701",
+        "IMP-1101"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Implement Preflight/Staging/Commit/Rollback, Dialogue/Quest/NPC/Region/Encounter loaders, and FastAPI HTTP client."
+    },
+    {
+      "task_id": "IMP-601",
+      "phase": "Phase 6",
+      "title": "Python Unified v1.2 Contracts, PatchProcessor & Canonical Hash Service",
+      "prerequisites": [
+        "IMP-400"
+      ],
+      "blocking_for": [
+        "IMP-501",
+        "IMP-602",
+        "IMP-701"
+      ],
+      "status": "READY_TO_START",
+      "parallelizable": true,
+      "summary": "Port contracts/models/*.py (v1.2.0), JSON Schema export, two-phase $tmp_* resolution, recursive merge, and FastAPI endpoints."
+    },
+    {
+      "task_id": "IMP-602",
+      "phase": "Phase 6",
+      "title": "Shared Deterministic & Functional Validator (Layer A) + ModelClient/Budget",
+      "prerequisites": [
+        "IMP-601"
+      ],
+      "blocking_for": [
+        "IMP-701",
+        "IMP-801",
+        "IMP-901"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": true,
+      "summary": "Implement Layer A validator closing P0-001, P0-002, P0-005, P1-002, P1-005, P2-002 plus unified ModelClient and ExecutionBudget."
+    },
+    {
+      "task_id": "IMP-701",
+      "phase": "Phase 7",
+      "title": "Single-Agent Baseline (G1) & Thin Vertical Slice E2E Smoke Test",
+      "prerequisites": [
+        "IMP-501",
+        "IMP-602"
+      ],
+      "blocking_for": [
+        "IMP-1001"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Implement fair G1 Single-Agent Baseline on shared infrastructure and verify end-to-end Godot->Python->Godot vertical slice."
+    },
+    {
+      "task_id": "IMP-801",
+      "phase": "Phase 8",
+      "title": "RQ1 DependencyExtractor, LLMManager, TaskPlanValidator & Wave Scheduler",
+      "prerequisites": [
+        "IMP-602"
+      ],
+      "blocking_for": [
+        "IMP-802",
+        "IMP-901"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": true,
+      "summary": "Implement deterministic explicit dependency extractor, Hybrid LLMManager, mandatory DAG entry validation, wave scheduler, and max-1 replan."
+    },
+    {
+      "task_id": "IMP-802",
+      "phase": "Phase 8",
+      "title": "RQ1 3 Specialist Agents & Conflict-Detecting OutputAggregator (G4)",
+      "prerequisites": [
+        "IMP-801"
+      ],
+      "blocking_for": [
+        "IMP-901",
+        "IMP-1001"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Implement World&Combat, NPC&Narrative, Quest&Event agents and provenance-preserving OutputAggregator (no silent LWW)."
+    },
+    {
+      "task_id": "IMP-901",
+      "phase": "Phase 9",
+      "title": "RQ2 Layer B Semantic Critic & Two-Stage Scope Enforcement + Intent Gate",
+      "prerequisites": [
+        "IMP-602",
+        "IMP-802"
+      ],
+      "blocking_for": [
+        "IMP-902"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Implement real-LLM Layer B Critic (verbatim evidence check, epistemic separation), Pre/Post-Diff ScopeEnforcer (P0-003), and IntentGate (P0-004, P1-003)."
+    },
+    {
+      "task_id": "IMP-902",
+      "phase": "Phase 9",
+      "title": "RQ2 Bounded Repair Loop & R1/R2/R3 Repair Adapters",
+      "prerequisites": [
+        "IMP-901"
+      ],
+      "blocking_for": [
+        "IMP-1001"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Implement bounded repair controller (max 3 iter, max 1 scope expansion), RepairPlan DAG validator (P1-001), full revalidation, and R1/R2/R3 adapters."
+    },
+    {
+      "task_id": "IMP-1001",
+      "phase": "Phase 10",
+      "title": "Experiment Runner (E0-E3), Strict GT Isolator, Metrics & Dataset Audit",
+      "prerequisites": [
+        "IMP-701",
+        "IMP-802",
+        "IMP-902"
+      ],
+      "blocking_for": [
+        "IMP-1002"
+      ],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Integrate migrated 18 scenarios, human-reviewed GT, corrected F1/CVOPR/EVCPR, E1 (RQ2 off) & E2-A/E2-B runners, and cost accounting."
+    },
+    {
+      "task_id": "IMP-1002",
+      "phase": "Phase 10",
+      "title": "Pilot Study Execution, Natural Conflict Collection & Formal Evaluation",
+      "prerequisites": [
+        "IMP-1001"
+      ],
+      "blocking_for": [
+        "IMP-1101"
+      ],
+      "status": "BLOCKED_BY_MODEL_AND_GT_REVIEW",
+      "parallelizable": false,
+      "summary": "Run E1 (36) + E2-A (24) + E2-B (63) Pilot, collect natural conflicts, calibrate budget/sample size, and run E3-A (plus E3-B after ethics confirmation)."
+    },
+    {
+      "task_id": "IMP-1101",
+      "phase": "Phase 11",
+      "title": "Full 7-Domain Polish, Thesis Citation Corrections & Final Demonstration",
+      "prerequisites": [
+        "IMP-501",
+        "IMP-1002"
+      ],
+      "blocking_for": [],
+      "status": "PENDING_PREREQUISITES",
+      "parallelizable": false,
+      "summary": "Complete spatial layout map rendering polish, fix thesis literature citations (P1-009, P3-003), and package reproducible FYP demo."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "policy_id": "pol_peaceful_v1",
+  "name": "Peaceful Interaction-Oriented High-Level Policy",
+  "contract_version": "1.1.0-task3.9-bridge",
+  "max_turns": 5,
+  "initial_world_ref": "datasets/worlds/world_oakwatch_001.json",
+  "implementation_status": "POLICY_SPECIFICATION_ONLY_PENDING_GODOT_ADAPTER",
+  "priority_rules": [
+    {
+      "priority": 1,
+      "goal": "choose_non_violent_dialogue_or_trade_option",
+      "fallback": "talk_to_npc_with_unread_dialogue"
+    },
+    {
+      "priority": 2,
+      "goal": "deliver_requested_item_without_combat",
+      "fallback": "travel_to_hub_or_safe_region"
+    },
+    {
+      "priority": 3,
+      "goal": "avoid_optional_combat_encounters",
+      "fallback": "record_no_legal_action"
+    }
+  ],
+  "termination_conditions": [
+    "turn_count >= 5",
+    "consecutive_policy_blocked >= 2"
+  ]
+}

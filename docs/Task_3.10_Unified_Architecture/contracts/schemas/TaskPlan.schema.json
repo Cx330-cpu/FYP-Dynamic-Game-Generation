@@ -1,0 +1,211 @@
+{
+  "$defs": {
+    "AgentId": {
+      "enum": [
+        "llm_manager",
+        "agent_world_combat",
+        "agent_npc_narrative",
+        "agent_quest_event",
+        "single_agent_baseline",
+        "system_deterministic"
+      ],
+      "title": "AgentId",
+      "type": "string"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    },
+    "TaskDefinition": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "objective": {
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Depends On",
+          "type": "array"
+        },
+        "required_inputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Required Inputs",
+          "type": "array"
+        },
+        "produced_outputs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Produced Outputs",
+          "type": "array"
+        },
+        "read_set": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Read Set",
+          "type": "array"
+        },
+        "write_set": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Write Set",
+          "type": "array"
+        },
+        "allowed_domains": {
+          "items": {
+            "$ref": "#/$defs/DomainName"
+          },
+          "minItems": 1,
+          "title": "Allowed Domains",
+          "type": "array"
+        },
+        "expected_output_contract": {
+          "default": "AgentOutput",
+          "title": "Expected Output Contract",
+          "type": "string"
+        },
+        "status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "ready",
+            "running",
+            "completed",
+            "failed",
+            "blocked",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "task_id",
+        "agent_id",
+        "objective",
+        "allowed_domains"
+      ],
+      "title": "TaskDefinition",
+      "type": "object"
+    },
+    "TempIdPreallocation": {
+      "additionalProperties": false,
+      "properties": {
+        "temp_id": {
+          "title": "Temp Id",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/DomainName"
+        },
+        "owner_task_id": {
+          "minLength": 1,
+          "title": "Owner Task Id",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        }
+      },
+      "required": [
+        "temp_id",
+        "domain",
+        "owner_task_id",
+        "summary"
+      ],
+      "title": "TempIdPreallocation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "plan_id": {
+      "minLength": 1,
+      "title": "Plan Id",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "base_world_version": {
+      "minimum": 1,
+      "title": "Base World Version",
+      "type": "integer"
+    },
+    "base_state_hash": {
+      "title": "Base State Hash",
+      "type": "string"
+    },
+    "no_update_needed": {
+      "default": false,
+      "title": "No Update Needed",
+      "type": "boolean"
+    },
+    "replan_count": {
+      "default": 0,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Replan Count",
+      "type": "integer"
+    },
+    "temp_id_preallocations": {
+      "items": {
+        "$ref": "#/$defs/TempIdPreallocation"
+      },
+      "title": "Temp Id Preallocations",
+      "type": "array"
+    },
+    "tasks": {
+      "items": {
+        "$ref": "#/$defs/TaskDefinition"
+      },
+      "title": "Tasks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "plan_id",
+    "request_id",
+    "base_world_version",
+    "base_state_hash"
+  ],
+  "title": "TaskPlan",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/TaskPlan.schema.json",
+  "x-contract-version": "1.2.0"
+}

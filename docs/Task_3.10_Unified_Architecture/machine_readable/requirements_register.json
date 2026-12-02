@@ -1,0 +1,138 @@
+{
+  "contract_version": "1.2.0",
+  "total": 12,
+  "requirements": [
+    {
+      "req_id": "REQ-FUNC-001",
+      "category": "Functional",
+      "description": "Support 7 dynamic content domains (Regions, NPCs, Dialogues, Quests, Encounters, Items, World Events) on Arcane Quest (Godot 4.3).",
+      "source": "Confirmed Game Design §4.4",
+      "original_task": "Task 3.1-3.6",
+      "acceptance_condition": "All 7 domains represented in v1.2 Pydantic models and loadable by Godot runtime.",
+      "priority": "P0",
+      "implementation_status": "Contract Defined / Godot Pending",
+      "verification_status": "NOT_VERIFIED_IN_GODOT"
+    },
+    {
+      "req_id": "REQ-FUNC-002",
+      "category": "Functional",
+      "description": "Maintain Fixed Mechanics, Generative Content, Persistent History; no runtime GDScript code generation.",
+      "source": "Core Design Principle §4.5",
+      "original_task": "Task 3.6",
+      "acceptance_condition": "Only declarative Condition/Effect primitives and typed ContentOperation patches allowed.",
+      "priority": "P0",
+      "implementation_status": "Enforced in v1.2 Contract",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-RES-001",
+      "category": "Research",
+      "description": "RQ1: Dependency-aware Multi-Agent Coordination using 1 LLM Manager + 3 Specialist Agents (World&Combat, NPC&Narrative, Quest&Event) + deterministic Rule-based Scheduler.",
+      "source": "Confirmed Task 3.7 §6",
+      "original_task": "Task 3.7",
+      "acceptance_condition": "Dynamic DAG validated at entry, wave execution, bounded max-1 replanning.",
+      "priority": "P0",
+      "implementation_status": "Reference Scheduler Implemented",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-RES-002",
+      "category": "Research",
+      "description": "RQ2: Dependency-aware Conflict Identification & Local Repair reusing existing 1 Manager + 3 Agents (zero new resident repair agent) with two-stage Scope Enforcement.",
+      "source": "Confirmed Task 3.8 §7",
+      "original_task": "Task 3.8",
+      "acceptance_condition": "Pre-application + Post-application state diff check blocks out-of-scope mutations.",
+      "priority": "P0",
+      "implementation_status": "Reference Engine Implemented",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-DATA-001",
+      "category": "Data Integrity",
+      "description": "Single authoritative Pydantic v2 data contract (v1.2.0) generating JSON Schema Draft 2020-12 with unified Agent IDs, Operation fields, $tmp_* two-phase resolution, and path-scoped RuntimeAdjustments.",
+      "source": "Task 3.10.3 §11",
+      "original_task": "Task 3.6-3.10",
+      "acceptance_condition": "22/22 schemas match Pydantic models; 18/18 Task 3.9 scenarios migrated losslessly.",
+      "priority": "P0",
+      "implementation_status": "Implemented in Task 3.10",
+      "verification_status": "EXECUTED_PASS"
+    },
+    {
+      "req_id": "REQ-DATA-002",
+      "category": "Data Integrity",
+      "description": "Authoritative World State Lifecycle S0 -> S1 -> Candidate World -> S2; failures ALWAYS preserve S1 without rolling back to S0.",
+      "source": "Confirmed Task 3.6 §5.2",
+      "original_task": "Task 3.6-3.8",
+      "acceptance_condition": "Immutable history & player outcomes protected across all ops and runtime_adjustments.",
+      "priority": "P0",
+      "implementation_status": "Reference Validator Implemented",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-RT-001",
+      "category": "Runtime",
+      "description": "Godot 4.3 is sole authoritative world owner; Python FastAPI communicates over localhost HTTP REST with version/hash CAS check and atomic checkpoint commit.",
+      "source": "Confirmed Task 3.6 §5 / §12",
+      "original_task": "Task 3.6, 3.10",
+      "acceptance_condition": "Stale patches rejected; failed commits leave Godot scene tree & S1 uncontaminated.",
+      "priority": "P0",
+      "implementation_status": "Protocol Specified / Godot Pending",
+      "verification_status": "NOT_VERIFIED_IN_GODOT"
+    },
+    {
+      "req_id": "REQ-VAL-001",
+      "category": "Validation",
+      "description": "Three-layer validation: Layer A Deterministic + Bounded Functional Reachability (lock-key BFS + target NPC), Layer B Real-LLM Semantic Critic, Layer C Offline Independent Oracle.",
+      "source": "Confirmed Task 3.8 §7.1",
+      "original_task": "Task 3.8",
+      "acceptance_condition": "Layer A catches P0-001/002/005/P1-002/005; Layer B/C schemas support REAL_LLM_SEMANTIC.",
+      "priority": "P0",
+      "implementation_status": "Layer A Reference Implemented / Layer B Pending",
+      "verification_status": "PARTIALLY_VERIFIED"
+    },
+    {
+      "req_id": "REQ-REP-001",
+      "category": "Repair",
+      "description": "Bounded local repair (default max 3 iterations, max 1 scope expansion) with anti-delete-all & required-quest Intent Preservation Gate and full candidate revalidation.",
+      "source": "Confirmed Task 3.8 §7.4-7.5",
+      "original_task": "Task 3.8",
+      "acceptance_condition": "Delete-all evasion blocked; global fallback disabled in E2-B across R1/R2/R3.",
+      "priority": "P0",
+      "implementation_status": "Reference Engine Implemented",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-EXP-001",
+      "category": "Experiment",
+      "description": "E0-E3 experimental framework: E1 (G1 vs G4, 6x3=36 runs, RQ2 disabled), E2-A (8x3=24 detection runs), E2-B (R1/R2/R3, 7x3=63 repair runs, negative control excluded from RSR), strict GT isolation, corrected Impact F1 & co-primary RSR/CVOPR/EVCPR.",
+      "source": "Confirmed Task 3.9 §8",
+      "original_task": "Task 3.9",
+      "acceptance_condition": "Impact F1=0 on complete miss; GT nested leaks blocked; 18 scenarios migrated.",
+      "priority": "P0",
+      "implementation_status": "Metrics & Isolation Reference Implemented",
+      "verification_status": "UNIT_TESTED_IN_REFERENCE"
+    },
+    {
+      "req_id": "REQ-NFR-001",
+      "category": "Non-functional",
+      "description": "Unified Resource Budget (timeout, max LLM calls, tokens, API retries, RQ1 replan <=1, RQ2 iter <=3) and complete provenance logging without API key leakage.",
+      "source": "Task 3.10.7 §15",
+      "original_task": "Task 3.10",
+      "acceptance_condition": "No unbounded nested retries; full trace from PlayerObservation to EvaluationResult.",
+      "priority": "P1",
+      "implementation_status": "Contract Defined",
+      "verification_status": "DESIGN_VERIFIED"
+    },
+    {
+      "req_id": "REQ-ETH-001",
+      "category": "Ethics",
+      "description": "E3-B exploratory human evaluation requires verified university Research Ethics approval before recruiting any participants.",
+      "source": "Confirmed Task 3.9 §8.6",
+      "original_task": "Task 3.9",
+      "acceptance_condition": "Ethics approval document verified and archived before recruitment.",
+      "priority": "P1",
+      "implementation_status": "Gated",
+      "verification_status": "NOT_VERIFIED_PENDING_ETHICS"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskExecutionTrace",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "execution_mode",
+    "plan_id",
+    "base_world_version",
+    "waves",
+    "events",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "execution_mode": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "base_world_version": {
+      "type": "integer"
+    },
+    "waves": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "wave_index",
+          "parallel_tasks"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "seq",
+          "wave",
+          "task_id",
+          "agent_id",
+          "status"
+        ],
+        "properties": {
+          "seq": {
+            "type": "integer"
+          },
+          "wave": {
+            "type": "integer"
+          },
+          "task_id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "ready",
+              "running",
+              "completed",
+              "failed",
+              "blocked_by_upstream",
+              "cancelled"
+            ]
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_tasks",
+        "completed_tasks",
+        "failed_tasks",
+        "blocked_tasks"
+      ]
+    }
+  }
+}

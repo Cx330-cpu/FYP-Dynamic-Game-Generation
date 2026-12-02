@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "ConflictCategory": {
+      "enum": [
+        "STRUCTURAL",
+        "WRITE_CONFLICT",
+        "WORLD_STATE",
+        "FUNCTIONAL",
+        "SEMANTIC"
+      ],
+      "title": "ConflictCategory",
+      "type": "string"
+    },
+    "ConflictSeverity": {
+      "enum": [
+        "BLOCKING",
+        "WARNING",
+        "INFO"
+      ],
+      "title": "ConflictSeverity",
+      "type": "string"
+    },
+    "EvidenceStatus": {
+      "enum": [
+        "DETERMINISTICALLY_PROVEN",
+        "CANDIDATE_SEMANTIC",
+        "SUSPECTED_UNCERTAIN"
+      ],
+      "title": "EvidenceStatus",
+      "type": "string"
+    },
+    "ValidationMode": {
+      "enum": [
+        "REAL_DETERMINISTIC",
+        "REAL_LLM_SEMANTIC",
+        "MOCK_SEMANTIC",
+        "OFFLINE_ORACLE"
+      ],
+      "title": "ValidationMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conflict_id": {
+      "pattern": "^CONF-[0-9]{3,}$",
+      "title": "Conflict Id",
+      "type": "string"
+    },
+    "category": {
+      "$ref": "#/$defs/ConflictCategory"
+    },
+    "subtype": {
+      "minLength": 1,
+      "title": "Subtype",
+      "type": "string"
+    },
+    "severity": {
+      "$ref": "#/$defs/ConflictSeverity"
+    },
+    "detection_layer": {
+      "enum": [
+        "LAYER_A_DETERMINISTIC",
+        "LAYER_A_FUNCTIONAL",
+        "LAYER_B_SEMANTIC",
+        "LAYER_C_ORACLE"
+      ],
+      "title": "Detection Layer",
+      "type": "string"
+    },
+    "detection_mode": {
+      "$ref": "#/$defs/ValidationMode"
+    },
+    "evidence_status": {
+      "$ref": "#/$defs/EvidenceStatus"
+    },
+    "involved_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Involved Entities",
+      "type": "array"
+    },
+    "involved_operations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Involved Operations",
+      "type": "array"
+    },
+    "involved_adjustments": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Involved Adjustments",
+      "type": "array"
+    },
+    "related_tasks": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Related Tasks",
+      "type": "array"
+    },
+    "violated_constraint": {
+      "minLength": 1,
+      "title": "Violated Constraint",
+      "type": "string"
+    },
+    "evidence": {
+      "minLength": 1,
+      "title": "Evidence",
+      "type": "string"
+    },
+    "epistemic_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Epistemic Note"
+    }
+  },
+  "required": [
+    "conflict_id",
+    "category",
+    "subtype",
+    "severity",
+    "detection_layer",
+    "detection_mode",
+    "evidence_status",
+    "violated_constraint",
+    "evidence"
+  ],
+  "title": "ConflictRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ConflictRecord.schema.json",
+  "x-contract-version": "1.2.0"
+}
