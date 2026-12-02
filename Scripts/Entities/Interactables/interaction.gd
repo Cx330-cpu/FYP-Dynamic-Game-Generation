@@ -1,6 +1,6 @@
 class_name InteractionArea extends Area2D
 
-@export var action_name := "Interact"
+@export var action_name := "互动"
 
 signal interact
 

@@ -38,9 +38,9 @@ func _ready() -> void:
 
 	match switch_type:
 		SWITCH_TYPE.ONETIME:
-			interaction_area.action_name = "Press"
+			interaction_area.action_name = "按下"
 		SWITCH_TYPE.TOGGLE:
-			interaction_area.action_name = "Toggle"
+			interaction_area.action_name = "切换"
 
 	if disable_start:
 		disable()

@@ -29,7 +29,7 @@ func _ready() -> void:
 
 	if (door_type == DOOR_TYPE.SELF):
 		interaction_area.interact.connect(toggle_door)
-		interaction_area.action_name = "Open"
+		interaction_area.action_name = "打开"
 		return
 
 	if (door_type == DOOR_TYPE.TRIGGERED):
@@ -39,7 +39,7 @@ func _ready() -> void:
 
 	if (door_type == DOOR_TYPE.KEY):
 		interaction_area.interact.connect(check_key)
-		interaction_area.action_name = "Unlock"
+		interaction_area.action_name = "解锁"
 
 func _exit_tree() -> void:
 	if (door_type == DOOR_TYPE.SELF):

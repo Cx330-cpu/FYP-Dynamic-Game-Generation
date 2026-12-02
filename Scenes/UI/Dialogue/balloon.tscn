@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Script" path="res://addons/dialogue_manager/dialogue_reponses_menu.gd" id="3_72ixx"]
 [ext_resource type="Texture2D" uid="uid://eg334amax2o4" path="res://Art/UI/spr_dialogue_box_withoutstartingpoint_9slice.png" id="4_h7jkh"]
-[ext_resource type="FontFile" uid="uid://do7owcegmnk0y" path="res://Art/Fonts/monogram-extended.ttf" id="5_ommbw"]
+[ext_resource type="Font" path="res://Art/Fonts/chinese_ui.tres" id="5_ommbw"]
 [ext_resource type="Texture2D" uid="uid://bkygy2f5ka115" path="res://Art/UI/spr_dialogue_box_button.png" id="6_i1dem"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
@@ -68,7 +68,7 @@ Panel/styles/panel = SubResource("StyleBoxFlat_uy0d5")
 
 [sub_resource type="LabelSettings" id="LabelSettings_j7bmq"]
 font = ExtResource("5_ommbw")
-font_size = 28
+font_size = 22
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qjq3m"]
 texture = ExtResource("4_h7jkh")
@@ -104,12 +104,12 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 26.0
-offset_top = -226.0
-offset_right = 168.0
-offset_bottom = -181.0
+offset_top = -240.0
+offset_right = 280.0
+offset_bottom = -184.0
 grow_vertical = 0
-text = "Space to advance
-Escape to skip"
+text = "空格继续
+Esc 跳过"
 label_settings = SubResource("LabelSettings_j7bmq")
 
 [node name="Panel" type="Panel" parent="Balloon"]
@@ -144,8 +144,10 @@ unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
 mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("5_ommbw")
+theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "Character"
+text = "角色"
 fit_content = true
 scroll_active = false
 
@@ -153,7 +155,10 @@ scroll_active = false
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-text = "Dialogue..."
+theme_override_fonts/normal_font = ExtResource("5_ommbw")
+theme_override_font_sizes/normal_font_size = 28
+pause_at_characters = ".?!。！？"
+text = "对话……"
 
 [node name="Responses" type="MarginContainer" parent="Balloon"]
 layout_mode = 1
@@ -180,9 +185,9 @@ response_template = NodePath("ResponseExample")
 [node name="ResponseExample" type="Button" parent="Balloon/Responses/ResponsesMenu"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_ommbw")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = SubResource("StyleBoxTexture_vatvu")
-text = "Response example"
+text = "示例回复"
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/Responses/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

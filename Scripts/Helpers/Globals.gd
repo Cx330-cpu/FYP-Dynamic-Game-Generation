@@ -27,6 +27,9 @@ signal player_changed(player: Player)
 signal inventory_changed(inventory: Inventory)
 #endregion signals
 
+func _ready() -> void:
+	TranslationServer.set_locale("zh_CN")
+
 func set_player(instance: Player) -> void:
 	player = instance
 	player_changed.emit(instance)
