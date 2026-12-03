@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "ExecutionTerminationStatus": {
+      "enum": [
+        "COMMITTED",
+        "CANDIDATE_READY",
+        "REPAIRED_CANDIDATE_READY",
+        "NO_UPDATE_NEEDED",
+        "REJECTED_KEEP_S1",
+        "STALE_WORLD_REJECTED",
+        "CANCELLED",
+        "FAILED_BUDGET_EXHAUSTED",
+        "FAILED_SYSTEM_ERROR"
+      ],
+      "title": "ExecutionTerminationStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "experiment_id": {
+      "minLength": 1,
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "world_family_id": {
+      "minLength": 1,
+      "title": "World Family Id",
+      "type": "string"
+    },
+    "architecture_id": {
+      "minLength": 1,
+      "title": "Architecture Id",
+      "type": "string"
+    },
+    "repetition_index": {
+      "minimum": 1,
+      "title": "Repetition Index",
+      "type": "integer"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "minLength": 1,
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "source_commit": {
+      "minLength": 1,
+      "title": "Source Commit",
+      "type": "string"
+    },
+    "input_hash": {
+      "minLength": 1,
+      "title": "Input Hash",
+      "type": "string"
+    },
+    "candidate_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Candidate Hash"
+    },
+    "config_hash": {
+      "minLength": 1,
+      "title": "Config Hash",
+      "type": "string"
+    },
+    "is_synthetic": {
+      "default": false,
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "execution_status": {
+      "enum": [
+        "COMPLETED",
+        "API_FAILURE",
+        "TIMEOUT",
+        "BUDGET_EXHAUSTED",
+        "EVALUATION_FAILURE"
+      ],
+      "title": "Execution Status",
+      "type": "string"
+    },
+    "termination_status": {
+      "$ref": "#/$defs/ExecutionTerminationStatus"
+    },
+    "termination_reason": {
+      "minLength": 1,
+      "title": "Termination Reason",
+      "type": "string"
+    },
+    "llm_calls_runtime": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Llm Calls Runtime",
+      "type": "integer"
+    },
+    "llm_calls_oracle": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Llm Calls Oracle",
+      "type": "integer"
+    },
+    "input_tokens_runtime": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Input Tokens Runtime",
+      "type": "integer"
+    },
+    "output_tokens_runtime": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Output Tokens Runtime",
+      "type": "integer"
+    },
+    "input_tokens_oracle": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Input Tokens Oracle",
+      "type": "integer"
+    },
+    "output_tokens_oracle": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Output Tokens Oracle",
+      "type": "integer"
+    },
+    "runtime_latency_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Runtime Latency Ms",
+      "type": "integer"
+    },
+    "estimated_cost_usd": {
+      "anyOf": [
+        {
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Estimated Cost Usd"
+    }
+  },
+  "required": [
+    "run_id",
+    "experiment_id",
+    "scenario_id",
+    "world_family_id",
+    "architecture_id",
+    "repetition_index",
+    "model_version",
+    "prompt_version",
+    "dataset_version",
+    "source_commit",
+    "input_hash",
+    "config_hash",
+    "execution_status",
+    "termination_status",
+    "termination_reason"
+  ],
+  "title": "ExperimentRunRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ExperimentRunRecord.schema.json",
+  "x-contract-version": "1.2.0"
+}

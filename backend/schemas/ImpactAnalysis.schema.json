@@ -1,0 +1,204 @@
+{
+  "$defs": {
+    "DependencyEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "minLength": 1,
+          "title": "Src",
+          "type": "string"
+        },
+        "dst": {
+          "minLength": 1,
+          "title": "Dst",
+          "type": "string"
+        },
+        "edge_type": {
+          "minLength": 1,
+          "title": "Edge Type",
+          "type": "string"
+        },
+        "dependency_kind": {
+          "default": "content_explicit",
+          "enum": [
+            "content_explicit",
+            "functional_prereq",
+            "semantic_candidate"
+          ],
+          "title": "Dependency Kind",
+          "type": "string"
+        },
+        "change_sensitivity": {
+          "default": "structural_ref",
+          "enum": [
+            "structural_ref",
+            "functional_prereq",
+            "narrative_context",
+            "soft_association"
+          ],
+          "title": "Change Sensitivity",
+          "type": "string"
+        },
+        "confidence_status": {
+          "default": "confirmed",
+          "enum": [
+            "confirmed",
+            "candidate"
+          ],
+          "title": "Confidence Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "src",
+        "dst",
+        "edge_type"
+      ],
+      "title": "DependencyEdge",
+      "type": "object"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    },
+    "ImpactEntityDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DomainName"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "impact_level": {
+          "enum": [
+            "direct",
+            "indirect",
+            "none"
+          ],
+          "title": "Impact Level",
+          "type": "string"
+        },
+        "action_disposition": {
+          "enum": [
+            "inspect",
+            "update",
+            "preserve",
+            "uncertain"
+          ],
+          "title": "Action Disposition",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "dependency_hops": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dependency Hops"
+        }
+      },
+      "required": [
+        "entity_id",
+        "impact_level",
+        "action_disposition",
+        "evidence"
+      ],
+      "title": "ImpactEntityDecision",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "observation_id": {
+      "minLength": 1,
+      "title": "Observation Id",
+      "type": "string"
+    },
+    "no_update_needed": {
+      "default": false,
+      "title": "No Update Needed",
+      "type": "boolean"
+    },
+    "update_rationale": {
+      "minLength": 1,
+      "title": "Update Rationale",
+      "type": "string"
+    },
+    "entity_decisions": {
+      "items": {
+        "$ref": "#/$defs/ImpactEntityDecision"
+      },
+      "title": "Entity Decisions",
+      "type": "array"
+    },
+    "candidate_semantic_dependencies": {
+      "items": {
+        "$ref": "#/$defs/DependencyEdge"
+      },
+      "title": "Candidate Semantic Dependencies",
+      "type": "array"
+    }
+  },
+  "required": [
+    "request_id",
+    "observation_id",
+    "update_rationale"
+  ],
+  "title": "ImpactAnalysis",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ImpactAnalysis.schema.json",
+  "x-contract-version": "1.2.0"
+}
