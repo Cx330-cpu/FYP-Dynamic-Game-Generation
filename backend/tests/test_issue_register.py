@@ -25,9 +25,10 @@ def u_issue(issue_id):
 def test_register_is_the_single_authoritative_list():
     reg = load_register()
     assert reg["authoritative"] is True
-    assert [i["id"] for i in reg["u_issues"]] == [f"U-{n:02d}" for n in range(1, 12)]
+    assert [i["id"] for i in reg["u_issues"]] == [f"U-{n:02d}" for n in range(1, 13)]
     assert not any((REPO_ROOT / "fyp" / "docs" / "phase6").glob("issue_tracker*"))
-    assert all(i["status"] != "Closed" for i in reg["u_issues"])
+    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-12"]
+    assert all("Closed" not in mi["production_status"] for mi in reg["master_issues_linked_to_imp601"])
 
 
 def test_markdown_view_is_generated_from_json(tmp_path):
@@ -44,6 +45,22 @@ def test_u11_entry_fields():
     assert (u11["priority"], u11["problem"], u11["status"], u11["main_task"]) == (
         "P1", "Expected S2 Fixture Hash Mismatch", "Open", "IMP-401",
     )
+
+
+def test_u12_closed_only_with_round1_gap_and_v121_pass_evidence():
+    u12 = u_issue("U-12")
+    assert u12["status"] == "Closed"
+    for field in ("valid_npc_prefabs", "allowed_condition_predicates", "allowed_effect_ops", "allowed_patch_ops"):
+        assert field in u12["evidence"][0]
+    assert "PARTIAL" in u12["evidence"][0]
+    assert any("world_context PASS" in e for e in u12["evidence"])
+
+
+def test_u10_u11_stay_open_pending_their_owning_tasks():
+    assert u_issue("U-10")["status"] == "Integration-tested"
+    assert "Experiment Runner" in u_issue("U-10")["remaining"]
+    assert u_issue("U-11")["status"] == "Open"
+    assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in range(1, 9))
 
 
 def test_u11_fixture17_hash_evidence_is_current():

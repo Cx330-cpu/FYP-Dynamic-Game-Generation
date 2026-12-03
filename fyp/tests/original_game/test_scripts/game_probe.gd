@@ -141,6 +141,31 @@ func finish_visible_balloons() -> void:
 			await finish_balloon(child)
 
 
+# Expected text is read from the authored dialogue file of the project under
+# test, so the assertions hold for whichever localisation that file carries.
+# Returns {"lines": [...spoken text...], "responses": [...]} for one title.
+func authored(path: String, title: String) -> Dictionary:
+	var result := {"lines": [], "responses": []}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return result
+	var inside := false
+	for raw in file.get_as_text().split("\n"):
+		var line: String = raw.strip_edges()
+		if line.begins_with("~ "):
+			inside = line.substr(2).strip_edges() == title
+			continue
+		if not inside or line == "" or line.begins_with("[") or line.begins_with("=>"):
+			continue
+		if line.begins_with("- "):
+			result.responses.append(line.substr(2).strip_edges())
+		elif raw.begins_with("\t"):
+			continue
+		elif line.find(": ") > 0:
+			result.lines.append(line.substr(line.find(": ") + 2).strip_edges())
+	return result
+
+
 func run() -> void:
 	await ticks(3)
 	seed(7613)
@@ -228,14 +253,15 @@ func test_prologue() -> void:
 	await ticks(6)
 	var balloon = balloon_node()
 	var first_text: String = balloon.dialogue_line.text if balloon else ""
+	var prologue_lines: Array = authored("res://Dialogues/prologue.dialogue", "prologue").lines
 	check("prologue_dialogue", "Player area starts authored voice dialogue", PROLOGUE + "; Scripts/prologue_start.gd; Dialogues/prologue.dialogue",
-		"Move player into the prologue Area2D; observe imported resource and first line.", "One-shot area removed; title prologue; authored first line.",
-		[is_instance_valid(area), titles, first_text], not is_instance_valid(area) and titles.has("prologue") and first_text == "Ah, thou hast arrived. The world is in danger.")
+		"Move player into the prologue Area2D; observe imported resource and first line.", "One-shot area removed; title prologue; first line equals the first authored line of ~ prologue.",
+		[is_instance_valid(area), titles, first_text], not is_instance_valid(area) and titles.has("prologue") and prologue_lines.size() > 0 and first_text == prologue_lines[0])
 	if balloon:
 		await finish_balloon(balloon)
 	check("dialogue_end", "Dialogue completion removes balloon and emits end", DIALOGUE_SRC + "; addons/dialogue_manager/dialogue_manager.gd",
-		"Skip typewriter and advance prologue lines using the balloon callback.", "Last line mentions Fire Realm; end identifies prologue resource; balloon removed.",
-		[utterances.back() if utterances else "", endings, balloon_node() == null], utterances.has("Go now. The Fire Realm awaits.") and endings.has("res://Dialogues/prologue.dialogue") and balloon_node() == null)
+		"Skip typewriter and advance prologue lines using the balloon callback.", "Last authored line (Fire Realm) was shown; end identifies prologue resource; balloon removed.",
+		[utterances.back() if utterances else "", endings, balloon_node() == null], prologue_lines.size() > 0 and utterances.has(prologue_lines.back()) and endings.has("res://Dialogues/prologue.dialogue") and balloon_node() == null)
 	var door = scene_node("Door")
 	var initially_closed: bool = not door.is_open
 	scene_node("SwitchDoor").interaction_area.interact.emit()
@@ -525,9 +551,11 @@ func test_endings_and_restart() -> void:
 	if not reached:
 		return
 	var incomplete = await await_balloon(240)
-	var opening := "Peace... at last. Yet, something remains undone."
+	var no_orb: Dictionary = authored("res://Dialogues/epilogue.dialogue", "intro_no_orb")
+	var united_line: String = str(authored("res://Dialogues/epilogue.dialogue", "intro").lines.front())
+	var opening: String = str(no_orb.lines.front())
 	var saw_opening: bool = utterances.has(opening)
-	var united_yet: bool = utterances.has("Peace... at last. The orbs are united, and balance is restored.")
+	var united_yet: bool = utterances.has(united_line)
 	check("incomplete_ending", "Missing orbs select the incomplete epilogue", END_SRC + "; Dialogues/epilogue.dialogue",
 		"Enter the epilogue with only Fire and Water orbs and wait for the two-second timer.",
 		"Title intro_no_orb and its first authored line; the united line is absent.",
@@ -539,7 +567,7 @@ func test_endings_and_restart() -> void:
 	check("dialogue_choice", "Incomplete epilogue accepts the first response", DIALOGUE_SRC + "; Dialogues/epilogue.dialogue",
 		"Select response index 0 through the balloon's response_selected signal.",
 		"Selected text is the authored first response.",
-		selected, selected.size() > 0 and selected[0] == "Why are the orbs so important?")
+		selected, selected.size() > 0 and no_orb.responses.size() > 0 and selected[0] == no_orb.responses[0])
 	var credits_reached: bool = await wait_scene(CREDITS)
 	check("credits_transition", "Finished epilogue resource loads credits", END_SRC + "; Scripts/credits.gd",
 		"Let the incomplete dialogue reach END.", CREDITS, get_tree().current_scene.scene_file_path, credits_reached)
@@ -554,7 +582,7 @@ func test_endings_and_restart() -> void:
 	var full_balloon: Node = null
 	if full_scene:
 		full_balloon = await await_balloon(240)
-	var united: bool = utterances.has("Peace... at last. The orbs are united, and balance is restored.")
+	var united: bool = utterances.has(united_line)
 	check("full_ending", "All four orb flags select the complete epilogue", END_SRC + "; Scripts/Helpers/Globals.gd",
 		"Set Wind and Earth through inventory_set_orb, then load the epilogue again.",
 		"United line appears and all four flags are true.",

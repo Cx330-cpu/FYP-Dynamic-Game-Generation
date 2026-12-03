@@ -40,6 +40,8 @@ func open_chest() -> void:
 	if is_open:
 		return
 
+	var obj_id := WorldRegistry.object_id(self)
+	var txn := WorldRegistry.begin_action("chest_open", [obj_id])
 	is_open = true
 	sprite.texture = open_sprite
 
@@ -62,6 +64,9 @@ func open_chest() -> void:
 		ChestType.BOSS_KEY:
 			Globals.inventory_add_boss_key()
 			MusicPlayer.play_sfx(got_item_sfx, Globals.player.global_position)
+
+	WorldRegistry.set_object_flag(obj_id, true)
+	WorldRegistry.commit_action(txn, WorldRegistry.chest_summary(chest_type, num_coins))
 
 	chest_opened_type.emit(chest_type)
 	chest_opened.emit()

@@ -1,0 +1,101 @@
+$ /Users/tongbingwen/Downloads/Godot.app/Contents/MacOS/Godot --headless --path /var/folders/cj/nkg4nnld5c3c6cfmv5jt2f6r0000gn/T/arcane-baseline-9vyn8h23/game --fixed-fps 60 res://fyp_probe/game_probe.tscn
+cwd=/var/folders/cj/nkg4nnld5c3c6cfmv5jt2f6r0000gn/T/arcane-baseline-9vyn8h23/game
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+done
+done
+done
+done
+done
+done
+done
+done
+done
+FYP_CASE {"actual":"[0, 0, false, false, false, false, false, false, false, false]","expected":"Zero keys and coins; all eight flags false.","id":"initial_inventory","input":"Read the freshly initialized Autoload before the first menu.","name":"Cold-process inventory","source":"Scripts/Helpers/Globals.gd","status":"PASS"}
+done
+done
+done
+done
+done
+done
+done
+done
+done
+FYP_CASE {"actual":"res://Scenes/Levels/prologue_start.tscn","expected":"res://Scenes/Levels/prologue_start.tscn","id":"menu_start","input":"Emit the configured menu Play button's pressed signal.","name":"Play starts the prologue","source":"Scripts/main_menu.gd; addons/scene_manager/SceneManager.gd","status":"PASS"}
+FYP_CASE {"actual":"[\"res://Scenes/Entities/Characters/player.tscn\", (-29, -331), (-29, -331)]","expected":"player.tscn under Prologue at its SpawnPoint.","id":"spawn_player","input":"Read the player published during prologue initialization.","name":"Player scene and authored spawn","source":"Scripts/Helpers/player_spawn.gd; res://Scenes/Levels/prologue_start.tscn","status":"PASS"}
+FYP_CASE {"actual":"[20, 250, 125, 900, 1000, 8, \"State_Idle\"]","expected":"[20, 250, 125, 900, 1000, 8, State_Idle]","id":"player_defaults","input":"Read initialized actor state.","name":"Player configuration and initial state","source":"Scripts/Entities/Characters/Player/player.gd; Resources/Entities/Characters/player_data_default.tres","status":"PASS"}
+FYP_CASE {"actual":"[(13.75, 0), &\"State_Walk\"]","expected":"Positive horizontal displacement; no vertical drift; Walk state.","id":"move_input","input":"Hold move_right for 12 frames at 60 Hz.","name":"Held input moves the player","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Entities/Characters/Player/State Machine/States/state_walk.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true]","expected":"Stationary while locked; enabled after unlock.","id":"lock_controls","input":"Lock with move_right held, release and unlock.","name":"Control lock suppresses held movement","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Helpers/Globals.gd","status":"PASS"}
+FYP_CASE {"actual":"[&\"State_Idle\", false, false, 0]","expected":"Idle state, no sword/bow, no bomb actor.","id":"weapon_gate","input":"Send attack, aim/release and bomb without unlocks.","name":"Starting equipment gates all attacks","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Entities/Characters/Player/bomb_drop.gd","status":"PASS"}
+FYP_CASE {"actual":"[false, [\"prologue\"], \"啊，你终于到了。世界正陷于危难。\"]","expected":"One-shot area removed; title prologue; first line equals the first authored line of ~ prologue.","id":"prologue_dialogue","input":"Move player into the prologue Area2D; observe imported resource and first line.","name":"Player area starts authored voice dialogue","source":"res://Scenes/Levels/prologue_start.tscn; Scripts/prologue_start.gd; Dialogues/prologue.dialogue","status":"PASS"}
+FYP_CASE {"actual":"[\"去吧。火焰之境在等着你。\", [\"res://Dialogues/prologue.dialogue\"], true]","expected":"Last authored line (Fire Realm) was shown; end identifies prologue resource; balloon removed.","id":"dialogue_end","input":"Skip typewriter and advance prologue lines using the balloon callback.","name":"Dialogue completion removes balloon and emits end","source":"Scenes/UI/Dialogue/balloon.gd; addons/dialogue_manager/dialogue_manager.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, true]","expected":"Closed before, open and nonblocking afterwards.","id":"switch_door","input":"Emit the authored SwitchDoor interaction; inspect door and collider.","name":"Prologue switch unlocks its door","source":"res://Scenes/Levels/prologue_start.tscn; Scripts/Entities/Interactables/switch.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, 2]","expected":"Two coin scene instances on the two authored markers.","id":"secret_coins","input":"Trigger secret switch and wait ten simulated seconds.","name":"Secret switch spawns delayed coin actors","source":"res://Scenes/Levels/prologue_start.tscn; Scripts/Levels/secret_coins.gd","status":"PASS"}
+FYP_CASE {"actual":"res://Scenes/Levels/Level1-Fireorb.tscn","expected":"res://Scenes/Levels/Level1-Fireorb.tscn","id":"exit_fire","input":"Place the player in the configured LevelExit shape.","name":"Prologue exit loads Fire","source":"Scripts/Entities/Interactables/level_exit.gd; res://Scenes/Levels/prologue_start.tscn","status":"PASS"}
+FYP_CASE {"actual":"[17, (23, 0), [[20, 17]]]","expected":"20 to 17 HP; rightward knockback; Health signal [20,17].","id":"player_damage","input":"Call the player's real HurtBox with damage 3, knockback 20 from the left.","name":"Hurtbox applies damage and knockback","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Entities/Hazards/hurtbox.gd","status":"PASS"}
+[1;31mERROR:[0;91m Animation not found: "idle".
+[0;90m   at: get_animation (scene/animation/animation_mixer.cpp:392)[0m
+[1;31mERROR:[0;91m Animation not found: idle.
+[0;90m   at: _play (scene/animation/animation_player.cpp:396)[0m
+FYP_CASE {"actual":"[20, &\"Idle\", true]","expected":"20 HP, Idle state and reference to active player.","id":"enemy_defaults","input":"Instantiate stock slime in empty space in Fire scene.","name":"Instantiated slime initializes independently","source":"Scripts/Entities/Characters/Enemy/enemy.gd; Scenes/Entities/Characters/slime.tscn","status":"PASS"}
+FYP_CASE {"actual":"[false, false, true, true]","expected":"idle and walk are directly playable. The scene stores them in the Slime library.","id":"enemy_animation","input":"After spawning the stock slime, ask AnimationPlayer for the bare names used by update_animation.","name":"Slime animation names match Enemy.update_animation","source":"Scripts/Entities/Characters/Enemy/enemy.gd; Scenes/Entities/Characters/slime.tscn","status":"FAIL"}
+[1;31mERROR:[0;91m Animation not found: "walk".
+[0;90m   at: get_animation (scene/animation/animation_mixer.cpp:392)[0m
+[1;31mERROR:[0;91m Animation not found: walk.
+[0;90m   at: _play (scene/animation/animation_player.cpp:396)[0m
+FYP_CASE {"actual":"[true, (0, 1.22168)]","expected":"Observe Wander and displacement greater than one pixel.","id":"enemy_wander","input":"Allow the enemy state machine and physics to run at 60 Hz.","name":"Slime transitions from idle to wandering","source":"Scripts/Entities/Characters/Enemy/enemy.gd; Scripts/Entities/Characters/Enemy/State Machine/States/enemy_state_wander.gd","status":"PASS"}
+FYP_CASE {"actual":"[[[20, 13], [13, 0]], 1, false]","expected":"20→13→0; one death event; actor freed.","id":"enemy_damage_death","input":"Apply seven and thirty damage through stock slime's HurtBox and observe Health signals.","name":"Enemy HP, death signal and removal","source":"Scripts/Entities/Characters/Enemy/enemy.gd; Scripts/Entities/Hazards/health.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, true]","expected":"Previously hidden switch becomes interactable; linked door opens.","id":"spike_switch","input":"Deplete SpikeSpin HP, then interact with the newly enabled switch.","name":"Fire hazard death unlocks the left switch","source":"res://Scenes/Levels/Level1-Fireorb.tscn; Scenes/Entities/Hazards/spike_spin.tscn","status":"PASS"}
+FYP_CASE {"actual":"[true, true, false, 1]","expected":"Out of range key survives; near key selected, freed, keys=1.","id":"key_interaction","input":"Send primary out of range, then stage player facing key, await physics and send primary via viewport.","name":"Primary interacts only with a nearby key","source":"Scripts/Entities/Characters/Player/interaction_finder.gd; Scripts/Entities/Objects/key.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, true, 0]","expected":"Initially closed, then open, collider disabled, keys=0.","id":"key_gate","input":"Activate the same Fire door before and after collecting its key.","name":"Key door denies empty inventory and consumes one key","source":"Scripts/Entities/Interactables/door.gd; res://Scenes/Levels/Level1-Fireorb.tscn","status":"PASS"}
+FYP_CASE {"actual":"[0, 1, false]","expected":"Coin removed; count increases by one.","id":"coin_pickup","input":"Place the active player on a Fire level coin and let physics deliver body_entered.","name":"Body overlap collects a coin","source":"Scripts/Entities/Objects/coin.gd; Scenes/Entities/Objects/coin.tscn","status":"PASS"}
+FYP_CASE {"actual":"[[2], true, true, false]","expected":"One BOW signal (2), one equipped bow, chest removed.","id":"bow_reward","input":"Emit chest interaction twice before end of frame.","name":"Fire chest grants the bow once","source":"Scripts/Entities/Interactables/treasure_chest.gd; Scripts/Entities/Characters/Player/combat_manager.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, false, &\"State_Idle\"]","expected":"Aiming created an arrow; arrow removed without launch; idle.","id":"bow_early","input":"Press aim and immediately release through viewport.","name":"Releasing an uncharged bow discards the arrow","source":"Scripts/Entities/Weapons/bow_weapon.gd","status":"PASS"}
+[1;31mERROR:[0;91m Attempt to disconnect a nonexistent connection from '<SceneTreeTimer#-9223371858294863582>'. Signal: 'timeout', callable: 'StaticBody2D(bow_weapon.gd)::_ready_to_fire'.
+[0;90m   at: _disconnect (core/object/object.cpp:1458)[0m
+FYP_CASE {"actual":"[true, true, 500, 2]","expected":"Root-owned projectile at speed 500, damage 2.","id":"bow_shot","input":"Hold aim through the original one-second timer, release, inspect projectile.","name":"Charged bow launches configured arrow","source":"Scripts/Entities/Weapons/bow_weapon.gd; Scripts/Entities/Hazards/arrow.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, false, false]","expected":"Fire flag true; Water false; scene actor removed.","id":"fire_orb","input":"Emit the authored Fire orb interaction.","name":"Fire orb collection sets its flag","source":"res://Scenes/Levels/Level1-Fireorb.tscn; Scripts/Entities/Objects/orb.gd","status":"PASS"}
+FYP_CASE {"actual":"[\"res://Scenes/Levels/Level2-Waterorb.tscn\", true, true]","expected":"Water scene; distinct player actor; both flags preserved.","id":"exit_water","input":"Enter the Fire exit after obtaining bow and Fire orb.","name":"Fire exit preserves inventory and replaces the player","source":"res://Scenes/Levels/Level1-Fireorb.tscn; Scripts/Helpers/player_spawn.gd","status":"PASS"}
+FYP_CASE {"actual":"[false, false, false]","expected":"Door closed, bomb chest hidden and interaction disabled.","id":"water_boss_gate","input":"Emit authored boss-trigger body_entered with the real Player.","name":"Water boss arena closes door and hides reward","source":"res://Scenes/Levels/Level2-Waterorb.tscn; Scripts/Entities/Interactables/door.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, true, 4, true]","expected":"Door opens, chest enabled, four named coins removed, got_bomb title begins.","id":"water_boss_reward","input":"Deplete authored Water boss Health; evaluate the connected scene objects and dialogue.","name":"Water boss death changes four linked outcomes","source":"res://Scenes/Levels/Level2-Waterorb.tscn; Scenes/Entities/Hazards/spike_spin.tscn","status":"PASS"}
+FYP_CASE {"actual":"[false, true, false]","expected":"Bomb flag changes false to true; chest removed.","id":"bomb_reward","input":"Open the enabled bomb chest after the boss death dialogue.","name":"Collecting the boss chest grants bombs","source":"Scripts/Entities/Interactables/treasure_chest.gd; res://Scenes/Levels/Level2-Waterorb.tscn","status":"PASS"}
+FYP_CASE {"actual":"[1, true, true, 0]","expected":"One bomb, cooldown locks then permits another drop, expired bomb freed.","id":"bomb_cooldown","input":"Press bomb twice in one frame; wait beyond the five-second fuse and drop cooldown.","name":"Bomb input enforces timed reuse","source":"Scripts/Entities/Characters/Player/bomb_drop.gd; Scenes/Entities/Characters/player.tscn","status":"PASS"}
+FYP_CASE {"actual":"[100, 0, true, true]","expected":"100→0 HP; wall collider disabled and destroyed texture applied.","id":"bomb_wall","input":"Place an authored 100 HP wall within blast radius, retreat and allow physics to resolve the explosion.","name":"Explosion breaks a destructible wall","source":"Scripts/Entities/Hazards/bomb.gd; Scripts/Entities/Interactables/destructable_wall.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, false]","expected":"Water and Fire flags true; Water orb actor removed.","id":"water_orb","input":"Activate the Water orb interaction.","name":"Water orb collection preserves Fire orb","source":"res://Scenes/Levels/Level2-Waterorb.tscn; Scripts/Entities/Objects/orb.gd","status":"PASS"}
+FYP_CASE {"actual":"res://Scenes/Levels/LevelFinal.tscn","expected":"res://Scenes/Levels/LevelFinal.tscn","id":"exit_final","input":"Place the player in the Water exit trigger.","name":"Water exit loads the final level","source":"res://Scenes/Levels/Level2-Waterorb.tscn; Scripts/Entities/Interactables/level_exit.gd","status":"PASS"}
+FYP_CASE {"actual":"[false, true, true, 5]","expected":"Inventory sword becomes true; CombatManager holds a sword whose data damage is 5.","id":"sword_unlock","input":"Emit the authored sword-chest interaction and wait for the deferred weapon node.","name":"Final chest grants the sword once","source":"Scripts/Entities/Interactables/treasure_chest.gd; Scripts/Entities/Characters/Player/player.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, &\"State_Idle\", false]","expected":"State_Attack with monitoring true, then Idle with monitoring false.","id":"melee_window","input":"Press attack and sample the live sword hitbox for 40 frames at 60 Hz.","name":"Attack animation opens then closes the sword hitbox","source":"Scripts/Entities/Characters/Player/State Machine/States/state_attack.gd; Scenes/Entities/Characters/player.tscn","status":"PASS"}
+FYP_CASE {"actual":"[true, 500, 500, true]","expected":"Starts invincible at 500 HP and remains 500.","id":"boss_invincible","input":"Call the authored boss HurtBox for 50 damage while the controller's invincible flag is set.","name":"Final boss ignores damage until the laser","source":"Scripts/boss_fight_controller.gd; Scripts/Entities/Hazards/hurtbox.gd","status":"PASS"}
+FYP_CASE {"actual":"[false, 10, true]","expected":"Invincibility cleared, HP 500 to 10, title laser_done observed.","id":"laser_boss","input":"Emit the existing Laser.hit signal with the FinalBoss node. Do not solve the mirror puzzle.","name":"Laser hit signal breaks invincibility and applies 490 damage","source":"Scripts/boss_fight_controller.gd; Scripts/Entities/Objects/laser.gd","status":"PASS"}
+FYP_CASE {"actual":"[false, true]","expected":"Boss freed and title enemy_done observed.","id":"boss_death","input":"Apply the remaining 10 HP through the boss Health node.","name":"Remaining health emits death and the enemy-done line","source":"Scripts/boss_fight_controller.gd; Scripts/Entities/Characters/Enemy/enemy.gd","status":"PASS"}
+FYP_CASE {"actual":"res://Scenes/Levels/epilogue.tscn","expected":"res://Scenes/Levels/epilogue.tscn","id":"exit_epilogue","input":"Place the player in the final LevelExit.","name":"Final exit loads the epilogue","source":"Scripts/Entities/Interactables/level_exit.gd; Scenes/Levels/LevelFinal.tscn","status":"PASS"}
+FYP_CASE {"actual":"[true, true, false, true]","expected":"Title intro_no_orb and its first authored line; the united line is absent.","id":"incomplete_ending","input":"Enter the epilogue with only Fire and Water orbs and wait for the two-second timer.","name":"Missing orbs select the incomplete epilogue","source":"Scripts/epilogue_controller.gd; Dialogues/epilogue.dialogue","status":"PASS"}
+FYP_CASE {"actual":"[\"为什么宝珠如此重要？\"]","expected":"Selected text is the authored first response.","id":"dialogue_choice","input":"Select response index 0 through the balloon's response_selected signal.","name":"Incomplete epilogue accepts the first response","source":"Scenes/UI/Dialogue/balloon.gd; Dialogues/epilogue.dialogue","status":"PASS"}
+FYP_CASE {"actual":"res://Scenes/credits.tscn","expected":"res://Scenes/credits.tscn","id":"credits_transition","input":"Let the incomplete dialogue reach END.","name":"Finished epilogue resource loads credits","source":"Scripts/epilogue_controller.gd; Scripts/credits.gd","status":"PASS"}
+done
+done
+done
+done
+done
+done
+FYP_CASE {"actual":"[true, true, true, true, true, true]","expected":"United line appears and all four flags are true.","id":"full_ending","input":"Set Wind and Earth through inventory_set_orb, then load the epilogue again.","name":"All four orb flags select the complete epilogue","source":"Scripts/epilogue_controller.gd; Scripts/Helpers/Globals.gd","status":"PASS"}
+done
+done
+done
+done
+done
+done
+FYP_CASE {"actual":"[true, true, false]","expected":"Main menu is current and the killed actor is freed.","id":"player_death","input":"From a freshly spawned prologue player, apply damage equal to current health.","name":"Lethal health returns to the main menu","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Entities/Hazards/health.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, true, [0, 1, true, true, true, false, true, true, true, true]]","expected":"A different player at 20 HP; weapon and orb flags from the previous run remain.","id":"restart_reset","input":"Press Play after death and read the new actor plus Globals.inventory.","name":"Restart replaces the player and keeps inventory","source":"Scripts/Entities/Characters/Player/player.gd; Scripts/Helpers/Globals.gd; Scripts/Helpers/player_spawn.gd","status":"PASS"}
+FYP_CASE {"actual":"[8, 0, 99]","expected":"Keys reach 8 then 0; coins reach 99.","id":"inventory_limits","input":"Add 100 keys, spend 100 keys, add 500 coins through the Globals inventory API.","name":"Key and coin setters clamp to authored maxima","source":"Scripts/Helpers/Globals.gd","status":"PASS"}
+FYP_CASE {"actual":"[true, true, \"Runtime line.\"]","expected":"got_dialogue reports the runtime line. This does not edit the five authored files.","id":"runtime_dialogue","input":"create_resource_from_text then show_dialogue_balloon on title probe.","name":"Dialogue Manager can build and show text at runtime","source":"addons/dialogue_manager/dialogue_manager.gd","status":"PASS"}
+FYP_DONE
+[1;33mWARNING:[0;93m 48 RIDs of type "CanvasItem" were leaked.
+[0;90m     at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2485)[0m
+ERROR: 5 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+[1;33mWARNING:[0;93m ObjectDB instances leaked at exit (run with --verbose for details).
+[0;90m     at: cleanup (core/object/object.cpp:2284)[0m
+[1;31mERROR:[0;91m 14 resources still in use at exit (run with --verbose for details).
+[0;90m   at: clear (core/io/resource.cpp:604)[0m
+
+[exit=0, timeout_limit=240s, elapsed=1.144s]

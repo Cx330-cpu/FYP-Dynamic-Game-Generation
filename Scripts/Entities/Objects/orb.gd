@@ -23,6 +23,10 @@ func _ready() -> void:
 			light.color = Color.GREEN
 
 func collect_orb() -> void:
+	var obj_id := WorldRegistry.object_id(self)
+	var txn := WorldRegistry.begin_action("orb_pickup", [obj_id])
 	Globals.inventory_set_orb(orb_type)
+	WorldRegistry.set_object_flag(obj_id, true)
+	WorldRegistry.commit_action(txn, "玩家收集了一颗远古宝珠")
 	MusicPlayer.play_sfx(sfx, global_position)
 	queue_free()

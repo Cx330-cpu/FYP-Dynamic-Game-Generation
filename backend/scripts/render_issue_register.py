@@ -43,9 +43,11 @@ def render(register: dict) -> str:
         "|---|---|---|---|---|---|",
     ]
     for issue in register["u_issues"]:
+        progress = "; ".join(f"{task}: {issue[key]}" for task, key in (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"))
+                             if issue.get(key))
         lines.append(
             f"| {issue['id']} | {_cell(issue['priority'])} | {_cell(issue['problem'])} | {_cell(issue['main_task'])} "
-            f"| {issue['status']} | {_cell(issue.get('imp601_progress', ''))} |"
+            f"| {issue['status']} | {_cell(progress)} |"
         )
     for issue in register["u_issues"]:
         if not any(k in issue for k in ("detail", "evidence", "remaining")):
@@ -69,7 +71,7 @@ def render(register: dict) -> str:
             lines.append(f"- 剩余：{issue['remaining']}")
     lines += [
         "",
-        "## 与 IMP-601 关联的 MI 条目",
+        "## 与 IMP-601 / IMP-401 关联的 MI 条目",
         "",
         "| MI | 设计基线状态 | 生产实现状态 | 证据 |",
         "|---|---|---|---|",

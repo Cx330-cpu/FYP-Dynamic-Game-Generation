@@ -10,4 +10,5 @@ func start_transition(player: Player) -> void:
 	if player is not Player:
 		return
 
+	WorldRegistry.begin_action("region_transition", [WorldRegistry.exit_id(self)])
 	SceneManager.change_scene(target_scene)

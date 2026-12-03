@@ -11,15 +11,15 @@ client = TestClient(app)
 def test_health():
     r = client.get("/v1/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "contract_version": "1.2.0", "backend_mode": "contracts_only"}
+    assert r.json() == {"status": "ok", "contract_version": "1.2.1", "backend_mode": "contracts_only"}
 
 
 def test_contract_version():
     r = client.get("/v1/contracts/version")
     assert r.status_code == 200
     assert r.json() == {
-        "contract_version": "1.2.0",
-        "schema_version": "1.2.0",
+        "contract_version": "1.2.1",
+        "schema_version": "1.2.1",
         "schema_dialect": "https://json-schema.org/draft/2020-12/schema",
     }
 

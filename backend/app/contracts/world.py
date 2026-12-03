@@ -276,13 +276,15 @@ class WorldSnapshot(StrictModel):
 
 
 class EngineCapabilities(StrictModel):
+    # v1.2.1: the four lists without min_length are required but may be empty, because
+    # the engine must not declare NPC prefabs, predicates, effect ops or patch ops it lacks.
     valid_tile_themes: List[str] = Field(min_length=1)
-    valid_npc_prefabs: List[str] = Field(min_length=1)
+    valid_npc_prefabs: List[str]
     valid_enemy_prefabs: List[str] = Field(min_length=1)
     valid_item_prefabs: List[str] = Field(min_length=1)
-    allowed_condition_predicates: List[str] = Field(min_length=1)
-    allowed_effect_ops: List[str] = Field(min_length=1)
-    allowed_patch_ops: List[str] = Field(min_length=1)
+    allowed_condition_predicates: List[str]
+    allowed_effect_ops: List[str]
+    allowed_patch_ops: List[str]
     immutable_paths: List[str] = Field(min_length=1)
     implemented_player_actions_status: str = "PYTHON_SCHEMA_SPECIFIED_PENDING_GODOT_RUNTIME_VERIFICATION"
 

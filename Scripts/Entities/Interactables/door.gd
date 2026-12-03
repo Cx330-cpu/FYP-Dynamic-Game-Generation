@@ -56,11 +56,17 @@ func _exit_tree() -> void:
 
 
 func check_key() -> void:
+	var obj_id := WorldRegistry.object_id(self)
+	var txn := WorldRegistry.begin_action("door_unlock", [obj_id])
 	if Globals.inventory_has_key():
 		Globals.inventory_use_key()
 		MusicPlayer.play_sfx(sfx_key, global_position)
 		open()
 		interaction_area.disable()
+		WorldRegistry.set_object_flag(obj_id, true)
+		WorldRegistry.commit_action(txn, "玩家用钥匙打开了门")
+	else:
+		WorldRegistry.fail_action(txn, "玩家没有钥匙，门仍然锁着")
 
 
 func toggle_door() -> void:

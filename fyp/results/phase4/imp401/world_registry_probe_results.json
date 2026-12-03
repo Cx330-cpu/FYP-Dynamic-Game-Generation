@@ -1,0 +1,340 @@
+{
+  "artefact": "world_registry_probe_results.json",
+  "provenance": "GODOT_RUNTIME_EXPORTED",
+  "summary": {
+    "PASS": 25
+  },
+  "checks": [
+    {
+      "actual": {
+        "count": 69,
+        "invalid": []
+      },
+      "description": "every content, exit and POI id matches the stable-id pattern",
+      "id": "catalog_ids",
+      "status": "PASS"
+    },
+    {
+      "actual": [],
+      "description": "catalog built from the shipped level scenes without errors",
+      "id": "catalog_no_errors",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "reg_prologue",
+        "reg_level1_fireorb",
+        "reg_level2_waterorb",
+        "reg_level_final",
+        "reg_epilogue"
+      ],
+      "description": "five regions from the explicit table",
+      "id": "catalog_regions",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "reg_epilogue": {
+          "height": 35,
+          "width": 47
+        },
+        "reg_level1_fireorb": {
+          "height": 25,
+          "width": 50
+        },
+        "reg_level2_waterorb": {
+          "height": 40,
+          "width": 88
+        },
+        "reg_level_final": {
+          "height": 29,
+          "width": 15
+        },
+        "reg_prologue": {
+          "height": 7,
+          "width": 7
+        }
+      },
+      "description": "grid sizes from TileMapLayer used rects (60 px tiles), all within 4..256",
+      "id": "catalog_grid_sizes",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "DUPLICATE_STABLE_ID: obj_probe_dup",
+        "INVALID_STABLE_ID: Bad-Id"
+      ],
+      "description": "duplicate and malformed ids are reported, not merged",
+      "id": "catalog_duplicate_detection",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        true,
+        1,
+        "S0_PRE_PLAYER_ACTION",
+        0
+      ],
+      "description": "first spawn after reset commits world_version 1 at S0 without an observation",
+      "id": "baseline_on_first_spawn",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "error": "NO_PLAYER_OBSERVATION",
+        "ok": false
+      },
+      "description": "no WorldContext before the first player observation",
+      "id": "context_requires_observation",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        1,
+        true
+      ],
+      "description": "repeated exports keep version and hash",
+      "id": "export_is_read_only",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        0,
+        5,
+        true
+      ],
+      "description": "mutating an export does not reach the registry",
+      "id": "export_deep_copy",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "action_type": "door_unlock",
+        "actor": "player",
+        "committed_state_deltas": {},
+        "observation_id": "obs_000001",
+        "region_id": "reg_level1_fireorb",
+        "summary": "玩家没有钥匙，门仍然锁着",
+        "target_ids": [
+          "obj_level1_fireorb_door"
+        ],
+        "world_version_after": 1,
+        "world_version_before": 1
+      },
+      "description": "a locked door without a key records an observation with before == after, no history, no version bump",
+      "id": "failed_interaction",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cancelled": true,
+        "ok": true
+      },
+      "description": "an action without runtime delta is cancelled (no observation, no version)",
+      "id": "noop_cancelled",
+      "status": "PASS"
+    },
+    {
+      "actual": 0,
+      "description": "Globals stays the only owner: a write outside a transaction is not in the committed snapshot",
+      "id": "ownership_adapter",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "runtime_state.player_state.inventory",
+        "runtime_state.world_flags.obj_level1_fireorb_key__collected"
+      ],
+      "description": "the untracked write is part of the next S0, so the key pickup delta is only the key",
+      "id": "ownership_absorbed_into_s0",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "current": {
+          "ok": true
+        },
+        "future_version": {
+          "current_version": 2,
+          "error": "STALE_WORLD_VERSION",
+          "ok": false
+        },
+        "hash_mismatch": {
+          "current_hash": "sha256:b2ee9c500601633e546c5a2a740c4dd52747e6ae16bbbfe3b65e85203b46715d",
+          "error": "STATE_HASH_MISMATCH",
+          "ok": false
+        },
+        "stale_version": {
+          "current_version": 2,
+          "error": "STALE_WORLD_VERSION",
+          "ok": false
+        }
+      },
+      "description": "CAS accepts only the committed version and hash",
+      "id": "cas",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "cas": {
+          "error": "TRANSACTION_IN_PROGRESS",
+          "ok": false
+        },
+        "context": {
+          "error": "TRANSACTION_IN_PROGRESS",
+          "ok": false
+        },
+        "nested_token": 0,
+        "snapshot": {
+          "error": "TRANSACTION_IN_PROGRESS",
+          "ok": false
+        }
+      },
+      "description": "an open transaction blocks export, context and CAS; a nested begin is refused",
+      "id": "pending_blocks",
+      "status": "PASS"
+    },
+    {
+      "actual": true,
+      "description": "cancel leaves the committed state untouched",
+      "id": "cancel_restores",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "error": "UNKNOWN_TRANSACTION",
+          "ok": false
+        },
+        1,
+        2,
+        0
+      ],
+      "description": "a transaction opened before experiment_reset cannot commit afterwards",
+      "id": "stale_after_reset",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "description": "save_json output re-read by the preserving reader is identical and hash-valid",
+      "id": "save_json_roundtrip",
+      "status": "PASS"
+    },
+    {
+      "actual": false,
+      "description": "Godot verify rejects a modified snapshot",
+      "id": "godot_verify_detects_tamper",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "allowed_condition_predicates": [],
+        "allowed_effect_ops": [],
+        "allowed_patch_ops": [],
+        "immutable_paths": [
+          "world_history.recent_events",
+          "runtime_state.player_state.gold",
+          "runtime_state.player_state.inventory",
+          "runtime_state.player_state.hp"
+        ],
+        "implemented_player_actions_status": "GODOT_RUNTIME_IMP401_OBSERVATION_ONLY: chest/key/coin/orb/key_door/combat/region_transition actions are recorded; no NPC prefabs, condition predicates, effect ops or patch applier exist in the runtime",
+        "valid_enemy_prefabs": [
+          "spike_spin"
+        ],
+        "valid_item_prefabs": [
+          "bomb",
+          "coin",
+          "key",
+          "orb",
+          "treasure_chest",
+          "weapon_basic_sword",
+          "weapon_bow"
+        ],
+        "valid_npc_prefabs": [],
+        "valid_tile_themes": [
+          "ground_tileset"
+        ]
+      },
+      "description": "capabilities list only what the runtime has; unsupported lists are empty",
+      "id": "capabilities_truthful",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "delta_count": 1,
+          "observation_id": "obs_000002",
+          "ok": true,
+          "world_version": 3
+        },
+        {
+          "error": "UNKNOWN_TRANSACTION",
+          "ok": false
+        },
+        1
+      ],
+      "description": "committing the same token twice records one version and one observation",
+      "id": "duplicate_commit_rejected",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "compressed_count": 8,
+        "compressed_summary": "已压缩 8 条早期事件",
+        "event_seq": 72,
+        "failed_observation_retained": true,
+        "first_seq": 9,
+        "hash_valid": true,
+        "last_seq": 72,
+        "observations_added": 70,
+        "recent": 64,
+        "versions_added": 70
+      },
+      "description": "history keeps the latest 64 contiguous events and counts the rest as compressed; every observation (including failed ones) is retained",
+      "id": "history_window_policy",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        true,
+        false,
+        {
+          "error": "UNKNOWN_TRANSACTION",
+          "ok": false
+        },
+        true
+      ],
+      "description": "a synchronous hook that never commits is cancelled on the next frame and cannot commit later",
+      "id": "aborted_hook_cancelled",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "description": "a region transition into a non-world scene (main menu) is cancelled, not left open",
+      "id": "transition_out_of_world_cancelled",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        84,
+        1,
+        "S0_PRE_PLAYER_ACTION",
+        "reg_level1_fireorb"
+      ],
+      "description": "a spawn whose entry transaction was discarded by a reset still records the new run's baseline",
+      "id": "spawn_after_reset_creates_baseline",
+      "status": "PASS"
+    }
+  ],
+  "diagnostics": [],
+  "godot_version": "4.3-stable (official)",
+  "notes": []
+}

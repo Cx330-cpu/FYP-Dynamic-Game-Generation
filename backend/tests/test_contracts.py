@@ -10,6 +10,7 @@ from app.contracts import CONTRACT_REGISTRY, CONTRACT_VERSION, compute_world_sta
 from app.contracts.common import ConditionPrimitive, RepairActionType, RepairGranularity, ValidationMode
 from app.contracts.coordination import ContentOperation, ContentUpdateBundle
 from app.contracts.validation_repair import RepairAction, RepairActionProvenance, ValidationCheckSummary
+from app.core.version import SUPPORTED_CONTRACT_VERSIONS
 from app.contracts.world import (
     DialogueEntity,
     EncounterEntity,
@@ -33,8 +34,9 @@ EXPECTED_CONTRACTS = {
 }
 
 
-def test_registry_has_all_22_v120_contracts():
-    assert CONTRACT_VERSION == "1.2.0"
+def test_registry_has_all_22_contracts_at_v121():
+    assert CONTRACT_VERSION == "1.2.1"
+    assert SUPPORTED_CONTRACT_VERSIONS == ("1.2.0", "1.2.1")
     assert set(CONTRACT_REGISTRY) == EXPECTED_CONTRACTS
 
 

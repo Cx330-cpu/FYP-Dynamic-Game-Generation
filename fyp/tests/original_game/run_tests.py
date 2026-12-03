@@ -34,6 +34,44 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT).decode()
 
 
+# Paths that belong to the research tooling, not to the Godot project.
+EXCLUDED_PREFIXES = ("backend/", "fyp/", "docs/", "IMP-400_Repository_Audit/", ".godot/", ".git/", ".cursor/")
+EXCLUDED_PARTS = (".venv", "__pycache__", "node_modules")
+EXCLUDED_SUFFIXES = (".zip", ".pyc", ".DS_Store")
+
+
+def is_game_file(name):
+    if name.startswith(EXCLUDED_PREFIXES) or name.endswith(EXCLUDED_SUFFIXES):
+        return False
+    return not any(part.startswith(EXCLUDED_PARTS) for part in name.split("/"))
+
+
+def collect_source(source, project):
+    """Materialise the Godot project into `project` and return (files, label, commit or None).
+
+    worktree: tracked files that still exist plus untracked files not ignored by .gitignore.
+    upstream-original or any commit-ish: the exact committed tree, extracted with git archive.
+    """
+    if source == "worktree":
+        tracked = git("ls-files", "-z").rstrip("\0").split("\0")
+        untracked = git("ls-files", "-z", "--others", "--exclude-standard").rstrip("\0").split("\0")
+        files = sorted({f for f in tracked + untracked if f and (ROOT / f).is_file() and is_game_file(f)})
+        for name in files:
+            dest = project / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, dest)
+        return files, "worktree", None
+    commit = git("rev-parse", source + "^{commit}").strip()
+    files = sorted(f for f in git("ls-tree", "-r", "-z", "--name-only", commit).rstrip("\0").split("\0")
+                   if f and is_game_file(f))
+    project.mkdir(parents=True, exist_ok=True)
+    archive = subprocess.Popen(["git", "archive", "--format=tar", commit, "--", *files], cwd=ROOT, stdout=subprocess.PIPE)
+    subprocess.run(["tar", "-x", "-f", "-", "-C", str(project)], stdin=archive.stdout, check=True)
+    if archive.wait() != 0:
+        raise RuntimeError(f"git archive {commit} failed")
+    return files, source, commit
+
+
 def row(key, name, source, action, expected, actual, status, evidence, log=""):
     return dict(zip(FIELDS, (key, name, source, action, expected, actual, status, evidence, log)))
 
@@ -71,10 +109,12 @@ def import_targets(project, files):
     return sources, products, orphan
 
 
-def run(project, output, binary, files):
+def run(project, output, binary, files, pristine):
     logs = output / "logs"
     logs.mkdir(exist_ok=True)
     cases, commands = [], {}
+    # Descriptor integrity is judged on the copied sources before the editor rewrites anything.
+    _, _, original_orphans = import_targets(project, files)
     # The editor and the game run in a temporary working directory.
     userdata = project.parent / "profile"
     userdata.mkdir()
@@ -113,8 +153,6 @@ def run(project, output, binary, files):
     check_stage("warm_import", "Second editor import with generated cache", ["--import", "--verbose"], 150,
                 "Exit 0 and no script, parse, or failed-load diagnostics")
     assets, products, orphans = import_targets(project, files)
-    # Read original descriptors when the editor has removed an obsolete descriptor.
-    _, _, original_orphans = import_targets(ROOT, files)
     missing = [path for path in products if not (project / path).is_file()]
     cases.append(row("products", "Import outputs for available source assets", "*.import",
                      "Check each remap destination after two imports", "Every available source has its cached product",
@@ -135,8 +173,8 @@ def run(project, output, binary, files):
                      "FAIL" if leak_lines else "PASS", "RUNTIME VERIFIED", commands["main_start"]["log"]))
     # Instrumentation is added only after the original default main scene has run.
     config = project / "project.godot"
-    config_unchanged = config.read_bytes() == (ROOT / "project.godot").read_bytes()
-    config.write_text((ROOT / "project.godot").read_text().replace("run/disable_stdout=true", "run/disable_stdout=false"))
+    config_unchanged = config.read_bytes() == (pristine / "project.godot").read_bytes()
+    config.write_text((pristine / "project.godot").read_text().replace("run/disable_stdout=true", "run/disable_stdout=false"))
     probes = project / "fyp_probe"
     shutil.copytree(HERE / "test_scripts", probes)
     groups = {group: ["res://" + f for f in paths] for group, paths in {
@@ -215,6 +253,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT_BIN"))
     parser.add_argument("--output", type=Path, help="New result directory (default: timestamped run under fyp/results)")
+    parser.add_argument("--source", default="worktree",
+                        help="'worktree' (current files, including untracked non-ignored ones) or a commit-ish such as "
+                             "upstream-original or 720c252 (exact committed tree)")
     args = parser.parse_args()
     binary = args.godot or shutil.which("godot") or str(Path.home() / "Downloads/Godot.app/Contents/MacOS/Godot")
     output = args.output or ROOT / "fyp/results" / dt.datetime.now().strftime("run-%Y%m%d-%H%M%S-%f")
@@ -222,17 +263,20 @@ def main():
     if (output / "test_results.json").exists() or (output / "logs" / "cold_import.log").exists():
         parser.error("Choose a fresh output directory to preserve previous observations.")
     output.mkdir(parents=True, exist_ok=True)
-    files = git("ls-tree", "-r", "-z", "--name-only", BASE).rstrip("\0").split("\0")
     with tempfile.TemporaryDirectory(prefix="arcane-baseline-") as tmp:
         project = Path(tmp) / "game"
+        pristine = Path(tmp) / "pristine"
+        files, label, commit = collect_source(args.source, project)
         digest = hashlib.sha256()
         for name in files:
-            dest = project / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, dest)
-            digest.update(name.encode() + b"\0" + hashlib.sha256(dest.read_bytes()).digest())
-        cases, commands, version, config_same = run(project, output, binary, files)
+            digest.update(name.encode() + b"\0" + hashlib.sha256((project / name).read_bytes()).digest())
+            dest = pristine / name
+            if name == "project.godot" or name.endswith(".import"):
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(project / name, dest)
+        cases, commands, version, config_same = run(project, output, binary, files, pristine)
     return write_results(output, cases, {"utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                         "source": label, "source_commit": commit,
                          "head": git("rev-parse", "HEAD").strip(), "upstream": git("rev-parse", BASE + "^{}").strip(),
                          "tree_sha256": digest.hexdigest(), "source_file_count": len(files), "godot": version,
                          "project_config_equal_after_import": config_same, "commands": commands})

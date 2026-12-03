@@ -27,5 +27,7 @@ func revoke_invincible() -> void:
 func take_damage(amount: int, hitbox_position: Vector2, knockback: float = 0) -> void:
 	if invincible:
 		return
+	var record := WorldRegistry.begin_damage(health_component)
 	health_component.apply_damage(amount)
+	WorldRegistry.commit_damage(record)
 	took_damage.emit(amount, hitbox_position, knockback)

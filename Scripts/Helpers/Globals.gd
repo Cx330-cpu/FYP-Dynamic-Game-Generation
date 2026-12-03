@@ -13,9 +13,11 @@ enum GameScene {
 
 #region vars
 var player: Player: set = set_player
+var _inventory_reset_allowed := false
 var inventory: Inventory = Inventory.new():
 	set(val):
-		pass
+		if _inventory_reset_allowed:
+			inventory = val
 	get:
 		return inventory
 
@@ -94,6 +96,16 @@ func inventory_use_boss_key() -> void:
 	inventory.set_boss_key(false)
 	inventory_changed.emit(inventory)
 	#print_log("Used Boss Key")
+
+## Restores the inventory a new game starts with; used between experiment runs
+## because the shipped game never clears it (not even on death).
+## The orb properties share the ORB_TYPE setter, so assigning false to them would
+## grant an orb; the whole Inventory object is replaced instead.
+func reset_inventory_for_experiment() -> void:
+	_inventory_reset_allowed = true
+	inventory = Inventory.new()
+	_inventory_reset_allowed = false
+	inventory_changed.emit(inventory)
 
 #endregion inventory_apis
 

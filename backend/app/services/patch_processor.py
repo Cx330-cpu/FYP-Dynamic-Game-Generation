@@ -35,8 +35,10 @@ from app.contracts import (
     StateStage,
     WorldSnapshot,
 )
+from app.core.exchange import godot_exchange_violations
 from app.core.hashing import CanonicalizationError, compute_world_state_hash
 from app.core.json_compare import json_type_aware_diff
+from app.core.version import SUPPORTED_CONTRACT_VERSIONS
 from app.services.patch_semantics import (
     DELETE_SENTINEL,
     REMOVED_ENTITY,
@@ -224,11 +226,11 @@ def _parse_inputs(
 
     for label, model in (("world_snapshot", world_model), ("bundle", bundle_model)):
         for attr in ("contract_version", "schema_version"):
-            if getattr(model, attr) != CONTRACT_VERSION:
+            if getattr(model, attr) not in SUPPORTED_CONTRACT_VERSIONS:
                 errors.append(
                     PatchIssue(
                         code="CONTRACT_VERSION_UNSUPPORTED",
-                        message=f"{label}.{attr}={getattr(model, attr)!r}, expected {CONTRACT_VERSION!r}",
+                        message=f"{label}.{attr}={getattr(model, attr)!r}, expected one of {list(SUPPORTED_CONTRACT_VERSIONS)}",
                         path=f"{label}.{attr}",
                     )
                 )
@@ -504,6 +506,15 @@ def _validate_candidate(raw: Dict[str, Any]) -> WorldSnapshot:
         raw["state_hash"] = compute_world_state_hash(raw)
     except CanonicalizationError as exc:
         raise _Rejected(PatchStatus.REJECTED_CANDIDATE_INVALID, [PatchIssue(code="CANDIDATE_NOT_CANONICALIZABLE", message=str(exc))])
+    violations = godot_exchange_violations(raw)
+    if violations:
+        raise _Rejected(
+            PatchStatus.REJECTED_CANDIDATE_INVALID,
+            [
+                PatchIssue(code="CANDIDATE_NOT_GODOT_EXCHANGEABLE", message=f"{v.code}: {v.detail}", path=v.path, details={"reason": v.code})
+                for v in violations
+            ],
+        )
     try:
         model = WorldSnapshot.model_validate(raw)
     except ValidationError as exc:

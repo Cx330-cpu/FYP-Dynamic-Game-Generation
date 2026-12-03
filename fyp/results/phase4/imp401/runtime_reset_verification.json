@@ -1,0 +1,732 @@
+{
+  "artefact": "runtime_reset_verification.json",
+  "provenance": "GODOT_RUNTIME_EXPORTED",
+  "provenance_detail": "reset_isolation_probe and two separate gameplay_e2e_probe processes in the running Godot game",
+  "overall_status": "PASS",
+  "in_process_checks": [
+    {
+      "actual": {
+        "death_observation": {
+          "action_type": "player_damaged",
+          "actor": "player",
+          "committed_state_deltas": {
+            "runtime_state.player_state.hp": {
+              "from": 20,
+              "to": 0
+            }
+          },
+          "observation_id": "obs_000004",
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家受到20点伤害，生命值20→0",
+          "target_ids": [],
+          "world_version_after": 5,
+          "world_version_before": 4
+        },
+        "history_len_after_new_game": 5,
+        "inventory_after_new_game": [
+          1,
+          0,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "inventory_before_death": [
+          1,
+          0,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "new_game_observation": {
+          "action_type": "region_enter",
+          "actor": "player",
+          "committed_state_deltas": {
+            "runtime_state.player_state.current_region_id": {
+              "from": "reg_level1_fireorb",
+              "to": "reg_prologue"
+            },
+            "runtime_state.player_state.hp": {
+              "from": 0,
+              "to": 20
+            },
+            "runtime_state.player_state.position": {
+              "from": {
+                "x": 20,
+                "y": 24
+              },
+              "to": {
+                "x": 3,
+                "y": 5
+              }
+            }
+          },
+          "observation_id": "obs_000005",
+          "region_id": "reg_prologue",
+          "summary": "玩家从火焰之境前往序章圣殿",
+          "target_ids": [
+            "reg_prologue"
+          ],
+          "world_version_after": 6,
+          "world_version_before": 5
+        },
+        "world_version_after_new_game": 6
+      },
+      "description": "shipped game: death -> menu -> Play keeps the previous inventory (U-10 confirmed, behaviour unchanged)",
+      "id": "u10_original_death_keeps_inventory",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "action_type": "player_damaged",
+        "actor": "player",
+        "committed_state_deltas": {
+          "runtime_state.player_state.hp": {
+            "from": 20,
+            "to": 0
+          }
+        },
+        "observation_id": "obs_000004",
+        "region_id": "reg_level1_fireorb",
+        "summary": "玩家受到20点伤害，生命值20→0",
+        "target_ids": [],
+        "world_version_after": 5,
+        "world_version_before": 4
+      },
+      "description": "the lethal hit is a player_damaged commit with hp 0",
+      "id": "u10_death_recorded",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "chest_flag": false,
+        "chest_node_open": false,
+        "chest_node_present": true,
+        "content_definitions_unchanged": true,
+        "inventory_committed": {
+          "item_bow": 1,
+          "item_key": 1
+        },
+        "inventory_committed_before_death": {
+          "item_bow": 1,
+          "item_key": 1
+        },
+        "inventory_globals": [
+          1,
+          0,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "key_flag": false,
+        "key_node_present": true,
+        "reentered": true
+      },
+      "description": "re-entering a region restores only scene-lifetime objects; inventory and content definitions are kept",
+      "id": "packed_scene_does_not_overwrite_persistent_state",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "chest_flag": false,
+        "chest_node_open": false,
+        "chest_node_present": true,
+        "content_definitions_unchanged": true,
+        "inventory_committed": {
+          "item_bow": 1,
+          "item_key": 1
+        },
+        "inventory_committed_before_death": {
+          "item_bow": 1,
+          "item_key": 1
+        },
+        "inventory_globals": [
+          1,
+          0,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "key_flag": false,
+        "key_node_present": true,
+        "reentered": true
+      },
+      "description": "the registry flags for the reloaded chest and key match the live nodes (present, not opened)",
+      "id": "registry_mirrors_reloaded_scene",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "observations": 0,
+        "world_version": 1
+      },
+      "description": "Run B starts with a fresh inventory, version 1, empty history and no observations",
+      "id": "run_b_starts_clean",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+        "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f"
+      ],
+      "description": "baseline hash of Run A equals Run B",
+      "id": "run_a_b_baseline_equal",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "sha256:36a316cede699e7b805a5695807c87b83cded9a2e4a6c22af293c447b157ce2b",
+        "sha256:36a316cede699e7b805a5695807c87b83cded9a2e4a6c22af293c447b157ce2b",
+        7,
+        7
+      ],
+      "description": "final hash and history of Run A equal Run B (logical clock)",
+      "id": "run_a_b_final_equal",
+      "status": "PASS"
+    },
+    {
+      "actual": 3,
+      "description": "three consecutive resets from a dirty state each give a clean v1 baseline",
+      "id": "repeated_resets_clean",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f"
+      ],
+      "description": "all reset baselines have the same hash",
+      "id": "repeated_resets_same_hash",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        },
+        {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        },
+        {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        }
+      ],
+      "description": "signal connection counts do not grow across resets",
+      "id": "signal_connections_stable",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "coins_spawned_in_new_run": 0,
+        "hash_unchanged": true,
+        "new_scene_secret_spawned": false,
+        "secret_timer_started": true,
+        "world_version": 1
+      },
+      "description": "a 10 s secret-coin timer started before the reset changes nothing in the next run",
+      "id": "delayed_timer_isolated",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "baseline_region": "reg_level1_fireorb",
+        "generation_after": 8,
+        "generation_before": 7,
+        "history_len": 0,
+        "observations": 0,
+        "reached_fire": true,
+        "transition_opened": true,
+        "world_version": 1
+      },
+      "description": "a LevelExit transaction opened before the reset never commits into the new run",
+      "id": "stale_transition_discarded",
+      "status": "PASS"
+    }
+  ],
+  "cross_process_determinism": {
+    "baseline_hash_equal": true,
+    "final_hash_equal": true,
+    "observations_equal": true,
+    "run1_final": "sha256:2f7069489523f92ad2d9bc5822b96f532bff6cb6e37ec5fd8a50a760639da0da",
+    "run2_final": "sha256:2f7069489523f92ad2d9bc5822b96f532bff6cb6e37ec5fd8a50a760639da0da",
+    "status": "PASS"
+  },
+  "details": {
+    "death_without_reset": {
+      "death_observation": {
+        "action_type": "player_damaged",
+        "actor": "player",
+        "committed_state_deltas": {
+          "runtime_state.player_state.hp": {
+            "from": 20,
+            "to": 0
+          }
+        },
+        "observation_id": "obs_000004",
+        "region_id": "reg_level1_fireorb",
+        "summary": "玩家受到20点伤害，生命值20→0",
+        "target_ids": [],
+        "world_version_after": 5,
+        "world_version_before": 4
+      },
+      "history_len_after_new_game": 5,
+      "inventory_after_new_game": [
+        1,
+        0,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "inventory_before_death": [
+        1,
+        0,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "new_game_observation": {
+        "action_type": "region_enter",
+        "actor": "player",
+        "committed_state_deltas": {
+          "runtime_state.player_state.current_region_id": {
+            "from": "reg_level1_fireorb",
+            "to": "reg_prologue"
+          },
+          "runtime_state.player_state.hp": {
+            "from": 0,
+            "to": 20
+          },
+          "runtime_state.player_state.position": {
+            "from": {
+              "x": 20,
+              "y": 24
+            },
+            "to": {
+              "x": 3,
+              "y": 5
+            }
+          }
+        },
+        "observation_id": "obs_000005",
+        "region_id": "reg_prologue",
+        "summary": "玩家从火焰之境前往序章圣殿",
+        "target_ids": [
+          "reg_prologue"
+        ],
+        "world_version_after": 6,
+        "world_version_before": 5
+      },
+      "world_version_after_new_game": 6
+    },
+    "delayed_timer": {
+      "coins_spawned_in_new_run": 0,
+      "hash_unchanged": true,
+      "new_scene_secret_spawned": false,
+      "secret_timer_started": true,
+      "world_version": 1
+    },
+    "diagnostics": [],
+    "godot_version": "4.3-stable (official)",
+    "notes": [],
+    "region_reentry": {
+      "chest_flag": false,
+      "chest_node_open": false,
+      "chest_node_present": true,
+      "content_definitions_unchanged": true,
+      "inventory_committed": {
+        "item_bow": 1,
+        "item_key": 1
+      },
+      "inventory_committed_before_death": {
+        "item_bow": 1,
+        "item_key": 1
+      },
+      "inventory_globals": [
+        1,
+        0,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "key_flag": false,
+      "key_node_present": true,
+      "reentered": true
+    },
+    "repeated_resets": [
+      {
+        "dirty_version_before_reset": 8,
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "iteration": 1,
+        "loaded": true,
+        "observations": 0,
+        "pending": false,
+        "signal_connections": {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        },
+        "state_hash": "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+        "state_stage": "S0_PRE_PLAYER_ACTION",
+        "world_version": 1
+      },
+      {
+        "dirty_version_before_reset": 2,
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "iteration": 2,
+        "loaded": true,
+        "observations": 0,
+        "pending": false,
+        "signal_connections": {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        },
+        "state_hash": "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+        "state_stage": "S0_PRE_PLAYER_ACTION",
+        "world_version": 1
+      },
+      {
+        "dirty_version_before_reset": 2,
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "iteration": 3,
+        "loaded": true,
+        "observations": 0,
+        "pending": false,
+        "signal_connections": {
+          "DialogueManager.dialogue_ended": 0,
+          "Globals.inventory_changed": 2,
+          "Globals.player_changed": 1,
+          "SceneManager.scene_loaded": 0,
+          "WorldRegistry.committed": 0
+        },
+        "state_hash": "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+        "state_stage": "S0_PRE_PLAYER_ACTION",
+        "world_version": 1
+      }
+    ],
+    "run_a": {
+      "baseline_hash": "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+      "final_hash": "sha256:36a316cede699e7b805a5695807c87b83cded9a2e4a6c22af293c447b157ce2b",
+      "final_version": 7,
+      "history": [
+        {
+          "actor": "player",
+          "event_seq": 1,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家从序章圣殿前往火焰之境",
+          "timestamp": "2026-01-01T00:00:01Z",
+          "type": "region_transition",
+          "world_version": 2
+        },
+        {
+          "actor": "player",
+          "event_seq": 2,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家受到2点伤害，生命值20→18",
+          "timestamp": "2026-01-01T00:00:02Z",
+          "type": "player_damaged",
+          "world_version": 3
+        },
+        {
+          "actor": "player",
+          "event_seq": 3,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家拾取了一把钥匙",
+          "timestamp": "2026-01-01T00:00:03Z",
+          "type": "key_pickup",
+          "world_version": 4
+        },
+        {
+          "actor": "player",
+          "event_seq": 4,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家用钥匙打开了门",
+          "timestamp": "2026-01-01T00:00:04Z",
+          "type": "door_unlock",
+          "world_version": 5
+        },
+        {
+          "actor": "player",
+          "event_seq": 5,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家打开宝箱，获得弓",
+          "timestamp": "2026-01-01T00:00:05Z",
+          "type": "chest_open",
+          "world_version": 6
+        },
+        {
+          "actor": "player",
+          "event_seq": 6,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家收集了一颗远古宝珠",
+          "timestamp": "2026-01-01T00:00:06Z",
+          "type": "orb_pickup",
+          "world_version": 7
+        }
+      ],
+      "label": "A",
+      "signal_connections": {
+        "DialogueManager.dialogue_ended": 0,
+        "Globals.inventory_changed": 2,
+        "Globals.player_changed": 2,
+        "SceneManager.scene_loaded": 0,
+        "WorldRegistry.committed": 0
+      },
+      "start": {
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "observations": 0,
+        "world_version": 1
+      }
+    },
+    "run_b": {
+      "baseline_hash": "sha256:f2f777418e98e0a3bfdc70ac8c90e0f4fc755bb38bfbbc6901e620d85b2de88f",
+      "final_hash": "sha256:36a316cede699e7b805a5695807c87b83cded9a2e4a6c22af293c447b157ce2b",
+      "final_version": 7,
+      "history": [
+        {
+          "actor": "player",
+          "event_seq": 1,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家从序章圣殿前往火焰之境",
+          "timestamp": "2026-01-01T00:00:01Z",
+          "type": "region_transition",
+          "world_version": 2
+        },
+        {
+          "actor": "player",
+          "event_seq": 2,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家受到2点伤害，生命值20→18",
+          "timestamp": "2026-01-01T00:00:02Z",
+          "type": "player_damaged",
+          "world_version": 3
+        },
+        {
+          "actor": "player",
+          "event_seq": 3,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家拾取了一把钥匙",
+          "timestamp": "2026-01-01T00:00:03Z",
+          "type": "key_pickup",
+          "world_version": 4
+        },
+        {
+          "actor": "player",
+          "event_seq": 4,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家用钥匙打开了门",
+          "timestamp": "2026-01-01T00:00:04Z",
+          "type": "door_unlock",
+          "world_version": 5
+        },
+        {
+          "actor": "player",
+          "event_seq": 5,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家打开宝箱，获得弓",
+          "timestamp": "2026-01-01T00:00:05Z",
+          "type": "chest_open",
+          "world_version": 6
+        },
+        {
+          "actor": "player",
+          "event_seq": 6,
+          "immutable_entity_refs": [],
+          "region_id": "reg_level1_fireorb",
+          "summary": "玩家收集了一颗远古宝珠",
+          "timestamp": "2026-01-01T00:00:06Z",
+          "type": "orb_pickup",
+          "world_version": 7
+        }
+      ],
+      "label": "B",
+      "signal_connections": {
+        "DialogueManager.dialogue_ended": 0,
+        "Globals.inventory_changed": 2,
+        "Globals.player_changed": 2,
+        "SceneManager.scene_loaded": 0,
+        "WorldRegistry.committed": 0
+      },
+      "start": {
+        "history_len": 0,
+        "inventory": [
+          0,
+          0,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "observations": 0,
+        "world_version": 1
+      }
+    },
+    "stale_transition": {
+      "baseline_region": "reg_level1_fireorb",
+      "generation_after": 8,
+      "generation_before": 7,
+      "history_len": 0,
+      "observations": 0,
+      "reached_fire": true,
+      "transition_opened": true,
+      "world_version": 1
+    }
+  },
+  "probe_runs": {
+    "reset_isolation": {
+      "exit": 0,
+      "killed": null,
+      "seconds": 1.01,
+      "timeout": 420,
+      "log": "logs/reset_isolation.log",
+      "script_errors": [],
+      "completed": true,
+      "status": "COMPLETED"
+    },
+    "gameplay_e2e_run1": {
+      "exit": 0,
+      "killed": null,
+      "seconds": 1.017,
+      "timeout": 300,
+      "log": "logs/gameplay_e2e_run1.log",
+      "script_errors": [],
+      "completed": true,
+      "status": "COMPLETED"
+    },
+    "gameplay_e2e_run2": {
+      "exit": 0,
+      "killed": null,
+      "seconds": 1.01,
+      "timeout": 300,
+      "log": "logs/gameplay_e2e_run2.log",
+      "script_errors": [],
+      "completed": true,
+      "status": "COMPLETED"
+    }
+  }
+}

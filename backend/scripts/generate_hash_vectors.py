@@ -18,7 +18,7 @@ from pathlib import Path
 import _bootstrap  # noqa: F401
 
 from app.core.hashing import HASH_BASIS_FIELDS, canonicalize_world_state, compute_world_state_hash
-from app.core.version import CONTRACT_VERSION
+from app.core.version import HASH_SPEC_VERSION
 
 BACKEND_ROOT = _bootstrap.BACKEND_ROOT
 DEFAULT_OUT = BACKEND_ROOT / "test_vectors" / "canonical_hash_vectors.json"
@@ -27,7 +27,7 @@ S1_FIXTURE = BACKEND_ROOT / "tests" / "fixtures" / "s1_world_snapshot.json"
 
 def _base_world() -> dict:
     return {
-        "contract_version": CONTRACT_VERSION,
+        "contract_version": HASH_SPEC_VERSION,
         "world_version": 3,
         "state_stage": "S1_POST_PLAYER_ACTION",
         "state_hash": "sha256:" + "0" * 64,
@@ -128,7 +128,7 @@ def build_vectors() -> list:
 def build_document() -> dict:
     return {
         "format_version": 1,
-        "contract_version": CONTRACT_VERSION,
+        "contract_version": HASH_SPEC_VERSION,
         "algorithm": {
             "hash_basis_fields": list(HASH_BASIS_FIELDS),
             "excluded": "every other top-level field, including state_hash, contract_version, schema_version and meta",
