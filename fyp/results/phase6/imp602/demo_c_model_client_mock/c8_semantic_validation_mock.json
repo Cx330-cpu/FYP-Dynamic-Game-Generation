@@ -1,0 +1,536 @@
+{
+  "label": "SYNTHETIC_VALIDATION_FIXTURE + MOCK_SEMANTIC",
+  "case": "mock semantic validation through the shared validator",
+  "overall_valid": false,
+  "failure_class": "CONTENT_ERROR",
+  "patch_status": "CANDIDATE_STRUCTURALLY_VALID",
+  "capability_profile": "SYNTHETIC_TEST_CAPABILITIES",
+  "stages": [
+    {
+      "name": "input_contract",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 1.46,
+      "finding_count": 0
+    },
+    {
+      "name": "base_snapshot",
+      "status": "PASSED",
+      "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "bundle_engine_compatibility",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.001,
+      "finding_count": 0
+    },
+    {
+      "name": "patch_processing",
+      "status": "PASSED",
+      "reason": "CANDIDATE_STRUCTURALLY_VALID",
+      "duration_ms": 2.44,
+      "finding_count": 0
+    },
+    {
+      "name": "referential_integrity",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.203,
+      "finding_count": 0
+    },
+    {
+      "name": "engine_compatibility",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.023,
+      "finding_count": 0
+    },
+    {
+      "name": "world_state_integrity",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.055,
+      "finding_count": 0
+    },
+    {
+      "name": "functional_validation",
+      "status": "PASSED",
+      "reason": "NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "duration_ms": 2.792,
+      "finding_count": 1
+    },
+    {
+      "name": "semantic_validation",
+      "status": "FAILED",
+      "reason": "mock provider verdict CONFLICTS_FOUND (call-chain demonstration only)",
+      "duration_ms": 4.204,
+      "finding_count": 1
+    }
+  ],
+  "validation_report": {
+    "contract_version": "1.2.1",
+    "report_id": "val_bnd_c_semantic_854e3e26e9ec",
+    "bundle_id": "bnd_c_semantic",
+    "world_version": 2,
+    "world_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+    "overall_valid": false,
+    "deterministic_valid": true,
+    "functional_status": "PASSED",
+    "semantic_status": "CONFLICTS_FOUND",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "input_contract",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "base_snapshot",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "bundle_engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "patch_processing",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "functional_validation",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]"
+      },
+      {
+        "layer": "LAYER_B_SEMANTIC",
+        "check_name": "semantic_validation",
+        "passed": false,
+        "mode": "MOCK_SEMANTIC",
+        "inconclusive": false,
+        "details": "FAILED: mock provider verdict CONFLICTS_FOUND (call-chain demonstration only)"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "FUNCTIONAL",
+        "subtype": "QUEST_COMPLETION_INFEASIBLE",
+        "severity": "INFO",
+        "detection_layer": "LAYER_A_FUNCTIONAL",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "quest_recover_seal"
+        ],
+        "involved_operations": [],
+        "involved_adjustments": [],
+        "related_tasks": [],
+        "violated_constraint": "active_quest_completable_within_model",
+        "evidence": "quest 'quest_recover_seal' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_return_rowan'] [field_path=content_definitions.quests.quest_recover_seal]",
+        "epistemic_note": "PRE_EXISTING_IN_S1: the same violation exists in the authoritative S1; it is not introduced by this candidate"
+      },
+      {
+        "conflict_id": "CONF-002",
+        "category": "SEMANTIC",
+        "subtype": "PLAYER_ACTION_CONTRADICTION",
+        "severity": "BLOCKING",
+        "detection_layer": "LAYER_B_SEMANTIC",
+        "detection_mode": "MOCK_SEMANTIC",
+        "evidence_status": "CANDIDATE_SEMANTIC",
+        "involved_entities": [
+          "npc_bandit_kestrel"
+        ],
+        "involved_operations": [
+          "adj_1"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [],
+        "violated_constraint": "semantic:player_action_contradiction",
+        "evidence": "scripted: history records the player spared Kestrel [world=['world_history.recent_events.1.summary'] candidate=['runtime_state.npc_runtime.npc_bandit_kestrel.alive']]",
+        "epistemic_note": "model judgement (mock); basis=OBJECTIVE_FACT; confidence=0.9; needs_further_verification=False"
+      }
+    ],
+    "read_write_overlaps": [],
+    "warnings": [
+      "FUNCTIONAL_BASELINE_FAILED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "SEMANTIC_MOCK_SIMULATED: semantic verdict came from a mock provider and is not a real semantic judgement"
+    ]
+  },
+  "conflict_traces": [
+    {
+      "conflict_id": "CONF-001",
+      "location_key": "sha256:70a6d074d89e25c699e962b5bd720a5e34d60aa3362de81a96d5fd400cced528",
+      "fingerprint": "sha256:5bd7a2c72e0624a5a605f2a971437b442f6a1ef7c225fafbacc0477443f418bc",
+      "stage": "functional_validation",
+      "field_path": "content_definitions.quests.quest_recover_seal",
+      "baseline": true,
+      "details": {
+        "summary": "objectives never satisfied: ['obj_return_rowan']",
+        "entities": [],
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "baseline": true
+      }
+    },
+    {
+      "conflict_id": "CONF-002",
+      "location_key": "sha256:b9d9d0e32eb4cf979ee4f2f084509a1b54f57f27b9f3de6b5daefa52e9a6a45d",
+      "fingerprint": "sha256:4b25af09f120e4f0d59f7879e59752ad0955b495ca134c2cd309ee3b6f950785",
+      "stage": "semantic_validation",
+      "field_path": null,
+      "baseline": false,
+      "details": {
+        "evidence_check": {
+          "valid": true,
+          "problems": [],
+          "normalised_paths": {}
+        },
+        "basis": "OBJECTIVE_FACT",
+        "confidence": 0.9
+      }
+    }
+  ],
+  "input_errors": [],
+  "functional": {
+    "status": "FAILED",
+    "detail": "goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+    "goals": {
+      "quest_forge_ore": {
+        "required": false,
+        "outcome": "FOUND"
+      },
+      "quest_recover_seal": {
+        "required": true,
+        "outcome": "PROVEN_INFEASIBLE",
+        "diagnosis": {
+          "summary": "objectives never satisfied: ['obj_return_rowan']",
+          "entities": [],
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_sunken_crypt",
+            "reg_whispering_ruins"
+          ]
+        }
+      }
+    },
+    "stats": {
+      "strict": {
+        "states": 24,
+        "transitions": 44,
+        "max_depth": 5,
+        "runtime_ms": 0.235,
+        "budget_hit": null,
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "unmodelled_mechanisms": [
+          "item_effects:item_healing_herb",
+          "npc_inventory_stock:npc_smith_talia"
+        ]
+      },
+      "permissive": {
+        "states": 24,
+        "transitions": 48,
+        "max_depth": 5,
+        "runtime_ms": 0.233,
+        "budget_hit": null,
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "unmodelled_mechanisms": [
+          "item_effects:item_healing_herb",
+          "npc_inventory_stock:npc_smith_talia"
+        ]
+      },
+      "joint_outcome": "PROVEN_INFEASIBLE",
+      "relevant_unmodelled": []
+    },
+    "levels": {
+      "spatial_reachability": "CHECKED_IN_MODEL",
+      "required_object_accessibility": "CHECKED_IN_MODEL",
+      "condition_effect_reachability": "CHECKED_IN_MODEL",
+      "quest_completion_feasibility": "CHECKED_IN_MODEL",
+      "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+      "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+    }
+  },
+  "semantic": {
+    "status": "CONFLICTS_FOUND",
+    "mode": "MOCK_SEMANTIC",
+    "reason": "mock provider verdict CONFLICTS_FOUND (call-chain demonstration only)",
+    "required": true,
+    "policy": {
+      "enabled": true,
+      "prompt": {
+        "prompt_id": "semantic_validation",
+        "version": "2"
+      },
+      "timeout_s": 120.0,
+      "max_calls": 1,
+      "max_total_tokens": null,
+      "blocking_confidence": 0.8,
+      "on_uncertain": "report_uncertain"
+    },
+    "prompt_sha256": "sha256:e6653010ee18ff0350d57255b91e2fced00f63719b21c6fb99c728a3b1f4cd7c",
+    "evidence_checks": [
+      {
+        "index": 0,
+        "valid": true,
+        "problems": [],
+        "normalised_paths": {}
+      }
+    ],
+    "call": {
+      "call_id": "06a5c4ce8082498c943d29ac9fc87a9d",
+      "status": "SUCCESS",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": null,
+      "error_message": null,
+      "termination_reason": "validated structured output",
+      "parsed_json": {
+        "verdict": "CONFLICTS_FOUND",
+        "summary": "scripted mock verdict",
+        "findings": [
+          {
+            "conflict_type": "PLAYER_ACTION_CONTRADICTION",
+            "involved_entities": [
+              "npc_bandit_kestrel"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "world_history.recent_events.1.summary"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "OBJECTIVE_FACT",
+            "confidence": 0.9,
+            "needs_further_verification": false,
+            "explanation": "scripted: history records the player spared Kestrel"
+          }
+        ]
+      },
+      "raw_text": "{\"verdict\": \"CONFLICTS_FOUND\", \"summary\": \"scripted mock verdict\", \"findings\": [{\"conflict_type\": \"PLAYER_ACTION_CONTRADICTION\", \"involved_entities\": [\"npc_bandit_kestrel\"], \"involved_operations\": [\"adj_1\"], \"cited_world_paths\": [\"world_history.recent_events.1.summary\"], \"cited_candidate_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\"], \"basis\": \"OBJECTIVE_FACT\", \"confidence\": 0.9, \"needs_further_verification\": false, \"explanation\": \"scripted: history records the player spared Kestrel\"}]}",
+      "wrapper_removed": null,
+      "contract_errors": [],
+      "provider_metadata": {
+        "returned_model": "mock-model",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "response_id": null,
+        "finish_reason": "stop",
+        "refusal": null
+      },
+      "attempts": [
+        {
+          "call_id": "06a5c4ce8082498c943d29ac9fc87a9d",
+          "attempt": 1,
+          "attempt_kind": "initial",
+          "mode": "MOCK_MODEL_CALL",
+          "provider": "mock",
+          "stage": "semantic_validation",
+          "caller": "shared_validator",
+          "prompt_id": "semantic_validation",
+          "prompt_version": "2",
+          "requested_model": "mock-model",
+          "returned_model": "mock-model",
+          "system_fingerprint": null,
+          "provider_request_id": "mock-req",
+          "sent": true,
+          "status": "SUCCESS",
+          "error_class": null,
+          "error_message": null,
+          "finish_reason": "stop",
+          "usage": {
+            "status": "REPORTED",
+            "input_tokens": 10,
+            "output_tokens": 126,
+            "total_tokens": 136,
+            "cached_input_tokens": null,
+            "reasoning_tokens": null,
+            "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+          },
+          "raw_usage": {
+            "prompt_tokens": 10,
+            "completion_tokens": 126,
+            "total_tokens": 136
+          },
+          "cost": {
+            "status": "UNKNOWN",
+            "amount": null,
+            "currency": null,
+            "pricing_source": null,
+            "pricing_effective_date": null,
+            "rule": "no researcher-confirmed pricing configured"
+          },
+          "timings": {
+            "budget_wait_ms": 0.002,
+            "retry_wait_ms": 0.0,
+            "request_ms": 0.069,
+            "extraction_ms": null,
+            "validation_ms": 0.063
+          },
+          "started_at_utc": "2026-12-04T05:48:05.316+00:00",
+          "effective_params": {
+            "temperature": 0.0,
+            "seed": 1,
+            "max_tokens": 64
+          }
+        }
+      ],
+      "requested_config": {
+        "profile_id": "demo_mock",
+        "purpose": "mock_test",
+        "provider": "mock",
+        "model_id": "mock-model",
+        "base_url": null,
+        "api_key_env": "FYP_LLM_API_KEY",
+        "temperature": 0.0,
+        "top_p": null,
+        "seed": 1,
+        "max_output_tokens": 64,
+        "max_context_tokens": null,
+        "request_timeout_s": 60.0,
+        "structured_output_mode": "json_schema",
+        "supported_params": [
+          "temperature",
+          "top_p",
+          "seed",
+          "max_output_tokens"
+        ],
+        "output_token_param": "max_tokens",
+        "retry": {
+          "max_network_retries": 2,
+          "max_format_retries": 0,
+          "backoff_base_s": 0.01,
+          "backoff_max_s": 8.0,
+          "jitter": false
+        },
+        "concurrency_limit": 1,
+        "prompt_version": null,
+        "pricing": null,
+        "extra_body": null
+      },
+      "effective_config": {
+        "params": {
+          "temperature": 0.0,
+          "seed": 1,
+          "max_tokens": 64
+        },
+        "response_format_type": "json_schema",
+        "extra_body": null
+      },
+      "unsupported_params": [],
+      "provider_default_params": [
+        "top_p"
+      ],
+      "schema_adaptation": {
+        "requested_mode": "json_schema",
+        "schema_name": "SemanticValidationOutput",
+        "effective_mode": "json_schema",
+        "strict": true,
+        "unsupported_features": []
+      },
+      "prompt": {
+        "prompt_id": "semantic_validation",
+        "version": "2",
+        "sha256": "sha256:e6653010ee18ff0350d57255b91e2fced00f63719b21c6fb99c728a3b1f4cd7c"
+      },
+      "output_contract": "SemanticValidationOutput",
+      "contract_version": "1.2.1",
+      "sdk": {
+        "name": "none",
+        "version": "n/a"
+      },
+      "model_snapshot_confirmed": false,
+      "input_size": {
+        "characters": 21578,
+        "utf8_bytes": 21580,
+        "estimated_tokens": 21602
+      },
+      "timings_ms": {
+        "total": 0.394
+      },
+      "parsed": {
+        "verdict": "CONFLICTS_FOUND",
+        "findings": [
+          {
+            "conflict_type": "PLAYER_ACTION_CONTRADICTION",
+            "involved_entities": [
+              "npc_bandit_kestrel"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "world_history.recent_events.1.summary"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "OBJECTIVE_FACT",
+            "confidence": 0.9,
+            "needs_further_verification": false,
+            "explanation": "scripted: history records the player spared Kestrel"
+          }
+        ],
+        "summary": "scripted mock verdict"
+      }
+    }
+  },
+  "diagnostic_candidate_present": false,
+  "config_fingerprint": "sha256:f01d75ad192113706684621a04ad8333712da789b8af4bb0442706b7288cd62a"
+}

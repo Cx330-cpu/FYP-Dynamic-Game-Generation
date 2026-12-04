@@ -1,0 +1,165 @@
+{
+  "task": "IMP-602",
+  "collected_at_utc": "2026-12-04T05:48:12+00:00",
+  "collector": "python backend/scripts/collect_imp602_artefacts.py",
+  "label": "SYNTHETIC_VALIDATION_FIXTURE",
+  "capability_profile": "SYNTHETIC_TEST_CAPABILITIES (labelled; real capabilities reject every effective change)",
+  "demo_cases": [
+    {
+      "case": "b1_legal_cross_domain",
+      "expectation": "valid cross-domain candidate",
+      "overall_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b2_dangling_reference",
+      "expectation": "DANGLING_REFERENCE attributed to op_n",
+      "overall_valid": false,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:DANGLING_REFERENCE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b3_illegal_domain_field",
+      "expectation": "candidate schema rejects unknown NPC field; diagnostic candidate kept",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:CANDIDATE_SCHEMA_INVALID:BLOCKING"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b4_player_fact_rewrite",
+      "expectation": "COMMITTED_WORLD_FLAG_OVERRIDE",
+      "overall_valid": false,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:COMMITTED_WORLD_FLAG_OVERRIDE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b4b_player_hp_rewrite",
+      "expectation": "PROTECTED_PATH_WRITE",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:PROTECTED_PATH_WRITE:BLOCKING"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b8_candidate_failure_s1_preserved",
+      "expectation": "CANDIDATE_SCHEMA_INVALID; S1 unchanged",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:CANDIDATE_SCHEMA_INVALID:BLOCKING"
+      ],
+      "input_errors": []
+    }
+  ],
+  "tests": {
+    "python": "3.13.18",
+    "counts": {
+      "passed": 74
+    },
+    "cases": {
+      "test_imp602_validator_structural": {
+        "test_legal_no_update": "passed",
+        "test_legal_cross_domain_candidate": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-extra_field]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-generation_intent]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INPUT_NORMALIZATION_CHANGED-bundle.base_world_version]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INPUT_NORMALIZATION_CHANGED-bundle.bundle_id]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-operations.0.op]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-UNSUPPORTED_EXCHANGE_VALUE-bundle.operations[0].patch.value_gold]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-operations.0.agent_id]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-operations.0.task_id]": "passed",
+        "test_bundle_input_errors_are_located[<lambda>-INVALID_CONTENT_UPDATE_BUNDLE-runtime_adjustments.0.task_id]": "passed",
+        "test_world_context_errors_are_input_errors": "passed",
+        "test_raw_text_inputs_use_strict_json_boundary": "passed",
+        "test_s1_hash_tampering_detected": "passed",
+        "test_stale_bundle_rejected": "passed",
+        "test_invalid_region_width_keeps_diagnostic_candidate": "passed",
+        "test_candidate_normalization_change_rejected": "passed",
+        "test_inputs_are_never_mutated": "passed",
+        "test_contract_models_input_is_flagged_as_raw_unavailable": "passed"
+      },
+      "test_imp602_rules": {
+        "test_fixture_and_real_s1_have_no_reference_findings": "passed",
+        "test_legal_object_reference": "passed",
+        "test_missing_reference": "passed",
+        "test_wrong_domain_reference": "passed",
+        "test_deleting_required_object_breaks_runtime_and_content_references": "passed",
+        "test_deactivated_required_target": "passed",
+        "test_legal_history_reference_to_missing_entity_is_not_dangling": "passed",
+        "test_legal_cycle_is_not_reported": "passed",
+        "test_invalid_runtime_reference": "passed",
+        "test_temp_id_reference_resolved_before_checking": "passed",
+        "test_reference_error_from_multiple_operations_is_attributed": "passed",
+        "test_real_capabilities_accept_empty_lists": "passed",
+        "test_real_capabilities_legal_no_update_and_unsupported_operation": "passed",
+        "test_runtime_adjustment_rejected_without_engine_patch_applier": "passed",
+        "test_unsupported_prefab[<lambda>-ENGINE_NPC_PREFAB_UNSUPPORTED]": "passed",
+        "test_unsupported_condition_and_effect": "passed",
+        "test_unsupported_patch_op": "passed",
+        "test_synthetic_capabilities_must_be_labelled": "passed",
+        "test_no_capability_is_filled_in_by_default": "passed",
+        "test_history_direct_edit_and_parent_overwrite": "passed",
+        "test_player_committed_outcomes_protected[hp-1]": "passed",
+        "test_player_committed_outcomes_protected[gold-999]": "passed",
+        "test_player_committed_outcomes_protected[inventory-value2]": "passed",
+        "test_player_committed_outcomes_protected[current_region_id-reg_sunken_crypt]": "passed",
+        "test_protected_paths_also_enforced_by_patch_processor": "passed",
+        "test_dead_npc_and_defeated_encounter_cannot_be_reversed": "passed",
+        "test_mi002_revival_via_parent_object_or_recreate_is_blocked": "passed",
+        "test_quest_outcome_and_objectives_cannot_be_reversed": "passed",
+        "test_completed_quest_definition_is_immutable": "passed",
+        "test_history_referenced_entity_is_immutable_but_may_be_referenced": "passed",
+        "test_mi001_immutable_history_entity_via_create_and_runtime_adjustment": "passed",
+        "test_world_flag_rules": "passed",
+        "test_legal_new_entity_generation": "passed",
+        "test_failed_candidate_does_not_pollute_s1": "passed",
+        "test_history_beyond_compression_window_is_protected": "passed"
+      },
+      "test_imp602_raw_json": {
+        "test_plain_object_parses_without_changes": "passed",
+        "test_rejections[{\"a\": 1, \"a\": 2}-DUPLICATE_KEY]": "passed",
+        "test_rejections[{\"outer\": {\"k\": 1, \"k\": 1}}-DUPLICATE_KEY]": "passed",
+        "test_rejections[{\"a\": NaN}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": Infinity}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": -Infinity}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": 1} {\"b\": 2}-MULTIPLE_TOP_LEVEL_VALUES]": "passed",
+        "test_rejections[{\"a\": 1} trailing-MULTIPLE_TOP_LEVEL_VALUES]": "passed",
+        "test_rejections[{\"a\": 1-INVALID_JSON]": "passed",
+        "test_rejections[{'a': 1}-INVALID_JSON]": "passed",
+        "test_rejections[[1, 2]-WRONG_TOP_LEVEL_TYPE]": "passed",
+        "test_rejections[   -EMPTY_INPUT]": "passed",
+        "test_rejections[{\"a\": \"\\\\ud800\"}-INVALID_UNICODE]": "passed",
+        "test_size_and_depth_limits": "passed",
+        "test_single_whole_document_fence_is_removed_and_recorded": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[Here you go: {\"a\": 1}]": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[```json\\n{\"a\": 1}\\n```\\nextra prose]": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[```json\\n{\"a\": 1}\\n```\\n```json\\n{\"b\": 2}\\n```]": "passed",
+        "test_fence_can_be_disallowed": "passed",
+        "test_error_position_reported": "passed"
+      }
+    }
+  }
+}

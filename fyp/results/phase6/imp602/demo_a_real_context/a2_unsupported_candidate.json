@@ -1,0 +1,250 @@
+{
+  "label": "REAL_GODOT_EXPORTED_CONTEXT",
+  "case": "NPC creation against real capabilities",
+  "overall_valid": false,
+  "failure_class": "CONTENT_ERROR",
+  "patch_status": "CANDIDATE_STRUCTURALLY_VALID",
+  "capability_profile": "REAL_RUNTIME_CAPABILITIES",
+  "stages": [
+    {
+      "name": "input_contract",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 1.464,
+      "finding_count": 0
+    },
+    {
+      "name": "base_snapshot",
+      "status": "PASSED",
+      "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "bundle_engine_compatibility",
+      "status": "FAILED",
+      "reason": "",
+      "duration_ms": 0.007,
+      "finding_count": 1
+    },
+    {
+      "name": "patch_processing",
+      "status": "PASSED",
+      "reason": "CANDIDATE_STRUCTURALLY_VALID",
+      "duration_ms": 3.063,
+      "finding_count": 0
+    },
+    {
+      "name": "referential_integrity",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.124,
+      "finding_count": 0
+    },
+    {
+      "name": "engine_compatibility",
+      "status": "FAILED",
+      "reason": "",
+      "duration_ms": 0.027,
+      "finding_count": 1
+    },
+    {
+      "name": "world_state_integrity",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.105,
+      "finding_count": 0
+    },
+    {
+      "name": "functional_validation",
+      "status": "NOT_APPLICABLE",
+      "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "duration_ms": 0.061,
+      "finding_count": 0
+    },
+    {
+      "name": "semantic_validation",
+      "status": "NOT_EXECUTED",
+      "reason": "no semantic validator configured",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    }
+  ],
+  "validation_report": {
+    "contract_version": "1.2.1",
+    "report_id": "val_bnd_demo_a_npc_c5263d1bc54e",
+    "bundle_id": "bnd_demo_a_npc",
+    "world_version": 7,
+    "world_state_hash": "sha256:599a865fb2d41b5c734cafd2dede3b74df9f429ec90f6b8479fbdc2f6635b72b",
+    "overall_valid": false,
+    "deterministic_valid": false,
+    "functional_status": "SKIPPED",
+    "semantic_status": "SKIPPED",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "input_contract",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "base_snapshot",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "bundle_engine_compatibility",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "FAILED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "patch_processing",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "engine_compatibility",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "FAILED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "functional_validation",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "STRUCTURAL",
+        "subtype": "ENGINE_PATCH_OP_UNSUPPORTED",
+        "severity": "BLOCKING",
+        "detection_layer": "LAYER_A_DETERMINISTIC",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "npc_demo"
+        ],
+        "involved_operations": [
+          "op1"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [
+          "t_1"
+        ],
+        "violated_constraint": "patch_op_in_engine_capabilities",
+        "evidence": "operation op1 uses op 'create' on npcs.npc_demo; EngineCapabilities.allowed_patch_ops = [] [field_path=bundle.operations[0].op]",
+        "epistemic_note": null
+      },
+      {
+        "conflict_id": "CONF-002",
+        "category": "STRUCTURAL",
+        "subtype": "ENGINE_NPC_PREFAB_UNSUPPORTED",
+        "severity": "BLOCKING",
+        "detection_layer": "LAYER_A_DETERMINISTIC",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "npc_demo"
+        ],
+        "involved_operations": [
+          "op1"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [
+          "t_1"
+        ],
+        "violated_constraint": "npc_prefab_in_engine_capabilities",
+        "evidence": "content_definitions.npcs.npc_demo.archetype_prefab = 'npc_guard_sprite' is not supported by the engine (allowed: []) [field_path=content_definitions.npcs.npc_demo.archetype_prefab]",
+        "epistemic_note": null
+      }
+    ],
+    "read_write_overlaps": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ]
+  },
+  "conflict_traces": [
+    {
+      "conflict_id": "CONF-001",
+      "location_key": "sha256:917abbfa36eaeb43c0d436cdd99936306c0b2ab3bfc815eb3d1805771345df6a",
+      "fingerprint": "sha256:deebd19f3a22f9caf7a32c687de3ec9ae39aaf172f0a0a21bc21758e13846bbe",
+      "stage": "bundle_engine_compatibility",
+      "field_path": "bundle.operations[0].op",
+      "baseline": false,
+      "details": {}
+    },
+    {
+      "conflict_id": "CONF-002",
+      "location_key": "sha256:f770c785ba65b8724bdfe37351170ecb08e9556da38b82a7c595af4678d162e8",
+      "fingerprint": "sha256:35ff5983ff14b553a61485754aadb743cc2cad90dbcf7f0bfd8297fc957b847a",
+      "stage": "engine_compatibility",
+      "field_path": "content_definitions.npcs.npc_demo.archetype_prefab",
+      "baseline": false,
+      "details": {}
+    }
+  ],
+  "input_errors": [],
+  "functional": {
+    "status": "SKIPPED",
+    "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+    "goals": {},
+    "stats": {
+      "strict": {
+        "states": 1,
+        "transitions": 0,
+        "max_depth": 0,
+        "runtime_ms": 0.047,
+        "budget_hit": null,
+        "regions_reached": [
+          "reg_level1_fireorb"
+        ],
+        "unmodelled_mechanisms": []
+      }
+    },
+    "levels": {
+      "spatial_reachability": "CHECKED_IN_MODEL",
+      "required_object_accessibility": "CHECKED_IN_MODEL",
+      "condition_effect_reachability": "CHECKED_IN_MODEL",
+      "quest_completion_feasibility": "CHECKED_IN_MODEL",
+      "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+      "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+    }
+  },
+  "semantic": null,
+  "diagnostic_candidate_present": false,
+  "config_fingerprint": "sha256:f01d75ad192113706684621a04ad8333712da789b8af4bb0442706b7288cd62a"
+}

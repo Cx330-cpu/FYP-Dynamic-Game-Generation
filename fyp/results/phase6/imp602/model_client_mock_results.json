@@ -1,0 +1,276 @@
+{
+  "task": "IMP-602",
+  "collected_at_utc": "2026-12-04T05:48:12+00:00",
+  "collector": "python backend/scripts/collect_imp602_artefacts.py",
+  "label": "MOCK_MODEL_CALL",
+  "note": "scripted MockProvider and in-process HTTP transport; no network",
+  "demo_c": {
+    "label": "MOCK_MODEL_CALL",
+    "note": "scripted MockProvider; proves call-chain behaviour only, not real model quality or API compatibility",
+    "profile": {
+      "profile_id": "demo_mock",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "mock-model",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": 0.0,
+      "top_p": null,
+      "seed": 1,
+      "max_output_tokens": 64,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 2,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.01,
+        "backoff_max_s": 8.0,
+        "jitter": false
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "prompt": {
+      "prompt_id": "smoke_a_connection",
+      "version": "1",
+      "sha256": "sha256:5bab0b860b28dd20744c587184f99ee5eccdc924bdb371707f42e367962a0c4f"
+    },
+    "budget_snapshot": {
+      "budget_id": "demo_c",
+      "limits": {
+        "max_calls": 6,
+        "max_input_tokens": null,
+        "max_output_tokens": null,
+        "max_total_tokens": 5000,
+        "max_wall_clock_s": null,
+        "max_api_retries": 2,
+        "max_concurrent_calls": null,
+        "max_cost": null,
+        "cost_currency": null,
+        "stage_call_limits": {},
+        "max_rq1_replans": null,
+        "max_rq2_repair_iterations": null,
+        "max_rq2_scope_expansions": null
+      },
+      "elapsed_s": 0.058187,
+      "calls_reserved": 6,
+      "calls_sent": 6,
+      "active": 0,
+      "retries": 1,
+      "input_tokens_used": 656,
+      "output_tokens_used": 106,
+      "total_tokens_used": 762,
+      "input_tokens_reserved": 0,
+      "output_tokens_reserved": 0,
+      "cost_used": 0.0,
+      "unknown_usage_calls": 1,
+      "stage_calls": {
+        "demo": 6
+      },
+      "overruns": [],
+      "refusals": {
+        "max_calls": 1
+      },
+      "special_counters": {},
+      "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+    },
+    "ledger_totals": {
+      "run_label": "imp602_demo_c_mock",
+      "attempts_recorded": 7,
+      "requests_sent": 7,
+      "successful": 3,
+      "failed": 4,
+      "cancelled_after_send": 0,
+      "network_retries": 1,
+      "format_retries": 0,
+      "mock_calls": 7,
+      "real_calls": 0,
+      "input_tokens": {
+        "sum_reported": 60,
+        "calls_with_unknown": 1
+      },
+      "output_tokens": {
+        "sum_reported": 168,
+        "calls_with_unknown": 1
+      },
+      "total_tokens": {
+        "sum_reported": 228,
+        "calls_with_unknown": 1
+      },
+      "cached_input_tokens": {
+        "sum_reported": 0,
+        "calls_with_unknown": 7
+      },
+      "reasoning_tokens_subset_of_output": {
+        "sum_reported": 0,
+        "calls_with_unknown": 7
+      },
+      "cost": {
+        "estimated_sum": 0,
+        "currency": null,
+        "calls_with_unknown_cost": 7
+      },
+      "request_ms_sum": 0.448,
+      "retry_wait_ms_sum": 11.083,
+      "budget_wait_ms_sum": 0.024
+    },
+    "cases": [
+      {
+        "case": "c1_success",
+        "status": "SUCCESS",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": null,
+        "attempts": [
+          "initial:SUCCESS:"
+        ]
+      },
+      {
+        "case": "c2_schema_violation",
+        "status": "FAILED",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": "SCHEMA_VIOLATION",
+        "attempts": [
+          "initial:FAILED:SCHEMA_VIOLATION"
+        ]
+      },
+      {
+        "case": "c3_duplicate_key",
+        "status": "FAILED",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": "DUPLICATE_KEY",
+        "attempts": [
+          "initial:FAILED:DUPLICATE_KEY"
+        ]
+      },
+      {
+        "case": "c4_truncated",
+        "status": "FAILED",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": "OUTPUT_TRUNCATED",
+        "attempts": [
+          "initial:FAILED:OUTPUT_TRUNCATED"
+        ]
+      },
+      {
+        "case": "c5_rate_limit_then_success",
+        "status": "SUCCESS",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": null,
+        "attempts": [
+          "initial:FAILED:RATE_LIMIT",
+          "network_retry:SUCCESS:"
+        ]
+      },
+      {
+        "case": "c6_cancelled_before_send",
+        "status": "CANCELLED",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": "CANCELLED",
+        "attempts": []
+      },
+      {
+        "case": "c7_budget_exhausted",
+        "status": "BUDGET_EXHAUSTED",
+        "mode": "MOCK_MODEL_CALL",
+        "error_class": "BUDGET_EXHAUSTED",
+        "attempts": []
+      },
+      {
+        "case": "c8_semantic_validation_mock",
+        "status": "CONFLICTS_FOUND",
+        "mode": "MOCK_SEMANTIC",
+        "overall_valid": false
+      }
+    ]
+  },
+  "tests": {
+    "python": "3.13.18",
+    "counts": {
+      "passed": 66
+    },
+    "cases": {
+      "test_imp602_model_client": {
+        "test_success_and_request_parameters": "passed",
+        "test_structured_output_mode_strict_schema_for_closed_contract": "passed",
+        "test_unsupported_params_are_recorded_not_sent": "passed",
+        "test_output_failures_are_classified[response0-EMPTY_RESPONSE]": "passed",
+        "test_output_failures_are_classified[response1-EMPTY_RESPONSE]": "passed",
+        "test_output_failures_are_classified[response2-REFUSAL]": "passed",
+        "test_output_failures_are_classified[response3-OUTPUT_TRUNCATED]": "passed",
+        "test_output_failures_are_classified[response4-CONTENT_FILTER]": "passed",
+        "test_output_failures_are_classified[response5-INVALID_JSON]": "passed",
+        "test_output_failures_are_classified[response6-DUPLICATE_KEY]": "passed",
+        "test_output_failures_are_classified[response7-SCHEMA_VIOLATION]": "passed",
+        "test_output_failures_are_classified[response8-SCHEMA_VIOLATION]": "passed",
+        "test_output_failures_are_classified[response9-SCHEMA_VIOLATION]": "passed",
+        "test_type_coercion_is_rejected_as_normalization_change": "passed",
+        "test_exchange_boundary_on_output": "passed",
+        "test_fenced_output_is_accepted_and_recorded": "passed",
+        "test_format_retry_disabled_by_default_and_explicit_when_enabled": "passed",
+        "test_transient_errors_retried[RATE_LIMIT]": "passed",
+        "test_transient_errors_retried[PROVIDER_SERVER]": "passed",
+        "test_transient_errors_retried[PROVIDER_CONNECTION]": "passed",
+        "test_transient_errors_retried[TIMEOUT]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_AUTH]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_PERMISSION]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_QUOTA]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_BAD_REQUEST]": "passed",
+        "test_permanent_errors_not_retried[CONTEXT_LIMIT]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_NOT_FOUND]": "passed",
+        "test_retries_exhausted": "passed",
+        "test_retry_after_respected_but_bounded_by_deadline": "passed",
+        "test_timeout_classified": "passed",
+        "test_run_deadline_bounds_request_timeout": "passed",
+        "test_cancel_before_send": "passed",
+        "test_cancel_in_flight_discards_late_response": "passed",
+        "test_cancel_during_backoff_starts_no_new_request": "passed",
+        "test_context_limit_precheck_sends_nothing": "passed",
+        "test_real_provider_blocked_without_authorisation": "passed",
+        "test_missing_key_is_configuration_error": "passed",
+        "test_invalid_profile_rejected": "passed",
+        "test_profile_from_env_reads_names_only": "passed",
+        "test_jsonl_log_is_written_under_mode_directory": "passed"
+      },
+      "test_imp602_openai_adapter": {
+        "test_request_shape_and_response_extraction": "passed",
+        "test_error_mapping[401-body0-None-PROVIDER_AUTH-None]": "passed",
+        "test_error_mapping[403-body1-None-PROVIDER_PERMISSION-None]": "passed",
+        "test_error_mapping[404-body2-None-PROVIDER_NOT_FOUND-None]": "passed",
+        "test_error_mapping[400-body3-None-PROVIDER_BAD_REQUEST-None]": "passed",
+        "test_error_mapping[400-body4-None-CONTEXT_LIMIT-None]": "passed",
+        "test_error_mapping[429-body5-headers5-RATE_LIMIT-3.0]": "passed",
+        "test_error_mapping[429-body6-None-PROVIDER_QUOTA-None]": "passed",
+        "test_error_mapping[503-body7-headers7-PROVIDER_SERVER-1.5]": "passed",
+        "test_error_mapping[402-body8-None-PROVIDER_QUOTA-None]": "passed",
+        "test_error_mapping[422-body9-None-PROVIDER_BAD_REQUEST-None]": "passed",
+        "test_connection_error_mapping": "passed",
+        "test_timeout_mapping": "passed",
+        "test_sdk_does_not_retry_internally": "passed",
+        "test_full_client_through_sdk": "passed",
+        "test_extra_body_is_sent_and_reasoning_content_is_only_measured": "passed",
+        "test_client_forwards_profile_extra_body_and_records_it": "passed",
+        "test_provider_interrupted_finish_reasons_fail_as_server_errors[insufficient_system_resource]": "passed",
+        "test_provider_interrupted_finish_reasons_fail_as_server_errors[aborted]": "passed",
+        "test_repo_profile_file_is_secret_free_and_within_approved_limits": "passed"
+      },
+      "test_imp602_redaction": {
+        "test_known_secret_values_are_scrubbed": "passed",
+        "test_patterns_are_scrubbed": "passed",
+        "test_sensitive_keys_in_structures": "passed",
+        "test_env_example_has_no_real_values": "passed",
+        "test_dotenv_is_git_ignored": "passed",
+        "test_no_key_literal_in_llm_sources": "passed"
+      }
+    }
+  }
+}

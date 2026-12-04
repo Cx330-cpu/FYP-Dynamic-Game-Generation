@@ -1,0 +1,189 @@
+{
+  "label": "MOCK_MODEL_CALL",
+  "note": "scripted MockProvider; proves call-chain behaviour only, not real model quality or API compatibility",
+  "profile": {
+    "profile_id": "demo_mock",
+    "purpose": "mock_test",
+    "provider": "mock",
+    "model_id": "mock-model",
+    "base_url": null,
+    "api_key_env": "FYP_LLM_API_KEY",
+    "temperature": 0.0,
+    "top_p": null,
+    "seed": 1,
+    "max_output_tokens": 64,
+    "max_context_tokens": null,
+    "request_timeout_s": 60.0,
+    "structured_output_mode": "json_schema",
+    "supported_params": [
+      "temperature",
+      "top_p",
+      "seed",
+      "max_output_tokens"
+    ],
+    "output_token_param": "max_tokens",
+    "retry": {
+      "max_network_retries": 2,
+      "max_format_retries": 0,
+      "backoff_base_s": 0.01,
+      "backoff_max_s": 8.0,
+      "jitter": false
+    },
+    "concurrency_limit": 1,
+    "prompt_version": null,
+    "pricing": null,
+    "extra_body": null
+  },
+  "prompt": {
+    "prompt_id": "smoke_a_connection",
+    "version": "1",
+    "sha256": "sha256:5bab0b860b28dd20744c587184f99ee5eccdc924bdb371707f42e367962a0c4f"
+  },
+  "budget_snapshot": {
+    "budget_id": "demo_c",
+    "limits": {
+      "max_calls": 6,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": 5000,
+      "max_wall_clock_s": null,
+      "max_api_retries": 2,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": null,
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": null,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.058187,
+    "calls_reserved": 6,
+    "calls_sent": 6,
+    "active": 0,
+    "retries": 1,
+    "input_tokens_used": 656,
+    "output_tokens_used": 106,
+    "total_tokens_used": 762,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 1,
+    "stage_calls": {
+      "demo": 6
+    },
+    "overruns": [],
+    "refusals": {
+      "max_calls": 1
+    },
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "ledger_totals": {
+    "run_label": "imp602_demo_c_mock",
+    "attempts_recorded": 7,
+    "requests_sent": 7,
+    "successful": 3,
+    "failed": 4,
+    "cancelled_after_send": 0,
+    "network_retries": 1,
+    "format_retries": 0,
+    "mock_calls": 7,
+    "real_calls": 0,
+    "input_tokens": {
+      "sum_reported": 60,
+      "calls_with_unknown": 1
+    },
+    "output_tokens": {
+      "sum_reported": 168,
+      "calls_with_unknown": 1
+    },
+    "total_tokens": {
+      "sum_reported": 228,
+      "calls_with_unknown": 1
+    },
+    "cached_input_tokens": {
+      "sum_reported": 0,
+      "calls_with_unknown": 7
+    },
+    "reasoning_tokens_subset_of_output": {
+      "sum_reported": 0,
+      "calls_with_unknown": 7
+    },
+    "cost": {
+      "estimated_sum": 0,
+      "currency": null,
+      "calls_with_unknown_cost": 7
+    },
+    "request_ms_sum": 0.448,
+    "retry_wait_ms_sum": 11.083,
+    "budget_wait_ms_sum": 0.024
+  },
+  "cases": [
+    {
+      "case": "c1_success",
+      "status": "SUCCESS",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": null,
+      "attempts": [
+        "initial:SUCCESS:"
+      ]
+    },
+    {
+      "case": "c2_schema_violation",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "SCHEMA_VIOLATION",
+      "attempts": [
+        "initial:FAILED:SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case": "c3_duplicate_key",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "DUPLICATE_KEY",
+      "attempts": [
+        "initial:FAILED:DUPLICATE_KEY"
+      ]
+    },
+    {
+      "case": "c4_truncated",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "OUTPUT_TRUNCATED",
+      "attempts": [
+        "initial:FAILED:OUTPUT_TRUNCATED"
+      ]
+    },
+    {
+      "case": "c5_rate_limit_then_success",
+      "status": "SUCCESS",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": null,
+      "attempts": [
+        "initial:FAILED:RATE_LIMIT",
+        "network_retry:SUCCESS:"
+      ]
+    },
+    {
+      "case": "c6_cancelled_before_send",
+      "status": "CANCELLED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "CANCELLED",
+      "attempts": []
+    },
+    {
+      "case": "c7_budget_exhausted",
+      "status": "BUDGET_EXHAUSTED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "BUDGET_EXHAUSTED",
+      "attempts": []
+    },
+    {
+      "case": "c8_semantic_validation_mock",
+      "status": "CONFLICTS_FOUND",
+      "mode": "MOCK_SEMANTIC",
+      "overall_valid": false
+    }
+  ]
+}

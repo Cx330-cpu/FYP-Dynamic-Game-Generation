@@ -1,0 +1,154 @@
+{
+  "task": "IMP-602",
+  "collected_at_utc": "2026-12-04T05:48:12+00:00",
+  "collector": "python backend/scripts/collect_imp602_artefacts.py",
+  "label": "MOCK_MODEL_CALL (tests, demo c7) + REAL_MODEL_CALL (real smoke budget snapshot)",
+  "tests": {
+    "python": "3.13.18",
+    "counts": {
+      "passed": 30
+    },
+    "cases": {
+      "test_imp602_budget_accounting": {
+        "test_normal_consumption_settles_to_reported_usage": "passed",
+        "test_call_cap_and_no_request_after_exhaustion": "passed",
+        "test_token_budget_reserves_output_ceiling": "passed",
+        "test_total_deadline": "passed",
+        "test_retry_budget": "passed",
+        "test_failed_calls_are_counted_and_charged_conservatively": "passed",
+        "test_missing_provider_usage_is_unknown_not_zero": "passed",
+        "test_cancelled_call_state": "passed",
+        "test_stages_share_one_total_budget": "passed",
+        "test_last_slot_race_async": "passed",
+        "test_last_slot_race_threads": "passed",
+        "test_concurrency_limit_waits_rather_than_fails": "passed",
+        "test_overrun_blocks_later_reservations": "passed",
+        "test_cost_cap_without_pricing_refuses": "passed",
+        "test_special_research_counters": "passed",
+        "test_usage_normalization_keeps_subsets_inside_totals": "passed",
+        "test_raw_usage_preserved_and_not_double_counted": "passed",
+        "test_failures_and_retries_recorded_with_latency": "passed",
+        "test_cost_estimated_only_with_configured_pricing": "passed",
+        "test_ledger_jsonl_contains_no_credentials": "passed"
+      },
+      "test_imp602_fairness": {
+        "test_same_inputs_same_result": "passed",
+        "test_no_architecture_parameter[validate_update]": "passed",
+        "test_no_architecture_parameter[avalidate_update]": "passed",
+        "test_no_architecture_parameter[validate]": "passed",
+        "test_no_ground_truth_parameter": "passed",
+        "test_profile_can_be_frozen": "passed",
+        "test_callers_share_one_budget": "passed",
+        "test_retry_cost_is_counted": "passed",
+        "test_no_hidden_content_repair": "passed",
+        "test_real_and_synthetic_inputs_are_labelled": "passed"
+      }
+    }
+  },
+  "demo_c7": [
+    {
+      "case": "c7_budget_exhausted",
+      "status": "BUDGET_EXHAUSTED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "BUDGET_EXHAUSTED",
+      "attempts": []
+    }
+  ],
+  "real_smoke_budget": {
+    "hard_limits": {
+      "max_calls": 5,
+      "max_input_tokens": 200000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 420.0,
+      "max_api_retries": 1,
+      "max_concurrent_calls": 1,
+      "max_cost": 0.1,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": null,
+      "max_rq2_scope_expansions": null
+    },
+    "snapshot": {
+      "budget_id": "imp602_real_smoke",
+      "limits": {
+        "max_calls": 5,
+        "max_input_tokens": 200000,
+        "max_output_tokens": 8192,
+        "max_total_tokens": null,
+        "max_wall_clock_s": 420.0,
+        "max_api_retries": 1,
+        "max_concurrent_calls": 1,
+        "max_cost": 0.1,
+        "cost_currency": "USD",
+        "stage_call_limits": {},
+        "max_rq1_replans": null,
+        "max_rq2_repair_iterations": null,
+        "max_rq2_scope_expansions": null
+      },
+      "elapsed_s": 4.685155,
+      "calls_reserved": 4,
+      "calls_sent": 4,
+      "active": 0,
+      "retries": 0,
+      "input_tokens_used": 13813,
+      "output_tokens_used": 578,
+      "total_tokens_used": 14391,
+      "input_tokens_reserved": 0,
+      "output_tokens_reserved": 0,
+      "cost_used": 0.0048375,
+      "unknown_usage_calls": 0,
+      "stage_calls": {
+        "smoke_A": 1,
+        "smoke_B": 1,
+        "smoke_C": 1,
+        "semantic_validation": 1
+      },
+      "overruns": [],
+      "refusals": {},
+      "special_counters": {},
+      "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+    },
+    "ledger_totals": {
+      "run_label": "imp602_real_smoke",
+      "attempts_recorded": 4,
+      "requests_sent": 4,
+      "successful": 4,
+      "failed": 0,
+      "cancelled_after_send": 0,
+      "network_retries": 0,
+      "format_retries": 0,
+      "mock_calls": 0,
+      "real_calls": 4,
+      "input_tokens": {
+        "sum_reported": 13813,
+        "calls_with_unknown": 0
+      },
+      "output_tokens": {
+        "sum_reported": 578,
+        "calls_with_unknown": 0
+      },
+      "total_tokens": {
+        "sum_reported": 14391,
+        "calls_with_unknown": 0
+      },
+      "cached_input_tokens": {
+        "sum_reported": 0,
+        "calls_with_unknown": 0
+      },
+      "reasoning_tokens_subset_of_output": {
+        "sum_reported": 0,
+        "calls_with_unknown": 4
+      },
+      "cost": {
+        "estimated_sum": 0.0048375,
+        "currency": "USD",
+        "calls_with_unknown_cost": 0
+      },
+      "request_ms_sum": 4431.159,
+      "retry_wait_ms_sum": 0.0,
+      "budget_wait_ms_sum": 0.029
+    }
+  }
+}

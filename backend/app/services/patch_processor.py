@@ -39,6 +39,7 @@ from app.core.exchange import godot_exchange_violations
 from app.core.hashing import CanonicalizationError, compute_world_state_hash
 from app.core.json_compare import json_type_aware_diff
 from app.core.version import SUPPORTED_CONTRACT_VERSIONS
+from app.services.contract_input import ContractIssue, validate_raw_contract
 from app.services.patch_semantics import (
     DELETE_SENTINEL,
     REMOVED_ENTITY,
@@ -128,6 +129,9 @@ class PatchResult(BaseModel):
     changed_paths: List[ChangedPath] = Field(default_factory=list)
     errors: List[PatchIssue] = Field(default_factory=list)
     warnings: List[PatchIssue] = Field(default_factory=list)
+    # Only for REJECTED_CANDIDATE_INVALID: the projected but invalid candidate, kept as
+    # diagnostic evidence. It is never a WorldSnapshot and must never be committed.
+    diagnostic_candidate: Optional[Dict[str, Any]] = None
 
     @property
     def ok(self) -> bool:
@@ -138,10 +142,11 @@ class PatchResult(BaseModel):
 
 
 class _Rejected(Exception):
-    def __init__(self, status: PatchStatus, errors: List[PatchIssue]) -> None:
+    def __init__(self, status: PatchStatus, errors: List[PatchIssue], diagnostic: Optional[Dict[str, Any]] = None) -> None:
         super().__init__(status.value)
         self.status = status
         self.errors = errors
+        self.diagnostic = diagnostic
 
 
 def _issues_from_validation_error(code: str, exc: ValidationError, prefix: str = "") -> List[PatchIssue]:
@@ -191,26 +196,20 @@ def _normalization_issue(code: str, label: str, raw: Any, model: BaseModel) -> O
     )
 
 
+def _patch_issue(issue: ContractIssue, severity: str = "error") -> PatchIssue:
+    return PatchIssue(code=issue.code, message=issue.message, severity=severity, path=issue.path, details=issue.details)
+
+
 def _validate_raw_input(
     raw: Union[BaseModel, Mapping[str, Any]], model_cls: type, label: str, invalid_code: str
 ) -> Tuple[Optional[BaseModel], List[PatchIssue], List[PatchIssue]]:
     """Validate one input. Raw mappings get a normalisation check; pre-built models cannot."""
-    if isinstance(raw, model_cls):
-        warning = PatchIssue(
-            code="RAW_INPUT_UNAVAILABLE",
-            message=f"{label} was passed as a pre-built {model_cls.__name__}; its original JSON cannot be recovered, "
-            "so the input normalisation check was skipped (the API/LLM boundary must pass raw JSON)",
-            severity="warning",
-            path=label,
-        )
-        return raw, [], [warning]
-    snapshot = copy.deepcopy(dict(raw))
-    try:
-        model = model_cls.model_validate(copy.deepcopy(snapshot))
-    except ValidationError as exc:
-        return None, _issues_from_validation_error(invalid_code, exc, f"{label}."), []
-    issue = _normalization_issue("INPUT_NORMALIZATION_CHANGED", label, snapshot, model)
-    return model, ([issue] if issue else []), []
+    check = validate_raw_contract(raw, model_cls, label, invalid_code=invalid_code)
+    return (
+        check.model,
+        [_patch_issue(e) for e in check.errors],
+        [_patch_issue(w, "warning") for w in check.warnings],
+    )
 
 
 def _parse_inputs(
@@ -501,11 +500,17 @@ def _apply_adjustment(runtime: Dict[str, Any], adj: RuntimeAdjustment) -> Option
     return None
 
 
+def _diagnostic(raw: Dict[str, Any]) -> Dict[str, Any]:
+    diag = copy.deepcopy(raw)
+    diag.pop("state_hash", None)
+    return diag
+
+
 def _validate_candidate(raw: Dict[str, Any]) -> WorldSnapshot:
     try:
         raw["state_hash"] = compute_world_state_hash(raw)
     except CanonicalizationError as exc:
-        raise _Rejected(PatchStatus.REJECTED_CANDIDATE_INVALID, [PatchIssue(code="CANDIDATE_NOT_CANONICALIZABLE", message=str(exc))])
+        raise _Rejected(PatchStatus.REJECTED_CANDIDATE_INVALID, [PatchIssue(code="CANDIDATE_NOT_CANONICALIZABLE", message=str(exc))], _diagnostic(raw))
     violations = godot_exchange_violations(raw)
     if violations:
         raise _Rejected(
@@ -514,6 +519,7 @@ def _validate_candidate(raw: Dict[str, Any]) -> WorldSnapshot:
                 PatchIssue(code="CANDIDATE_NOT_GODOT_EXCHANGEABLE", message=f"{v.code}: {v.detail}", path=v.path, details={"reason": v.code})
                 for v in violations
             ],
+            _diagnostic(raw),
         )
     try:
         model = WorldSnapshot.model_validate(raw)
@@ -521,10 +527,11 @@ def _validate_candidate(raw: Dict[str, Any]) -> WorldSnapshot:
         raise _Rejected(
             PatchStatus.REJECTED_CANDIDATE_INVALID,
             _issues_from_validation_error("CANDIDATE_SCHEMA_INVALID", exc, "candidate."),
+            _diagnostic(raw),
         )
     issue = _normalization_issue("CANDIDATE_NORMALIZATION_CHANGED", "candidate", raw, model)
     if issue:
-        raise _Rejected(PatchStatus.REJECTED_CANDIDATE_INVALID, [issue])
+        raise _Rejected(PatchStatus.REJECTED_CANDIDATE_INVALID, [issue], _diagnostic(raw))
     return model
 
 
@@ -623,4 +630,5 @@ def process_bundle(
             base_world_version=base_version,
             base_state_hash=base_hash,
             errors=rej.errors,
+            diagnostic_candidate=rej.diagnostic,
         )

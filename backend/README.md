@@ -1,24 +1,31 @@
 # FYP Dynamic Game Generation — Python Backend
 
-Unified Contract **v1.2.0** backend foundation (IMP-601). It contains:
+Unified Contract **v1.2.1** backend (IMP-601 foundation, IMP-602 shared Validator and model client). It contains:
 
 - `app/contracts/` — the authoritative Pydantic v2 contracts (22 logical contracts). This is the production
   single source of truth; `docs/Task_3.10_Unified_Architecture/contracts/` is a frozen research reference and
   is never imported.
 - `app/core/hashing.py` — the only canonical world-state hash implementation.
 - `app/services/patch_processor.py` — pure projection `S1 + ContentUpdateBundle -> CANDIDATE_UNCOMMITTED`.
+- `app/services/validator.py` — the shared Layer A/B Validator (IMP-602): one entry point for every architecture.
+  Helpers: `raw_json.py` (strict JSON boundary), `contract_input.py`, `references.py`, `validation_rules.py`,
+  `functional_validation.py` (symbolic reachability), `semantic_validation.py` (Layer B through the model client).
+- `app/llm/` — `ModelClient` (structured output, retries, cancellation, JSONL logs), `ExecutionBudget` (shared
+  call/token/cost/time limits), `UsageLedger`, redaction, prompts, and providers (`MockProvider`, OpenAI-compatible SDK adapter).
+- `config/llm_profiles.json` — secret-free model profiles (e.g. `deepseek_flash_dev`, a development-only profile).
 - `app/main.py` — a minimal FastAPI app (`GET /v1/health`, `GET /v1/contracts/version`).
 - `schemas/` — 22 JSON Schemas (Draft 2020-12) generated from the models. Do not edit by hand.
 - `test_vectors/canonical_hash_vectors.json` — cross-language hash vectors for the Godot side (IMP-401).
 
-Not implemented here: Godot integration, LLM clients, agents, scheduler, Validator (IMP-602), repair, experiments.
+Not implemented here: Godot patch applier, agents, Manager, scheduler, repair, `/v1/world/update`, S2 commit, experiments.
+There is no HTTP endpoint for the Validator or the model client.
 
 ## Environment
 
 | Item | Value |
 |---|---|
 | Supported Python | CPython 3.13 and 3.14 (`requires-python = ">=3.13"`); tested on 3.13.18 and 3.14.9. 3.11/3.12 are not tested |
-| Runtime deps | `fastapi`, `pydantic>=2.10,<3`, `uvicorn` |
+| Runtime deps | `fastapi`, `pydantic>=2.10,<3`, `uvicorn`, `openai>=3.63,<4.0` (SDK `max_retries=0`; the client owns retries) |
 | Dev deps (`[dev]`) | `pytest`, `httpx`, `jsonschema` |
 | Exact tested environment | `requirements-lock.txt` (all direct and transitive packages, identical on 3.13 and 3.14) |
 
@@ -42,10 +49,57 @@ backend/.venv/bin/python backend/scripts/export_schemas.py --check    # fail on 
 backend/.venv/bin/python backend/scripts/generate_hash_vectors.py [--check]
 backend/.venv/bin/python backend/scripts/run_integration_check.py    # S1 -> candidate data chain
 backend/.venv/bin/python backend/scripts/render_issue_register.py [--check]  # fyp/docs/development_issue_register.md
+backend/.venv/bin/python backend/scripts/run_imp602_demos.py          # validator + mock model-client demos -> fyp/results/phase6/imp602/
+backend/.venv/bin/python backend/scripts/llm_smoke_test.py            # real smoke tests; blocked unless authorised (below)
+backend/.venv/bin/python backend/scripts/replay_semantic_evidence.py  # offline re-check of a recorded real semantic output
+backend/.venv/bin/python backend/scripts/semantic_prompt_v2_check.py --preflight-only
+                                                                      # U-18: offline input-identity check; without the flag
+                                                                      # it sends the single authorised prompt-v2 request
+backend/.venv/bin/python backend/scripts/collect_imp602_artefacts.py --python backend/.venv/bin/python --python backend/.venv314/bin/python
+                                                                      # pytest + checks -> named IMP-602 artefacts
 cd backend && .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-No API key or `.env` is needed. `.env.example` documents only host and port.
+Tests, demos and every check script need no API key and make no network call (the SDK adapter is tested
+against an in-process `httpx2.MockTransport`). `.env.example` lists variable names only; the backend reads
+environment variables and never loads a `.env` file.
+
+## Real model calls (researcher authorisation required)
+
+Paid calls are blocked unless `FYP_LLM_REAL_CALLS=1` and the key variable named by the profile
+(`FYP_LLM_API_KEY`) are set in the shell. Otherwise a `REAL_MODEL_CALL_BLOCKED` record is written and nothing is sent.
+Enter the key so that it never reaches shell history or the repository (zsh, from the repository root):
+
+```zsh
+( read -rs "FYP_LLM_API_KEY?API key (input hidden): "; echo; export FYP_LLM_API_KEY FYP_LLM_REAL_CALLS=1; backend/.venv/bin/python backend/scripts/llm_smoke_test.py )
+```
+
+The smoke script uses one shared `ExecutionBudget` (at most 5 requests including retries, 1 retry, concurrency 1,
+2048 output tokens per request, 8192 in total, USD 0.10 estimated cost cap). Keys are redacted from every log and
+result file. `deepseek_flash_dev` (DeepSeek `deepseek-flash`, `json_object` output, thinking disabled through
+`extra_body`) is a development profile only; the formal experiment model is not chosen (DEC-U10 open).
+
+U-18 prompt-v2 check (one authorised request, no retry, round-1 input; refuses to run again once
+`fyp/results/phase6/imp602/real_semantic_v2/attempt_lock.json` exists):
+
+```zsh
+( read -rs "FYP_LLM_API_KEY?API key (input hidden): "; echo; export FYP_LLM_API_KEY FYP_LLM_REAL_CALLS=1; backend/.venv/bin/python backend/scripts/semantic_prompt_v2_check.py )
+```
+
+## Validator
+
+```python
+from app.services.validator import validate_update, avalidate_update, SYNTHETIC_TEST_CAPABILITIES
+result = validate_update(world_context_json, bundle_json)       # raw JSON text or dicts; models get RAW_INPUT_UNAVAILABLE
+report = result.validation_report                               # v1.2.1 ValidationReport (+ ConflictRecords)
+```
+
+Stage order: input contracts → base snapshot (hash, stage, CAS) → PatchProcessor → referential integrity →
+engine compatibility → world-state integrity → functional (symbolic reachability) → optional semantic (Layer B).
+A failed prerequisite marks later stages `NOT_EXECUTED`; an inconclusive functional or semantic result is never a pass.
+Problems already present in S1 are reported as `INFO`, not blamed on the candidate. The Validator never repairs,
+rewrites or commits anything. Against the real EngineCapabilities (empty `allowed_patch_ops`) every effective
+change is rejected; positive-path demos use the labelled `SYNTHETIC_TEST_CAPABILITIES` profile.
 
 ## Importing
 
@@ -93,4 +147,5 @@ have lost their raw JSON, so they get a `RAW_INPUT_UNAVAILABLE` warning; API and
 Issues are tracked only in `fyp/docs/development_issue_register.json`.
 
 "Structurally valid" is not "ready to commit". Semantic, cross-domain, S1-dependent player-outcome (dead NPC revival,
-defeated encounter reset, completed quest reversal) and reachability checks belong to the IMP-602 Validator, and Godot performs the authoritative CAS and atomic commit.
+defeated encounter reset, completed quest reversal) and reachability checks are done by the shared Validator
+(`app/services/validator.py`), and Godot performs the authoritative CAS and atomic commit.

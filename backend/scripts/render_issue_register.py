@@ -17,6 +17,9 @@ import _bootstrap
 REPO_ROOT = _bootstrap.BACKEND_ROOT.parent
 REGISTER_JSON = REPO_ROOT / "fyp" / "docs" / "development_issue_register.json"
 REGISTER_MD = REGISTER_JSON.with_suffix(".md")
+PROGRESS_KEYS = (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"), ("IMP-602", "imp602_progress"))
+ISSUE_EXTRA_FIELDS = (("researcher_decision", "研究人员决定"), ("prompt_v2_real_result", "提示 v2 真实复核结果"), ("impact", "影响范围"), ("follow_up", "后续任务"),
+                      ("blocks_imp501", "是否阻塞 IMP-501"))
 
 
 def _cell(value) -> str:
@@ -43,8 +46,7 @@ def render(register: dict) -> str:
         "|---|---|---|---|---|---|",
     ]
     for issue in register["u_issues"]:
-        progress = "; ".join(f"{task}: {issue[key]}" for task, key in (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"))
-                             if issue.get(key))
+        progress = "; ".join(f"{task}: {issue[key]}" for task, key in PROGRESS_KEYS if issue.get(key))
         lines.append(
             f"| {issue['id']} | {_cell(issue['priority'])} | {_cell(issue['problem'])} | {_cell(issue['main_task'])} "
             f"| {issue['status']} | {_cell(progress)} |"
@@ -69,6 +71,18 @@ def render(register: dict) -> str:
             lines += [f"  - `{e}`" for e in evidence]
         if "remaining" in issue:
             lines.append(f"- 剩余：{issue['remaining']}")
+        for key, label in ISSUE_EXTRA_FIELDS:
+            if key in issue:
+                lines.append(f"- {label}：{issue[key]}")
+    if register.get("open_decisions"):
+        lines += ["", "## 未决研究决策", ""]
+        for dec in register["open_decisions"]:
+            lines += [f"### {dec['id']}: {dec['topic']}", "", f"- 状态：{dec['status']}", f"- 决定：{dec['decision']}"]
+            if dec.get("evidence"):
+                lines.append("- 证据：")
+                lines += [f"  - `{e}`" for e in dec["evidence"]]
+            lines.append("")
+        lines.pop()
     lines += [
         "",
         "## 与 IMP-601 / IMP-401 关联的 MI 条目",
@@ -78,6 +92,16 @@ def render(register: dict) -> str:
     ]
     for mi in register["master_issues_linked_to_imp601"]:
         lines.append(f"| {mi['id']} | {_cell(mi['design_status'])} | {_cell(mi['production_status'])} | {_cell(mi['evidence'])} |")
+    if register.get("master_issues_linked_to_imp602"):
+        lines += [
+            "",
+            "## 与 IMP-602 关联的 MI 条目",
+            "",
+            "| MI | 设计基线状态 | 生产实现状态 | 证据 |",
+            "|---|---|---|---|",
+        ]
+        for mi in register["master_issues_linked_to_imp602"]:
+            lines.append(f"| {mi['id']} | {_cell(mi['design_status'])} | {_cell(mi['production_status'])} | {_cell(mi['evidence'])} |")
     return "\n".join(lines) + "\n"
 
 

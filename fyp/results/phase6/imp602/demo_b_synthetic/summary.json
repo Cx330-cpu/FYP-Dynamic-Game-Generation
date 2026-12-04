@@ -1,0 +1,112 @@
+{
+  "label": "SYNTHETIC_VALIDATION_FIXTURE",
+  "capability_profile": "SYNTHETIC_TEST_CAPABILITIES",
+  "base_world": "backend/tests/fixtures/world_context.json",
+  "s1_unchanged_after_all_cases": true,
+  "note": "synthetic candidates on the IMP-601 fixture world; this does not show that Godot can execute them",
+  "cases": [
+    {
+      "case": "b1_legal_cross_domain",
+      "expectation": "valid cross-domain candidate",
+      "overall_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b2_dangling_reference",
+      "expectation": "DANGLING_REFERENCE attributed to op_n",
+      "overall_valid": false,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:DANGLING_REFERENCE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b3_illegal_domain_field",
+      "expectation": "candidate schema rejects unknown NPC field; diagnostic candidate kept",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:CANDIDATE_SCHEMA_INVALID:BLOCKING"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b4_player_fact_rewrite",
+      "expectation": "COMMITTED_WORLD_FLAG_OVERRIDE",
+      "overall_valid": false,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:COMMITTED_WORLD_FLAG_OVERRIDE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b4b_player_hp_rewrite",
+      "expectation": "PROTECTED_PATH_WRITE",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:PROTECTED_PATH_WRITE:BLOCKING"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b5_lock_key_deadlock",
+      "expectation": "QUEST_COMPLETION_INFEASIBLE (key locked behind its own door)",
+      "overall_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b6_legal_alternative_path",
+      "expectation": "valid: tunnel bypasses the locked arch",
+      "overall_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b7_functional_budget_exhausted",
+      "expectation": "UNKNOWN_INCONCLUSIVE, not valid",
+      "overall_valid": false,
+      "functional_status": "UNKNOWN_INCONCLUSIVE",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_FEASIBILITY_BUDGET_EXHAUSTED:WARNING",
+        "CONF-002:QUEST_FEASIBILITY_BUDGET_EXHAUSTED:WARNING"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b8_candidate_failure_s1_preserved",
+      "expectation": "CANDIDATE_SCHEMA_INVALID; S1 unchanged",
+      "overall_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:CANDIDATE_SCHEMA_INVALID:BLOCKING"
+      ],
+      "input_errors": []
+    }
+  ]
+}

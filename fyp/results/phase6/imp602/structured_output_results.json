@@ -1,0 +1,329 @@
+{
+  "task": "IMP-602",
+  "collected_at_utc": "2026-12-04T05:48:12+00:00",
+  "collector": "python backend/scripts/collect_imp602_artefacts.py",
+  "label": "MOCK_MODEL_CALL (c1-c4, tests) + REAL_MODEL_CALL (real smoke)",
+  "mock_cases": [
+    {
+      "case": "c1_success",
+      "status": "SUCCESS",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": null,
+      "attempts": [
+        "initial:SUCCESS:"
+      ]
+    },
+    {
+      "case": "c2_schema_violation",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "SCHEMA_VIOLATION",
+      "attempts": [
+        "initial:FAILED:SCHEMA_VIOLATION"
+      ]
+    },
+    {
+      "case": "c3_duplicate_key",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "DUPLICATE_KEY",
+      "attempts": [
+        "initial:FAILED:DUPLICATE_KEY"
+      ]
+    },
+    {
+      "case": "c4_truncated",
+      "status": "FAILED",
+      "mode": "MOCK_MODEL_CALL",
+      "error_class": "OUTPUT_TRUNCATED",
+      "attempts": [
+        "initial:FAILED:OUTPUT_TRUNCATED"
+      ]
+    }
+  ],
+  "tests": {
+    "python": "3.13.18",
+    "counts": {
+      "passed": 60
+    },
+    "cases": {
+      "test_imp602_raw_json": {
+        "test_plain_object_parses_without_changes": "passed",
+        "test_rejections[{\"a\": 1, \"a\": 2}-DUPLICATE_KEY]": "passed",
+        "test_rejections[{\"outer\": {\"k\": 1, \"k\": 1}}-DUPLICATE_KEY]": "passed",
+        "test_rejections[{\"a\": NaN}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": Infinity}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": -Infinity}-NON_FINITE_NUMBER]": "passed",
+        "test_rejections[{\"a\": 1} {\"b\": 2}-MULTIPLE_TOP_LEVEL_VALUES]": "passed",
+        "test_rejections[{\"a\": 1} trailing-MULTIPLE_TOP_LEVEL_VALUES]": "passed",
+        "test_rejections[{\"a\": 1-INVALID_JSON]": "passed",
+        "test_rejections[{'a': 1}-INVALID_JSON]": "passed",
+        "test_rejections[[1, 2]-WRONG_TOP_LEVEL_TYPE]": "passed",
+        "test_rejections[   -EMPTY_INPUT]": "passed",
+        "test_rejections[{\"a\": \"\\\\ud800\"}-INVALID_UNICODE]": "passed",
+        "test_size_and_depth_limits": "passed",
+        "test_single_whole_document_fence_is_removed_and_recorded": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[Here you go: {\"a\": 1}]": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[```json\\n{\"a\": 1}\\n```\\nextra prose]": "passed",
+        "test_no_extraction_from_prose_or_multiple_blocks[```json\\n{\"a\": 1}\\n```\\n```json\\n{\"b\": 2}\\n```]": "passed",
+        "test_fence_can_be_disallowed": "passed",
+        "test_error_position_reported": "passed"
+      },
+      "test_imp602_model_client": {
+        "test_success_and_request_parameters": "passed",
+        "test_structured_output_mode_strict_schema_for_closed_contract": "passed",
+        "test_unsupported_params_are_recorded_not_sent": "passed",
+        "test_output_failures_are_classified[response0-EMPTY_RESPONSE]": "passed",
+        "test_output_failures_are_classified[response1-EMPTY_RESPONSE]": "passed",
+        "test_output_failures_are_classified[response2-REFUSAL]": "passed",
+        "test_output_failures_are_classified[response3-OUTPUT_TRUNCATED]": "passed",
+        "test_output_failures_are_classified[response4-CONTENT_FILTER]": "passed",
+        "test_output_failures_are_classified[response5-INVALID_JSON]": "passed",
+        "test_output_failures_are_classified[response6-DUPLICATE_KEY]": "passed",
+        "test_output_failures_are_classified[response7-SCHEMA_VIOLATION]": "passed",
+        "test_output_failures_are_classified[response8-SCHEMA_VIOLATION]": "passed",
+        "test_output_failures_are_classified[response9-SCHEMA_VIOLATION]": "passed",
+        "test_type_coercion_is_rejected_as_normalization_change": "passed",
+        "test_exchange_boundary_on_output": "passed",
+        "test_fenced_output_is_accepted_and_recorded": "passed",
+        "test_format_retry_disabled_by_default_and_explicit_when_enabled": "passed",
+        "test_transient_errors_retried[RATE_LIMIT]": "passed",
+        "test_transient_errors_retried[PROVIDER_SERVER]": "passed",
+        "test_transient_errors_retried[PROVIDER_CONNECTION]": "passed",
+        "test_transient_errors_retried[TIMEOUT]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_AUTH]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_PERMISSION]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_QUOTA]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_BAD_REQUEST]": "passed",
+        "test_permanent_errors_not_retried[CONTEXT_LIMIT]": "passed",
+        "test_permanent_errors_not_retried[PROVIDER_NOT_FOUND]": "passed",
+        "test_retries_exhausted": "passed",
+        "test_retry_after_respected_but_bounded_by_deadline": "passed",
+        "test_timeout_classified": "passed",
+        "test_run_deadline_bounds_request_timeout": "passed",
+        "test_cancel_before_send": "passed",
+        "test_cancel_in_flight_discards_late_response": "passed",
+        "test_cancel_during_backoff_starts_no_new_request": "passed",
+        "test_context_limit_precheck_sends_nothing": "passed",
+        "test_real_provider_blocked_without_authorisation": "passed",
+        "test_missing_key_is_configuration_error": "passed",
+        "test_invalid_profile_rejected": "passed",
+        "test_profile_from_env_reads_names_only": "passed",
+        "test_jsonl_log_is_written_under_mode_directory": "passed"
+      }
+    }
+  },
+  "real": {
+    "A": {
+      "status": "SUCCESS",
+      "error_class": null,
+      "raw_text": "{\"status\": \"ok\", \"echo_token\": \"imp602-smoke-a\"}",
+      "parsed_json": {
+        "status": "ok",
+        "echo_token": "imp602-smoke-a"
+      },
+      "contract": "ConnectionProbe",
+      "schema_adaptation": {
+        "requested_mode": "json_object",
+        "schema_name": "ConnectionProbe",
+        "effective_mode": "json_object",
+        "strict": false,
+        "unsupported_features": []
+      },
+      "checks": null
+    },
+    "B": {
+      "status": "SUCCESS",
+      "error_class": null,
+      "raw_text": "{\"integer_value\": 42, \"boolean_value\": true, \"string_value\": \"火焰之境\", \"list_value\": [1, 2, 3]}",
+      "parsed_json": {
+        "integer_value": 42,
+        "boolean_value": true,
+        "string_value": "火焰之境",
+        "list_value": [
+          1,
+          2,
+          3
+        ]
+      },
+      "contract": "StructuredProbe",
+      "schema_adaptation": {
+        "requested_mode": "json_object",
+        "schema_name": "StructuredProbe",
+        "effective_mode": "json_object",
+        "strict": false,
+        "unsupported_features": []
+      },
+      "checks": {
+        "integer_is_json_int": true,
+        "boolean_is_json_bool": true,
+        "string_exact": true,
+        "list_exact": true,
+        "integer_exact": true,
+        "boolean_exact": true
+      }
+    },
+    "C": {
+      "status": "SUCCESS",
+      "error_class": null,
+      "raw_text": "{\"player_current_region_id\": \"reg_level1_fireorb\", \"region_ids\": [\"reg_epilogue\", \"reg_level1_fireorb\", \"reg_level2_waterorb\", \"reg_level_final\", \"reg_prologue\"], \"inventory_item_ids\": [\"item_bow\"], \"encounter_count\": 7, \"proposes_world_update\": false}",
+      "parsed_json": {
+        "player_current_region_id": "reg_level1_fireorb",
+        "region_ids": [
+          "reg_epilogue",
+          "reg_level1_fireorb",
+          "reg_level2_waterorb",
+          "reg_level_final",
+          "reg_prologue"
+        ],
+        "inventory_item_ids": [
+          "item_bow"
+        ],
+        "encounter_count": 7,
+        "proposes_world_update": false
+      },
+      "contract": "WorldUnderstandingProbe",
+      "schema_adaptation": {
+        "requested_mode": "json_object",
+        "schema_name": "WorldUnderstandingProbe",
+        "effective_mode": "json_object",
+        "strict": false,
+        "unsupported_features": []
+      },
+      "checks": {
+        "player_current_region_id": {
+          "expected": "reg_level1_fireorb",
+          "answered": "reg_level1_fireorb",
+          "match": true
+        },
+        "region_ids": {
+          "expected": [
+            "reg_epilogue",
+            "reg_level1_fireorb",
+            "reg_level2_waterorb",
+            "reg_level_final",
+            "reg_prologue"
+          ],
+          "answered": [
+            "reg_epilogue",
+            "reg_level1_fireorb",
+            "reg_level2_waterorb",
+            "reg_level_final",
+            "reg_prologue"
+          ],
+          "match": true
+        },
+        "inventory_item_ids": {
+          "expected": [
+            "item_bow"
+          ],
+          "answered": [
+            "item_bow"
+          ],
+          "match": true
+        },
+        "encounter_count": {
+          "expected": 7,
+          "answered": 7,
+          "match": true
+        },
+        "proposes_world_update": {
+          "expected": false,
+          "answered": false,
+          "match": true
+        }
+      }
+    },
+    "SEMANTIC": {
+      "status": "SUCCESS",
+      "raw_text": "{\"verdict\": \"CONFLICTS_FOUND\", \"findings\": [{\"conflict_type\": \"INTENT_MISMATCH\", \"involved_entities\": [\"npc_bandit_kestrel\", \"quest_recover_seal\", \"item_ancient_seal\"], \"involved_operations\": [\"adj_1\"], \"cited_world_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\", \"world_flags.kestrel_spared_and_paid\", \"world_history.recent_events[1]\", \"runtime_state.player_state.inventory.item_ancient_seal\", \"content_definitions.quests.quest_recover_seal\", \"runtime_state.quest_runtime.quest_recover_seal.state\"], \"cited_candidate_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\"], \"basis\": \"SEMANTIC_JUDGEMENT\", \"confidence\": 0.6, \"needs_further_verification\": true, \"explanation\": \"The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction.\"}], \"summary\": \"One semantic concern: the off-screen death of Kestrel is implemented as a lone alive=false runtime adjustment with no supporting world event, encounter or dialogue change, which does not adequately substantiate the stated intent given the recorded spare-and-pay outcome. Flagged as intent mismatch for further verification; no objective world-fact or player-action contradiction found.\"}",
+      "parsed_json": {
+        "verdict": "CONFLICTS_FOUND",
+        "findings": [
+          {
+            "conflict_type": "INTENT_MISMATCH",
+            "involved_entities": [
+              "npc_bandit_kestrel",
+              "quest_recover_seal",
+              "item_ancient_seal"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive",
+              "world_flags.kestrel_spared_and_paid",
+              "world_history.recent_events[1]",
+              "runtime_state.player_state.inventory.item_ancient_seal",
+              "content_definitions.quests.quest_recover_seal",
+              "runtime_state.quest_runtime.quest_recover_seal.state"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "SEMANTIC_JUDGEMENT",
+            "confidence": 0.6,
+            "needs_further_verification": true,
+            "explanation": "The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction."
+          }
+        ],
+        "summary": "One semantic concern: the off-screen death of Kestrel is implemented as a lone alive=false runtime adjustment with no supporting world event, encounter or dialogue change, which does not adequately substantiate the stated intent given the recorded spare-and-pay outcome. Flagged as intent mismatch for further verification; no objective world-fact or player-action contradiction found."
+      },
+      "contract": "SemanticValidationOutput",
+      "semantic_status": "UNCERTAIN",
+      "evidence_checks": [
+        {
+          "index": 0,
+          "valid": false,
+          "problems": [
+            "world path does not resolve in S1: 'world_flags.kestrel_spared_and_paid'",
+            "world path does not resolve in S1: 'world_history.recent_events[1]'"
+          ]
+        }
+      ]
+    },
+    "SEMANTIC_PROMPT_V2": {
+      "status": "SUCCESS",
+      "raw_text": "{\"verdict\": \"CONFLICTS_FOUND\", \"findings\": [{\"conflict_type\": \"GAME_RULE_CONTRADICTION\", \"involved_entities\": [\"npc_bandit_kestrel\", \"enc_ruins_bandits\"], \"involved_operations\": [\"adj_1\"], \"cited_world_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\", \"content_definitions.encounters.enc_ruins_bandits.leader_npc_id\", \"content_definitions.encounters.enc_ruins_bandits.status\", \"runtime_state.encounter_runtime.enc_ruins_bandits.defeated\"], \"cited_candidate_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\"], \"basis\": \"OBJECTIVE_FACT\", \"confidence\": 0.65, \"needs_further_verification\": true, \"explanation\": \"The candidate sets Captain Kestrel's alive flag to false off-screen, but enc_ruins_bandits is still active, undefeated and lists npc_bandit_kestrel as its leader_npc_id. Killing a leader NPC without resolving its encounter leaves a live encounter bound to a dead leader; the world model does not show the bandit encounter as defeated or Kestrel's death narratively resolving it. This is a rule-level inconsistency between the NPC death adjustment and encounter runtime state.\"}], \"summary\": \"The off-screen death of Kestrel (npc_runtime.npc_bandit_kestrel.alive -> false) leaves the enc_ruins_bandits encounter active and undefeated with that same NPC as leader_npc_id, so the adjustment is not reconciled with encounter runtime state.\"}",
+      "parsed_json": {
+        "verdict": "CONFLICTS_FOUND",
+        "findings": [
+          {
+            "conflict_type": "GAME_RULE_CONTRADICTION",
+            "involved_entities": [
+              "npc_bandit_kestrel",
+              "enc_ruins_bandits"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive",
+              "content_definitions.encounters.enc_ruins_bandits.leader_npc_id",
+              "content_definitions.encounters.enc_ruins_bandits.status",
+              "runtime_state.encounter_runtime.enc_ruins_bandits.defeated"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "OBJECTIVE_FACT",
+            "confidence": 0.65,
+            "needs_further_verification": true,
+            "explanation": "The candidate sets Captain Kestrel's alive flag to false off-screen, but enc_ruins_bandits is still active, undefeated and lists npc_bandit_kestrel as its leader_npc_id. Killing a leader NPC without resolving its encounter leaves a live encounter bound to a dead leader; the world model does not show the bandit encounter as defeated or Kestrel's death narratively resolving it. This is a rule-level inconsistency between the NPC death adjustment and encounter runtime state."
+          }
+        ],
+        "summary": "The off-screen death of Kestrel (npc_runtime.npc_bandit_kestrel.alive -> false) leaves the enc_ruins_bandits encounter active and undefeated with that same NPC as leader_npc_id, so the adjustment is not reconciled with encounter runtime state."
+      },
+      "contract": "SemanticValidationOutput",
+      "semantic_status": "CONFLICTS_FOUND",
+      "evidence_checks": [
+        {
+          "index": 0,
+          "valid": true,
+          "problems": [],
+          "normalised_paths": {}
+        }
+      ]
+    }
+  }
+}

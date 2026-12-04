@@ -1,0 +1,299 @@
+{
+  "task": "IMP-602",
+  "collected_at_utc": "2026-12-04T05:48:12+00:00",
+  "collector": "python backend/scripts/collect_imp602_artefacts.py",
+  "label": "SYNTHETIC_VALIDATION_FIXTURE",
+  "scope": "symbolic reachability over the modelled primitives; not full gameplay playability",
+  "demo_cases": [
+    {
+      "case": "b5_lock_key_deadlock",
+      "expectation": "QUEST_COMPLETION_INFEASIBLE (key locked behind its own door)",
+      "overall_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:BLOCKING",
+        "CONF-002:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b6_legal_alternative_path",
+      "expectation": "valid: tunnel bypasses the locked arch",
+      "overall_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_COMPLETION_INFEASIBLE:INFO"
+      ],
+      "input_errors": []
+    },
+    {
+      "case": "b7_functional_budget_exhausted",
+      "expectation": "UNKNOWN_INCONCLUSIVE, not valid",
+      "overall_valid": false,
+      "functional_status": "UNKNOWN_INCONCLUSIVE",
+      "semantic_status": "SKIPPED",
+      "conflicts": [
+        "CONF-001:QUEST_FEASIBILITY_BUDGET_EXHAUSTED:WARNING",
+        "CONF-002:QUEST_FEASIBILITY_BUDGET_EXHAUSTED:WARNING"
+      ],
+      "input_errors": []
+    }
+  ],
+  "demo_functional_details": {
+    "b5_lock_key_deadlock": {
+      "status": "FAILED",
+      "detail": "goals=3 required=2 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_forge_ore": {
+          "required": false,
+          "outcome": "FOUND"
+        },
+        "quest_recover_seal": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_return_rowan']",
+            "entities": [],
+            "regions_reached": [
+              "reg_hub_oakwatch",
+              "reg_whispering_ruins"
+            ]
+          }
+        },
+        "quest_sunstone": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_stone']; required items never obtained: ['item_sunstone']",
+            "entities": [
+              "item_sunstone"
+            ],
+            "regions_reached": [
+              "reg_hub_oakwatch",
+              "reg_whispering_ruins"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 128,
+          "transitions": 320,
+          "max_depth": 8,
+          "runtime_ms": 1.801,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_whispering_ruins"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "permissive": {
+          "states": 128,
+          "transitions": 384,
+          "max_depth": 8,
+          "runtime_ms": 2.111,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_whispering_ruins"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "b6_legal_alternative_path": {
+      "status": "FAILED",
+      "detail": "goals=3 required=2 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_forge_ore": {
+          "required": false,
+          "outcome": "FOUND"
+        },
+        "quest_recover_seal": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_return_rowan']",
+            "entities": [],
+            "regions_reached": [
+              "reg_hub_oakwatch",
+              "reg_sunken_crypt",
+              "reg_whispering_ruins"
+            ]
+          }
+        },
+        "quest_sunstone": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 576,
+          "transitions": 1536,
+          "max_depth": 12,
+          "runtime_ms": 8.097,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_sunken_crypt",
+            "reg_whispering_ruins"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "permissive": {
+          "states": 576,
+          "transitions": 1728,
+          "max_depth": 12,
+          "runtime_ms": 8.828,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_sunken_crypt",
+            "reg_whispering_ruins"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "b7_functional_budget_exhausted": {
+      "status": "UNKNOWN_INCONCLUSIVE",
+      "detail": "goals=3 required=2 joint=BUDGET_EXHAUSTED; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=['strict:max_states', 'permissive:max_states']",
+      "goals": {
+        "quest_forge_ore": {
+          "required": false,
+          "outcome": "FOUND"
+        },
+        "quest_recover_seal": {
+          "required": true,
+          "outcome": "BUDGET_EXHAUSTED",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_return_rowan']",
+            "entities": [],
+            "regions_reached": [
+              "reg_hub_oakwatch"
+            ]
+          }
+        },
+        "quest_sunstone": {
+          "required": true,
+          "outcome": "BUDGET_EXHAUSTED",
+          "diagnosis": {
+            "summary": "required items never obtained: ['item_sunstone']",
+            "entities": [
+              "item_sunstone"
+            ],
+            "regions_reached": [
+              "reg_hub_oakwatch"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 3,
+          "max_depth": 0,
+          "runtime_ms": 0.049,
+          "budget_hit": "max_states",
+          "regions_reached": [
+            "reg_hub_oakwatch"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "permissive": {
+          "states": 1,
+          "transitions": 3,
+          "max_depth": 0,
+          "runtime_ms": 0.039,
+          "budget_hit": "max_states",
+          "regions_reached": [
+            "reg_hub_oakwatch"
+          ],
+          "unmodelled_mechanisms": [
+            "item_effects:item_healing_herb",
+            "npc_inventory_stock:npc_smith_talia"
+          ]
+        },
+        "joint_outcome": "BUDGET_EXHAUSTED",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    }
+  },
+  "tests": {
+    "python": "3.13.18",
+    "counts": {
+      "passed": 20
+    },
+    "cases": {
+      "test_imp602_functional": {
+        "test_legal_reachable_goal_passes": "passed",
+        "test_key_locked_behind_its_own_door_is_proven_infeasible": "passed",
+        "test_required_key_missing_everywhere": "passed",
+        "test_key_consumption_semantics_are_not_guessed": "passed",
+        "test_required_goals_competing_for_finite_gold": "passed",
+        "test_required_npc_unreachable": "passed",
+        "test_unsatisfiable_prerequisite_cycle": "passed",
+        "test_legal_alternative_path_passes": "passed",
+        "test_legal_optional_quest_infeasible_is_warning_only": "passed",
+        "test_legal_quest_failure_path_does_not_make_quest_infeasible": "passed",
+        "test_already_failed_quest_is_not_a_goal": "passed",
+        "test_search_budget_exhaustion_is_unknown_not_pass_or_fail": "passed",
+        "test_unsupported_condition_is_unmodelled_not_proven_infeasible": "passed",
+        "test_unsupported_effect_recorded": "passed",
+        "test_npc_shop_stock_is_unmodelled": "passed",
+        "test_irrelevant_unmodelled_mechanisms_do_not_block_a_proof": "passed",
+        "test_dialogue_repeat_semantics_evaluated_both_ways": "passed",
+        "test_player_region_invalid": "passed",
+        "test_no_goals_is_not_applicable": "passed",
+        "test_search_is_deterministic": "passed"
+      }
+    }
+  }
+}

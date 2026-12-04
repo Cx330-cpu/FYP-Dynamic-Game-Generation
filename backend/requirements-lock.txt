@@ -7,33 +7,41 @@
 #   backend/.venv/bin/python -m pip install -r backend/requirements-lock.txt
 #   backend/.venv/bin/python -m pip install --no-deps -e "backend[dev]"
 #
-# Direct runtime: fastapi, pydantic, uvicorn. Direct dev: pytest, httpx, jsonschema.
+# Direct runtime: fastapi, openai, pydantic, uvicorn. Direct dev: pytest, httpx, jsonschema.
+# openai (IMP-602 ModelClient provider adapter) uses httpx2/httpcore2 as its transport; the dev
+# dependency httpx is only used by FastAPI's TestClient.
 # Regenerate after any dependency change: pip freeze --exclude-editable, keeping these annotations.
 
 annotated-doc==0.0.7                # via fastapi
 annotated-types==0.8.0              # via pydantic
-anyio==4.16.0                       # via fastapi, httpx, starlette
+anyio==4.16.0                       # via fastapi, httpx, httpx2, openai, starlette
 attrs==26.1.0                       # via jsonschema, referencing
 certifi==2026.11.20                 # via httpcore, httpx
 click==8.5.1                        # via uvicorn
 fastapi==0.165.0                    # direct (runtime)
-h11==0.16.0                         # via httpcore, uvicorn
+h11==0.16.0                         # via httpcore, httpcore2, uvicorn
 httpcore==1.0.9                     # via httpx
+httpcore2==2.17.1                   # via httpx2
 httpx==0.29.0                       # direct (dev)
-idna==3.20                          # via anyio, httpx
+httpx2==2.17.1                      # via openai
+idna==3.20                          # via anyio, httpx, httpx2
 iniconfig==2.3.1                    # via pytest
+jiter==0.19.0                       # via openai
 jsonschema==4.26.0                  # direct (dev)
 jsonschema-specifications==2025.9.1 # via jsonschema
+openai==3.63.0                      # direct (runtime)
 opentelemetry-api==1.45.3           # via fastapi
 packaging==26.4                     # via pytest
 pluggy==1.7.0                       # via pytest
-pydantic==2.14.4                    # direct (runtime); via fastapi
+pydantic==2.14.4                    # direct (runtime); via fastapi, openai
 pydantic_core==2.50.5               # via pydantic
 Pygments==2.21.0                    # via pytest
 pytest==9.2.0                       # direct (dev)
 referencing==0.37.0                 # via jsonschema, jsonschema-specifications
 rpds-py==2026.9.1                   # via jsonschema, referencing
+sniffio==1.3.1                      # via openai
 starlette==1.10.0                   # via fastapi
+truststore==0.10.5                  # via httpx2, httpcore2
 typing-inspection==0.4.5            # via fastapi, pydantic
-typing_extensions==4.16.0           # via anyio, fastapi, opentelemetry-api, pydantic, pydantic-core, typing-inspection
+typing_extensions==4.16.0           # via anyio, fastapi, openai, opentelemetry-api, pydantic, pydantic-core, typing-inspection
 uvicorn==0.55.0                     # direct (runtime)

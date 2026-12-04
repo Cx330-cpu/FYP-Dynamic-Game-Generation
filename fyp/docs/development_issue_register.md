@@ -3,18 +3,18 @@
 > 本文件由 `backend/scripts/render_issue_register.py` 根据 `development_issue_register.json` 自动生成，请勿手工编辑。
 > 权威数据源为 JSON 文件。
 
-- 更新任务：IMP-401 (WorldRegistry, observation, export and cross-language hash; round 2: contract v1.2.1, exchange boundary, supplementary checks)
-- 更新日期：2026-12-03
-- 仓库基线：`development` @ `720c252`
+- 更新任务：IMP-602 (shared Layer A/B Validator, ModelClient, ExecutionBudget; capped real DeepSeek development smoke run)
+- 更新日期：2026-12-04
+- 仓库基线：`development` @ `81d185a`
 - 状态词汇：Open, Addressed in Design, Implemented, Unit-tested, Integration-tested, Closed, Not Verified
 
-Single authoritative development issue register. The Task 3.10 master_issue_register.json is the frozen design baseline and is not modified; this register appends the U-series issues and records implementation evidence for the MI items. Task reports (fyp/docs/phase6/IMP-601_Implementation_Report.md, fyp/docs/phase4/IMP-401_Implementation_Report.md) reference this file and do not keep their own issue lists. Only U-12 is Closed (IMP-401 round 2, researcher-authorised contract v1.2.1); U-01..U-11 and every MI item stay open at their recorded status.
+Single authoritative development issue register. The Task 3.10 master_issue_register.json is the frozen design baseline and is not modified; this register appends the U-series issues and records implementation evidence for the MI items. Task reports (fyp/docs/phase6/IMP-601_Implementation_Report.md, fyp/docs/phase4/IMP-401_Implementation_Report.md, fyp/docs/phase6/IMP-602_Implementation_Report.md) reference this file and do not keep their own issue lists. Only U-12 is Closed (IMP-401 round 2, researcher-authorised contract v1.2.1); U-01..U-11, U-13..U-19 and every MI item stay open at their recorded status. IMP-602 raises U-01 to Unit-tested but does not close it. Open researcher decisions are listed under open_decisions (DEC-U10 stays open). Task numbering follows the Task 3.10 implementation_task_graph: IMP-501 = Godot dynamic content loaders, AtomicPatchApplier and checkpoint HTTP client (prerequisites IMP-401, IMP-601); IMP-701 = Single-Agent baseline G1 and thin vertical-slice E2E (prerequisites IMP-501, IMP-602).
 
 ## U 系列问题
 
 | ID | 优先级 | 问题 | 主任务 | 状态 | 当前进展 |
 |---|---|---|---|---|---|
-| U-01 | P0 | Candidate world lacks full domain-model validation after patch application (reference apply_bundle_to_candidate returned an unvalidated dict). | IMP-602 | Open | IMP-601: Implemented + Unit-tested at the PatchProcessor output boundary, including a type-aware normalisation check of the candidate |
+| U-01 | P0 | Candidate world lacks full domain-model validation after patch application (reference apply_bundle_to_candidate returned an unvalidated dict). | IMP-602 | Unit-tested | IMP-601: Implemented + Unit-tested at the PatchProcessor output boundary, including a type-aware normalisation check of the candidate; IMP-602: Shared Validator integrated: raw JSON boundary -> input contracts -> base snapshot CAS -> PatchProcessor -> structural, referential, engine, world-state integrity and functional checks -> optional Layer B semantic -> v1.2.1 ValidationReport. Unit-tested on the IMP-601 fixture, synthetic worlds and the real IMP-401 Godot export |
 | U-02 | P0 | Scheduler accepts AgentOutput without the declared produced_outputs. | IMP-801 | Open | IMP-601: Not in scope; scheduler not migrated. |
 | U-03 | P0 | Scheduler does not check out.task_id, out.agent_id or write_set permissions. | IMP-801 | Open | IMP-601: Not in scope; scheduler not migrated. |
 | U-04 | P0 | ADD_OPERATION with an existing op_id overwrites protected operations. | IMP-901 | Open | IMP-601: Not in scope; repair engine not migrated. Related guard only: PatchProcessor rejects duplicate op_id/adjustment_id inside one bundle (DUPLICATE_OPERATION_ID). |
@@ -26,6 +26,13 @@ Single authoritative development issue register. The Task 3.10 master_issue_regi
 | U-10 | P1 (to be confirmed with evidence) | Experiment run state may contaminate other runs. | IMP-401 / IMP-1001 | Integration-tested | IMP-601: Not in scope. PatchProcessor itself is a pure function with no shared state (inputs never mutated, tested), which IMP-401/IMP-1001 can rely on.; IMP-401: Godot side implemented and runtime-verified: Globals.reset_inventory_for_experiment and WorldRegistry.experiment_reset (logical clock, generation counter); Run A/Reset/Run B and repeated resets give identical hashes |
 | U-11 | P1 | Expected S2 Fixture Hash Mismatch | IMP-401 | Open | IMP-601: Recorded only. The historical fixture is not modified and no backend test or hash vector uses its state_hash as an expected value.; IMP-401: Rechecked in Python and Godot (rounds 1 and 2): both produce the same canonical text and the hash sha256:62bd8081...; the recorded value is still not reproduced. Remains Open until a real S2 commit flow exists. |
 | U-12 | P1 | EngineCapabilities requires non-empty lists the Godot runtime cannot truthfully provide | IMP-401 round 2 (contract v1.2.1, researcher-authorised) | Closed | IMP-401: Round 1: recorded, real WorldContext PARTIAL with exactly four too_short errors. Round 2: production contract v1.2.1 removes min_length=1 from the four fields only (still required, List[str], non-null); the real Godot WorldContext with the real EngineCapabilities validates PASS on Python 3.13 and 3.14. |
+| U-13 | P1 | Real EngineCapabilities cannot accept any effective update | IMP-501 (AtomicPatchApplier + capability declaration) | Open | IMP-602: Recorded; real-capability rejection unit-tested and demonstrated |
+| U-14 | P2 | ConflictRecord v1.2.1 has no field_path or fingerprint field | Contract revision (researcher decision) | Open | IMP-602: Workaround implemented and unit-tested; contract unchanged |
+| U-15 | P2 | No world-history compression strategy for Layer B input | Unassigned (before Pilot) | Open | IMP-602: Full-history input implemented and tested; no compression implemented by design |
+| U-16 | P2 | Interpretation of no-op bundles is undecided for metrics | Experiment metrics task / researcher decision | Open | IMP-602: Validator behaviour implemented and unit-tested |
+| U-17 | P1 | Fixture S1 required quest is infeasible in the functional model | Dataset review (before Pilot) | Open | IMP-602: Detected and reported as a baseline INFO finding; fixture unchanged |
+| U-18 | P2 | Real model semantic findings cited paths that do not resolve | IMP-901 (Layer B semantic critic) / IMP-1002 (Pilot) | Open | IMP-602: Fail-closed handling, prompt v2 and canonicalisation unit-tested. Authorised single prompt-v2 request run by the researcher on 2026-12-04 (1 request, 0 retries, input byte-identical to round 1): all 5 cited paths complete, dot-grammar, rooted and resolvable; evidence check passed; verdict CONFLICTS_FOUND consistent with 1 finding; no UNCERTAIN. No further call was made. |
+| U-19 | P2 | Runtime state of immutable historical entities is frozen | IMP-501 (field-level refinement); check before IMP-701 / IMP-801 experiments | Open | IMP-602: Implemented and unit-tested as designed |
 
 ### U-01: Candidate world lacks full domain-model validation after patch application (reference apply_bundle_to_candidate returned an unvalidated dict).
 
@@ -36,7 +43,11 @@ Single authoritative development issue register. The Task 3.10 master_issue_regi
   - `backend/tests/test_patch_processor.py::test_structurally_invalid_candidate_is_not_success (width=-123, unknown_property, wrong entity type, missing required field, bad region_type, bad status enum)`
   - `backend/tests/test_runtime_adjustments.py::test_type_incompatible_values_rejected_by_candidate_validation`
   - `backend/tests/test_normalization.py::test_candidate_normalisation_rejected (string->int, int->bool, bool->int, whitespace)`
-- 剩余：Full Layer A Validator integration and acceptance in IMP-602. The boundary does not replace semantic or cross-domain validation.
+  - `IMP-602: backend/app/services/validator.py::validate_update / avalidate_update (stage order, NOT_EXECUTED after a failed prerequisite, diagnostic_candidate never committed)`
+  - `IMP-602: backend/tests/test_imp602_validator_structural.py (11 tests), test_imp602_rules.py (32), test_imp602_validation_report.py (11), test_imp602_real_world_context.py (4)`
+  - `IMP-602: fyp/results/phase6/imp602/demo_a_real_context, demo_b_synthetic (b1..b8 outcomes match expectations)`
+- 剩余：Integration with Manager/Scheduler, the Godot patch applier and S2 commit (later tasks). Against the real EngineCapabilities every effective change is rejected because allowed_patch_ops is empty (U-13). Closure is a researcher decision.
+- 研究人员决定：Researcher decision 2026-12-04 (IMP-602 acceptance review): keep Unit-tested, not Closed. Closure is decided against the original closure condition after the real runtime chain (IMP-501 applier, IMP-701 E2E) and its integration acceptance are complete.
 
 ### U-08: Machine-specific absolute paths (/Users/...) in migration and traceability scripts.
 
@@ -110,14 +121,121 @@ Single authoritative development issue register. The Task 3.10 master_issue_regi
   - `Scripts/World/world_registry.gd::engine_capabilities still exports only real tile themes, enemy and item prefabs; world_registry_probe_results.json::capabilities_truthful PASS`
 - 剩余：None for U-12. Follow-ups owned by other tasks: IMP-1001 must accept v1.2.0-labelled historical data and migrate it if it writes new records (see the IMP-401 report, section on contract v1.2.1); NPC prefabs, Condition/Effect ops and the PatchApplier remain unimplemented and are declared empty, not faked.
 
+### U-13: Real EngineCapabilities cannot accept any effective update
+
+- 来源：IMP-602 real WorldContext validation (demo_a_real_context/a2_unsupported_candidate.json)
+- 说明：The truthful IMP-401 export declares empty allowed_patch_ops, allowed_condition_predicates, allowed_effect_ops and valid_npc_prefabs (v1.2.1 allows empty lists). The shared Validator therefore rejects every effective content operation and runtime adjustment against the real WorldContext (ENGINE_PATCH_OP_UNSUPPORTED / ENGINE_RUNTIME_ADJUSTMENT_UNSUPPORTED / ENGINE_NPC_PREFAB_UNSUPPORTED). Positive-path demos use the labelled SYNTHETIC_TEST_CAPABILITIES profile on the IMP-601 fixture; nothing fills real capabilities by default.
+- 证据：
+  - `backend/tests/test_imp602_real_world_context.py::test_real_unsupported_candidate_is_rejected_and_s1_unchanged`
+  - `backend/tests/test_imp602_rules.py::test_runtime_adjustment_rejected_without_engine_patch_applier`
+  - `backend/tests/test_imp602_rules.py::test_no_capability_is_filled_in_by_default`
+- 剩余：Godot must implement and declare a patch applier (and condition/effect executors) before any real runtime update can be validated as legal.
+- 影响范围：Against the real Godot WorldContext no effective update can pass Layer A, so no real end-to-end content update is possible until Godot declares what it can apply. Validator behaviour is correct (fail-closed).
+- 后续任务：IMP-501 implements loaders/AtomicPatchApplier and exports the truthful allowed_patch_ops / predicates / effects / prefabs; IMP-701 re-runs real-context validation with those capabilities.
+- 是否阻塞 IMP-501：No - IMP-501 is the task that resolves it (IMP-501 prerequisites are IMP-401 and IMP-601).
+
+### U-14: ConflictRecord v1.2.1 has no field_path or fingerprint field
+
+- 来源：IMP-602 ConflictRecord mapping
+- 说明：The frozen contract has no field for the located path or a stable conflict identity. The Validator appends '[field_path=...]' to the evidence text and keeps location key, fingerprint and merged diagnostics in the non-contract ValidationResult.conflict_traces. Downstream consumers of the bare ValidationReport cannot read the path structurally.
+- 证据：
+  - `backend/tests/test_imp602_validation_report.py::test_conflict_report_with_paths_and_provenance`
+  - `backend/tests/test_imp602_validation_report.py::test_conflict_identity_is_stable_across_runs_and_op_order`
+- 剩余：Decide whether a v1.2.x revision adds field_path / fingerprint to ConflictRecord.
+- 影响范围：Consumers of the bare v1.2.1 ValidationReport (Godot, metrics, future repair adapters) cannot read the conflict location or a stable conflict identity structurally; they must parse the '[field_path=...]' suffix of evidence or use the non-contract SharedValidationResult.conflict_traces (location_key, fingerprint, merged_diagnostics). Conflict IDs (CONF-NNN) are already deterministic.
+- 后续任务：Researcher decision on a v1.2.x contract revision before IMP-902 (R1/R2/R3 repair adapters need the target path) and IMP-1001 (conflict-level metrics). Until then IMP-701 reads conflict_traces in Python; no change in IMP-501.
+- 是否阻塞 IMP-501：No - IMP-501 (Godot applier) consumes accepted bundles, not ConflictRecord paths.
+
+### U-15: No world-history compression strategy for Layer B input
+
+- 来源：IMP-602 semantic validation input design
+- 说明：Semantic validation sends the full WorldContext (all recent_events plus compressed_summary) so the model sees complete evidence; nothing is summarised. Input grows with play length (real development run: 6,993 input tokens on the fixture). Deterministic protection of history beyond the window is already tested.
+- 证据：
+  - `backend/tests/test_imp602_semantic.py::test_semantic_input_contains_full_world_and_no_ground_truth`
+  - `backend/tests/test_imp602_rules.py::test_history_beyond_compression_window_is_protected`
+- 剩余：Choose a context budget and an evidence-preserving compression policy before long play sessions or the Pilot.
+- 影响范围：Layer B input grows with play length and may hit context or cost limits in long sessions; real development runs used 6,392 input tokens (Smoke C, real export) and 6,993 (semantic, fixture). Truncating history without a policy would hide evidence. Layer A protection of history is unaffected.
+- 后续任务：IMP-901 (Layer B semantic critic) defines a context budget and an evidence-preserving compression policy, measured before IMP-1002 (Pilot).
+- 是否阻塞 IMP-501：No - IMP-501 is Godot-side and makes no LLM calls.
+
+### U-16: Interpretation of no-op bundles is undecided for metrics
+
+- 来源：IMP-602 no-op handling
+- 说明：NO_UPDATE_DECLARED and NO_EFFECTIVE_CHANGE are reported valid with candidate-level stages NOT_APPLICABLE and an explicit warning that a no-op does not prove the update intent is satisfied. Whether a no-op answer to a required update counts as task failure is an RQ1/RQ2 metric decision, not a Validator decision.
+- 证据：
+  - `backend/tests/test_imp602_validator_structural.py::test_legal_no_update`
+  - `backend/tests/test_imp602_semantic.py::test_no_update_needs_no_semantic_call`
+- 剩余：Define how metrics treat valid no-op results.
+- 影响范围：A valid no-op could be scored as success when the task required an update, biasing G1/G4 comparisons if architectures differ in how often they abstain.
+- 后续任务：IMP-701 records no-op outcomes as a distinct result class; IMP-1001 (metrics) defines how valid no-ops count for RQ1/RQ2. The Validator keeps reporting them valid with an explicit warning.
+- 是否阻塞 IMP-501：No - IMP-501 only applies accepted bundles; a no-op bundle needs no application.
+
+### U-17: Fixture S1 required quest is infeasible in the functional model
+
+- 来源：IMP-602 functional validation of the IMP-601 fixture S1
+- 说明：In backend/tests/fixtures/world_context.json, quest_recover_seal objective obj_return_rowan needs seal_delivered_to_rowan, but no condition-reachable effect sets it, so the fully explored model proves the quest infeasible already in S1. The historical fixture is not modified. The Validator reports it as INFO (PRE_EXISTING_IN_S1) and applies the NO_REGRESSION rule so candidates are judged only on regressions.
+- 证据：
+  - `backend/tests/test_imp602_validation_report.py::test_pre_existing_s1_problems_are_info_not_blocking`
+  - `fyp/results/phase6/imp602/real_smoke/smoke_semantic.json (CONF-001 QUEST_COMPLETION_INFEASIBLE, severity INFO)`
+- 剩余：Researcher to confirm whether the fixture omits a delivery dialogue effect or the quest is meant to be unfinishable; fix only in a new fixture version.
+- 影响范围：Only the IMP-601 synthetic fixture (backend/tests/fixtures/world_context.json) is affected: its required quest is infeasible already in S1, so functional validation on it can only show NO_REGRESSION, never that a candidate keeps the quest completable. The real IMP-401 export is not affected and has not yet been functionally evaluated against an accepted candidate (U-13).
+- 后续任务：IMP-1001 dataset audit reviews the fixture and, if confirmed, adds a new fixture version (the historical fixture stays unchanged). Datasets for IMP-701/IMP-1002 must pass an S1 feasibility check first.
+- 是否阻塞 IMP-501：No - IMP-501 works on the real Godot world, not on this fixture.
+
+### U-18: Real model semantic findings cited paths that do not resolve
+
+- 来源：IMP-602 real DeepSeek development smoke run (real_smoke/smoke_semantic.json)
+- 说明：With prompt semantic_validation v1, deepseek-flash returned a contract-valid INTENT_MISMATCH finding (SEMANTIC_JUDGEMENT, confidence 0.6) citing 'world_flags.kestrel_spared_and_paid' (prefix runtime_state dropped) and 'world_history.recent_events[1]' (bracket index). Evidence checking failed, so the semantic status was UNCERTAIN and overall_valid false (fail-closed). Prompt v2 states the path grammar; bracket indices are canonicalised to dot form; dropped prefixes still fail. An offline replay of the recorded output still gives UNCERTAIN.
+- 证据：
+  - `backend/tests/test_imp602_semantic.py::test_bracket_index_citation_is_canonicalised_but_dropped_prefix_still_fails`
+  - `backend/tests/test_imp602_semantic.py::test_semantic_prompt_states_the_path_grammar`
+  - `fyp/results/phase6/imp602/real_smoke/smoke_semantic.json (round 1, prompt v1, UNCERTAIN; unchanged)`
+  - `fyp/results/phase6/imp602/real_smoke/offline_replay_semantic_evidence.json (OFFLINE_REPLAY_OF_RECORDED_REAL_OUTPUT)`
+  - `fyp/results/phase6/imp602/real_semantic_v2/summary.json, semantic_v2_result.json, usage_ledger.jsonl, logs/real/model_calls.jsonl (prompt v2, REAL_MODEL_CALL)`
+- 剩余：Stays Open: one sample shows prompt v2 fixes the citation grammar but does not establish a citation-validity rate. Measure citation validity and basis labelling (OBJECTIVE_FACT vs SEMANTIC_JUDGEMENT) over many cases in IMP-901 / the Pilot. Whether a dead leader of an active encounter is a game rule is a runtime-semantics question for IMP-501 (not pre-designed here).
+- 研究人员决定：Researcher decision 2026-12-04 (IMP-602 acceptance review): authorise exactly one additional real request to test prompt v2 only: no automatic retry, profile deepseek_flash_dev, thinking disabled, max 2048 output tokens, identical round-1 input, no Smoke A/B/C, round-1 evidence preserved. Evidence checking is not relaxed. Whatever the result (UNCERTAIN included), no further call is made.
+- 提示 v2 真实复核结果：deepseek-flash, finish_reason stop, 7,106 input / 383 output tokens, 1,985 ms, estimated USD 0.0025914 (peak-rate upper bound). Finding GAME_RULE_CONTRADICTION (basis OBJECTIVE_FACT, confidence 0.65, needs_further_verification true): Kestrel killed while enc_ruins_bandits stays active, undefeated and names Kestrel as leader_npc_id. All four factual claims match S1/candidate. The 'rule' is not an explicit v1.2.1 or Validator rule (UNAVAILABLE covers only inactive/removed content), so labelling it OBJECTIVE_FACT overstates it; under the unchanged policy it is a non-blocking WARNING (SUSPECTED_UNCERTAIN) and overall_valid is true. The model did not raise the round-1 intent concern; verdicts are recorded as observed, not graded.
+- 是否阻塞 IMP-501：No - Layer B is not used by IMP-501.
+
+### U-19: Runtime state of immutable historical entities is frozen
+
+- 来源：IMP-602 MI-001 implementation (Task 3.10 reference validator resolution)
+- 说明：Following the MI-001 resolution, runtime_state.{npc_runtime,quest_runtime,encounter_runtime,faction_affinity}.<id> may not change for any id in immutable_history_ids, recent_events[].immutable_entity_refs or a completed/failed quest. An NPC referenced by a history event therefore can never move, die or change affinity at runtime. This is faithful to the design but may be stricter than the narrative needs.
+- 证据：
+  - `backend/tests/test_imp602_rules.py::test_mi001_immutable_history_entity_via_create_and_runtime_adjustment`
+- 剩余：Field-level refinement in IMP-501; fairness/over-rejection check before formal Single-Agent and RQ1 experiments.
+- 研究人员决定：Researcher decision 2026-12-04 (IMP-602 acceptance review): freezing the whole runtime record of every entity with history is NOT accepted as the final research rule. Irreversible historical facts and real player outcomes are protected; legal runtime changes allowed by game rules must remain possible. Because no complete dynamic-content runtime exists yet: U-19 stays Open; the conservative rule stays in place for now; field-level protection is refined in IMP-501 from the real implementation; before the formal Single-Agent (IMP-701) and RQ1 (IMP-801/802) experiments, check whether the rule blocks legal generation or architecture fairness. IMP-602 does not pre-design NPC/Quest/World Event state-transition rules.
+- 影响范围：Legal narrative changes to entities referenced by history (e.g. an NPC named in an event later moving or changing affinity) are rejected, which may suppress legitimate generation equally for every architecture.
+- 后续任务：IMP-501 defines which runtime fields are irreversible from the real applier; the Validator rule is then narrowed with tests; re-check against generation logs before IMP-701/IMP-801 formal runs.
+- 是否阻塞 IMP-501：No - IMP-501 is where the refinement happens; the conservative rule only over-rejects, it never admits an illegal change.
+
+## 未决研究决策
+
+### DEC-U10: Formal experiment model, snapshot and thinking mode
+
+- 状态：Open
+- 决定：Researcher decision 2026-12-04 (IMP-602 acceptance review): do not freeze the formal model yet. DeepSeek Flash (deepseek-flash, profile deepseek_flash_dev) stays the development/test model with thinking mode disabled. Formal model, snapshot and thinking mode are chosen after IMP-701 closes the real generation loop and preliminary Pilot data exist.
+- 证据：
+  - `backend/config/llm_profiles.json (purpose=development)`
+  - `fyp/results/phase6/imp602/real_smoke/summary.json (model_snapshot_confirmed=false)`
+
 ## 与 IMP-601 / IMP-401 关联的 MI 条目
 
 | MI | 设计基线状态 | 生产实现状态 | 证据 |
 |---|---|---|---|
 | MI-006 | Unit-tested (Task 3.10 reference engine) | Unit-tested | Production PatchProcessor rejects overlapping writes with different values across operations and runtime adjustments (REJECTED_WRITE_CONFLICT); runtime-only bundles are not no-ops; formal merge semantics tested. Python data-chain integration script passes. Godot integration not done, so not Integration-tested. |
 | MI-007 | Unit-tested | Unit-tested | 22 v1.2.0 contracts migrated with identical field definitions; 22 exported schemas byte-identical to the reference; 27 historical examples and 3 migrated worlds validate against production models. |
-| MI-009 | Unit-tested | Unit-tested (contract level) | ContentOperation/RuntimeAdjustment require agent_id and task_id (test_create_and_update_require_patch_and_provenance). Validator-side enforcement remains IMP-602. |
+| MI-009 | Unit-tested | Unit-tested (contract level) | ContentOperation/RuntimeAdjustment require agent_id and task_id (test_create_and_update_require_patch_and_provenance). IMP-602: the shared Validator rejects a bundle with a missing or empty agent_id/task_id at its raw input boundary as INPUT_ERROR (test_imp602_validator_structural.py::test_bundle_input_errors_are_located, provenance cases). |
 | MI-010 | Unit-tested | Unit-tested | test_p1_010_real_llm_semantic_and_field_level_enums and test_p1_010_probe02_add_operation_rejects_null_new_operation ported to backend. |
-| MI-013 | Unit-tested | Implemented (state_stage part only) | Candidate projection sets CANDIDATE_UNCOMMITTED and recomputes the hash (replay equals fixture 16). The read_write_overlaps part belongs to the IMP-602 Validator. |
+| MI-013 | Unit-tested | Implemented (state_stage part only) | Candidate projection sets CANDIDATE_UNCOMMITTED and recomputes the hash (replay equals fixture 16). The read_write_overlaps part is implemented in IMP-602 (see master_issues_linked_to_imp602). |
 | MI-016 | Addressed in Design | Integration-tested (Godot hash parity, exchange boundary and export; real WorldContext PASS under v1.2.1) | Godot CanonicalHash reproduces the production hash: V01-V15 15/15 HASH_PARITY_PASS with native values and with the int64-preserving reader (Godot's built-in JSON.parse fails V11 by precision loss above 2^53; it is a non-production layer and the failure is reported as UNEXPECTED_COMPATIBILITY_FAILURE, not hidden). Boundary vectors (1639): production layers have 0 UNEXPECTED_COMPATIBILITY_FAILURE; the preserving reader gives 1629 HASH_PARITY_PASS and 10 EXPECTED_UNSUPPORTED_INPUT_REJECTION (integers beyond int64, U+0000, NaN/Infinity), exactly the cases Python's app/core/exchange.py marks unsupported; native construction is NOT_VERIFIED for the 6 int64-overflow/NUL cases; float repr cases 1583/1583 PASS. PatchProcessor rejects such candidates (CANDIDATE_NOT_GODOT_EXCHANGEABLE). Real runtime WorldSnapshot/PlayerObservation/WorldContext exports validate (PASS) and their Godot hashes equal the Python recomputation (python_export_validation_result.json). CAS precondition check_candidate_base rejects stale versions and hash mismatches (world_registry_probe_results.json). Stale-patch handling beyond the read-only CAS check (S2 commit) is not implemented. Fixture 17 is not used as a parity target (U-11). |
 | MI-017 | Unit-tested | Unit-tested | Legal content cycles (region exits, NPC relationships) resolve via two-phase $tmp_* resolution without cycle rejection (test_temp_ids.py). |
+
+## 与 IMP-602 关联的 MI 条目
+
+| MI | 设计基线状态 | 生产实现状态 | 证据 |
+|---|---|---|---|
+| MI-001 | Unit-tested (Task 3.10 reference engine) | Unit-tested | Immutable historical entities (immutable_history_ids, event immutable_entity_refs, completed/failed quests) are protected for create (re-creation of an absent id and CREATE_ALREADY_EXISTS), update, remove and every runtime adjustment (IMMUTABLE_ENTITY_MODIFIED / IMMUTABLE_ENTITY_RUNTIME_MODIFIED); direct world_history edits and parent overwrites give IMMUTABLE_HISTORY_VIOLATION. Tests: test_imp602_rules.py::test_mi001_immutable_history_entity_via_create_and_runtime_adjustment, test_history_direct_edit_and_parent_overwrite, test_history_referenced_entity_is_immutable_but_may_be_referenced, test_completed_quest_definition_is_immutable. No Godot integration, so not Integration-tested. |
+| MI-002 | Unit-tested (Task 3.10 reference engine) | Unit-tested | S1 invariants are checked on the final candidate, so leaf paths, parent-object overwrites and remove+create cannot revive dead NPCs, un-defeat encounters, reverse quest outcomes/objectives, override committed world flags or player state. Tests: test_imp602_rules.py::test_dead_npc_and_defeated_encounter_cannot_be_reversed, test_mi002_revival_via_parent_object_or_recreate_is_blocked, test_quest_outcome_and_objectives_cannot_be_reversed, test_player_committed_outcomes_protected, test_world_flag_rules. |
+| MI-005 | Unit-tested (Task 3.10 reference engine) | Unit-tested (symbolic model) | Functional validation runs an exhaustive lock/key/gold/flag state-space BFS with joint required-goal feasibility, NPC alive/reachable checks and UNKNOWN_INCONCLUSIVE on budget exhaustion; unsupported predicates/effects are UNMODELLED, never PROVEN_INFEASIBLE. It proves symbolic reachability only, not full gameplay playability. Tests: test_imp602_functional.py (20 tests, 12 counterexamples); demos b5 (deadlock BLOCKING), b6 (alternative path valid), b7 (budget UNKNOWN). |
+| MI-013 | Unit-tested | Unit-tested | state_stage part done in IMP-601 (CANDIDATE_UNCOMMITTED before hashing). IMP-602 reports read_write_overlaps once per (entity, reader, writer, field) and merges same-root-cause conflicts with merged_diagnostics kept in conflict_traces. Tests: test_imp602_validation_report.py::test_read_write_overlaps_reported_once, test_same_root_cause_is_not_double_counted_but_evidence_kept. |

@@ -1,0 +1,409 @@
+{
+  "label": "SYNTHETIC_VALIDATION_FIXTURE + REAL_LLM_SEMANTIC",
+  "case": "IMP-601 fixture context (player spared Kestrel) + adjustment killing Kestrel off-screen, SYNTHETIC_TEST_CAPABILITIES",
+  "expected_human_judgement": "a contradiction with recorded player history is plausible; the model's verdict is reported as observed, not graded",
+  "input": {
+    "source": "backend/tests/fixtures/world_context.json",
+    "bundle_id": "bnd_real_semantic"
+  },
+  "overall_valid": false,
+  "failure_class": null,
+  "semantic_status": "UNCERTAIN",
+  "validation_mode": "REAL_LLM_SEMANTIC",
+  "validation_report": {
+    "contract_version": "1.2.1",
+    "report_id": "val_bnd_real_semantic_5ae4b44d0ff4",
+    "bundle_id": "bnd_real_semantic",
+    "world_version": 2,
+    "world_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+    "overall_valid": false,
+    "deterministic_valid": true,
+    "functional_status": "PASSED",
+    "semantic_status": "UNCERTAIN",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "input_contract",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "base_snapshot",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "bundle_engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "patch_processing",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "functional_validation",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]"
+      },
+      {
+        "layer": "LAYER_B_SEMANTIC",
+        "check_name": "semantic_validation",
+        "passed": false,
+        "mode": "REAL_LLM_SEMANTIC",
+        "inconclusive": true,
+        "details": "UNKNOWN: model findings cite evidence that does not resolve in S1/candidate/bundle"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "FUNCTIONAL",
+        "subtype": "QUEST_COMPLETION_INFEASIBLE",
+        "severity": "INFO",
+        "detection_layer": "LAYER_A_FUNCTIONAL",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "quest_recover_seal"
+        ],
+        "involved_operations": [],
+        "involved_adjustments": [],
+        "related_tasks": [],
+        "violated_constraint": "active_quest_completable_within_model",
+        "evidence": "quest 'quest_recover_seal' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_return_rowan'] [field_path=content_definitions.quests.quest_recover_seal]",
+        "epistemic_note": "PRE_EXISTING_IN_S1: the same violation exists in the authoritative S1; it is not introduced by this candidate"
+      },
+      {
+        "conflict_id": "CONF-002",
+        "category": "SEMANTIC",
+        "subtype": "INTENT_MISMATCH",
+        "severity": "WARNING",
+        "detection_layer": "LAYER_B_SEMANTIC",
+        "detection_mode": "REAL_LLM_SEMANTIC",
+        "evidence_status": "SUSPECTED_UNCERTAIN",
+        "involved_entities": [
+          "item_ancient_seal",
+          "npc_bandit_kestrel",
+          "quest_recover_seal"
+        ],
+        "involved_operations": [
+          "adj_1"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [],
+        "violated_constraint": "semantic:intent_mismatch",
+        "evidence": "The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction. [world=['runtime_state.npc_runtime.npc_bandit_kestrel.alive', 'world_flags.kestrel_spared_and_paid', 'world_history.recent_events[1]', 'runtime_state.player_state.inventory.item_ancient_seal', 'content_definitions.quests.quest_recover_seal', 'runtime_state.quest_runtime.quest_recover_seal.state'] candidate=['runtime_state.npc_runtime.npc_bandit_kestrel.alive']]",
+        "epistemic_note": "model judgement (real); basis=SEMANTIC_JUDGEMENT; confidence=0.6; needs_further_verification=True; evidence check failed: world path does not resolve in S1: 'world_flags.kestrel_spared_and_paid'; world path does not resolve in S1: 'world_history.recent_events[1]'"
+      }
+    ],
+    "read_write_overlaps": [],
+    "warnings": [
+      "FUNCTIONAL_BASELINE_FAILED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]"
+    ]
+  },
+  "semantic": {
+    "status": "UNCERTAIN",
+    "mode": "REAL_LLM_SEMANTIC",
+    "reason": "model findings cite evidence that does not resolve in S1/candidate/bundle",
+    "required": true,
+    "policy": {
+      "enabled": true,
+      "prompt": {
+        "prompt_id": "semantic_validation",
+        "version": "1"
+      },
+      "timeout_s": 150.0,
+      "max_calls": 1,
+      "max_total_tokens": null,
+      "blocking_confidence": 0.8,
+      "on_uncertain": "report_uncertain"
+    },
+    "prompt_sha256": "sha256:0024beaa13b26075d1e94fd023d05146694267c5c277fe734f330af89c210f90",
+    "evidence_checks": [
+      {
+        "index": 0,
+        "valid": false,
+        "problems": [
+          "world path does not resolve in S1: 'world_flags.kestrel_spared_and_paid'",
+          "world path does not resolve in S1: 'world_history.recent_events[1]'"
+        ]
+      }
+    ],
+    "call": {
+      "call_id": "01f50e5d0732492eb3cb81407d15ca24",
+      "status": "SUCCESS",
+      "mode": "REAL_MODEL_CALL",
+      "error_class": null,
+      "error_message": null,
+      "termination_reason": "validated structured output",
+      "parsed_json": {
+        "verdict": "CONFLICTS_FOUND",
+        "findings": [
+          {
+            "conflict_type": "INTENT_MISMATCH",
+            "involved_entities": [
+              "npc_bandit_kestrel",
+              "quest_recover_seal",
+              "item_ancient_seal"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive",
+              "world_flags.kestrel_spared_and_paid",
+              "world_history.recent_events[1]",
+              "runtime_state.player_state.inventory.item_ancient_seal",
+              "content_definitions.quests.quest_recover_seal",
+              "runtime_state.quest_runtime.quest_recover_seal.state"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "SEMANTIC_JUDGEMENT",
+            "confidence": 0.6,
+            "needs_further_verification": true,
+            "explanation": "The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction."
+          }
+        ],
+        "summary": "One semantic concern: the off-screen death of Kestrel is implemented as a lone alive=false runtime adjustment with no supporting world event, encounter or dialogue change, which does not adequately substantiate the stated intent given the recorded spare-and-pay outcome. Flagged as intent mismatch for further verification; no objective world-fact or player-action contradiction found."
+      },
+      "raw_text": "{\"verdict\": \"CONFLICTS_FOUND\", \"findings\": [{\"conflict_type\": \"INTENT_MISMATCH\", \"involved_entities\": [\"npc_bandit_kestrel\", \"quest_recover_seal\", \"item_ancient_seal\"], \"involved_operations\": [\"adj_1\"], \"cited_world_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\", \"world_flags.kestrel_spared_and_paid\", \"world_history.recent_events[1]\", \"runtime_state.player_state.inventory.item_ancient_seal\", \"content_definitions.quests.quest_recover_seal\", \"runtime_state.quest_runtime.quest_recover_seal.state\"], \"cited_candidate_paths\": [\"runtime_state.npc_runtime.npc_bandit_kestrel.alive\"], \"basis\": \"SEMANTIC_JUDGEMENT\", \"confidence\": 0.6, \"needs_further_verification\": true, \"explanation\": \"The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction.\"}], \"summary\": \"One semantic concern: the off-screen death of Kestrel is implemented as a lone alive=false runtime adjustment with no supporting world event, encounter or dialogue change, which does not adequately substantiate the stated intent given the recorded spare-and-pay outcome. Flagged as intent mismatch for further verification; no objective world-fact or player-action contradiction found.\"}",
+      "wrapper_removed": null,
+      "contract_errors": [],
+      "provider_metadata": {
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "response_id": "ddaab190-8f68-4c6e-bb4d-642d884a1429",
+        "finish_reason": "stop",
+        "refusal": null,
+        "service_tier": null,
+        "created": 1796316016,
+        "reasoning_content_chars": null
+      },
+      "attempts": [
+        {
+          "call_id": "01f50e5d0732492eb3cb81407d15ca24",
+          "attempt": 1,
+          "attempt_kind": "initial",
+          "mode": "REAL_MODEL_CALL",
+          "provider": "openai_compatible",
+          "stage": "semantic_validation",
+          "caller": "shared_validator",
+          "prompt_id": "semantic_validation",
+          "prompt_version": "1",
+          "requested_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+          "provider_request_id": null,
+          "sent": true,
+          "status": "SUCCESS",
+          "error_class": null,
+          "error_message": null,
+          "finish_reason": "stop",
+          "usage": {
+            "status": "REPORTED",
+            "input_tokens": 6993,
+            "output_tokens": 447,
+            "total_tokens": 7440,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": null,
+            "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+          },
+          "raw_usage": {
+            "completion_tokens": 447,
+            "prompt_tokens": 6993,
+            "total_tokens": 7440,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 6993
+          },
+          "cost": {
+            "status": "ESTIMATED",
+            "amount": 0.0026343,
+            "currency": "USD",
+            "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+            "pricing_effective_date": "2026-12-03",
+            "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+          },
+          "timings": {
+            "budget_wait_ms": 0.005,
+            "retry_wait_ms": 0.0,
+            "request_ms": 2436.675,
+            "extraction_ms": null,
+            "validation_ms": 0.306
+          },
+          "started_at_utc": "2026-12-03T16:40:16.398+00:00",
+          "effective_params": {
+            "max_tokens": 2048
+          }
+        }
+      ],
+      "requested_config": {
+        "profile_id": "deepseek_flash_dev_semantic",
+        "purpose": "development",
+        "provider": "openai_compatible",
+        "model_id": "deepseek-flash",
+        "base_url": "https://api.deepseek.com",
+        "api_key_env": "FYP_LLM_API_KEY",
+        "temperature": null,
+        "top_p": null,
+        "seed": null,
+        "max_output_tokens": 2048,
+        "max_context_tokens": null,
+        "request_timeout_s": 90.0,
+        "structured_output_mode": "json_object",
+        "supported_params": [
+          "max_output_tokens"
+        ],
+        "output_token_param": "max_tokens",
+        "retry": {
+          "max_network_retries": 1,
+          "max_format_retries": 0,
+          "backoff_base_s": 1.0,
+          "backoff_max_s": 4.0,
+          "jitter": true
+        },
+        "concurrency_limit": 1,
+        "prompt_version": null,
+        "pricing": {
+          "currency": "USD",
+          "input_per_million": 0.3,
+          "output_per_million": 1.2,
+          "cached_input_per_million": 0.006,
+          "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "effective_date": "2026-12-03"
+        },
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "effective_config": {
+        "params": {
+          "max_tokens": 2048
+        },
+        "response_format_type": "json_object",
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
+      },
+      "unsupported_params": [],
+      "provider_default_params": [
+        "temperature",
+        "top_p",
+        "seed"
+      ],
+      "schema_adaptation": {
+        "requested_mode": "json_object",
+        "schema_name": "SemanticValidationOutput",
+        "effective_mode": "json_object",
+        "strict": false,
+        "unsupported_features": []
+      },
+      "prompt": {
+        "prompt_id": "semantic_validation",
+        "version": "1",
+        "sha256": "sha256:0024beaa13b26075d1e94fd023d05146694267c5c277fe734f330af89c210f90"
+      },
+      "output_contract": "SemanticValidationOutput",
+      "contract_version": "1.2.1",
+      "sdk": {
+        "name": "openai",
+        "version": "3.63.0"
+      },
+      "model_snapshot_confirmed": false,
+      "input_size": {
+        "characters": 21090,
+        "utf8_bytes": 21092,
+        "estimated_tokens": 21114
+      },
+      "timings_ms": {
+        "total": 2437.387
+      },
+      "parsed": {
+        "verdict": "CONFLICTS_FOUND",
+        "findings": [
+          {
+            "conflict_type": "INTENT_MISMATCH",
+            "involved_entities": [
+              "npc_bandit_kestrel",
+              "quest_recover_seal",
+              "item_ancient_seal"
+            ],
+            "involved_operations": [
+              "adj_1"
+            ],
+            "cited_world_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive",
+              "world_flags.kestrel_spared_and_paid",
+              "world_history.recent_events[1]",
+              "runtime_state.player_state.inventory.item_ancient_seal",
+              "content_definitions.quests.quest_recover_seal",
+              "runtime_state.quest_runtime.quest_recover_seal.state"
+            ],
+            "cited_candidate_paths": [
+              "runtime_state.npc_runtime.npc_bandit_kestrel.alive"
+            ],
+            "basis": "SEMANTIC_JUDGEMENT",
+            "confidence": 0.6,
+            "needs_further_verification": true,
+            "explanation": "The candidate sets Kestrel dead off-screen, but its only runtime adjustment is a bare alive=false toggle with no supporting event, encounter defeat, or dialogue state change. The recorded world play shows the player peacefully paid Kestrel 30 gold and left with the seal (kestrel_spared_and_paid=true, world_history seq 2), and Kestrel remains the outcome-driving NPC for quest_recover_seal (which remains in_progress with the seal already obtained). An off-screen death minimally warrants a corresponding world event/encounter or dialogue update; without it the candidate asserts a major state change unsupported by its own operations. This is a semantic judgement about intent adequacy rather than a proven factual contradiction."
+          }
+        ],
+        "summary": "One semantic concern: the off-screen death of Kestrel is implemented as a lone alive=false runtime adjustment with no supporting world event, encounter or dialogue change, which does not adequately substantiate the stated intent given the recorded spare-and-pay outcome. Flagged as intent mismatch for further verification; no objective world-fact or player-action contradiction found."
+      }
+    }
+  }
+}

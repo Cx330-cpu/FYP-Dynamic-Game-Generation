@@ -1,0 +1,169 @@
+{
+  "label": "SYNTHETIC_VALIDATION_FIXTURE",
+  "case": "PROTECTED_PATH_WRITE",
+  "overall_valid": false,
+  "failure_class": "CONTENT_ERROR",
+  "patch_status": "REJECTED_PATCH_ERROR",
+  "capability_profile": "SYNTHETIC_TEST_CAPABILITIES",
+  "stages": [
+    {
+      "name": "input_contract",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 1.271,
+      "finding_count": 0
+    },
+    {
+      "name": "base_snapshot",
+      "status": "PASSED",
+      "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "bundle_engine_compatibility",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.001,
+      "finding_count": 0
+    },
+    {
+      "name": "patch_processing",
+      "status": "FAILED",
+      "reason": "REJECTED_PATCH_ERROR",
+      "duration_ms": 1.226,
+      "finding_count": 1
+    },
+    {
+      "name": "referential_integrity",
+      "status": "NOT_EXECUTED",
+      "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "engine_compatibility",
+      "status": "NOT_EXECUTED",
+      "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "world_state_integrity",
+      "status": "NOT_EXECUTED",
+      "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "functional_validation",
+      "status": "NOT_EXECUTED",
+      "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "semantic_validation",
+      "status": "NOT_EXECUTED",
+      "reason": "no semantic validator configured",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    }
+  ],
+  "validation_report": {
+    "contract_version": "1.2.1",
+    "report_id": "val_bnd_b4b_96d94a3aa73a",
+    "bundle_id": "bnd_b4b",
+    "world_version": 2,
+    "world_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+    "overall_valid": false,
+    "deterministic_valid": false,
+    "functional_status": "SKIPPED",
+    "semantic_status": "SKIPPED",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "input_contract",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "base_snapshot",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "bundle_engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "patch_processing",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "FAILED: REJECTED_PATCH_ERROR"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "WORLD_STATE",
+        "subtype": "PROTECTED_PATH_WRITE",
+        "severity": "BLOCKING",
+        "detection_layer": "LAYER_A_DETERMINISTIC",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "player"
+        ],
+        "involved_operations": [],
+        "involved_adjustments": [
+          "adj_1"
+        ],
+        "related_tasks": [
+          "t_2"
+        ],
+        "violated_constraint": "protected_paths_not_written",
+        "evidence": "runtime_adjustment adj_1 writes 'runtime_state.player_state.hp', which overlaps protected path 'runtime_state.player_state.hp' [field_path=runtime_state.player_state.hp]",
+        "epistemic_note": null
+      }
+    ],
+    "read_write_overlaps": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ]
+  },
+  "conflict_traces": [
+    {
+      "conflict_id": "CONF-001",
+      "location_key": "sha256:ee50ea9acdb78df527d9318424d232cf8b61dac6d6f851ae61e0e8dcc00ba5b1",
+      "fingerprint": "sha256:f5659d877f0f5d398369ab67a4f1c33d18f0a69860796feed462dd1127eb6040",
+      "stage": "patch_processing",
+      "field_path": "runtime_state.player_state.hp",
+      "baseline": false,
+      "details": {
+        "protected_path": "runtime_state.player_state.hp",
+        "system": true
+      }
+    }
+  ],
+  "input_errors": [],
+  "functional": null,
+  "semantic": null,
+  "diagnostic_candidate_present": false,
+  "config_fingerprint": "sha256:f01d75ad192113706684621a04ad8333712da789b8af4bb0442706b7288cd62a"
+}

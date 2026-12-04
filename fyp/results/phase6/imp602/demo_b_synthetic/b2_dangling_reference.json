@@ -1,0 +1,298 @@
+{
+  "label": "SYNTHETIC_VALIDATION_FIXTURE",
+  "case": "DANGLING_REFERENCE attributed to op_n",
+  "overall_valid": false,
+  "failure_class": "CONTENT_ERROR",
+  "patch_status": "CANDIDATE_STRUCTURALLY_VALID",
+  "capability_profile": "SYNTHETIC_TEST_CAPABILITIES",
+  "stages": [
+    {
+      "name": "input_contract",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 1.337,
+      "finding_count": 0
+    },
+    {
+      "name": "base_snapshot",
+      "status": "PASSED",
+      "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    },
+    {
+      "name": "bundle_engine_compatibility",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.001,
+      "finding_count": 0
+    },
+    {
+      "name": "patch_processing",
+      "status": "PASSED",
+      "reason": "CANDIDATE_STRUCTURALLY_VALID",
+      "duration_ms": 2.654,
+      "finding_count": 0
+    },
+    {
+      "name": "referential_integrity",
+      "status": "FAILED",
+      "reason": "",
+      "duration_ms": 0.213,
+      "finding_count": 1
+    },
+    {
+      "name": "engine_compatibility",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.044,
+      "finding_count": 0
+    },
+    {
+      "name": "world_state_integrity",
+      "status": "PASSED",
+      "reason": "",
+      "duration_ms": 0.075,
+      "finding_count": 0
+    },
+    {
+      "name": "functional_validation",
+      "status": "PASSED",
+      "reason": "NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "duration_ms": 4.584,
+      "finding_count": 1
+    },
+    {
+      "name": "semantic_validation",
+      "status": "NOT_EXECUTED",
+      "reason": "no semantic validator configured",
+      "duration_ms": 0.0,
+      "finding_count": 0
+    }
+  ],
+  "validation_report": {
+    "contract_version": "1.2.1",
+    "report_id": "val_bnd_b2_959fca4832f8",
+    "bundle_id": "bnd_b2",
+    "world_version": 2,
+    "world_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+    "overall_valid": false,
+    "deterministic_valid": false,
+    "functional_status": "PASSED",
+    "semantic_status": "SKIPPED",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "input_contract",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "base_snapshot",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "bundle_engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "patch_processing",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "FAILED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "engine_compatibility",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED"
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "functional_validation",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "inconclusive": false,
+        "details": "PASSED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]"
+      }
+    ],
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "STRUCTURAL",
+        "subtype": "DANGLING_REFERENCE",
+        "severity": "BLOCKING",
+        "detection_layer": "LAYER_A_DETERMINISTIC",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "npc_lost",
+          "reg_does_not_exist"
+        ],
+        "involved_operations": [
+          "op_n"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [
+          "t_1"
+        ],
+        "violated_constraint": "regions_reference_resolves",
+        "evidence": "content_definitions.npcs.npc_lost.home_region_id = 'reg_does_not_exist' does not exist in regions [field_path=content_definitions.npcs.npc_lost.home_region_id]",
+        "epistemic_note": null
+      },
+      {
+        "conflict_id": "CONF-002",
+        "category": "FUNCTIONAL",
+        "subtype": "QUEST_COMPLETION_INFEASIBLE",
+        "severity": "INFO",
+        "detection_layer": "LAYER_A_FUNCTIONAL",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "DETERMINISTICALLY_PROVEN",
+        "involved_entities": [
+          "quest_recover_seal"
+        ],
+        "involved_operations": [],
+        "involved_adjustments": [],
+        "related_tasks": [],
+        "violated_constraint": "active_quest_completable_within_model",
+        "evidence": "quest 'quest_recover_seal' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_return_rowan'] [field_path=content_definitions.quests.quest_recover_seal]",
+        "epistemic_note": "PRE_EXISTING_IN_S1: the same violation exists in the authoritative S1; it is not introduced by this candidate"
+      }
+    ],
+    "read_write_overlaps": [],
+    "warnings": [
+      "FUNCTIONAL_BASELINE_FAILED: NO_REGRESSION: every functional infeasibility already exists in S1 and is reported as INFO; underlying result: FAILED: goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ]
+  },
+  "conflict_traces": [
+    {
+      "conflict_id": "CONF-001",
+      "location_key": "sha256:c321ec62a12501ce40579005057e0d79c8c90515d2ee3d5887622c7db238d752",
+      "fingerprint": "sha256:697db030d5a4c24a1a469b782a492206fe95506cb2cd5bd2f8e8daac0b448b0e",
+      "stage": "referential_integrity",
+      "field_path": "content_definitions.npcs.npc_lost.home_region_id",
+      "baseline": false,
+      "details": {}
+    },
+    {
+      "conflict_id": "CONF-002",
+      "location_key": "sha256:70a6d074d89e25c699e962b5bd720a5e34d60aa3362de81a96d5fd400cced528",
+      "fingerprint": "sha256:5bd7a2c72e0624a5a605f2a971437b442f6a1ef7c225fafbacc0477443f418bc",
+      "stage": "functional_validation",
+      "field_path": "content_definitions.quests.quest_recover_seal",
+      "baseline": true,
+      "details": {
+        "summary": "objectives never satisfied: ['obj_return_rowan']",
+        "entities": [],
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "baseline": true
+      }
+    }
+  ],
+  "input_errors": [],
+  "functional": {
+    "status": "FAILED",
+    "detail": "goals=2 required=1 joint=PROVEN_INFEASIBLE; unmodelled=['item_effects:item_healing_herb', 'npc_inventory_stock:npc_smith_talia'] (outcome-relevant=[]); budget_hits=[]",
+    "goals": {
+      "quest_forge_ore": {
+        "required": false,
+        "outcome": "FOUND"
+      },
+      "quest_recover_seal": {
+        "required": true,
+        "outcome": "PROVEN_INFEASIBLE",
+        "diagnosis": {
+          "summary": "objectives never satisfied: ['obj_return_rowan']",
+          "entities": [],
+          "regions_reached": [
+            "reg_hub_oakwatch",
+            "reg_sunken_crypt",
+            "reg_whispering_ruins"
+          ]
+        }
+      }
+    },
+    "stats": {
+      "strict": {
+        "states": 96,
+        "transitions": 208,
+        "max_depth": 7,
+        "runtime_ms": 1.116,
+        "budget_hit": null,
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "unmodelled_mechanisms": [
+          "item_effects:item_healing_herb",
+          "npc_inventory_stock:npc_smith_talia"
+        ]
+      },
+      "permissive": {
+        "states": 96,
+        "transitions": 240,
+        "max_depth": 7,
+        "runtime_ms": 1.22,
+        "budget_hit": null,
+        "regions_reached": [
+          "reg_hub_oakwatch",
+          "reg_sunken_crypt",
+          "reg_whispering_ruins"
+        ],
+        "unmodelled_mechanisms": [
+          "item_effects:item_healing_herb",
+          "npc_inventory_stock:npc_smith_talia"
+        ]
+      },
+      "joint_outcome": "PROVEN_INFEASIBLE",
+      "relevant_unmodelled": []
+    },
+    "levels": {
+      "spatial_reachability": "CHECKED_IN_MODEL",
+      "required_object_accessibility": "CHECKED_IN_MODEL",
+      "condition_effect_reachability": "CHECKED_IN_MODEL",
+      "quest_completion_feasibility": "CHECKED_IN_MODEL",
+      "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+      "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+    }
+  },
+  "semantic": null,
+  "diagnostic_candidate_present": false,
+  "config_fingerprint": "sha256:f01d75ad192113706684621a04ad8333712da789b8af4bb0442706b7288cd62a"
+}
