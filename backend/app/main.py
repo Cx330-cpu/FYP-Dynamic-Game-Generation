@@ -1,22 +1,26 @@
 """
-Minimal FastAPI application (MOD-L2-01, IMP-601 scope).
+Minimal FastAPI application (MOD-L2-01).
 
-Only health and contract-version endpoints exist. /v1/world/update, /v1/validate and
-any generation or repair endpoint belong to later tasks and are intentionally absent.
+IMP-601: health and contract-version endpoints. IMP-501 adds the deterministic
+POST /v1/validate used by the Godot CheckpointClient (no LLM, nothing committed).
+/v1/world/update and any generation or repair endpoint belong to IMP-701 and later
+tasks and are intentionally absent.
 """
 from __future__ import annotations
 
 from fastapi import FastAPI
 
+from app.api.validate import router as validate_router
 from app.core.version import CONTRACT_VERSION, version_info
 
-BACKEND_MODE = "contracts_only"
+BACKEND_MODE = "contracts_and_deterministic_validation"
 
 app = FastAPI(
     title="FYP Dynamic Game Generation Backend",
-    version="0.1.0",
-    description="Unified Contract v1.2.0 backend. IMP-601: contracts, PatchProcessor and canonical hash only.",
+    version="0.2.0",
+    description="Unified Contract v1.2.1 backend: contracts, PatchProcessor, canonical hash and deterministic /v1/validate.",
 )
+app.include_router(validate_router)
 
 
 @app.get("/v1/health")

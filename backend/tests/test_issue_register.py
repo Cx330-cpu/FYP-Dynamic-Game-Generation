@@ -27,9 +27,10 @@ def test_register_is_the_single_authoritative_list():
     assert reg["authoritative"] is True
     assert [i["id"] for i in reg["u_issues"]] == [f"U-{n:02d}" for n in range(1, 20)]
     assert not any((REPO_ROOT / "fyp" / "docs" / "phase6").glob("issue_tracker*"))
-    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-12"]
-    for section in ("master_issues_linked_to_imp601", "master_issues_linked_to_imp602"):
-        assert all("Closed" not in mi["production_status"] for mi in reg[section])
+    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13"]
+    for section in ("master_issues_linked_to_imp601", "master_issues_linked_to_imp602", "master_issues_linked_to_imp501"):
+        if section in reg:
+            assert all("Closed" not in mi["production_status"] for mi in reg[section])
 
 
 def test_markdown_view_is_generated_from_json(tmp_path):
@@ -41,11 +42,13 @@ def test_markdown_view_is_generated_from_json(tmp_path):
     assert r.stdout.startswith("OK:")
 
 
-def test_u11_entry_fields():
+def test_u11_closed_with_real_s2_while_fixture17_stays_historical():
     u11 = u_issue("U-11")
-    assert (u11["priority"], u11["problem"], u11["status"], u11["main_task"]) == (
-        "P1", "Expected S2 Fixture Hash Mismatch", "Open", "IMP-401",
-    )
+    assert u11["status"] == "Closed"
+    assert u11["problem"] == "Expected S2 Fixture Hash Mismatch"
+    assert "IMP-501" in u11["main_task"]
+    assert u11["imp501_progress"]
+    assert "fixture" in u11["remaining"].lower() or "17" in u11["remaining"]
 
 
 def test_u12_closed_only_with_round1_gap_and_v121_pass_evidence():
@@ -57,21 +60,30 @@ def test_u12_closed_only_with_round1_gap_and_v121_pass_evidence():
     assert any("world_context PASS" in e for e in u12["evidence"])
 
 
-def test_u10_u11_stay_open_pending_their_owning_tasks():
+def test_u13_closed_with_real_capabilities():
+    u13 = u_issue("U-13")
+    assert u13["status"] == "Closed"
+    assert u13["imp501_progress"]
+    assert any("capability_admission" in e for e in u13["evidence"])
+
+
+def test_u10_stays_integration_tested_and_early_open_issues_unchanged():
     assert u_issue("U-10")["status"] == "Integration-tested"
-    assert "Experiment Runner" in u_issue("U-10")["remaining"]
-    assert u_issue("U-11")["status"] == "Open"
+    assert "Experiment Runner" in u_issue("U-10")["remaining"] or "IMP-1001" in u_issue("U-10")["remaining"]
     assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in range(2, 9))
 
 
-def test_imp602_raises_u01_without_closing_it_and_keeps_new_issues_open():
+def test_imp501_closes_u11_u13_keeps_u19_open_and_records_mi():
     u01 = u_issue("U-01")
-    assert u01["status"] == "Unit-tested" and u01["imp602_progress"] and "U-13" in u01["remaining"]
-    assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in range(13, 20))
-    assert [mi["id"] for mi in load_register()["master_issues_linked_to_imp602"]] == ["MI-001", "MI-002", "MI-005", "MI-013"]
+    assert u01["status"] == "Unit-tested" and u01["imp602_progress"]
+    assert u_issue("U-19")["status"] == "Open" and u_issue("U-19")["imp501_progress"]
+    assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in (14, 15, 16, 17, 18, 19))
+    reg = load_register()
+    assert [mi["id"] for mi in reg["master_issues_linked_to_imp501"]] == ["MI-001", "MI-026"]
+    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13"]
 
 
-def test_imp602_acceptance_decisions_are_recorded_and_nothing_new_is_closed():
+def test_imp602_acceptance_decisions_remain_recorded():
     register = load_register()
     assert [(d["id"], d["status"]) for d in register["open_decisions"]] == [("DEC-U10", "Open")]
     for issue_id in ("U-01", "U-18", "U-19"):
@@ -79,9 +91,8 @@ def test_imp602_acceptance_decisions_are_recorded_and_nothing_new_is_closed():
     for n in range(13, 20):
         issue = u_issue(f"U-{n:02d}")
         assert issue["blocks_imp501"].startswith("No")
-        if n in range(13, 18):
+        if n in range(14, 18):
             assert issue["impact"] and issue["follow_up"]
-    assert [i["id"] for i in register["u_issues"] if i["status"] == "Closed"] == ["U-12"]
 
 
 def test_u11_fixture17_hash_evidence_is_current():

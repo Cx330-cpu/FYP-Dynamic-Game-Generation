@@ -11,7 +11,7 @@ client = TestClient(app)
 def test_health():
     r = client.get("/v1/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "contract_version": "1.2.1", "backend_mode": "contracts_only"}
+    assert r.json() == {"status": "ok", "contract_version": "1.2.1", "backend_mode": "contracts_and_deterministic_validation"}
 
 
 def test_contract_version():
@@ -25,9 +25,10 @@ def test_contract_version():
 
 
 def test_no_premature_endpoints():
-    paths = {route.path for route in app.routes}
+    # IMP-501 adds the deterministic /v1/validate; generation (/v1/world/update) stays IMP-701.
+    paths = set(app.openapi()["paths"])
     assert "/v1/world/update" not in paths
-    assert "/v1/validate" not in paths
+    assert "/v1/validate" in paths
     assert client.post("/v1/world/update", json={}).status_code in (404, 405)
 
 

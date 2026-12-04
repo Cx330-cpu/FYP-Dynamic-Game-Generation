@@ -62,7 +62,9 @@ from app.services.validation_rules import (
     Finding,
     check_bundle_capabilities,
     check_candidate_capabilities,
+    check_engine_reserved,
     check_references,
+    check_spatial_layouts,
     check_state_integrity,
 )
 
@@ -417,7 +419,8 @@ def _deterministic(world_context: Any, bundle: Any, capabilities: Optional[Engin
     run.record("referential_integrity", _status_of(f), "", t, len(f))
 
     t = time.perf_counter()
-    f = _mark_baseline(check_candidate_capabilities(cand, caps), check_candidate_capabilities(s1_dict, caps))
+    f = _mark_baseline(check_candidate_capabilities(cand, caps) + check_engine_reserved(cand) + check_spatial_layouts(cand),
+                       check_candidate_capabilities(s1_dict, caps) + check_engine_reserved(s1_dict) + check_spatial_layouts(s1_dict))
     run.findings += f
     run.record("engine_compatibility", _status_of(f), "", t, len(f))
 

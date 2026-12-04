@@ -250,6 +250,27 @@ def _changed(a: Any, b: Any) -> bool:
 
 IMMUTABLE_RUNTIME_DOMAINS = ("npc_runtime", "quest_runtime", "encounter_runtime", "faction_affinity")
 
+# U-19 field-level refinement (IMP-501, from the Godot runtime): an entity named by history
+# or a completed/failed quest keeps its identity and every player-earned or irreversible
+# fact; only the fields below may still change through a content update. Everything not
+# listed stays protected. Quests have no mutable field: their objectives, rewards and
+# texts are what the player accepted or completed.
+HISTORY_MUTABLE_CONTENT_FIELDS: Dict[str, Tuple[str, ...]] = {
+    "regions": ("description",),
+    "npcs": ("active_dialogue_id", "inventory_stock", "relationships", "goals", "allowed_behaviors", "default_position"),
+    "items": ("description", "value_gold"),
+    "dialogues": ("entry_node", "nodes", "status"),
+    "quests": (),
+    "encounters": ("loot_table",),
+    "world_events": ("description", "status"),
+}
+# Keyed maps whose existing entries are protected while new keys may be added.
+HISTORY_APPEND_ONLY_FIELDS: Dict[str, Tuple[str, ...]] = {"regions": ("exits", "poi_anchors")}
+# npc_runtime fields a runtime adjustment may change for a history NPC (Godot moves the
+# NPC node); alive and affinity_to_player are irreversible facts / player outcomes.
+HISTORY_MUTABLE_NPC_RUNTIME_FIELDS = ("position", "region_id", "disposition_to_player")
+NPC_RUNTIME_DEFAULTS = {"alive": True, "affinity_to_player": 0, "disposition_to_player": "neutral"}
+
 
 def immutable_entity_ids(s1: Mapping[str, Any]) -> Set[str]:
     hist = s1.get("world_history", {})
@@ -308,12 +329,18 @@ def check_state_integrity(s1: Mapping[str, Any], cand: Mapping[str, Any]) -> Lis
             block("COMPLETED_OBJECTIVE_REVERSAL", "completed_objectives_not_removed",
                   f"quest '{qid}' loses completed objectives {sorted(done - c_done)}", (qid,), f"runtime_state.quest_runtime.{qid}.completed_objectives")
 
-    for key, value in (_get(s1, "runtime_state", "world_flags") or {}).items():
+    s1_flags = _get(s1, "runtime_state", "world_flags") or {}
+    for key, value in s1_flags.items():
         after = _get(cand, "runtime_state", "world_flags", key)
         if _changed(value, after):
             block("COMMITTED_WORLD_FLAG_OVERRIDE", "existing_world_flags_unchanged",
                   f"world flag '{key}' is committed runtime state: S1 {value!r} -> candidate {after if after is not _MISSING else '<absent>'!r}",
                   (key,), f"runtime_state.world_flags.{key}")
+    for key in sorted(set(_get(cand, "runtime_state", "world_flags") or {}) - set(s1_flags)):
+        kind = protected_flag_key(key)
+        if kind:
+            block("ENGINE_RESERVED_FLAG_WRITE", "engine_reserved_flags_not_written",
+                  f"world flag '{key}' is {kind}; only the engine writes it after a real event", (key,), f"runtime_state.world_flags.{key}")
 
     s1_defs, c_defs = s1.get("content_definitions", {}), cand.get("content_definitions", {})
     for eid in sorted(immutable_entity_ids(s1)):
@@ -321,18 +348,186 @@ def check_state_integrity(s1: Mapping[str, Any], cand: Mapping[str, Any]) -> Lis
             before, after = _get(s1_defs, dom, eid), _get(c_defs, dom, eid)
             if before is _MISSING and after is _MISSING:
                 continue
-            if _changed(before, after):
+            if before is _MISSING or after is _MISSING:
                 block("IMMUTABLE_ENTITY_MODIFIED", "immutable_history_entities_unchanged",
                       f"{dom}.{eid} is an immutable historical entity (history reference or completed/failed quest) and the candidate "
-                      f"{'creates' if before is _MISSING else 'removes' if after is _MISSING else 'modifies'} it",
-                      (eid,), f"content_definitions.{dom}.{eid}")
-        # MI-001: runtime adjustments must not mutate an immutable historical entity either
+                      f"{'creates' if before is _MISSING else 'removes'} it", (eid,), f"content_definitions.{dom}.{eid}")
+                continue
+            for fname in _protected_field_changes(dom, before, after):
+                block("IMMUTABLE_ENTITY_MODIFIED", "immutable_history_entities_unchanged",
+                      f"{dom}.{eid}.{fname} is protected: {dom}.{eid} is an immutable historical entity (history reference or "
+                      f"completed/failed quest); mutable fields are {sorted(HISTORY_MUTABLE_CONTENT_FIELDS.get(dom, ()))}"
+                      + (f", new keys of {list(HISTORY_APPEND_ONLY_FIELDS[dom])}" if dom in HISTORY_APPEND_ONLY_FIELDS else ""),
+                      (eid,), f"content_definitions.{dom}.{eid}.{fname}")
+        # MI-001 / U-19: runtime adjustments must not rewrite a historical fact either
         for rt_dom in IMMUTABLE_RUNTIME_DOMAINS:
             before, after = _get(s1, "runtime_state", rt_dom, eid), _get(cand, "runtime_state", rt_dom, eid)
-            if (before is not _MISSING or after is not _MISSING) and _changed(before, after):
+            if before is _MISSING and after is _MISSING:
+                continue
+            fields = _protected_runtime_changes(rt_dom, before, after)
+            if fields:
                 block("IMMUTABLE_ENTITY_RUNTIME_MODIFIED", "immutable_history_entities_runtime_unchanged",
                       f"runtime_state.{rt_dom}.{eid} belongs to an immutable historical entity and the candidate "
-                      f"changes it: S1 {before if before is not _MISSING else '<absent>'!r} -> candidate "
+                      f"changes protected field(s) {fields}: S1 {before if before is not _MISSING else '<absent>'!r} -> candidate "
                       f"{after if after is not _MISSING else '<absent>'!r}",
                       (eid,), f"runtime_state.{rt_dom}.{eid}")
+    return out
+
+
+def _protected_field_changes(dom: str, before: Mapping[str, Any], after: Mapping[str, Any]) -> List[str]:
+    mutable = set(HISTORY_MUTABLE_CONTENT_FIELDS.get(dom, ()))
+    append_only = set(HISTORY_APPEND_ONLY_FIELDS.get(dom, ()))
+    changed: List[str] = []
+    for fname in sorted(set(before) | set(after)):
+        a, b = _get(before, fname), _get(after, fname)
+        if fname in mutable or not _changed(a, b):
+            continue
+        if fname in append_only and isinstance(a, Mapping) and isinstance(b, Mapping):
+            for key in sorted(a):
+                if _changed(a[key], _get(b, key)):
+                    changed.append(f"{fname}.{key}")
+            continue
+        changed.append(fname)
+    return changed
+
+
+def _protected_runtime_changes(rt_dom: str, before: Any, after: Any) -> List[str]:
+    if rt_dom != "npc_runtime":
+        return ["<record>"] if _changed(before, after) else []
+    a = dict(NPC_RUNTIME_DEFAULTS, **(before if isinstance(before, Mapping) else {}))
+    b = dict(NPC_RUNTIME_DEFAULTS, **(after if isinstance(after, Mapping) else {}))
+    if after is _MISSING:
+        return ["<record>"]
+    return [k for k in sorted(set(a) | set(b)) if k not in HISTORY_MUTABLE_NPC_RUNTIME_FIELDS and _changed(_get(a, k), _get(b, k))]
+
+
+# --------------------------------------------------------------------------- engine-reserved state (IMP-501)
+
+# Godot records real interactions in flags it owns: "__evt__<event>", "__loot__<enc>__<item>",
+# "__exit__<region>__<exit>" and the catalog's "obj_<...>__collected|opened|unlocked".
+RESERVED_FLAG_PREFIX = "__"
+OBJECT_FLAG_SUFFIXES = ("__collected", "__opened", "__unlocked")
+
+
+def protected_flag_key(key: Any) -> Optional[str]:
+    if not isinstance(key, str) or key == "":
+        return "empty or not a string"
+    if key.startswith(RESERVED_FLAG_PREFIX):
+        return "reserved for engine facts (prefix '__')"
+    if key.startswith("obj_") and key.endswith(OBJECT_FLAG_SUFFIXES):
+        return "a real object interaction recorded by the engine"
+    return None
+
+
+def check_engine_reserved(snapshot: Mapping[str, Any]) -> List[Finding]:
+    """set_flag effects may not target engine-owned flags (Godot's EffectExecutor refuses them)."""
+    out: List[Finding] = []
+    for dom, eid, path, eff in iter_effects(snapshot):
+        if isinstance(eff, Mapping) and eff.get("op") == "set_flag":
+            kind = protected_flag_key(eff.get("key"))
+            if kind:
+                out.append(Finding(ConflictCategory.STRUCTURAL, "ENGINE_RESERVED_FLAG_EFFECT", BLOCKING, LAYER_DET,
+                                   "set_flag_targets_game_flags_only", f"{path}.key = {eff.get('key')!r} is {kind}",
+                                   (eid,), f"{path}.key", stage="engine_compatibility"))
+    return out
+
+
+# --------------------------------------------------------------------------- spatial layout (IMP-501)
+
+ZONE_KEYS = ("x", "y", "w", "h")
+CORRIDOR_KEYS = ("from", "to", "width")
+
+
+def _int(v: Any) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _cell(c: Any, w: int, h: int) -> Optional[Tuple[int, int]]:
+    if not isinstance(c, Mapping) or not _int(c.get("x")) or not _int(c.get("y")):
+        return None
+    return (c["x"], c["y"]) if 0 <= c["x"] < w and 0 <= c["y"] < h else None
+
+
+def layout_plan(region: Mapping[str, Any]) -> Tuple[List[str], Optional[Dict[str, Any]]]:
+    """Same grid conventions as Godot's RegionBuilder.plan: the outer ring is wall except
+    exit cells; walkable_bounds/blocked_zones are {x, y, w, h}; corridors {from, to, width 1..3}
+    are carved L-shaped (x first, then y)."""
+    errors: List[str] = []
+    gs = region.get("grid_size") or {}
+    w, h = gs.get("width", 0), gs.get("height", 0)
+    if not (_int(w) and _int(h)) or w < 1 or h < 1:
+        return ["grid_size must be positive integers"], None
+    layout = region.get("spatial_layout") if isinstance(region.get("spatial_layout"), Mapping) else {}
+    blocked = {(x, y) for x in range(w) for y in range(h) if x in (0, w - 1) or y in (0, h - 1)}
+
+    def rect(z: Any, label: str) -> Optional[Tuple[int, int, int, int]]:
+        if not isinstance(z, Mapping) or set(z) != set(ZONE_KEYS) or not all(_int(z[k]) and z[k] >= 0 for k in ZONE_KEYS):
+            errors.append(f"{label} entries must be {{x, y, w, h}} with non-negative integers, got {z!r}")
+            return None
+        if z["w"] < 1 or z["h"] < 1 or z["x"] + z["w"] > w or z["y"] + z["h"] > h:
+            errors.append(f"{label} {dict(z)} exceeds the {w}x{h} grid")
+            return None
+        return z["x"], z["y"], z["w"], z["h"]
+
+    wb = layout.get("walkable_bounds")
+    if wb is not None:
+        r = rect(wb, "walkable_bounds")
+        if r:
+            blocked |= {(x, y) for x in range(w) for y in range(h) if not (r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3])}
+    for z in layout.get("blocked_zones") or []:
+        r = rect(z, "blocked_zones")
+        if r:
+            blocked |= {(x, y) for x in range(r[0], r[0] + r[2]) for y in range(r[1], r[1] + r[3])}
+    for c in layout.get("corridors") or []:
+        if not isinstance(c, Mapping) or not set(c) <= set(CORRIDOR_KEYS) or "from" not in c or "to" not in c:
+            errors.append(f"corridor must be {{from, to, width}}, got {c!r}")
+            continue
+        a, b, width = _cell(c.get("from"), w, h), _cell(c.get("to"), w, h), c.get("width", 1)
+        if a is None or b is None or not _int(width) or not 1 <= width <= 3:
+            errors.append(f"corridor endpoints must be inside the grid and width 1..3, got {c!r}")
+            continue
+        sx, sy = (1 if b[0] >= a[0] else -1), (1 if b[1] >= a[1] else -1)
+        path = [(x, a[1] + k) for x in range(a[0], b[0] + sx, sx) for k in range(width)]
+        path += [(b[0] + k, y) for y in range(a[1], b[1] + sy, sy) for k in range(width)]
+        blocked -= {p for p in path if 0 < p[0] < w - 1 and 0 < p[1] < h - 1}
+    for exit_id, ex in (region.get("exits") or {}).items():
+        e = _cell((ex or {}).get("entry_coords"), w, h)
+        if e is None:
+            errors.append(f"exit {exit_id} entry_coords outside the grid")
+        else:
+            blocked.discard(e)
+    spawn = _cell(region.get("spawn_point"), w, h)
+    if spawn is None or spawn in blocked:
+        errors.append("spawn_point is outside the grid or on a blocked cell")
+    if errors:
+        return errors, None
+    return [], {"w": w, "h": h, "blocked": blocked, "spawn": spawn}
+
+
+def check_spatial_layouts(snapshot: Mapping[str, Any]) -> List[Finding]:
+    """Generated regions (managed_by llm_generated or carrying a spatial_layout) must form a
+    well-formed grid on which every exit and POI is reachable from the spawn point."""
+    out: List[Finding] = []
+    for rid, reg in (snapshot.get("content_definitions", {}).get("regions") or {}).items():
+        if not isinstance(reg, Mapping) or (reg.get("managed_by") != "llm_generated" and not isinstance(reg.get("spatial_layout"), Mapping)):
+            continue
+        errors, plan = layout_plan(reg)
+        path = f"content_definitions.regions.{rid}.spatial_layout"
+        if errors:
+            out.append(Finding(ConflictCategory.STRUCTURAL, "SPATIAL_LAYOUT_INVALID", BLOCKING, LAYER_DET, "spatial_layout_well_formed",
+                               "; ".join(errors), (rid,), path, stage="engine_compatibility"))
+            continue
+        seen, queue = {plan["spawn"]}, [plan["spawn"]]
+        while queue:
+            x, y = queue.pop(0)
+            for n in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= n[0] < plan["w"] and 0 <= n[1] < plan["h"] and n not in plan["blocked"] and n not in seen:
+                    seen.add(n)
+                    queue.append(n)
+        targets = {f"exit {k}": (v or {}).get("entry_coords") for k, v in (reg.get("exits") or {}).items()}
+        targets.update({f"poi {k}": v for k, v in (reg.get("poi_anchors") or {}).items()})
+        unreachable = sorted(label for label, c in targets.items() if _cell(c, plan["w"], plan["h"]) not in seen)
+        if unreachable:
+            out.append(Finding(ConflictCategory.STRUCTURAL, "SPATIAL_LAYOUT_UNREACHABLE", BLOCKING, LAYER_DET, "region_targets_reachable_from_spawn",
+                               f"not reachable from spawn {reg.get('spawn_point')}: {unreachable}", (rid,), path, stage="engine_compatibility"))
     return out

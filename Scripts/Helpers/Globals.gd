@@ -152,6 +152,10 @@ class Inventory:
 		set = set_bomb,
 		get = has_bomb
 
+	## Generated (IMP-501) items: item_id -> quantity. Written only by WorldRegistry
+	## when an authorized gameplay effect publishes.
+	var dynamic_items: Dictionary = {}
+
 	func set_keys(amount: int) -> void:
 		keys = clamp(amount, 0, MAX_KEYS)
 

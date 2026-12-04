@@ -9,10 +9,15 @@ extends Node
 ## Exports always return deep copies of the last committed snapshot.
 ## Gameplay hooks commit within the call that opened them; a transaction left open
 ## after that (aborted hook, region change that never spawns a player) is cancelled.
+##
+## IMP-501: content_definitions is mutable and only changes through
+## publish_candidate() (called by AtomicPatchApplier after CAS) which freezes an
+## S2_COMMITTED snapshot. Committed runtime state persists across region re-entry.
 
 const CONTRACT_VERSION := "1.2.1"
 const STAGE_S0 := "S0_PRE_PLAYER_ACTION"
 const STAGE_S1 := "S1_POST_PLAYER_ACTION"
+const STAGE_S2 := "S2_COMMITTED"
 const MAX_RECENT_EVENTS := 64
 const IMMUTABLE_PATHS := [
 	"world_history.recent_events",
@@ -20,16 +25,22 @@ const IMMUTABLE_PATHS := [
 	"runtime_state.player_state.inventory",
 	"runtime_state.player_state.hp",
 ]
-const CAPABILITY_STATUS := "GODOT_RUNTIME_IMP401_OBSERVATION_ONLY: chest/key/coin/orb/key_door/combat/region_transition actions are recorded; no NPC prefabs, condition predicates, effect ops or patch applier exist in the runtime"
+const CAPABILITY_STATUS := "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)"
 const CHECKPOINT_FOR_ACTION := {
 	"chest_open": "item_interaction", "key_pickup": "item_interaction", "coin_pickup": "item_interaction",
 	"orb_pickup": "item_interaction", "door_unlock": "item_interaction", "player_damaged": "combat_resolved",
 	"enemy_engaged": "combat_resolved", "enemy_defeated": "combat_resolved", "region_transition": "region_transition",
-	"region_enter": "region_transition",
+	"region_enter": "region_transition", "dialogue_choice": "dialogue_completed", "quest_accepted": "quest_milestone",
+	"quest_completed": "quest_milestone", "item_pickup": "item_interaction", "checkpoint_sync": "manual_debug",
 }
+## WorldContext.checkpoint_type enum (v1.2.1).
+const CHECKPOINT_TYPES := ["quest_milestone", "combat_resolved", "dialogue_completed", "region_transition",
+	"world_event_triggered", "item_interaction", "manual_debug"]
 
 const ASYNC_ACTIONS := ["region_transition", "region_enter"]
 const ASYNC_TIMEOUT_S := 10.0
+const DYNAMIC_REGION_META := "fyp_region_id"
+const ENCOUNTER_META := "fyp_encounter_id"
 
 const DEFAULT_CONFIG := {
 	"world_id": "world_arcane_quest_001",
@@ -40,6 +51,9 @@ const DEFAULT_CONFIG := {
 }
 
 signal committed(snapshot_version: int)
+## Emitted after an S2 snapshot is frozen (AtomicPatchApplier publish).
+signal content_published(snapshot_version: int)
+signal experiment_reset_done(generation: int)
 
 var catalog: WorldCatalog
 var config := DEFAULT_CONFIG.duplicate(true)
@@ -48,17 +62,28 @@ var world_version := 0
 var event_seq := 0
 var observation_seq := 0
 var current_region_id := ""
+var content_definitions := {}
 var world_flags := {}
+var npc_runtime := {}
+var quest_runtime := {}
 var encounter_runtime := {}
+var faction_affinity := {}
 var history_events: Array = []
 var compressed_count := 0
 var observations: Array = []
+var content_updates: Array = []
 var last_committed: Dictionary = {}
 var last_committed_player := {}
 var pending: Dictionary = {}
 var diagnostics: Array = []
+var capability_usage := {}
+## Callables run inside commit_action while the transaction is still open, so that
+## derived state (quest objectives, world events) commits atomically with its cause.
+var pre_commit_hooks: Array[Callable] = []
+var _applied_effect_keys := {}
 var _awaiting_baseline := true
 var _token_seq := 0
+var _in_hooks := false
 
 
 func _ready() -> void:
@@ -66,8 +91,16 @@ func _ready() -> void:
 	if not catalog.build():
 		for e in catalog.errors:
 			_diag("CATALOG_ERROR", str(e))
+	_reset_state()
+
+
+func _reset_state() -> void:
+	content_definitions = catalog.content_definitions.duplicate(true)
 	world_flags = catalog.initial_world_flags()
 	encounter_runtime = catalog.initial_encounter_runtime()
+	npc_runtime = {}
+	quest_runtime = {}
+	faction_affinity = {}
 
 
 func _process(delta: float) -> void:
@@ -79,7 +112,7 @@ func _process(delta: float) -> void:
 		return
 	pending.age_s += delta
 	var scene := get_tree().current_scene
-	if scene != null and scene.scene_file_path != "" and catalog.region_for_scene(scene.scene_file_path) == "":
+	if scene != null and scene.scene_file_path != "" and region_of_root(scene) == "":
 		_cancel_orphan("left the world for %s" % scene.scene_file_path)
 	elif pending.age_s > ASYNC_TIMEOUT_S:
 		_cancel_orphan("no player spawned within %.0f s" % ASYNC_TIMEOUT_S)
@@ -92,9 +125,9 @@ func _cancel_orphan(reason: String) -> void:
 
 # --- configuration and reset ----------------------------------------------------
 
-## Clears every piece of run state (registry and Globals inventory) so a new
-## experiment run starts from the catalog defaults. The baseline (version 1)
-## is created when the next player spawns.
+## Clears every piece of run state (registry, generated content, Globals inventory)
+## so a new experiment run starts from the catalog defaults. The baseline
+## (version 1) is created when the next player spawns.
 func experiment_reset(overrides: Dictionary = {}) -> void:
 	generation += 1
 	config = DEFAULT_CONFIG.duplicate(true)
@@ -105,20 +138,30 @@ func experiment_reset(overrides: Dictionary = {}) -> void:
 	event_seq = 0
 	observation_seq = 0
 	current_region_id = ""
-	world_flags = catalog.initial_world_flags()
-	encounter_runtime = catalog.initial_encounter_runtime()
+	_reset_state()
 	history_events = []
 	compressed_count = 0
 	observations = []
+	content_updates = []
 	last_committed = {}
 	last_committed_player = {}
 	diagnostics = []
+	_applied_effect_keys = {}
 	_awaiting_baseline = true
 	Globals.reset_inventory_for_experiment()
+	experiment_reset_done.emit(generation)
 
 
 func has_pending() -> bool:
 	return not pending.is_empty()
+
+
+func owns_pending(token: int) -> bool:
+	return token != 0 and pending.get("token", -1) == token and pending.get("generation", -1) == generation
+
+
+func committed_stage() -> String:
+	return last_committed.get("state_stage", "")
 
 
 # --- transactions -----------------------------------------------------------------
@@ -132,13 +175,17 @@ func begin_action(action_type: String, target_ids: Array = [], region_id: String
 		return 0
 	if _awaiting_baseline and action_type != "region_enter" and action_type != "region_transition":
 		return 0
-	var s0 := _capture_runtime()
+	# checkpoint_sync records movement that already happened since the last commit,
+	# so its S0 is the committed runtime rather than the live one.
+	var s0: Dictionary = _capture_runtime() if action_type != "checkpoint_sync" or last_committed.is_empty() \
+		else last_committed.runtime_state.duplicate(true)
 	_token_seq += 1
 	var token := _token_seq
 	pending = {
 		"token": token, "generation": generation, "action_type": action_type, "target_ids": target_ids.duplicate(),
 		"region_id": region_id if region_id != "" else current_region_id, "s0_runtime": s0,
 		"s0_version": world_version, "s0_snapshot": {}, "frame": Engine.get_process_frames(), "age_s": 0.0,
+		"refs": [], "notes": [],
 	}
 	if world_version >= 1:
 		pending.s0_snapshot = _build_snapshot(world_version, STAGE_S0, s0, _history_dict())
@@ -154,6 +201,20 @@ func amend_action(token: int, region_id: String, target_ids: Array, action_type:
 			pending.action_type = action_type
 
 
+## Entity IDs the committed history event will reference (immutable_entity_refs).
+func add_refs(token: int, refs: Array) -> void:
+	if owns_pending(token):
+		for r in refs:
+			if typeof(r) == TYPE_STRING and r != "" and not pending.refs.has(r):
+				pending.refs.append(r)
+
+
+## Extra summary fragments appended by derived-state hooks (quest progress, events).
+func add_note(token: int, note: String) -> void:
+	if owns_pending(token) and note != "":
+		pending.notes.append(note)
+
+
 ## Commits the transaction. record_failure=true records an observation even when
 ## nothing changed (a failed interaction); otherwise an empty diff cancels it.
 func commit_action(token: int, summary: String, record_failure: bool = false) -> Dictionary:
@@ -162,6 +223,14 @@ func commit_action(token: int, summary: String, record_failure: bool = false) ->
 	if pending.generation != generation:
 		pending = {}
 		return {"ok": false, "error": "STALE_GENERATION"}
+	if not _awaiting_baseline and not _in_hooks:
+		_in_hooks = true
+		for hook in pre_commit_hooks:
+			if hook.is_valid():
+				hook.call(token)
+		_in_hooks = false
+		if pending.is_empty() or pending.token != token:
+			return {"ok": false, "error": "TRANSACTION_LOST_IN_HOOK"}
 	var txn := pending
 	pending = {}
 	var s1 := _capture_runtime()
@@ -174,18 +243,20 @@ func commit_action(token: int, summary: String, record_failure: bool = false) ->
 	_diff("runtime_state", txn.s0_runtime, s1, deltas)
 	if deltas.is_empty() and not record_failure:
 		return {"ok": true, "cancelled": true}
+	if not txn.notes.is_empty():
+		summary = summary + "；" + "；".join(PackedStringArray(txn.notes))
 	var before := world_version
 	if not deltas.is_empty():
 		world_version += 1
 		event_seq += 1
+		var refs: Array = txn.refs.duplicate()
+		refs.sort()
 		history_events.append({
 			"event_seq": event_seq, "world_version": world_version, "timestamp": _timestamp(event_seq),
 			"type": txn.action_type, "actor": "player", "region_id": txn.region_id, "summary": summary,
-			"immutable_entity_refs": [],
+			"immutable_entity_refs": refs,
 		})
-		while history_events.size() > MAX_RECENT_EVENTS:
-			history_events.pop_front()
-			compressed_count += 1
+		_trim_history()
 		_freeze(s1, STAGE_S1)
 	observation_seq += 1
 	var obs := {
@@ -208,7 +279,115 @@ func cancel_action(token: int) -> void:
 		pending = {}
 
 
+func _trim_history() -> void:
+	while history_events.size() > MAX_RECENT_EVENTS:
+		history_events.pop_front()
+		compressed_count += 1
+
+
+# --- S2 publish (AtomicPatchApplier only) ----------------------------------------
+
+## Replaces content_definitions and the non-player runtime records with the
+## validated candidate and freezes S2_COMMITTED (world_version + 1, one
+## content_update history event, recomputed hash). Synchronous; the caller has
+## already verified CAS in the same call stack. player_state is not touched: the
+## candidate's copy is the S1 capture (protected paths).
+func publish_candidate(candidate: Dictionary, summary: String, update_record: Dictionary) -> Dictionary:
+	if not pending.is_empty():
+		return {"ok": false, "error": "TRANSACTION_IN_PROGRESS"}
+	var rt: Dictionary = candidate.runtime_state
+	content_definitions = candidate.content_definitions.duplicate(true)
+	world_flags = rt.get("world_flags", {}).duplicate(true)
+	npc_runtime = rt.get("npc_runtime", {}).duplicate(true)
+	quest_runtime = rt.get("quest_runtime", {}).duplicate(true)
+	encounter_runtime = rt.get("encounter_runtime", {}).duplicate(true)
+	faction_affinity = rt.get("faction_affinity", {}).duplicate(true)
+	world_version += 1
+	event_seq += 1
+	history_events.append({
+		"event_seq": event_seq, "world_version": world_version, "timestamp": _timestamp(event_seq),
+		"type": "content_update", "actor": "system",
+		"region_id": current_region_id if current_region_id != "" else "reg_prologue", "summary": summary,
+		"immutable_entity_refs": [],
+	})
+	_trim_history()
+	var runtime := _capture_runtime()
+	runtime.player_state = last_committed_player.duplicate(true)
+	_freeze(runtime, STAGE_S2)
+	var rec := update_record.duplicate(true)
+	rec["s2_world_version"] = world_version
+	rec["s2_state_hash"] = last_committed.state_hash
+	content_updates.append(rec)
+	content_published.emit(world_version)
+	return {"ok": true, "world_version": world_version, "state_hash": last_committed.state_hash}
+
+
+# --- effect support (EffectExecutor only) ------------------------------------------
+
+func live_state() -> Dictionary:
+	return {"content_definitions": content_definitions, "runtime_state": _capture_runtime()}
+
+
+func effect_key_used(key: String) -> bool:
+	return _applied_effect_keys.has(key)
+
+
+func default_npc_runtime(npc_id: String) -> Dictionary:
+	var npc: Dictionary = content_definitions.get("npcs", {}).get(npc_id, {})
+	return {"region_id": npc.get("home_region_id", "reg_prologue"),
+		"position": npc.get("default_position", {"x": 0, "y": 0}).duplicate(), "alive": true,
+		"disposition_to_player": "neutral", "affinity_to_player": 0}
+
+
+func effect_working_copy() -> Dictionary:
+	var ps := _capture_player()
+	var p = Globals.player
+	return {"gold": ps.gold, "inventory": ps.inventory.duplicate(true), "flags": world_flags.duplicate(true),
+		"npc_runtime": npc_runtime.duplicate(true), "encounter_runtime": encounter_runtime.duplicate(true),
+		"heal": 0, "spawn_encounters": [], "player_present": is_instance_valid(p) and p.is_inside_tree()}
+
+
+## Publishes a fully validated working copy (EffectExecutor.execute) in one step.
+func publish_effect_working_copy(w: Dictionary, idempotency_key: String) -> void:
+	world_flags = w.flags
+	npc_runtime = w.npc_runtime
+	encounter_runtime = w.encounter_runtime
+	_write_inventory(int(w.gold), w.inventory)
+	if w.heal > 0 and is_instance_valid(Globals.player) and Globals.player.health:
+		Globals.player.health.heal_health(int(w.heal))
+	if idempotency_key != "":
+		_applied_effect_keys[idempotency_key] = true
+	var cr := content_runtime()
+	if cr and not w.spawn_encounters.is_empty():
+		cr.on_encounters_triggered(w.spawn_encounters)
+
+
+func _write_inventory(gold: int, items: Dictionary) -> void:
+	var inv = Globals.inventory
+	inv.coins = gold
+	inv.keys = int(items.get("item_key", 0))
+	inv.boss_key = items.has("item_boss_key")
+	inv.sword = items.has("item_sword")
+	inv.bow = items.has("item_bow")
+	inv.bomb = items.has("item_bomb")
+	var orbs := {"item_orb_fire": Globals.Inventory.ORB_TYPE.RED_ORB, "item_orb_water": Globals.Inventory.ORB_TYPE.BLUE_ORB,
+		"item_orb_wind": Globals.Inventory.ORB_TYPE.YELLOW_ORB, "item_orb_earth": Globals.Inventory.ORB_TYPE.GREEN_ORB}
+	for item in orbs:
+		if items.has(item):
+			inv.set_orb(orbs[item])
+	var dyn := {}
+	for item in items:
+		if not WorldCatalog.ITEMS.has(item):
+			dyn[item] = int(items[item])
+	inv.dynamic_items = dyn
+	Globals.inventory_changed.emit(inv)
+
+
 # --- hooks used by gameplay scripts --------------------------------------------------
+
+func content_runtime() -> Node:
+	return get_node_or_null("/root/ContentRuntime")
+
 
 func object_id(node: Node) -> String:
 	var info := _locate(node)
@@ -216,6 +395,8 @@ func object_id(node: Node) -> String:
 
 
 func encounter_id(node: Node) -> String:
+	if node.has_meta(ENCOUNTER_META):
+		return str(node.get_meta(ENCOUNTER_META))
 	var info := _locate(node)
 	return catalog.encounter_id_for(info.region_id, info.path) if info.region_id != "" else ""
 
@@ -250,10 +431,10 @@ func begin_damage(health: Health) -> Dictionary:
 			"hp_before": health.health_data.health}
 	if target is Enemy:
 		var enc_id := encounter_id(target)
-		if enc_id == "" or not encounter_runtime.has(enc_id):
+		if enc_id == "" or not content_definitions.get("encounters", {}).has(enc_id):
 			return {}
 		return {"token": begin_action("enemy_engaged", [enc_id]), "kind": "enemy", "enc_id": enc_id, "health": health,
-			"hp_before": health.health_data.health}
+			"hp_before": health.health_data.health, "enemy": target, "dynamic": target.has_meta(ENCOUNTER_META)}
 	return {}
 
 
@@ -264,16 +445,26 @@ func commit_damage(record: Dictionary) -> void:
 	if record.kind == "player":
 		commit_action(record.token, "玩家受到%d点伤害，生命值%d→%d" % [record.hp_before - hp_after, record.hp_before, hp_after])
 		return
-	var region_id: String = catalog.encounters[record.enc_id].region_id
-	if hp_after <= 0:
-		set_encounter(record.enc_id, "engaged", true)
-		set_encounter(record.enc_id, "defeated", true)
-		amend_action(record.token, region_id, [record.enc_id], "enemy_defeated")
+	var enc_id: String = record.enc_id
+	var region_id: String = content_definitions.encounters[enc_id].region_id
+	var defeated := hp_after <= 0
+	var cr := content_runtime()
+	if record.dynamic:
+		defeated = hp_after <= 0 and cr != null and cr.encounter_cleared_after(enc_id, record.enemy)
+	set_encounter(enc_id, "engaged", true)
+	if defeated:
+		set_encounter(enc_id, "defeated", true)
+		amend_action(record.token, region_id, [enc_id], "enemy_defeated")
+		if record.dynamic:
+			add_refs(record.token, [enc_id])
 		commit_action(record.token, "玩家击败了敌人")
+		if cr:
+			cr.on_encounter_defeated(enc_id)
 	else:
-		set_encounter(record.enc_id, "engaged", true)
-		amend_action(record.token, region_id, [record.enc_id])
-		commit_action(record.token, "玩家与敌人交战")
+		amend_action(record.token, region_id, [enc_id])
+		if record.dynamic:
+			add_refs(record.token, [enc_id])
+		commit_action(record.token, "玩家击败了一名敌人" if hp_after <= 0 else "玩家与敌人交战")
 
 
 func set_object_flag(obj_id: String, value: bool) -> void:
@@ -286,8 +477,10 @@ func set_object_flag(obj_id: String, value: bool) -> void:
 
 func set_encounter(enc_id: String, field: String, value: bool) -> void:
 	if not encounter_runtime.has(enc_id):
-		_diag("UNKNOWN_ENCOUNTER", enc_id)
-		return
+		if not content_definitions.get("encounters", {}).has(enc_id):
+			_diag("UNKNOWN_ENCOUNTER", enc_id)
+			return
+		encounter_runtime[enc_id] = {"defeated": false, "engaged": false}
 	encounter_runtime[enc_id][field] = value
 
 
@@ -310,22 +503,26 @@ func on_player_spawned(spawn: Node, token: int) -> void:
 		_diag("UNKNOWN_REGION_SCENE", str(spawn.get_path()))
 		cancel_action(token)
 		return
-	var region_id := catalog.region_for_scene(level_root.scene_file_path)
+	var region_id := region_of_root(level_root)
 	var from_region := current_region_id
 	current_region_id = region_id
-	# A freshly loaded level resets its objects and enemies to the authored state.
-	for flag in catalog.initial_world_flags_for(region_id):
-		world_flags[flag] = catalog.initial_world_flags_for(region_id)[flag]
-	for enc_id in catalog.encounters:
-		if catalog.encounters[enc_id].region_id == region_id:
-			encounter_runtime[enc_id] = {"defeated": false, "engaged": false}
-	var region_name: String = catalog.content_definitions.regions[region_id].name
+	# Committed state persists: consumed static objects stay consumed, defeated
+	# enemies stay defeated, generated content is attached for this region.
+	StaticRegionState.apply(level_root, region_id, self)
+	var cr := content_runtime()
+	if cr:
+		cr.on_region_entered(level_root, region_id)
+	var region_name := region_name_of(region_id)
 	var summary := "玩家进入%s" % region_name
 	if from_region != "" and from_region != region_id:
-		summary = "玩家从%s前往%s" % [catalog.content_definitions.regions[from_region].name, region_name]
+		summary = "玩家从%s前往%s" % [region_name_of(from_region), region_name]
 	var targets: Array = pending.get("target_ids", []) if pending.get("token", -1) == token else []
 	amend_action(token, region_id, targets + [region_id])
 	commit_action(token, summary)
+
+
+func region_name_of(region_id: String) -> String:
+	return str(content_definitions.get("regions", {}).get(region_id, {}).get("name", region_id))
 
 
 # --- exports ----------------------------------------------------------------------
@@ -338,11 +535,33 @@ func export_world_snapshot() -> Dictionary:
 	return {"ok": true, "snapshot": last_committed.duplicate(true)}
 
 
+## Declared from the implemented registries: tile themes the builder can draw,
+## prefabs that exist as scenes, executor predicates/ops and applier patch ops.
 func engine_capabilities() -> Dictionary:
+	var cr := content_runtime()
+	var themes: Array = catalog.tile_themes.duplicate()
+	var npc_prefabs: Array = []
+	var enemy_prefabs: Array = catalog.enemy_prefabs.duplicate()
+	var patch_ops: Array = []
+	var predicates: Array = []
+	var effect_ops: Array = []
+	if cr:
+		npc_prefabs = cr.npc_prefabs()
+		patch_ops = AtomicPatchApplier.SUPPORTED_PATCH_OPS.duplicate()
+		predicates = ConditionExecutor.PREDICATES.duplicate()
+		effect_ops = EffectExecutor.OPS.duplicate()
+		for t in cr.tile_themes():
+			if not themes.has(t):
+				themes.append(t)
+		for e in cr.enemy_prefabs():
+			if not enemy_prefabs.has(e):
+				enemy_prefabs.append(e)
+	themes.sort()
+	enemy_prefabs.sort()
 	return {
-		"valid_tile_themes": catalog.tile_themes.duplicate(), "valid_npc_prefabs": [],
-		"valid_enemy_prefabs": catalog.enemy_prefabs.duplicate(), "valid_item_prefabs": catalog.item_prefabs.duplicate(),
-		"allowed_condition_predicates": [], "allowed_effect_ops": [], "allowed_patch_ops": [],
+		"valid_tile_themes": themes, "valid_npc_prefabs": npc_prefabs,
+		"valid_enemy_prefabs": enemy_prefabs, "valid_item_prefabs": catalog.item_prefabs.duplicate(),
+		"allowed_condition_predicates": predicates, "allowed_effect_ops": effect_ops, "allowed_patch_ops": patch_ops,
 		"immutable_paths": IMMUTABLE_PATHS.duplicate(), "implemented_player_actions_status": CAPABILITY_STATUS,
 	}
 
@@ -356,6 +575,8 @@ func export_world_context(checkpoint_type: String = "") -> Dictionary:
 	var obs: Dictionary = observations[-1].observation
 	if checkpoint_type == "":
 		checkpoint_type = CHECKPOINT_FOR_ACTION.get(obs.action_type, "manual_debug")
+	if not CHECKPOINT_TYPES.has(checkpoint_type):
+		return {"ok": false, "error": "INVALID_CHECKPOINT_TYPE"}
 	return {"ok": true, "context": {
 		"contract_version": CONTRACT_VERSION,
 		"request_id": "req_%s_v%d_%s" % [config.world_id, world_version, obs.observation_id],
@@ -364,7 +585,7 @@ func export_world_context(checkpoint_type: String = "") -> Dictionary:
 	}}
 
 
-## Compare-and-set precondition for a future S2 commit.
+## Compare-and-set precondition for an S2 commit.
 func check_candidate_base(base_version: int, base_hash: String) -> Dictionary:
 	if not pending.is_empty():
 		return {"ok": false, "error": "TRANSACTION_IN_PROGRESS"}
@@ -375,6 +596,15 @@ func check_candidate_base(base_version: int, base_hash: String) -> Dictionary:
 	if base_hash != last_committed.state_hash:
 		return {"ok": false, "error": "STATE_HASH_MISMATCH", "current_hash": last_committed.state_hash}
 	return {"ok": true}
+
+
+## Live runtime (player position, inventory, flags...) equals the committed snapshot.
+func live_matches_committed() -> bool:
+	if last_committed.is_empty():
+		return false
+	var a := CanonicalHash.plain_json(_capture_runtime())
+	var b := CanonicalHash.plain_json(last_committed.runtime_state)
+	return a.ok and b.ok and a.text == b.text
 
 
 func save_json(path: String, value: Variant) -> Error:
@@ -390,7 +620,41 @@ func save_json(path: String, value: Variant) -> Error:
 	return OK
 
 
+# --- regions ----------------------------------------------------------------------
+
+## Region of a level root: shipped level scenes by path, generated regions by meta.
+func region_of_root(n: Node) -> String:
+	if n == null:
+		return ""
+	if n.has_meta(DYNAMIC_REGION_META):
+		return str(n.get_meta(DYNAMIC_REGION_META))
+	return catalog.region_for_scene(n.scene_file_path) if n.scene_file_path != "" else ""
+
+
+func to_grid(region_id: String, local_pos: Vector2) -> Variant:
+	if catalog.geometry.has(region_id):
+		return catalog.to_grid(region_id, local_pos)
+	var region: Dictionary = content_definitions.get("regions", {}).get(region_id, {})
+	if region.is_empty():
+		return null
+	var x := int(floor(local_pos.x / WorldCatalog.TILE_SIZE))
+	var y := int(floor(local_pos.y / WorldCatalog.TILE_SIZE))
+	if x < 0 or y < 0 or x >= int(region.grid_size.width) or y >= int(region.grid_size.height):
+		return null
+	return {"x": x, "y": y}
+
+
 # --- internals ----------------------------------------------------------------------
+
+## Records that a capability value went through a real runtime path in this process
+## (evidence for the IMP-501 capability-admission check; not part of the world state).
+func note_capability(field: String, value: Variant) -> void:
+	if typeof(value) != TYPE_STRING or value == "":
+		return
+	if not capability_usage.has(field):
+		capability_usage[field] = {}
+	capability_usage[field][value] = int(capability_usage[field].get(value, 0)) + 1
+
 
 func _diag(code: String, detail: String) -> void:
 	diagnostics.append({"code": code, "detail": detail, "world_version": world_version})
@@ -403,7 +667,7 @@ func _timestamp(seq: int) -> String:
 func _locate(node: Node) -> Dictionary:
 	var cur := node
 	while cur != null:
-		var region_id := catalog.region_for_scene(cur.scene_file_path) if cur.scene_file_path != "" else ""
+		var region_id := region_of_root(cur)
 		if region_id != "":
 			return {"region_id": region_id, "path": str(cur.get_path_to(node))}
 		cur = cur.get_parent()
@@ -423,6 +687,9 @@ func _capture_player() -> Dictionary:
 	if inv.water_orb: items["item_orb_water"] = 1
 	if inv.wind_orb: items["item_orb_wind"] = 1
 	if inv.earth_orb: items["item_orb_earth"] = 1
+	for item in inv.dynamic_items:
+		if int(inv.dynamic_items[item]) > 0:
+			items[item] = int(inv.dynamic_items[item])
 	var ps := {
 		"current_region_id": current_region_id if current_region_id != "" else "reg_prologue",
 		"position": last_committed_player.get("position", {"x": 0, "y": 0}),
@@ -436,9 +703,9 @@ func _capture_player() -> Dictionary:
 		ps.max_hp = int(p.health.health_data.max_health)
 		ps.equipped_weapon_id = _weapon_in_hand(p)
 		var level := _level_root(p)
-		var region_id := catalog.region_for_scene(level.scene_file_path) if level else ""
+		var region_id := region_of_root(level)
 		if region_id == current_region_id and region_id != "":
-			var grid = catalog.to_grid(region_id, level.to_local(p.global_position) if level is Node2D else p.global_position)
+			var grid = to_grid(region_id, level.to_local(p.global_position) if level is Node2D else p.global_position)
 			if grid == null:
 				_diag("PLAYER_OUTSIDE_GRID", str(p.global_position))
 			else:
@@ -462,7 +729,7 @@ func _weapon_in_hand(p: Player) -> Variant:
 func _level_root(n: Node) -> Node:
 	var cur := n
 	while cur != null:
-		if cur.scene_file_path != "" and catalog.region_for_scene(cur.scene_file_path) != "":
+		if region_of_root(cur) != "":
 			return cur
 		cur = cur.get_parent()
 	return null
@@ -470,8 +737,9 @@ func _level_root(n: Node) -> Node:
 
 func _capture_runtime() -> Dictionary:
 	return {
-		"player_state": _capture_player(), "world_flags": world_flags.duplicate(true), "npc_runtime": {},
-		"quest_runtime": {}, "encounter_runtime": encounter_runtime.duplicate(true), "faction_affinity": {},
+		"player_state": _capture_player(), "world_flags": world_flags.duplicate(true),
+		"npc_runtime": npc_runtime.duplicate(true), "quest_runtime": quest_runtime.duplicate(true),
+		"encounter_runtime": encounter_runtime.duplicate(true), "faction_affinity": faction_affinity.duplicate(true),
 	}
 
 
@@ -491,7 +759,7 @@ func _build_snapshot(version: int, stage: String, runtime: Dictionary, history: 
 	var snap := {
 		"contract_version": CONTRACT_VERSION, "schema_version": CONTRACT_VERSION, "world_version": version,
 		"state_stage": stage, "state_hash": "", "meta": _meta(),
-		"content_definitions": catalog.content_definitions.duplicate(true), "runtime_state": runtime.duplicate(true),
+		"content_definitions": content_definitions.duplicate(true), "runtime_state": runtime.duplicate(true),
 		"world_history": history,
 	}
 	var h := CanonicalHash.compute_world_state_hash(snap)

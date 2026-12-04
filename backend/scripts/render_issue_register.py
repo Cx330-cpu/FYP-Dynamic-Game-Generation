@@ -17,7 +17,8 @@ import _bootstrap
 REPO_ROOT = _bootstrap.BACKEND_ROOT.parent
 REGISTER_JSON = REPO_ROOT / "fyp" / "docs" / "development_issue_register.json"
 REGISTER_MD = REGISTER_JSON.with_suffix(".md")
-PROGRESS_KEYS = (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"), ("IMP-602", "imp602_progress"))
+PROGRESS_KEYS = (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"), ("IMP-602", "imp602_progress"),
+                 ("IMP-501", "imp501_progress"))
 ISSUE_EXTRA_FIELDS = (("researcher_decision", "研究人员决定"), ("prompt_v2_real_result", "提示 v2 真实复核结果"), ("impact", "影响范围"), ("follow_up", "后续任务"),
                       ("blocks_imp501", "是否阻塞 IMP-501"))
 
@@ -101,6 +102,16 @@ def render(register: dict) -> str:
             "|---|---|---|---|",
         ]
         for mi in register["master_issues_linked_to_imp602"]:
+            lines.append(f"| {mi['id']} | {_cell(mi['design_status'])} | {_cell(mi['production_status'])} | {_cell(mi['evidence'])} |")
+    if register.get("master_issues_linked_to_imp501"):
+        lines += [
+            "",
+            "## 与 IMP-501 关联的 MI 条目",
+            "",
+            "| MI | 设计基线状态 | 生产实现状态 | 证据 |",
+            "|---|---|---|---|",
+        ]
+        for mi in register["master_issues_linked_to_imp501"]:
             lines.append(f"| {mi['id']} | {_cell(mi['design_status'])} | {_cell(mi['production_status'])} | {_cell(mi['evidence'])} |")
     return "\n".join(lines) + "\n"
 

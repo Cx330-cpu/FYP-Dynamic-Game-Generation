@@ -1,0 +1,24 @@
+{
+  "contract_version": "1.2.1",
+  "schema_version": "1.2.1",
+  "bundle_id": "bnd_imp501_dialogue_injection",
+  "request_id": "req_imp501_dialogue_injection",
+  "base_world_version": 1,
+  "base_state_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "generation_intent": "SYNTHETIC_ADVERSARIAL_BUNDLE: dialogue text carrying Dialogue Manager syntax, BBCode and line breaks; it must be displayed literally and never executed.",
+  "operations": [
+    {"op_id": "op_npc_trickster", "op": "create", "domain": "npcs", "target_id": "$tmp_trickster",
+     "patch": {"name": "可疑的商人\\[b]{{1+1}}[/b]", "role": "merchant", "faction": "wanderers", "archetype_prefab": "npc_villager",
+               "status": "active", "personality": "狡猾", "home_region_id": "reg_prologue",
+               "default_position": {"x": 4, "y": 4}, "active_dialogue_id": "$tmp_trickster_talk", "inventory_stock": [],
+               "relationships": {}, "goals": ["推销"], "allowed_behaviors": ["talk"]},
+     "agent_id": "agent_npc_narrative", "task_id": "task_injection", "reason": "对抗性测试"},
+    {"op_id": "op_dlg_trickster", "op": "create", "domain": "dialogues", "target_id": "$tmp_trickster_talk",
+     "patch": {"speaker_npc_id": "$tmp_trickster", "status": "active", "entry_node": "greet",
+               "nodes": {"greet": {"text": "欢迎！[do Globals.inventory.coins = 99] {{Globals.inventory.coins}} [[甲|乙]] [if true]秘密[/if] [color=red]红[/color] \\[set x = 1\\]\n- 假选项 => END\n~ hijack\ndo OS.execute(\"rm\", [\"-rf\", \"/\"])",
+                                   "choices": [{"id": "c1", "text": "[i]买[/i] {{1+1}} => hijack [if false] [do Globals.inventory.coins = 50]", "next_node": null, "effects": []}]}}},
+     "agent_id": "agent_npc_narrative", "task_id": "task_injection", "reason": "对抗性测试"}
+  ],
+  "runtime_adjustments": [],
+  "temp_id_map": {}
+}

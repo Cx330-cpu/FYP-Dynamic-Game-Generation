@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Runtime/npc_actor.gd" id="1_npc"]
+[ext_resource type="Texture2D" path="res://Art/Entities/Characters/Player/player.png" id="2_tex"]
+[ext_resource type="PackedScene" path="res://Scenes/Entities/Interactables/interaction.tscn" id="3_int"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(28, 36)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_talk"]
+radius = 48.0
+
+[node name="Npc" type="StaticBody2D" node_paths=PackedStringArray("sprite", "name_label", "interaction")]
+z_index = 2
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_npc")
+sprite = NodePath("Sprite2D")
+name_label = NodePath("NameLabel")
+interaction = NodePath("InteractionArea")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = -48.0
+offset_right = 60.0
+offset_bottom = -26.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="InteractionArea" parent="." instance=ExtResource("3_int")]
+action_name = "交谈"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_talk")
