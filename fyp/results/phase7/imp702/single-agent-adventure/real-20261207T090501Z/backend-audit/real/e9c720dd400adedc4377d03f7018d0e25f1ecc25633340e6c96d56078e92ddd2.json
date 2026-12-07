@@ -1,0 +1,3082 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "dialogue_choice",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__evt__ev_ella_whisper_orb_gate": {
+          "from": null,
+          "to": "fired"
+        },
+        "runtime_state.world_flags.quest_orb_hunt_started": {
+          "from": false,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000004",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家与守殿者 艾拉对话，选择「我愿意接下这份使命。」；世界事件「圣殿的低语」发生",
+      "target_ids": [
+        "npc_sanctuary_keeper_ella",
+        "dlg_ella_orb_guidance"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_ella_orb_guidance": {
+            "entry_node": "root",
+            "id": "dlg_ella_orb_guidance",
+            "nodes": {
+              "accepted": {
+                "choices": [
+                  {
+                    "id": "c_thanks",
+                    "next_node": null,
+                    "text": "我不会辜负这份信任。"
+                  }
+                ],
+                "text": "愿远古之火照亮你的剑锋。记住：你若集齐四颗宝珠，世界的裂缝便会愈合。"
+              },
+              "orbs_info": {
+                "choices": [
+                  {
+                    "id": "c_back_to_root",
+                    "next_node": "task_hint",
+                    "text": "我明白了。"
+                  }
+                ],
+                "text": "无人知晓全部下落。火之宝珠沉于熔岩深处，水之宝珠随潮汐隐没，风之宝珠高悬于断崖，土之宝珠深埋于旧王陵。先掌握开锁的本事，路才走得下去。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "c_ask_orbs",
+                    "next_node": "orbs_info",
+                    "text": "这四颗宝珠在哪里？"
+                  },
+                  {
+                    "id": "c_ask_task",
+                    "next_node": "task_hint",
+                    "text": "我该从哪儿开始？"
+                  },
+                  {
+                    "id": "c_leave",
+                    "next_node": null,
+                    "text": "我先四处看看。"
+                  }
+                ],
+                "text": "你听完了圣殿的声音吗？四颗宝珠——火、水、风、土——分散在这片大地各处。圣殿只剩下微弱的回响，而我们需要一位持剑之人把它们带回来。"
+              },
+              "task_hint": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orb_hunt_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_accept",
+                    "next_node": "accepted",
+                    "text": "我愿意接下这份使命。"
+                  },
+                  {
+                    "id": "c_decline",
+                    "next_node": null,
+                    "text": "再让我想想。"
+                  }
+                ],
+                "text": "这殿内的角落藏着一些钥匙。带上它们，找到通往外界的路——遗迹之门就在圣地边缘。等你回来时，我会为你指路。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctuary_keeper_ella",
+            "status": "active"
+          }
+        },
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper_ella": {
+            "active_dialogue_id": "dlg_ella_orb_guidance",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "faction": "sanctuary_order",
+            "goals": [
+              "指引持剑者踏上寻找四宝珠的旅途",
+              "守护圣殿的古老封印"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctuary_keeper_ella",
+            "inventory_stock": [],
+            "name": "守殿者 艾拉",
+            "personality": "沉静而温和，言谈间透着古老岁月的气息",
+            "relationships": {},
+            "role": "圣殿守护者"
+          }
+        },
+        "quests": {
+          "quest_orb_hunt_intro": {
+            "description": "守殿者艾拉请你先备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "failure_condition": null,
+            "giver_npc_id": "npc_sanctuary_keeper_ella",
+            "id": "quest_orb_hunt_intro",
+            "objectives": {
+              "obj_get_key": {
+                "completion_condition": {
+                  "item_id": "item_key",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "optional": false
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "status": "active",
+            "title": "启程：宝珠的线索"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {
+          "ev_ella_whisper_orb_gate": {
+            "affected_npc_ids": [
+              "npc_sanctuary_keeper_ella"
+            ],
+            "affected_region_ids": [
+              "reg_sanctuary"
+            ],
+            "delay_turns": 0,
+            "description": "圣殿的空气泛起微光，似乎有古老的声音在低语：遗迹之门已为持剑者就绪。",
+            "effects": [],
+            "id": "ev_ella_whisper_orb_gate",
+            "status": "active",
+            "title": "圣殿的低语",
+            "trigger_condition": {
+              "key": "quest_orb_hunt_started",
+              "predicate": "flag_equals",
+              "value": true
+            }
+          }
+        }
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__evt__ev_ella_whisper_orb_gate": "fired",
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orb_hunt_started": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [
+              "ev_ella_whisper_orb_gate",
+              "npc_sanctuary_keeper_ella"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家与守殿者 艾拉对话，选择「我愿意接下这份使命。」；世界事件「圣殿的低语」发生",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "dialogue_choice",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.2",
+  "prompt_sha256": "sha256:b42f949a28c65ad5eb32f5352d65a71fc52799ba1fb7dc514c9b11cda52a1477",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "a8cfe7fc99b54d9e9449efe45379508f",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。",
+      "operations": [
+        {
+          "op_id": "op_upd_quest_intro",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_orb_hunt_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标",
+          "patch": {
+            "optional": false,
+            "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "objectives": {
+              "obj_get_key": {
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_leave_sanctuary": {
+                "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_ruins_gate"
+                },
+                "optional": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_upd_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径",
+          "patch": {
+            "exits": {
+              "exit_to_ruins_gate": {
+                "target_region_id": "reg_ruins_gate",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": true,
+                "lock_item_id": "item_key",
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "label": "遗迹之门",
+                "x": 5,
+                "y": 3
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_ruins_gate",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ruins_gate",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站",
+          "patch": {
+            "id": "reg_ruins_gate",
+            "name": "遗迹门前厅",
+            "region_type": "exploration",
+            "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spawn_point": {
+              "x": 3,
+              "y": 3
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x1": 1,
+                "y1": 1,
+                "x2": 7,
+                "y2": 7
+              }
+            },
+            "exits": {
+              "exit_back_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_guard": {
+                "label": "遗迹守卫",
+                "x": 5,
+                "y": 3
+              },
+              "poi_ruins_chest": {
+                "label": "旧木箱",
+                "x": 6,
+                "y": 6
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ruins_gate_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏",
+          "patch": {
+            "id": "enc_ruins_gate_guard",
+            "region_id": "reg_ruins_gate",
+            "trigger_anchor": "poi_ruins_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_flag_gate_ready",
+          "path": "world_flags.ev_ella_gate_revealed",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。\",\"operations\":[{\"op_id\":\"op_upd_quest_intro\",\"op\":\"update\",\"domain\":\"quests\",\"target_id\":\"quest_orb_hunt_intro\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标\",\"patch\":{\"optional\":false,\"description\":\"守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。\",\"objectives\":{\"obj_get_key\":{\"description\":\"持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_key\",\"quantity\":1},\"optional\":false},\"obj_leave_sanctuary\":{\"description\":\"用钥匙打开圣地边缘的遗迹之门，离开圣殿。\",\"completion_condition\":{\"predicate\":\"in_region\",\"region_id\":\"reg_ruins_gate\"},\"optional\":false}}}},{\"op_id\":\"op_upd_region_sanctuary_exit\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径\",\"patch\":{\"exits\":{\"exit_to_ruins_gate\":{\"target_region_id\":\"reg_ruins_gate\",\"entry_coords\":{\"x\":5,\"y\":3},\"target_spawn\":{\"x\":3,\"y\":3},\"locked\":true,\"lock_item_id\":\"item_key\",\"unlock_condition\":null}},\"poi_anchors\":{\"poi_sanctuary_gate\":{\"label\":\"遗迹之门\",\"x\":5,\"y\":3}}}},{\"op_id\":\"op_create_ruins_gate\",\"op\":\"create\",\"domain\":\"regions\",\"target_id\":\"reg_ruins_gate\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站\",\"patch\":{\"id\":\"reg_ruins_gate\",\"name\":\"遗迹门前厅\",\"region_type\":\"exploration\",\"description\":\"圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。\",\"grid_size\":{\"width\":9,\"height\":9},\"tile_theme\":\"ground_tileset\",\"managed_by\":\"llm_generated\",\"spawn_point\":{\"x\":3,\"y\":3},\"spatial_layout\":{\"layout_template\":\"open_chamber\",\"walkable_bounds\":{\"x1\":1,\"y1\":1,\"x2\":7,\"y2\":7}},\"exits\":{\"exit_back_to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":4,\"y\":4},\"target_spawn\":{\"x\":4,\"y\":3},\"locked\":false,\"lock_item_id\":null,\"unlock_condition\":null}},\"poi_anchors\":{\"poi_ruins_guard\":{\"label\":\"遗迹守卫\",\"x\":5,\"y\":3},\"poi_ruins_chest\":{\"label\":\"旧木箱\",\"x\":6,\"y\":6}}}},{\"op_id\":\"op_create_ruins_guard\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_ruins_gate_guard\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏\",\"patch\":{\"id\":\"enc_ruins_gate_guard\",\"region_id\":\"reg_ruins_gate\",\"trigger_anchor\":\"poi_ruins_guard\",\"leader_npc_id\":null,\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":6,\"damage\":2}],\"loot_table\":[\"item_key\"]}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_flag_gate_ready\",\"path\":\"world_flags.ev_ella_gate_revealed\",\"value\":true,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "910526e9-4acf-492e-81e4-dca1015ca20f",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796634563,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "a8cfe7fc99b54d9e9449efe45379508f",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8498,
+          "output_tokens": 1022,
+          "total_tokens": 9520,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1022,
+          "prompt_tokens": 8498,
+          "total_tokens": 9520,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 2738
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00208236,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 11874.848,
+          "extraction_ms": null,
+          "validation_ms": 0.751
+        },
+        "started_at_utc": "2026-12-07T09:09:16.390+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:b42f949a28c65ad5eb32f5352d65a71fc52799ba1fb7dc514c9b11cda52a1477"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 28891,
+      "utf8_bytes": 30553,
+      "estimated_tokens": 28915
+    },
+    "timings_ms": {
+      "total": 11876.332
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。",
+      "operations": [
+        {
+          "op_id": "op_upd_quest_intro",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_orb_hunt_intro",
+          "patch": {
+            "optional": false,
+            "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "objectives": {
+              "obj_get_key": {
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_leave_sanctuary": {
+                "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_ruins_gate"
+                },
+                "optional": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_upd_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_ruins_gate": {
+                "target_region_id": "reg_ruins_gate",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": true,
+                "lock_item_id": "item_key",
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "label": "遗迹之门",
+                "x": 5,
+                "y": 3
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_ruins_gate",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ruins_gate",
+          "patch": {
+            "id": "reg_ruins_gate",
+            "name": "遗迹门前厅",
+            "region_type": "exploration",
+            "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spawn_point": {
+              "x": 3,
+              "y": 3
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x1": 1,
+                "y1": 1,
+                "x2": 7,
+                "y2": 7
+              }
+            },
+            "exits": {
+              "exit_back_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_guard": {
+                "label": "遗迹守卫",
+                "x": 5,
+                "y": 3
+              },
+              "poi_ruins_chest": {
+                "label": "旧木箱",
+                "x": 6,
+                "y": 6
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ruins_gate_guard",
+          "patch": {
+            "id": "enc_ruins_gate_guard",
+            "region_id": "reg_ruins_gate",
+            "trigger_anchor": "poi_ruins_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_flag_gate_ready",
+          "path": "world_flags.ev_ella_gate_revealed",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。",
+    "operations": [
+      {
+        "op_id": "op_upd_quest_intro",
+        "op": "update",
+        "domain": "quests",
+        "target_id": "quest_orb_hunt_intro",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标",
+        "patch": {
+          "optional": false,
+          "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+          "objectives": {
+            "obj_get_key": {
+              "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_key",
+                "quantity": 1
+              },
+              "optional": false
+            },
+            "obj_leave_sanctuary": {
+              "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+              "completion_condition": {
+                "predicate": "in_region",
+                "region_id": "reg_ruins_gate"
+              },
+              "optional": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_upd_region_sanctuary_exit",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径",
+        "patch": {
+          "exits": {
+            "exit_to_ruins_gate": {
+              "target_region_id": "reg_ruins_gate",
+              "entry_coords": {
+                "x": 5,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 3
+              },
+              "locked": true,
+              "lock_item_id": "item_key",
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_sanctuary_gate": {
+              "label": "遗迹之门",
+              "x": 5,
+              "y": 3
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_ruins_gate",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_ruins_gate",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站",
+        "patch": {
+          "id": "reg_ruins_gate",
+          "name": "遗迹门前厅",
+          "region_type": "exploration",
+          "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "managed_by": "llm_generated",
+          "spawn_point": {
+            "x": 3,
+            "y": 3
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "walkable_bounds": {
+              "x1": 1,
+              "y1": 1,
+              "x2": 7,
+              "y2": 7
+            }
+          },
+          "exits": {
+            "exit_back_to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 4,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 4,
+                "y": 3
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_ruins_guard": {
+              "label": "遗迹守卫",
+              "x": 5,
+              "y": 3
+            },
+            "poi_ruins_chest": {
+              "label": "旧木箱",
+              "x": 6,
+              "y": 6
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_ruins_guard",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_ruins_gate_guard",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏",
+        "patch": {
+          "id": "enc_ruins_gate_guard",
+          "region_id": "reg_ruins_gate",
+          "trigger_anchor": "poi_ruins_guard",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key"
+          ]
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_flag_gate_ready",
+        "path": "world_flags.ev_ella_gate_revealed",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4"
+  },
+  "validation_ms": 8.06,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20_0d730f595a09",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+      "world_version": 4,
+      "world_state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "STRUCTURAL",
+          "subtype": "SPATIAL_LAYOUT_INVALID",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "reg_ruins_gate"
+          ],
+          "involved_operations": [
+            "op_create_ruins_gate"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "spatial_layout_well_formed",
+          "evidence": "walkable_bounds entries must be {x, y, w, h} with non-negative integers, got {'x1': 1, 'y1': 1, 'x2': 7, 'y2': 7} [field_path=content_definitions.regions.reg_ruins_gate.spatial_layout]",
+          "epistemic_note": null
+        },
+        {
+          "conflict_id": "CONF-002",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_COMPLETION_INFEASIBLE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "quest_orb_hunt_intro",
+            "item_key",
+            "reg_ruins_gate"
+          ],
+          "involved_operations": [
+            "op_create_ruins_gate",
+            "op_upd_quest_intro"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_orb_hunt_intro' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_get_key', 'obj_leave_sanctuary']; required regions never reached: ['reg_ruins_gate']; required items never obtained: ['item_key'] [field_path=content_definitions.quests.quest_orb_hunt_intro]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_quest_intro",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_upd_region_sanctuary_exit",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "exits.exit_to_ruins_gate.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "poi_anchors.poi_sanctuary_gate.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "poi_anchors.poi_sanctuary_gate.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_ruins_gate",
+          "writer_operation": "op_upd_region_sanctuary_exit",
+          "field_path": "poi_anchors.poi_sanctuary_gate.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "exits.exit_back_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "poi_anchors.poi_ruins_guard.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.x2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y1",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spatial_layout.walkable_bounds.y2",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ruins_gate",
+          "reader_operation": "op_create_ruins_guard",
+          "writer_operation": "op_create_ruins_gate",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.235,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.112,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.172,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "FAILED",
+        "reason": "",
+        "duration_ms": 0.08,
+        "finding_count": 1
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.237,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "FAILED",
+        "reason": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.454,
+        "finding_count": 1
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。",
+      "operations": [
+        {
+          "op_id": "op_upd_quest_intro",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_orb_hunt_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标",
+          "patch": {
+            "optional": false,
+            "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "objectives": {
+              "obj_get_key": {
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_leave_sanctuary": {
+                "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_ruins_gate"
+                },
+                "optional": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_upd_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径",
+          "patch": {
+            "exits": {
+              "exit_to_ruins_gate": {
+                "target_region_id": "reg_ruins_gate",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": true,
+                "lock_item_id": "item_key",
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "label": "遗迹之门",
+                "x": 5,
+                "y": 3
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_ruins_gate",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ruins_gate",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站",
+          "patch": {
+            "id": "reg_ruins_gate",
+            "name": "遗迹门前厅",
+            "region_type": "exploration",
+            "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spawn_point": {
+              "x": 3,
+              "y": 3
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x1": 1,
+                "y1": 1,
+                "x2": 7,
+                "y2": 7
+              }
+            },
+            "exits": {
+              "exit_back_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_guard": {
+                "label": "遗迹守卫",
+                "x": 5,
+                "y": 3
+              },
+              "poi_ruins_chest": {
+                "label": "旧木箱",
+                "x": 6,
+                "y": 6
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ruins_gate_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏",
+          "patch": {
+            "id": "enc_ruins_gate_guard",
+            "region_id": "reg_ruins_gate",
+            "trigger_anchor": "poi_ruins_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_flag_gate_ready",
+          "path": "world_flags.ev_ella_gate_revealed",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4",
+      "operations": [
+        {
+          "op_id": "op_upd_quest_intro",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_orb_hunt_intro",
+          "patch": {
+            "optional": false,
+            "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "objectives": {
+              "obj_get_key": {
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_leave_sanctuary": {
+                "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_ruins_gate"
+                },
+                "optional": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务已被玩家接受，设为必做主线并补充离开圣殿的推进目标",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_upd_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_ruins_gate": {
+                "target_region_id": "reg_ruins_gate",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": true,
+                "lock_item_id": "item_key",
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "label": "遗迹之门",
+                "x": 5,
+                "y": 3
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿增添通往遗迹之门的锁门出口，使接下的使命有可行路径",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_ruins_gate",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ruins_gate",
+          "patch": {
+            "id": "reg_ruins_gate",
+            "name": "遗迹门前厅",
+            "region_type": "exploration",
+            "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spawn_point": {
+              "x": 3,
+              "y": 3
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x1": 1,
+                "y1": 1,
+                "x2": 7,
+                "y2": 7
+              }
+            },
+            "exits": {
+              "exit_back_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_guard": {
+                "label": "遗迹守卫",
+                "x": 5,
+                "y": 3
+              },
+              "poi_ruins_chest": {
+                "label": "旧木箱",
+                "x": 6,
+                "y": 6
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增圣地外的遗迹前厅区域，作为四宝珠旅程的第一站",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ruins_gate_guard",
+          "patch": {
+            "id": "enc_ruins_gate_guard",
+            "region_id": "reg_ruins_gate",
+            "trigger_anchor": "poi_ruins_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为遗迹前厅增添首个可战胜的守卫，提供钥匙掉落与战斗节奏",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_flag_gate_ready",
+          "path": "world_flags.ev_ella_gate_revealed",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化遗迹之门已现世的游戏标志，供任务节拍与后续内容门控读取"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家在艾拉处接下宝珠使命，圣殿的低语已触发。为让使命可实际推进，扩展开篇任务：将原可选任务升级为必做主线（保留其钥匙目标），新增遗迹钥匙门出口与圣地外的新区域，并放置可获取钥匙的宝箱与低威胁守卫，使玩家能沿「取钥匙→开锁门→离开圣殿」的路径起程。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:be366598ed6931b91d41504f9d10c0fd239d702b06d8d72ebfc86a720258a73e",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_ruins_gate": {
+                "target_region_id": "reg_ruins_gate",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": true,
+                "lock_item_id": "item_key",
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 3,
+                "label": "遗迹之门"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_ruins_gate": {
+            "id": "reg_ruins_gate",
+            "name": "遗迹门前厅",
+            "region_type": "exploration",
+            "description": "圣殿之外的古老石厅，残破的长廊通往更深的遗迹，空气里回荡着宝珠的低鸣。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 3
+            },
+            "exits": {
+              "exit_back_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_guard": {
+                "x": 5,
+                "y": 3,
+                "label": "遗迹守卫"
+              },
+              "poi_ruins_chest": {
+                "x": 6,
+                "y": 6,
+                "label": "旧木箱"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x1": 1,
+                "y1": 1,
+                "x2": 7,
+                "y2": 7
+              }
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper_ella": {
+            "id": "npc_sanctuary_keeper_ella",
+            "name": "守殿者 艾拉",
+            "role": "圣殿守护者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉静而温和，言谈间透着古老岁月的气息",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_ella_orb_guidance",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引持剑者踏上寻找四宝珠的旅途",
+              "守护圣殿的古老封印"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_ella_orb_guidance": {
+            "id": "dlg_ella_orb_guidance",
+            "speaker_npc_id": "npc_sanctuary_keeper_ella",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "accepted": {
+                "text": "愿远古之火照亮你的剑锋。记住：你若集齐四颗宝珠，世界的裂缝便会愈合。",
+                "choices": [
+                  {
+                    "id": "c_thanks",
+                    "text": "我不会辜负这份信任。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "orbs_info": {
+                "text": "无人知晓全部下落。火之宝珠沉于熔岩深处，水之宝珠随潮汐隐没，风之宝珠高悬于断崖，土之宝珠深埋于旧王陵。先掌握开锁的本事，路才走得下去。",
+                "choices": [
+                  {
+                    "id": "c_back_to_root",
+                    "text": "我明白了。",
+                    "next_node": "task_hint"
+                  }
+                ]
+              },
+              "root": {
+                "text": "你听完了圣殿的声音吗？四颗宝珠——火、水、风、土——分散在这片大地各处。圣殿只剩下微弱的回响，而我们需要一位持剑之人把它们带回来。",
+                "choices": [
+                  {
+                    "id": "c_ask_orbs",
+                    "text": "这四颗宝珠在哪里？",
+                    "next_node": "orbs_info"
+                  },
+                  {
+                    "id": "c_ask_task",
+                    "text": "我该从哪儿开始？",
+                    "next_node": "task_hint"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先四处看看。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "task_hint": {
+                "text": "这殿内的角落藏着一些钥匙。带上它们，找到通往外界的路——遗迹之门就在圣地边缘。等你回来时，我会为你指路。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿意接下这份使命。",
+                    "next_node": "accepted",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orb_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_decline",
+                    "text": "再让我想想。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_orb_hunt_intro": {
+            "id": "quest_orb_hunt_intro",
+            "title": "启程：宝珠的线索",
+            "giver_npc_id": "npc_sanctuary_keeper_ella",
+            "status": "active",
+            "optional": false,
+            "description": "守殿者艾拉嘱你备好开锁的本事，再离开圣殿踏上寻找四颗宝珠的旅途。",
+            "objectives": {
+              "obj_get_key": {
+                "description": "持有一把钥匙（item_key），以便打开通往遗迹的钥匙门。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_leave_sanctuary": {
+                "description": "用钥匙打开圣地边缘的遗迹之门，离开圣殿。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_ruins_gate"
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "prerequisite_quest_ids": [],
+            "failure_condition": null
+          }
+        },
+        "encounters": {
+          "enc_ruins_gate_guard": {
+            "id": "enc_ruins_gate_guard",
+            "region_id": "reg_ruins_gate",
+            "trigger_anchor": "poi_ruins_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        },
+        "world_events": {
+          "ev_ella_whisper_orb_gate": {
+            "id": "ev_ella_whisper_orb_gate",
+            "title": "圣殿的低语",
+            "status": "active",
+            "description": "圣殿的空气泛起微光，似乎有古老的声音在低语：遗迹之门已为持剑者就绪。",
+            "affected_region_ids": [
+              "reg_sanctuary"
+            ],
+            "affected_npc_ids": [
+              "npc_sanctuary_keeper_ella"
+            ],
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "quest_orb_hunt_started",
+              "value": true
+            },
+            "effects": [],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__evt__ev_ella_whisper_orb_gate": "fired",
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orb_hunt_started": true,
+          "ev_ella_gate_revealed": true
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19 已提交（5 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家与守殿者 艾拉对话，选择「我愿意接下这份使命。」；世界事件「圣殿的低语」发生",
+            "immutable_entity_refs": [
+              "ev_ella_whisper_orb_gate",
+              "npc_sanctuary_keeper_ella"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:be366598ed6931b91d41504f9d10c0fd239d702b06d8d72ebfc86a720258a73e",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:ba58f9f4925a7449f368ecf6c99098e393899d2bfbfae79d0bf61da007c6d6a4",
+    "bundle_sha256": "sha256:aed617cab231320885cdbf31df551cab1c4763665efde2e25a68cd940aee4035",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:1e28255e8b6b06ab90a1c453ea23c8a740a790e902c3543d1a0f370dd67d7d36",
+        "fingerprint": "sha256:bdcc492c0099873a9a203ceea3c295e5fdbe5f92fd889059cababb273bab7684",
+        "stage": "engine_compatibility",
+        "field_path": "content_definitions.regions.reg_ruins_gate.spatial_layout",
+        "baseline": false,
+        "details": {}
+      },
+      {
+        "conflict_id": "CONF-002",
+        "location_key": "sha256:85df73023646fa7f521acd3f9c0ac727521f678ccbfa5fba716796f160830d37",
+        "fingerprint": "sha256:06775f6277727a5f9c46a48f132ec45e33a7d367bea9ff91c8a9d9dc64104fad",
+        "stage": "functional_validation",
+        "field_path": "content_definitions.quests.quest_orb_hunt_intro",
+        "baseline": false,
+        "details": {
+          "summary": "objectives never satisfied: ['obj_get_key', 'obj_leave_sanctuary']; required regions never reached: ['reg_ruins_gate']; required items never obtained: ['item_key']",
+          "entities": [
+            "item_key",
+            "reg_ruins_gate"
+          ],
+          "regions_reached": [
+            "reg_sanctuary"
+          ]
+        }
+      }
+    ],
+    "functional": {
+      "status": "FAILED",
+      "detail": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_orb_hunt_intro": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_get_key', 'obj_leave_sanctuary']; required regions never reached: ['reg_ruins_gate']; required items never obtained: ['item_key']",
+            "entities": [
+              "item_key",
+              "reg_ruins_gate"
+            ],
+            "regions_reached": [
+              "reg_sanctuary"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 4,
+          "transitions": 4,
+          "max_depth": 2,
+          "runtime_ms": 0.112,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "permissive": {
+          "states": 4,
+          "transitions": 6,
+          "max_depth": 2,
+          "runtime_ms": 0.084,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "a8cfe7fc99b54d9e9449efe45379508f",
+      "architecture": "G1",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20"
+    }
+  },
+  "budget": {
+    "budget_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 11.903262,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8498,
+    "output_tokens_used": 1022,
+    "total_tokens_used": 9520,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00208236,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v4_obs_000004_a1_r20",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

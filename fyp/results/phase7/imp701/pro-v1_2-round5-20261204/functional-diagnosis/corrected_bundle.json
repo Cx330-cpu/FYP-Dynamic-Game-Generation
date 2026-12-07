@@ -1,0 +1,131 @@
+{
+  "generation_intent": "推进序章圣殿的剧情：守林人完成药草委托后，感谢玩家并开启新的任务，把延续冒险的动力引向火焰之境。",
+  "operations": [
+    {
+      "op_id": "upd_dialogue_gen_warden_talk_v2",
+      "op": "update",
+      "domain": "dialogues",
+      "target_id": "dialogue_gen_warden_talk",
+      "agent_id": "single_agent_baseline",
+      "task_id": "g1",
+      "reason": "药草委托已完成，更新守林人对话以回应任务完成并接续新任务。",
+      "patch": {
+        "entry_node": "quest_done",
+        "nodes": {
+          "quest_done": {
+            "text": "是你啊。药草已经送到，很好。米拉的手艺总是让人安心。",
+            "choices": [
+              {
+                "id": "ask_what_next",
+                "text": "还有其他需要帮忙的事吗？",
+                "next_node": "new_quest",
+                "effects": []
+              },
+              {
+                "id": "bye",
+                "text": "那我先走了。",
+                "next_node": null,
+                "effects": []
+              }
+            ]
+          },
+          "new_quest": {
+            "text": "圣殿东边的出口通往火焰之境。那里有一把钥匙被看守得很紧，若你能取回它，我会告诉你更多关于宝珠的事。",
+            "choices": [
+              {
+                "id": "accept_fire_key_quest",
+                "text": "我去取钥匙。",
+                "next_node": null,
+                "effects": [
+                  {
+                    "op": "set_flag",
+                    "key": "fire_key_quest_offered",
+                    "value": true
+                  },
+                  {
+                    "op": "give_item",
+                    "item_id": "item_key",
+                    "quantity": 1
+                  }
+                ]
+              },
+              {
+                "id": "decline_for_now",
+                "text": "以后再说。",
+                "next_node": null,
+                "effects": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "op_id": "create_quest_gen_fire_key_quest",
+      "op": "create",
+      "domain": "quests",
+      "target_id": "quest_gen_fire_key_quest",
+      "agent_id": "single_agent_baseline",
+      "task_id": "g1",
+      "reason": "为已完成的药草委托提供后续目标，引导玩家探索火焰之境。",
+      "patch": {
+        "id": "quest_gen_fire_key_quest",
+        "title": "火焰之匙",
+        "description": "从火焰之境取回钥匙，交给守林人艾琳。",
+        "giver_npc_id": "npc_gen_warden",
+        "objectives": {
+          "retrieve_key": {
+            "description": "取得火焰之境中的钥匙",
+            "optional": false,
+            "completion_condition": {
+              "predicate": "has_item",
+              "item_id": "item_key",
+              "quantity": 1
+            }
+          }
+        },
+        "prerequisite_quest_ids": [
+          "quest_gen_herb_quest"
+        ],
+        "optional": false,
+        "rewards": {
+          "gold": 5,
+          "items": []
+        },
+        "status": "active"
+      }
+    },
+    {
+      "op_id": "upd_npc_gen_warden_dialogue_ref",
+      "op": "update",
+      "domain": "npcs",
+      "target_id": "npc_gen_warden",
+      "agent_id": "single_agent_baseline",
+      "task_id": "g1",
+      "reason": "让守林人主动指向更新后的对话和新任务。",
+      "patch": {
+        "active_dialogue_id": "dialogue_gen_warden_talk",
+        "goals": [
+          "守护圣殿周围的森林",
+          "引导冒险者寻找火焰之匙"
+        ]
+      }
+    }
+  ],
+  "runtime_adjustments": [
+    {
+      "adjustment_id": "flag_fire_key_quest_available",
+      "path": "world_flags.fire_key_quest_available",
+      "value": true,
+      "agent_id": "single_agent_baseline",
+      "task_id": "g1",
+      "reason": "设置任务可用标记，供后续对话和任务链使用。"
+    }
+  ],
+  "contract_version": "1.2.1",
+  "schema_version": "1.2.1",
+  "bundle_id": "b0_03b95cabd9d73e7f25c366d5_g0_req_world_arcane_quest_001_v6_obs_000004",
+  "request_id": "03b95cabd9d73e7f25c366d5_g0_req_world_arcane_quest_001_v6_obs_000004",
+  "base_world_version": 6,
+  "base_state_hash": "sha256:c372a0f054e1b5fa5a8b336ae4d9ba958ed6e66e8371afdf66cf3ac7d193b730"
+}

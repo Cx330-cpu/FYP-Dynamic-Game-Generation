@@ -1,0 +1,46 @@
+{
+ "task": "IMP-702 researcher-feedback round regression",
+ "date": "2026-12-05",
+ "upstream_llm_calls": 0,
+ "reason": "Re-run after rule set IMP-702.1 (validator), the Adventure Session (backend) and the CheckpointPolicy budget stop; Gate F/G results under fyp/results/phase7/imp702/regression/ are kept unchanged.",
+ "environment": {
+  "godot": "4.3.stable.official.77dcf97d8 (/Applications/Godot.app/Contents/MacOS/Godot)",
+  "python": ["3.13.18 (backend/.venv)", "3.14.9 (backend/.venv314)"],
+  "real_calls": "FYP_LLM_API_KEY unset, FYP_LLM_REAL_CALLS=0 for every runner"
+ },
+ "python": {
+  "py313": "740 passed (pytest_venv.txt)",
+  "py314": "740 passed (pytest_venv314.txt)",
+  "difference_to_gate_g": "703 -> 740: +19 backend/tests/test_imp702_objective_rule.py, +18 backend/tests/test_imp702_adventure_session.py; test_issue_register.py range extended to U-34 and IMP-702 statuses updated; no test removed"
+ },
+ "godot": {
+  "imp702": {
+   "dir": "../runtime-tests/summary.json",
+   "probes": 8,
+   "checks": "96/96 PASS (initial_world 18, legacy_isolation 12, orb_objective 16, checkpoint_policy 11, a1 7, a2 10, b1 16, adventure_dry_run 6)",
+   "backend_audits": 26,
+   "legacy_isolation_script_error": "pre-existing PCamAddon index error, identical to the Gate G run",
+   "earlier_attempt": "fyp/results/phase7/imp702/rerun-20261205-feedback/ (kept): b1_full_adventure 4 PASS / 12 FAIL from an HTTP poll timeout in game time (U-34); its backend audits were written under backend/ because --output was relative and were moved into place; run_imp702.py now resolves --output"
+  },
+  "original_game": {
+   "dir": "original_game/",
+   "counts": {"PASS": 56, "FAIL": 4, "ERROR": 0, "NOT IMPLEMENTED": 5, "MANUAL REQUIRED": 4, "NOT VERIFIED": 1},
+   "difference_to_gate_f": "shutdown_leak PASS -> FAIL ('1 resources still in use at exit'); the other three failures are the pre-existing orphan_imports, enemy_animation, game_probe_log",
+   "shutdown_leak_note": "Nondeterministic: in a fresh copy of the game tree the same default headless launch leaked in 2 of 3 runs after a clean import, also with the committed project.godot and with this round's CheckpointPolicy config edits removed. It was FAIL in the phase-1 baseline and PASS at Gate F.",
+   "runner_exit": 1
+  },
+  "imp401": {
+   "dir": "imp401/",
+   "runner_exit": 0,
+   "result": "log identical to Gate F apart from timings and temporary paths; capabilities_truthful and registry_mirrors_reloaded_scene remain the pre-existing failures since IMP-501"
+  },
+  "imp501": {
+   "dir": "imp501/",
+   "runner_exit": 0,
+   "checks": {"applier_core": "34/34", "vertical_slice": "25/25", "dynamic_region": "27/27", "world_events": "18/18", "seven_domain_integration": "19/19", "reset_isolation": "9/9"},
+   "capability_admission": "PASS (33 admitted, none unexercised)"
+  },
+  "imp701_coin_pickup": {"dir": "imp701/", "runner_exit": 0, "cases": "normal, advance, reset, rollback, transient, disconnect, late, deadline: all true"},
+  "imp701_quest_milestone": {"dir": "imp701_quest_milestone/", "runner_exit": 0, "quest_mock": true}
+ }
+}

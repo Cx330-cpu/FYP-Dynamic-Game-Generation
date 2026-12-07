@@ -1,0 +1,3918 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "60173dbefd9840b1bbd1d681978797bb",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wilderness",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_prologue_wilds",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为离开圣殿提供首个探索区域，承载遭遇与宝珠线索",
+          "patch": {
+            "id": "reg_prologue_wilds",
+            "name": "序章荒野",
+            "region_type": "wilderness",
+            "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "status": "active",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "wilds_ambush_point": {
+                "x": 7,
+                "y": 5,
+                "label": "符文石阵"
+              },
+              "wilds_exit_marker": {
+                "x": 2,
+                "y": 8,
+                "label": "圣殿方向"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增前往序章荒野的出口",
+          "patch": {
+            "exits": {
+              "to_wilds": {
+                "target_region_id": "reg_prologue_wilds",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_encounter_wilds",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wilds_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒野提供首次战斗与宝珠线索掉落",
+          "patch": {
+            "id": "enc_wilds_spikes",
+            "region_id": "reg_prologue_wilds",
+            "trigger_anchor": "wilds_ambush_point",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_npc_ella",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ella_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿引路人负责引导主线任务",
+          "patch": {
+            "id": "npc_ella_keeper",
+            "name": "守殿人·艾拉",
+            "role": "圣殿引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而坚定，言辞如钟声般清晰",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_ella_greeting",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引唤醒者踏上寻找四宝珠的旅程"
+            ],
+            "inventory_stock": [],
+            "relationships": {},
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_ella",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ella_greeting",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为艾拉提供开场后的主线引导对话",
+          "patch": {
+            "id": "dlg_ella_greeting",
+            "speaker_npc_id": "npc_ella_keeper",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我明白了，这就出发。",
+                    "next_node": "hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "宝珠究竟在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint": {
+                "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+                "choices": [
+                  {
+                    "id": "c_bye",
+                    "text": "多谢指点。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_orbs_call",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确立主线目标：收集四宝珠",
+          "patch": {
+            "id": "quest_orbs_call",
+            "title": "四宝珠的呼唤",
+            "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+            "giver_npc_id": "npc_ella_keeper",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "rewards": {
+              "gold": 20,
+              "items": []
+            },
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "获得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire"
+                }
+              },
+              "obj_orb_water": {
+                "description": "获得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water"
+                }
+              },
+              "obj_orb_wind": {
+                "description": "获得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind"
+                }
+              },
+              "obj_orb_earth": {
+                "description": "获得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth"
+                }
+              },
+              "obj_clear_wilds": {
+                "description": "在序章荒野的符文石阵击败邪影",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_wilds_spikes"
+                },
+                "optional": true
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_world_event_orbs",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_orbs_awaken",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件表现宝珠苏醒的氛围，不改动玩家状态",
+          "patch": {
+            "id": "evt_orbs_awaken",
+            "title": "宝珠苏醒",
+            "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+            "status": "active",
+            "affected_region_ids": [
+              "reg_sanctuary",
+              "reg_prologue_wilds"
+            ],
+            "affected_npc_ids": [
+              "npc_ella_keeper"
+            ],
+            "delay_turns": 0,
+            "effects": []
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务旗标，供对话与后续可达性判断"
+        },
+        {
+          "adjustment_id": "adj_ella_runtime",
+          "path": "npc_runtime.npc_ella_keeper",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建 NPC 建立运行时状态"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。\",\"operations\":[{\"op_id\":\"op_create_region_wilderness\",\"op\":\"create\",\"domain\":\"regions\",\"target_id\":\"reg_prologue_wilds\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为离开圣殿提供首个探索区域，承载遭遇与宝珠线索\",\"patch\":{\"id\":\"reg_prologue_wilds\",\"name\":\"序章荒野\",\"region_type\":\"wilderness\",\"description\":\"圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。\",\"grid_size\":{\"width\":12,\"height\":10},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":2,\"y\":7},\"status\":\"active\",\"managed_by\":\"llm_generated\",\"spatial_layout\":{\"layout_template\":\"open_chamber\"},\"exits\":{\"to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":2,\"y\":7},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false}},\"poi_anchors\":{\"wilds_ambush_point\":{\"x\":7,\"y\":5,\"label\":\"符文石阵\"},\"wilds_exit_marker\":{\"x\":2,\"y\":8,\"label\":\"圣殿方向\"}}}},{\"op_id\":\"op_update_region_sanctuary_exit\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在圣殿新增前往序章荒野的出口\",\"patch\":{\"exits\":{\"to_wilds\":{\"target_region_id\":\"reg_prologue_wilds\",\"entry_coords\":{\"x\":3,\"y\":6},\"target_spawn\":{\"x\":2,\"y\":7},\"locked\":false}}}},{\"op_id\":\"op_create_encounter_wilds\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_wilds_spikes\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"荒野提供首次战斗与宝珠线索掉落\",\"patch\":{\"id\":\"enc_wilds_spikes\",\"region_id\":\"reg_prologue_wilds\",\"trigger_anchor\":\"wilds_ambush_point\",\"leader_npc_id\":null,\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":6,\"damage\":2}],\"loot_table\":[\"item_key\"],\"status\":\"active\"}},{\"op_id\":\"op_create_npc_ella\",\"op\":\"create\",\"domain\":\"npcs\",\"target_id\":\"npc_ella_keeper\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"圣殿引路人负责引导主线任务\",\"patch\":{\"id\":\"npc_ella_keeper\",\"name\":\"守殿人·艾拉\",\"role\":\"圣殿引路人\",\"faction\":\"sanctuary\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"沉静而坚定，言辞如钟声般清晰\",\"home_region_id\":\"reg_sanctuary\",\"default_position\":{\"x\":3,\"y\":2},\"active_dialogue_id\":\"dlg_ella_greeting\",\"allowed_behaviors\":[\"talk\",\"idle\"],\"goals\":[\"指引唤醒者踏上寻找四宝珠的旅程\"],\"inventory_stock\":[],\"relationships\":{},\"status\":\"active\"}},{\"op_id\":\"op_create_dialogue_ella\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_ella_greeting\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为艾拉提供开场后的主线引导对话\",\"patch\":{\"id\":\"dlg_ella_greeting\",\"speaker_npc_id\":\"npc_ella_keeper\",\"entry_node\":\"root\",\"status\":\"active\",\"nodes\":{\"root\":{\"text\":\"你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。\",\"choices\":[{\"id\":\"c_accept\",\"text\":\"我明白了，这就出发。\",\"next_node\":\"hint\",\"effects\":[{\"op\":\"set_flag\",\"key\":\"quest_orbs_started\",\"value\":true}]},{\"id\":\"c_ask\",\"text\":\"宝珠究竟在哪里？\",\"next_node\":\"hint\",\"effects\":[]}]},\"hint\":{\"text\":\"荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。\",\"choices\":[{\"id\":\"c_bye\",\"text\":\"多谢指点。\",\"next_node\":null,\"effects\":[]}]}}}},{\"op_id\":\"op_create_quest_orbs\",\"op\":\"create\",\"domain\":\"quests\",\"target_id\":\"quest_orbs_call\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"确立主线目标：收集四宝珠\",\"patch\":{\"id\":\"quest_orbs_call\",\"title\":\"四宝珠的呼唤\",\"description\":\"圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。\",\"giver_npc_id\":\"npc_ella_keeper\",\"optional\":false,\"prerequisite_quest_ids\":[],\"status\":\"active\",\"rewards\":{\"gold\":20,\"items\":[]},\"objectives\":{\"obj_orb_fire\":{\"description\":\"获得火之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_fire\"}},\"obj_orb_water\":{\"description\":\"获得水之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_water\"}},\"obj_orb_wind\":{\"description\":\"获得风之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_wind\"}},\"obj_orb_earth\":{\"description\":\"获得土之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_earth\"}},\"obj_clear_wilds\":{\"description\":\"在序章荒野的符文石阵击败邪影\",\"completion_condition\":{\"predicate\":\"encounter_defeated\",\"encounter_id\":\"enc_wilds_spikes\"},\"optional\":true}}}},{\"op_id\":\"op_create_world_event_orbs\",\"op\":\"create\",\"domain\":\"world_events\",\"target_id\":\"evt_orbs_awaken\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"以世界事件表现宝珠苏醒的氛围，不改动玩家状态\",\"patch\":{\"id\":\"evt_orbs_awaken\",\"title\":\"宝珠苏醒\",\"description\":\"圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。\",\"status\":\"active\",\"affected_region_ids\":[\"reg_sanctuary\",\"reg_prologue_wilds\"],\"affected_npc_ids\":[\"npc_ella_keeper\"],\"delay_turns\":0,\"effects\":[]}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_init_quest_flag\",\"path\":\"world_flags.quest_orbs_started\",\"value\":false,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化主线任务旗标，供对话与后续可达性判断\"},{\"adjustment_id\":\"adj_ella_runtime\",\"path\":\"npc_runtime.npc_ella_keeper\",\"value\":{\"alive\":true,\"affinity_to_player\":0,\"position\":{\"x\":3,\"y\":2},\"region_id\":\"reg_sanctuary\",\"disposition_to_player\":\"friendly\"},\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为新建 NPC 建立运行时状态\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "e5d0590b-fee7-4e1f-8e8e-eb532d8776e7",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796488245,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "60173dbefd9840b1bbd1d681978797bb",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7324,
+          "output_tokens": 1790,
+          "total_tokens": 9114,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1790,
+          "prompt_tokens": 7324,
+          "total_tokens": 9114,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 1564
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00265176,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 7495.303,
+          "extraction_ms": null,
+          "validation_ms": 1.296
+        },
+        "started_at_utc": "2026-12-05T16:30:45.420+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:1b53e88b06526a267d43e2a88a34d3997f863127b4fdb4ffd5c42a8674f4fb97"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25930,
+      "utf8_bytes": 26620,
+      "estimated_tokens": 25954
+    },
+    "timings_ms": {
+      "total": 7497.315
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wilderness",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_prologue_wilds",
+          "patch": {
+            "id": "reg_prologue_wilds",
+            "name": "序章荒野",
+            "region_type": "wilderness",
+            "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "status": "active",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "wilds_ambush_point": {
+                "x": 7,
+                "y": 5,
+                "label": "符文石阵"
+              },
+              "wilds_exit_marker": {
+                "x": 2,
+                "y": 8,
+                "label": "圣殿方向"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为离开圣殿提供首个探索区域，承载遭遇与宝珠线索",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "to_wilds": {
+                "target_region_id": "reg_prologue_wilds",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增前往序章荒野的出口",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wilds",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wilds_spikes",
+          "patch": {
+            "id": "enc_wilds_spikes",
+            "region_id": "reg_prologue_wilds",
+            "trigger_anchor": "wilds_ambush_point",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒野提供首次战斗与宝珠线索掉落",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_ella",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ella_keeper",
+          "patch": {
+            "id": "npc_ella_keeper",
+            "name": "守殿人·艾拉",
+            "role": "圣殿引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而坚定，言辞如钟声般清晰",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_ella_greeting",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引唤醒者踏上寻找四宝珠的旅程"
+            ],
+            "inventory_stock": [],
+            "relationships": {},
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿引路人负责引导主线任务",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_ella",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ella_greeting",
+          "patch": {
+            "id": "dlg_ella_greeting",
+            "speaker_npc_id": "npc_ella_keeper",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我明白了，这就出发。",
+                    "next_node": "hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "宝珠究竟在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint": {
+                "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+                "choices": [
+                  {
+                    "id": "c_bye",
+                    "text": "多谢指点。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为艾拉提供开场后的主线引导对话",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_orbs_call",
+          "patch": {
+            "id": "quest_orbs_call",
+            "title": "四宝珠的呼唤",
+            "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+            "giver_npc_id": "npc_ella_keeper",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "rewards": {
+              "gold": 20,
+              "items": []
+            },
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "获得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire"
+                }
+              },
+              "obj_orb_water": {
+                "description": "获得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water"
+                }
+              },
+              "obj_orb_wind": {
+                "description": "获得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind"
+                }
+              },
+              "obj_orb_earth": {
+                "description": "获得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth"
+                }
+              },
+              "obj_clear_wilds": {
+                "description": "在序章荒野的符文石阵击败邪影",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_wilds_spikes"
+                },
+                "optional": true
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确立主线目标：收集四宝珠",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_world_event_orbs",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_orbs_awaken",
+          "patch": {
+            "id": "evt_orbs_awaken",
+            "title": "宝珠苏醒",
+            "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+            "status": "active",
+            "affected_region_ids": [
+              "reg_sanctuary",
+              "reg_prologue_wilds"
+            ],
+            "affected_npc_ids": [
+              "npc_ella_keeper"
+            ],
+            "delay_turns": 0,
+            "effects": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件表现宝珠苏醒的氛围，不改动玩家状态",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务旗标，供对话与后续可达性判断"
+        },
+        {
+          "adjustment_id": "adj_ella_runtime",
+          "path": "npc_runtime.npc_ella_keeper",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建 NPC 建立运行时状态"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。",
+    "operations": [
+      {
+        "op_id": "op_create_region_wilderness",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_prologue_wilds",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为离开圣殿提供首个探索区域，承载遭遇与宝珠线索",
+        "patch": {
+          "id": "reg_prologue_wilds",
+          "name": "序章荒野",
+          "region_type": "wilderness",
+          "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+          "grid_size": {
+            "width": 12,
+            "height": 10
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 7
+          },
+          "status": "active",
+          "managed_by": "llm_generated",
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "exits": {
+            "to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 2,
+                "y": 7
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "wilds_ambush_point": {
+              "x": 7,
+              "y": 5,
+              "label": "符文石阵"
+            },
+            "wilds_exit_marker": {
+              "x": 2,
+              "y": 8,
+              "label": "圣殿方向"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_update_region_sanctuary_exit",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿新增前往序章荒野的出口",
+        "patch": {
+          "exits": {
+            "to_wilds": {
+              "target_region_id": "reg_prologue_wilds",
+              "entry_coords": {
+                "x": 3,
+                "y": 6
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 7
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_encounter_wilds",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_wilds_spikes",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "荒野提供首次战斗与宝珠线索掉落",
+        "patch": {
+          "id": "enc_wilds_spikes",
+          "region_id": "reg_prologue_wilds",
+          "trigger_anchor": "wilds_ambush_point",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key"
+          ],
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_create_npc_ella",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_ella_keeper",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "圣殿引路人负责引导主线任务",
+        "patch": {
+          "id": "npc_ella_keeper",
+          "name": "守殿人·艾拉",
+          "role": "圣殿引路人",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_villager",
+          "personality": "沉静而坚定，言辞如钟声般清晰",
+          "home_region_id": "reg_sanctuary",
+          "default_position": {
+            "x": 3,
+            "y": 2
+          },
+          "active_dialogue_id": "dlg_ella_greeting",
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ],
+          "goals": [
+            "指引唤醒者踏上寻找四宝珠的旅程"
+          ],
+          "inventory_stock": [],
+          "relationships": {},
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_ella",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_ella_greeting",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为艾拉提供开场后的主线引导对话",
+        "patch": {
+          "id": "dlg_ella_greeting",
+          "speaker_npc_id": "npc_ella_keeper",
+          "entry_node": "root",
+          "status": "active",
+          "nodes": {
+            "root": {
+              "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+              "choices": [
+                {
+                  "id": "c_accept",
+                  "text": "我明白了，这就出发。",
+                  "next_node": "hint",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "quest_orbs_started",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "id": "c_ask",
+                  "text": "宝珠究竟在哪里？",
+                  "next_node": "hint",
+                  "effects": []
+                }
+              ]
+            },
+            "hint": {
+              "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+              "choices": [
+                {
+                  "id": "c_bye",
+                  "text": "多谢指点。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_quest_orbs",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_orbs_call",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "确立主线目标：收集四宝珠",
+        "patch": {
+          "id": "quest_orbs_call",
+          "title": "四宝珠的呼唤",
+          "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+          "giver_npc_id": "npc_ella_keeper",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "status": "active",
+          "rewards": {
+            "gold": 20,
+            "items": []
+          },
+          "objectives": {
+            "obj_orb_fire": {
+              "description": "获得火之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_fire"
+              }
+            },
+            "obj_orb_water": {
+              "description": "获得水之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_water"
+              }
+            },
+            "obj_orb_wind": {
+              "description": "获得风之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_wind"
+              }
+            },
+            "obj_orb_earth": {
+              "description": "获得土之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_earth"
+              }
+            },
+            "obj_clear_wilds": {
+              "description": "在序章荒野的符文石阵击败邪影",
+              "completion_condition": {
+                "predicate": "encounter_defeated",
+                "encounter_id": "enc_wilds_spikes"
+              },
+              "optional": true
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_world_event_orbs",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "evt_orbs_awaken",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "以世界事件表现宝珠苏醒的氛围，不改动玩家状态",
+        "patch": {
+          "id": "evt_orbs_awaken",
+          "title": "宝珠苏醒",
+          "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+          "status": "active",
+          "affected_region_ids": [
+            "reg_sanctuary",
+            "reg_prologue_wilds"
+          ],
+          "affected_npc_ids": [
+            "npc_ella_keeper"
+          ],
+          "delay_turns": 0,
+          "effects": []
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_quest_flag",
+        "path": "world_flags.quest_orbs_started",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化主线任务旗标，供对话与后续可达性判断"
+      },
+      {
+        "adjustment_id": "adj_ella_runtime",
+        "path": "npc_runtime.npc_ella_keeper",
+        "value": {
+          "alive": true,
+          "affinity_to_player": 0,
+          "position": {
+            "x": 3,
+            "y": 2
+          },
+          "region_id": "reg_sanctuary",
+          "disposition_to_player": "friendly"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新建 NPC 建立运行时状态"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2"
+  },
+  "validation_ms": 10.013,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001_9c9f3930cef1",
+      "bundle_id": "b0_531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "world_version": 2,
+      "world_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_COMPLETION_INFEASIBLE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "quest_orbs_call",
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water",
+            "item_orb_wind"
+          ],
+          "involved_operations": [
+            "op_create_quest_orbs"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_orbs_call' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_orb_fire', 'obj_orb_water', 'obj_orb_wind', 'obj_orb_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind'] [field_path=content_definitions.quests.quest_orbs_call]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wilderness",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_encounter_wilds",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "nodes.hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "nodes.hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ella_greeting",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_create_dialogue_ella",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_ella",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_dialogue_ella",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "enemies",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "leader_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_wilds_spikes",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_encounter_wilds",
+          "field_path": "trigger_anchor",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_quest_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ella_keeper",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_npc_ella",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_ambush_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "poi_anchors.wilds_exit_marker.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_prologue_wilds",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_create_region_wilderness",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_world_event_orbs",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_wilds.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.748,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.008,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 6.228,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.171,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.135,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.122,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "FAILED",
+        "reason": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.662,
+        "finding_count": 1
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wilderness",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_prologue_wilds",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为离开圣殿提供首个探索区域，承载遭遇与宝珠线索",
+          "patch": {
+            "id": "reg_prologue_wilds",
+            "name": "序章荒野",
+            "region_type": "wilderness",
+            "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "status": "active",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "wilds_ambush_point": {
+                "x": 7,
+                "y": 5,
+                "label": "符文石阵"
+              },
+              "wilds_exit_marker": {
+                "x": 2,
+                "y": 8,
+                "label": "圣殿方向"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增前往序章荒野的出口",
+          "patch": {
+            "exits": {
+              "to_wilds": {
+                "target_region_id": "reg_prologue_wilds",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_encounter_wilds",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wilds_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒野提供首次战斗与宝珠线索掉落",
+          "patch": {
+            "id": "enc_wilds_spikes",
+            "region_id": "reg_prologue_wilds",
+            "trigger_anchor": "wilds_ambush_point",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_npc_ella",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ella_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿引路人负责引导主线任务",
+          "patch": {
+            "id": "npc_ella_keeper",
+            "name": "守殿人·艾拉",
+            "role": "圣殿引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而坚定，言辞如钟声般清晰",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_ella_greeting",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引唤醒者踏上寻找四宝珠的旅程"
+            ],
+            "inventory_stock": [],
+            "relationships": {},
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_ella",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ella_greeting",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为艾拉提供开场后的主线引导对话",
+          "patch": {
+            "id": "dlg_ella_greeting",
+            "speaker_npc_id": "npc_ella_keeper",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我明白了，这就出发。",
+                    "next_node": "hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "宝珠究竟在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint": {
+                "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+                "choices": [
+                  {
+                    "id": "c_bye",
+                    "text": "多谢指点。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_orbs_call",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确立主线目标：收集四宝珠",
+          "patch": {
+            "id": "quest_orbs_call",
+            "title": "四宝珠的呼唤",
+            "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+            "giver_npc_id": "npc_ella_keeper",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "rewards": {
+              "gold": 20,
+              "items": []
+            },
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "获得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire"
+                }
+              },
+              "obj_orb_water": {
+                "description": "获得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water"
+                }
+              },
+              "obj_orb_wind": {
+                "description": "获得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind"
+                }
+              },
+              "obj_orb_earth": {
+                "description": "获得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth"
+                }
+              },
+              "obj_clear_wilds": {
+                "description": "在序章荒野的符文石阵击败邪影",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_wilds_spikes"
+                },
+                "optional": true
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_world_event_orbs",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_orbs_awaken",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件表现宝珠苏醒的氛围，不改动玩家状态",
+          "patch": {
+            "id": "evt_orbs_awaken",
+            "title": "宝珠苏醒",
+            "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+            "status": "active",
+            "affected_region_ids": [
+              "reg_sanctuary",
+              "reg_prologue_wilds"
+            ],
+            "affected_npc_ids": [
+              "npc_ella_keeper"
+            ],
+            "delay_turns": 0,
+            "effects": []
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务旗标，供对话与后续可达性判断"
+        },
+        {
+          "adjustment_id": "adj_ella_runtime",
+          "path": "npc_runtime.npc_ella_keeper",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建 NPC 建立运行时状态"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "operations": [
+        {
+          "op_id": "op_create_region_wilderness",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_prologue_wilds",
+          "patch": {
+            "id": "reg_prologue_wilds",
+            "name": "序章荒野",
+            "region_type": "wilderness",
+            "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "status": "active",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "wilds_ambush_point": {
+                "x": 7,
+                "y": 5,
+                "label": "符文石阵"
+              },
+              "wilds_exit_marker": {
+                "x": 2,
+                "y": 8,
+                "label": "圣殿方向"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为离开圣殿提供首个探索区域，承载遭遇与宝珠线索",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "to_wilds": {
+                "target_region_id": "reg_prologue_wilds",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增前往序章荒野的出口",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wilds",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wilds_spikes",
+          "patch": {
+            "id": "enc_wilds_spikes",
+            "region_id": "reg_prologue_wilds",
+            "trigger_anchor": "wilds_ambush_point",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒野提供首次战斗与宝珠线索掉落",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_ella",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ella_keeper",
+          "patch": {
+            "id": "npc_ella_keeper",
+            "name": "守殿人·艾拉",
+            "role": "圣殿引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而坚定，言辞如钟声般清晰",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_ella_greeting",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引唤醒者踏上寻找四宝珠的旅程"
+            ],
+            "inventory_stock": [],
+            "relationships": {},
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿引路人负责引导主线任务",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_ella",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ella_greeting",
+          "patch": {
+            "id": "dlg_ella_greeting",
+            "speaker_npc_id": "npc_ella_keeper",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我明白了，这就出发。",
+                    "next_node": "hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "宝珠究竟在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint": {
+                "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+                "choices": [
+                  {
+                    "id": "c_bye",
+                    "text": "多谢指点。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为艾拉提供开场后的主线引导对话",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_orbs_call",
+          "patch": {
+            "id": "quest_orbs_call",
+            "title": "四宝珠的呼唤",
+            "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+            "giver_npc_id": "npc_ella_keeper",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "rewards": {
+              "gold": 20,
+              "items": []
+            },
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "获得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire"
+                }
+              },
+              "obj_orb_water": {
+                "description": "获得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water"
+                }
+              },
+              "obj_orb_wind": {
+                "description": "获得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind"
+                }
+              },
+              "obj_orb_earth": {
+                "description": "获得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth"
+                }
+              },
+              "obj_clear_wilds": {
+                "description": "在序章荒野的符文石阵击败邪影",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_wilds_spikes"
+                },
+                "optional": true
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确立主线目标：收集四宝珠",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_world_event_orbs",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_orbs_awaken",
+          "patch": {
+            "id": "evt_orbs_awaken",
+            "title": "宝珠苏醒",
+            "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+            "status": "active",
+            "affected_region_ids": [
+              "reg_sanctuary",
+              "reg_prologue_wilds"
+            ],
+            "affected_npc_ids": [
+              "npc_ella_keeper"
+            ],
+            "delay_turns": 0,
+            "effects": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件表现宝珠苏醒的氛围，不改动玩家状态",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务旗标，供对话与后续可达性判断"
+        },
+        {
+          "adjustment_id": "adj_ella_runtime",
+          "path": "npc_runtime.npc_ella_keeper",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建 NPC 建立运行时状态"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "开场结束后，玩家得知拯救世界需要集齐四颗宝珠但不知去向。生成圣殿引路人 NPC「守殿人·艾拉」与对话，引出第一章主线任务「四宝珠的呼唤」：先去探寻四方宝珠线索。同时为圣殿新增通往序章荒野的出口与一座荒野区域，荒野中放置可战斗的野外遭遇以产出第一颗宝珠线索；并设定世界事件提示宝珠散落四方。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:ff194b1c3b958096e1de065962f32b4bc475da364b6299af0548f4c45ad5f73d",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "to_wilds": {
+                "target_region_id": "reg_prologue_wilds",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_prologue_wilds": {
+            "id": "reg_prologue_wilds",
+            "name": "序章荒野",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "圣殿外的荒草丛野地，碎石间隐约有古老符文，似乎指向远方宝珠的所在。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "wilds_ambush_point": {
+                "x": 7,
+                "y": 5,
+                "label": "符文石阵"
+              },
+              "wilds_exit_marker": {
+                "x": 2,
+                "y": 8,
+                "label": "圣殿方向"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_ella_keeper": {
+            "id": "npc_ella_keeper",
+            "name": "守殿人·艾拉",
+            "role": "圣殿引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "沉静而坚定，言辞如钟声般清晰",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_ella_greeting",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引唤醒者踏上寻找四宝珠的旅程"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_ella_greeting": {
+            "id": "dlg_ella_greeting",
+            "speaker_npc_id": "npc_ella_keeper",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "你听见了圣殿之声吧？火光、水声、风息与土地的低语，都在呼唤你。四颗宝珠散落在这片大地，先往殿外的荒野去吧。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我明白了，这就出发。",
+                    "next_node": "hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "宝珠究竟在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint": {
+                "text": "荒野的符文石阵附近常有邪影徘徊，击败它们或许能得到线索。记住，宝珠在四方，顺序并不重要。",
+                "choices": [
+                  {
+                    "id": "c_bye",
+                    "text": "多谢指点。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_orbs_call": {
+            "id": "quest_orbs_call",
+            "title": "四宝珠的呼唤",
+            "giver_npc_id": "npc_ella_keeper",
+            "status": "active",
+            "optional": false,
+            "description": "圣殿之声说，集齐火、水、风、土四颗宝珠即可拯救世界。宝珠的去向成谜，先从序章荒野的符文石阵寻起。",
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "获得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire"
+                }
+              },
+              "obj_orb_water": {
+                "description": "获得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water"
+                }
+              },
+              "obj_orb_wind": {
+                "description": "获得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind"
+                }
+              },
+              "obj_orb_earth": {
+                "description": "获得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth"
+                }
+              },
+              "obj_clear_wilds": {
+                "description": "在序章荒野的符文石阵击败邪影",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_wilds_spikes"
+                },
+                "optional": true
+              }
+            },
+            "rewards": {
+              "gold": 20,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_wilds_spikes": {
+            "id": "enc_wilds_spikes",
+            "region_id": "reg_prologue_wilds",
+            "status": "active",
+            "trigger_anchor": "wilds_ambush_point",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        },
+        "world_events": {
+          "evt_orbs_awaken": {
+            "id": "evt_orbs_awaken",
+            "title": "宝珠苏醒",
+            "status": "active",
+            "description": "圣殿的钟声传遍四方，沉睡于天地间的四颗宝珠微微震颤，等待被唤醒者拾取。",
+            "affected_region_ids": [
+              "reg_sanctuary",
+              "reg_prologue_wilds"
+            ],
+            "affected_npc_ids": [
+              "npc_ella_keeper"
+            ],
+            "effects": [],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orbs_started": false
+        },
+        "npc_runtime": {
+          "npc_ella_keeper": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:ff194b1c3b958096e1de065962f32b4bc475da364b6299af0548f4c45ad5f73d",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+    "bundle_sha256": "sha256:743fb6471b33bb2e32e4cee8a744198e3de20bac8560f5ea9056c71a9ce3c66f",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:fc4ee11169f4fd4bba87391e1189a78dffd4cac863dcca45393dcc7b3f4cbafd",
+        "fingerprint": "sha256:8ba0f422f4e0d1d49a19fb97f8fb5c34b8b4cbb861919b66b614e20521a516b4",
+        "stage": "functional_validation",
+        "field_path": "content_definitions.quests.quest_orbs_call",
+        "baseline": false,
+        "details": {
+          "summary": "objectives never satisfied: ['obj_orb_fire', 'obj_orb_water', 'obj_orb_wind', 'obj_orb_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind']",
+          "entities": [
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water",
+            "item_orb_wind"
+          ],
+          "regions_reached": [
+            "reg_prologue_wilds",
+            "reg_sanctuary"
+          ]
+        }
+      }
+    ],
+    "functional": {
+      "status": "FAILED",
+      "detail": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_orbs_call": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_orb_fire', 'obj_orb_water', 'obj_orb_wind', 'obj_orb_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind']",
+            "entities": [
+              "item_orb_earth",
+              "item_orb_fire",
+              "item_orb_water",
+              "item_orb_wind"
+            ],
+            "regions_reached": [
+              "reg_prologue_wilds",
+              "reg_sanctuary"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 16,
+          "transitions": 28,
+          "max_depth": 5,
+          "runtime_ms": 0.29,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_prologue_wilds",
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "permissive": {
+          "states": 16,
+          "transitions": 32,
+          "max_depth": 5,
+          "runtime_ms": 0.24,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_prologue_wilds",
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "60173dbefd9840b1bbd1d681978797bb",
+      "architecture": "G1",
+      "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001"
+    }
+  },
+  "budget": {
+    "budget_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.04584,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 7.530964,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7324,
+    "output_tokens_used": 1790,
+    "total_tokens_used": 9114,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00265176,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "531853dea50bac9751883e67_g1_req_world_goal_orbs_001_v2_obs_000001",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

@@ -1,0 +1,3122 @@
+{
+  "world_context": {
+    "checkpoint_type": "combat_resolved",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "enemy_defeated",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.encounter_runtime.enc_windwild_beasts.defeated": {
+          "from": false,
+          "to": true
+        },
+        "runtime_state.quest_runtime.quest_orbs_journey.completed_objectives": {
+          "from": [
+            "obj_reach_windwild"
+          ],
+          "to": [
+            "obj_reach_windwild",
+            "obj_clear_beasts"
+          ]
+        }
+      },
+      "observation_id": "obs_000009",
+      "region_id": "reg_windwild",
+      "summary": "玩家击败了敌人；任务「四宝珠之旅·第一步」目标完成：击退荒原营火旁的野兽",
+      "target_ids": [
+        "enc_windwild_beasts"
+      ],
+      "world_version_after": 9,
+      "world_version_before": 8
+    },
+    "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_wanderer_alan_intro": {
+            "entry_node": "node_root",
+            "id": "dlg_wanderer_alan_intro",
+            "nodes": {
+              "node_accept": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "c_accept_back",
+                    "next_node": null,
+                    "text": "告辞。"
+                  }
+                ],
+                "text": "好志气。记住：四颗宝珠不是靠蛮力能全部拿到的，有的得先得人心。路上小心，我在圣殿等你回来。"
+              },
+              "node_root": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "c_ask_where",
+                    "next_node": "node_wind_hint",
+                    "text": "风语荒原怎么走？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_accept",
+                    "next_node": "node_accept",
+                    "text": "我会集齐四颗宝珠。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "c_leave",
+                    "next_node": null,
+                    "text": "我先自己转转。"
+                  }
+                ],
+                "text": "你回来啦。从圣殿东侧出去就是风语荒原，营火边野兽盘踞，先清掉它们再往高塔走。"
+              },
+              "node_wind_hint": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "c_hint_back",
+                    "next_node": "node_root",
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "出圣殿往东，沿草坡直走。营火旁的野兽不难对付，塔门需要钥匙——野兽身上常带着。"
+              }
+            },
+            "speaker_npc_id": "npc_wanderer_alan",
+            "status": "active"
+          },
+          "dlg_wind_guard_sena": {
+            "entry_node": "node_root",
+            "id": "dlg_wind_guard_sena",
+            "nodes": {
+              "node_mission": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "c_sena_mission_back",
+                    "next_node": "node_root",
+                    "text": "好。"
+                  }
+                ],
+                "text": "那就动手吧，别让它们跑进塔门。清干净了，我替你把塔门前的路指明白。"
+              },
+              "node_orb": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "c_sena_orb_back",
+                    "next_node": "node_root",
+                    "text": "我记住了。"
+                  }
+                ],
+                "text": "塔顶确有一枚会随风低鸣的珠子。塔门锁着，钥匙多半被野兽叼去了——先拿下营火旁的它们，再去开门。"
+              },
+              "node_root": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "delta": 5,
+                        "npc_id": "npc_wind_guard_sena",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "c_sena_mission",
+                    "next_node": "node_mission",
+                    "text": "我来清理营火旁的野兽。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "c_sena_orb",
+                    "next_node": "node_orb",
+                    "text": "你知道塔上的风之宝珠吗？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "c_sena_leave",
+                    "next_node": null,
+                    "text": "路过而已。"
+                  }
+                ],
+                "text": "站住。营火边的野兽昨夜又闹了一回。你从圣殿来？阿岚那老旅者总算肯派人过来了。"
+              }
+            },
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_windwild_beasts": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_windwild_beasts",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_key"
+            ],
+            "region_id": "reg_windwild",
+            "status": "active",
+            "trigger_anchor": "poi_wind_camp"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_wanderer_alan": {
+            "active_dialogue_id": "dlg_wanderer_alan_intro",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 3,
+              "y": 4
+            },
+            "faction": "无阵营",
+            "goals": [
+              "寻找四颗宝珠的下落",
+              "记录旅途中遇见的遗迹"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_wanderer_alan",
+            "inventory_stock": [],
+            "name": "旅者阿岚",
+            "personality": "沉稳、谨慎，说话简短",
+            "relationships": {},
+            "role": "朝圣旅者"
+          },
+          "npc_wind_guard_sena": {
+            "active_dialogue_id": "dlg_wind_guard_sena",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 6,
+              "y": 11
+            },
+            "faction": "无阵营",
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历"
+            ],
+            "home_region_id": "reg_windwild",
+            "id": "npc_wind_guard_sena",
+            "inventory_stock": [],
+            "name": "荒原守卫瑟娜",
+            "personality": "直率、警惕，对陌生旅者先观察后信任",
+            "relationships": {},
+            "role": "风语荒原哨卫"
+          }
+        },
+        "quests": {
+          "quest_orbs_journey": {
+            "description": "旅者阿岚请你先走出圣殿，前往东方的风语荒原，并清理出没于营火旁的野兽。",
+            "giver_npc_id": "npc_wanderer_alan",
+            "id": "quest_orbs_journey",
+            "objectives": {
+              "obj_clear_beasts": {
+                "completion_condition": {
+                  "encounter_id": "enc_windwild_beasts",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击退荒原营火旁的野兽"
+              },
+              "obj_reach_windwild": {
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_windwild"
+                },
+                "description": "抵达风语荒原"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": [
+                "item_key"
+              ]
+            },
+            "status": "active",
+            "title": "四宝珠之旅·第一步"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_east_windwild": {
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "locked": false,
+                "target_region_id": "reg_windwild",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 8
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_windwild": {
+            "description": "圣殿以东的开阔荒原，长草在强风中齐伏。远处立着半塌的高塔，野兽在草丛间出没。",
+            "exits": {
+              "exit_west_sanctuary": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 16,
+              "width": 16
+            },
+            "id": "reg_windwild",
+            "managed_by": "llm_generated",
+            "name": "风语荒原",
+            "poi_anchors": {
+              "poi_wind_camp": {
+                "label": "旅人营火（野兽出没）",
+                "x": 5,
+                "y": 12
+              },
+              "poi_wind_tower": {
+                "label": "高塔遗迹（塔门紧锁）",
+                "x": 13,
+                "y": 8
+              }
+            },
+            "region_type": "wilderness",
+            "spatial_layout": {
+              "blocked_zones": [],
+              "corridors": [],
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 8
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {
+          "wev_wind_tower_key_hint": {
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "delay_turns": 0,
+            "description": "风掠过荒原，草丛间响起细碎的金属声——营火边的野兽似乎带着塔门的钥匙。",
+            "effects": [],
+            "id": "wev_wind_tower_key_hint",
+            "status": "active",
+            "title": "荒原风声",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_windwild"
+            }
+          }
+        }
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "enc_windwild_beasts": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_wanderer_alan": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 3,
+              "y": 4
+            },
+            "region_id": "reg_sanctuary"
+          },
+          "npc_wind_guard_sena": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "wary",
+            "position": {
+              "x": 6,
+              "y": 11
+            },
+            "region_id": "reg_windwild"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_windwild",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 11
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_journey": {
+            "completed_objectives": [
+              "obj_reach_windwild",
+              "obj_clear_beasts"
+            ],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__evt__wev_wind_tower_key_hint": "fired",
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orbs_started": true,
+          "windwild_entered_hint_shown": false,
+          "windwild_visited": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a5_r5 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [
+              "npc_wanderer_alan"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家与旅者阿岚对话，选择「我会集齐四颗宝珠。」",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "dialogue_choice",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [
+              "npc_wanderer_alan",
+              "quest_orbs_journey"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「四宝珠之旅·第一步」",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "quest_accepted",
+            "world_version": 5
+          },
+          {
+            "actor": "system",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v5_obs_000006_a2_r7 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "content_update",
+            "world_version": 6
+          },
+          {
+            "actor": "player",
+            "event_seq": 6,
+            "immutable_entity_refs": [
+              "quest_orbs_journey",
+              "wev_wind_tower_key_hint"
+            ],
+            "region_id": "reg_windwild",
+            "summary": "玩家从序章圣殿前往风语荒原；任务「四宝珠之旅·第一步」目标完成：抵达风语荒原；世界事件「荒原风声」发生",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "region_transition",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [
+              "enc_windwild_beasts"
+            ],
+            "region_id": "reg_windwild",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_engaged",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [
+              "enc_windwild_beasts",
+              "quest_orbs_journey"
+            ],
+            "region_id": "reg_windwild",
+            "summary": "玩家击败了敌人；任务「四宝珠之旅·第一步」目标完成：击退荒原营火旁的野兽",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "enemy_defeated",
+            "world_version": 9
+          }
+        ]
+      },
+      "world_version": 9
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:790c21c4a8062f0ca9ec22b23cbcf6978d90f40f2364af9da686f2ca8ad38fd8",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "800b43d1edea4ea3a053ee6cf1bd1271",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。",
+      "operations": [
+        {
+          "op_id": "op_0001_update_enc_beast_loot",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_windwild_beasts",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "野兽被击败后掉落钥匙以支撑塔门推进",
+          "kind": "standard",
+          "patch": {
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          }
+        },
+        {
+          "op_id": "op_0002_update_sena_after_battle",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_wind_guard_sena",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜在野兽被清后主动提供高塔指引",
+          "kind": "standard",
+          "patch": {
+            "active_dialogue_id": "dlg_wind_guard_sena_after",
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历",
+              "引导旅者开启高塔之门"
+            ]
+          }
+        },
+        {
+          "op_id": "op_0003_create_dialogue_after",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guard_sena_after",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增战后对话，瑟娜认可玩家战果并给出塔门提示",
+          "kind": "standard",
+          "patch": {
+            "id": "dlg_wind_guard_sena_after",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "entry_node": "node_root",
+            "status": "active",
+            "nodes": {
+              "node_root": {
+                "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+                "choices": [
+                  {
+                    "id": "c_after_ack",
+                    "text": "钥匙我拿到了，这就去开门。",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_wind_guard_sena",
+                        "delta": 10
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "windwild_tower_path_hinted",
+                        "value": true
+                      }
+                    ],
+                    "next_node": "node_mission"
+                  },
+                  {
+                    "id": "c_after_ask",
+                    "text": "高塔里还有别的危险吗？",
+                    "effects": [],
+                    "next_node": "node_tower_warn"
+                  },
+                  {
+                    "id": "c_after_leave",
+                    "text": "我先去高塔看看。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_mission": {
+                "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+                "choices": [
+                  {
+                    "id": "c_mission_back",
+                    "text": "明白。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_tower_warn": {
+                "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+                "choices": [
+                  {
+                    "id": "c_warn_back",
+                    "text": "多谢提醒。",
+                    "effects": [],
+                    "next_node": "node_root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_0004_create_event_after_battle",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "wev_windwild_beasts_cleared",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "世界事件宣告野兽已清，指向高塔钥匙与后续道路",
+          "kind": "standard",
+          "patch": {
+            "id": "wev_windwild_beasts_cleared",
+            "title": "荒原暂安",
+            "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+            "status": "active",
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "delay_turns": 0,
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_windwild_beasts"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "windwild_beasts_cleared",
+                "value": true
+              }
+            ]
+          }
+        },
+        {
+          "op_id": "op_0005_update_windwild_poi",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_windwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在原营火锚点旁补注高塔前的踏径提示",
+          "kind": "standard",
+          "patch": {
+            "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+            "poi_anchors": {
+              "poi_wind_tower_gate": {
+                "x": 13,
+                "y": 9,
+                "label": "高塔门前踏径"
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_0001_beasts_cleared_flag",
+          "path": "world_flags.windwild_beasts_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录野兽已被击退，供后续剧情与桥接逻辑读取"
+        },
+        {
+          "adjustment_id": "adj_0002_sena_disposition",
+          "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善"
+        },
+        {
+          "adjustment_id": "adj_0003_sena_region",
+          "path": "npc_runtime.npc_wind_guard_sena.region_id",
+          "value": "reg_windwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜留在荒原通路值守"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_0001_update_enc_beast_loot\",\n      \"op\": \"update\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_windwild_beasts\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"野兽被击败后掉落钥匙以支撑塔门推进\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"loot_table\": [\"item_key\", \"item_key\"]\n      }\n    },\n    {\n      \"op_id\": \"op_0002_update_sena_after_battle\",\n      \"op\": \"update\",\n      \"domain\": \"npcs\",\n      \"target_id\": \"npc_wind_guard_sena\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"瑟娜在野兽被清后主动提供高塔指引\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"active_dialogue_id\": \"dlg_wind_guard_sena_after\",\n        \"goals\": [\"守住营火与高塔间的通路\", \"查明高塔钥匙的来历\", \"引导旅者开启高塔之门\"]\n      }\n    },\n    {\n      \"op_id\": \"op_0003_create_dialogue_after\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_wind_guard_sena_after\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"新增战后对话，瑟娜认可玩家战果并给出塔门提示\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"dlg_wind_guard_sena_after\",\n        \"speaker_npc_id\": \"npc_wind_guard_sena\",\n        \"entry_node\": \"node_root\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"node_root\": {\n            \"text\": \"营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。\",\n            \"choices\": [\n              {\n                \"id\": \"c_after_ack\",\n                \"text\": \"钥匙我拿到了，这就去开门。\",\n                \"effects\": [\n                  {\"op\": \"modify_npc_affinity\", \"npc_id\": \"npc_wind_guard_sena\", \"delta\": 10},\n                  {\"op\": \"set_flag\", \"key\": \"windwild_tower_path_hinted\", \"value\": true}\n                ],\n                \"next_node\": \"node_mission\"\n              },\n              {\n                \"id\": \"c_after_ask\",\n                \"text\": \"高塔里还有别的危险吗？\",\n                \"effects\": [],\n                \"next_node\": \"node_tower_warn\"\n              },\n              {\n                \"id\": \"c_after_leave\",\n                \"text\": \"我先去高塔看看。\",\n                \"effects\": [],\n                \"next_node\": null\n              }\n            ]\n          },\n          \"node_mission\": {\n            \"text\": \"从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。\",\n            \"choices\": [\n              {\"id\": \"c_mission_back\", \"text\": \"明白。\", \"effects\": [], \"next_node\": null}\n            ]\n          },\n          \"node_tower_warn\": {\n            \"text\": \"塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。\",\n            \"choices\": [\n              {\"id\": \"c_warn_back\", \"text\": \"多谢提醒。\", \"effects\": [], \"next_node\": \"node_root\"}\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_0004_create_event_after_battle\",\n      \"op\": \"create\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"wev_windwild_beasts_cleared\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"世界事件宣告野兽已清，指向高塔钥匙与后续道路\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"wev_windwild_beasts_cleared\",\n        \"title\": \"荒原暂安\",\n        \"description\": \"野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。\",\n        \"status\": \"active\",\n        \"affected_npc_ids\": [\"npc_wind_guard_sena\"],\n        \"affected_region_ids\": [\"reg_windwild\"],\n        \"delay_turns\": 0,\n        \"trigger_condition\": {\n          \"predicate\": \"encounter_defeated\",\n          \"encounter_id\": \"enc_windwild_beasts\"\n        },\n        \"effects\": [\n          {\"op\": \"set_flag\", \"key\": \"windwild_beasts_cleared\", \"value\": true}\n        ]\n      }\n    },\n    {\n      \"op_id\": \"op_0005_update_windwild_poi\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_windwild\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在原营火锚点旁补注高塔前的踏径提示\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"description\": \"圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。\",\n        \"poi_anchors\": {\n          \"poi_wind_tower_gate\": {\n            \"x\": 13,\n            \"y\": 9,\n            \"label\": \"高塔门前踏径\"\n          }\n        }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_0001_beasts_cleared_flag\",\n      \"path\": \"world_flags.windwild_beasts_cleared\",\n      \"value\": true,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"记录野兽已被击退，供后续剧情与桥接逻辑读取\"\n    },\n    {\n      \"adjustment_id\": \"adj_0002_sena_disposition\",\n      \"path\": \"npc_runtime.npc_wind_guard_sena.disposition_to_player\",\n      \"value\": \"friendly\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善\"\n    },\n    {\n      \"adjustment_id\": \"adj_0003_sena_region\",\n      \"path\": \"npc_runtime.npc_wind_guard_sena.region_id\",\n      \"value\": \"reg_windwild\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"瑟娜留在荒原通路值守\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "7a50fbb8-5b97-4fb2-bf37-0466f725fb36",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796539438,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "800b43d1edea4ea3a053ee6cf1bd1271",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10804,
+          "output_tokens": 1684,
+          "total_tokens": 12488,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1684,
+          "prompt_tokens": 10804,
+          "total_tokens": 12488,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 4020
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003267504,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 5785.752,
+          "extraction_ms": null,
+          "validation_ms": 1.054
+        },
+        "started_at_utc": "2026-12-06T06:43:58.727+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:790c21c4a8062f0ca9ec22b23cbcf6978d90f40f2364af9da686f2ca8ad38fd8"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 36354,
+      "utf8_bytes": 38483,
+      "estimated_tokens": 36378
+    },
+    "timings_ms": {
+      "total": 5789.926
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。",
+      "operations": [
+        {
+          "op_id": "op_0001_update_enc_beast_loot",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_windwild_beasts",
+          "patch": {
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "野兽被击败后掉落钥匙以支撑塔门推进",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_0002_update_sena_after_battle",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_wind_guard_sena",
+          "patch": {
+            "active_dialogue_id": "dlg_wind_guard_sena_after",
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历",
+              "引导旅者开启高塔之门"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜在野兽被清后主动提供高塔指引",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_0003_create_dialogue_after",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guard_sena_after",
+          "patch": {
+            "id": "dlg_wind_guard_sena_after",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "entry_node": "node_root",
+            "status": "active",
+            "nodes": {
+              "node_root": {
+                "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+                "choices": [
+                  {
+                    "id": "c_after_ack",
+                    "text": "钥匙我拿到了，这就去开门。",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_wind_guard_sena",
+                        "delta": 10
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "windwild_tower_path_hinted",
+                        "value": true
+                      }
+                    ],
+                    "next_node": "node_mission"
+                  },
+                  {
+                    "id": "c_after_ask",
+                    "text": "高塔里还有别的危险吗？",
+                    "effects": [],
+                    "next_node": "node_tower_warn"
+                  },
+                  {
+                    "id": "c_after_leave",
+                    "text": "我先去高塔看看。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_mission": {
+                "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+                "choices": [
+                  {
+                    "id": "c_mission_back",
+                    "text": "明白。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_tower_warn": {
+                "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+                "choices": [
+                  {
+                    "id": "c_warn_back",
+                    "text": "多谢提醒。",
+                    "effects": [],
+                    "next_node": "node_root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增战后对话，瑟娜认可玩家战果并给出塔门提示",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_0004_create_event_after_battle",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "wev_windwild_beasts_cleared",
+          "patch": {
+            "id": "wev_windwild_beasts_cleared",
+            "title": "荒原暂安",
+            "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+            "status": "active",
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "delay_turns": 0,
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_windwild_beasts"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "windwild_beasts_cleared",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "世界事件宣告野兽已清，指向高塔钥匙与后续道路",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_0005_update_windwild_poi",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_windwild",
+          "patch": {
+            "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+            "poi_anchors": {
+              "poi_wind_tower_gate": {
+                "x": 13,
+                "y": 9,
+                "label": "高塔门前踏径"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在原营火锚点旁补注高塔前的踏径提示",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_0001_beasts_cleared_flag",
+          "path": "world_flags.windwild_beasts_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录野兽已被击退，供后续剧情与桥接逻辑读取"
+        },
+        {
+          "adjustment_id": "adj_0002_sena_disposition",
+          "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善"
+        },
+        {
+          "adjustment_id": "adj_0003_sena_region",
+          "path": "npc_runtime.npc_wind_guard_sena.region_id",
+          "value": "reg_windwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜留在荒原通路值守"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_0001_update_enc_beast_loot",
+        "outputs": [
+          {
+            "operation_id": "op_0001_update_enc_beast_loot"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_0002_update_sena_after_battle",
+        "outputs": [
+          {
+            "operation_id": "op_0002_update_sena_after_battle"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_0003_create_dialogue_after",
+        "outputs": [
+          {
+            "operation_id": "op_0003_create_dialogue_after"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_0004_create_event_after_battle",
+        "outputs": [
+          {
+            "operation_id": "op_0004_create_event_after_battle"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_0005_update_windwild_poi",
+        "outputs": [
+          {
+            "operation_id": "op_0005_update_windwild_poi"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_0001_beasts_cleared_flag",
+        "path": "world_flags.windwild_beasts_cleared"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_0002_sena_disposition",
+        "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player"
+      },
+      {
+        "index": 2,
+        "adjustment_id": "adj_0003_sena_region",
+        "path": "npc_runtime.npc_wind_guard_sena.region_id"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。",
+    "operations": [
+      {
+        "op_id": "op_0001_update_enc_beast_loot",
+        "op": "update",
+        "domain": "encounters",
+        "target_id": "enc_windwild_beasts",
+        "patch": {
+          "loot_table": [
+            "item_key",
+            "item_key"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "野兽被击败后掉落钥匙以支撑塔门推进",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_0002_update_sena_after_battle",
+        "op": "update",
+        "domain": "npcs",
+        "target_id": "npc_wind_guard_sena",
+        "patch": {
+          "active_dialogue_id": "dlg_wind_guard_sena_after",
+          "goals": [
+            "守住营火与高塔间的通路",
+            "查明高塔钥匙的来历",
+            "引导旅者开启高塔之门"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "瑟娜在野兽被清后主动提供高塔指引",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_0003_create_dialogue_after",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_wind_guard_sena_after",
+        "patch": {
+          "id": "dlg_wind_guard_sena_after",
+          "speaker_npc_id": "npc_wind_guard_sena",
+          "entry_node": "node_root",
+          "status": "active",
+          "nodes": {
+            "node_root": {
+              "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+              "choices": [
+                {
+                  "id": "c_after_ack",
+                  "text": "钥匙我拿到了，这就去开门。",
+                  "effects": [
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_wind_guard_sena",
+                      "delta": 10
+                    },
+                    {
+                      "op": "set_flag",
+                      "key": "windwild_tower_path_hinted",
+                      "value": true
+                    }
+                  ],
+                  "next_node": "node_mission"
+                },
+                {
+                  "id": "c_after_ask",
+                  "text": "高塔里还有别的危险吗？",
+                  "effects": [],
+                  "next_node": "node_tower_warn"
+                },
+                {
+                  "id": "c_after_leave",
+                  "text": "我先去高塔看看。",
+                  "effects": [],
+                  "next_node": null
+                }
+              ]
+            },
+            "node_mission": {
+              "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+              "choices": [
+                {
+                  "id": "c_mission_back",
+                  "text": "明白。",
+                  "effects": [],
+                  "next_node": null
+                }
+              ]
+            },
+            "node_tower_warn": {
+              "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+              "choices": [
+                {
+                  "id": "c_warn_back",
+                  "text": "多谢提醒。",
+                  "effects": [],
+                  "next_node": "node_root"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "新增战后对话，瑟娜认可玩家战果并给出塔门提示",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_0004_create_event_after_battle",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "wev_windwild_beasts_cleared",
+        "patch": {
+          "id": "wev_windwild_beasts_cleared",
+          "title": "荒原暂安",
+          "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+          "status": "active",
+          "affected_npc_ids": [
+            "npc_wind_guard_sena"
+          ],
+          "affected_region_ids": [
+            "reg_windwild"
+          ],
+          "delay_turns": 0,
+          "trigger_condition": {
+            "predicate": "encounter_defeated",
+            "encounter_id": "enc_windwild_beasts"
+          },
+          "effects": [
+            {
+              "op": "set_flag",
+              "key": "windwild_beasts_cleared",
+              "value": true
+            }
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "世界事件宣告野兽已清，指向高塔钥匙与后续道路",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_0005_update_windwild_poi",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_windwild",
+        "patch": {
+          "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+          "poi_anchors": {
+            "poi_wind_tower_gate": {
+              "x": 13,
+              "y": 9,
+              "label": "高塔门前踏径"
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在原营火锚点旁补注高塔前的踏径提示",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_0001_beasts_cleared_flag",
+        "path": "world_flags.windwild_beasts_cleared",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "记录野兽已被击退，供后续剧情与桥接逻辑读取"
+      },
+      {
+        "adjustment_id": "adj_0002_sena_disposition",
+        "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player",
+        "value": "friendly",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善"
+      },
+      {
+        "adjustment_id": "adj_0003_sena_region",
+        "path": "npc_runtime.npc_wind_guard_sena.region_id",
+        "value": "reg_windwild",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "瑟娜留在荒原通路值守"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+    "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+    "base_world_version": 9,
+    "base_state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604"
+  },
+  "validation_ms": 9.756,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11_07df3f1fbdd9",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+      "world_version": 9,
+      "world_state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0001_update_enc_beast_loot",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0001_update_enc_beast_loot",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0001_update_enc_beast_loot",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0001_update_enc_beast_loot",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_mission.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_mission.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_tower_warn.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "nodes.node_tower_warn.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guard_sena_after",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0003_create_dialogue_after",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0002_update_sena_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guard_sena",
+          "reader_operation": "op_0003_create_dialogue_after",
+          "writer_operation": "op_0002_update_sena_after_battle",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guard_sena",
+          "reader_operation": "op_0003_create_dialogue_after",
+          "writer_operation": "op_0002_update_sena_after_battle",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_windwild_beasts",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0001_update_enc_beast_loot",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guard_sena",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0002_update_sena_after_battle",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guard_sena",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0002_update_sena_after_battle",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windwild",
+          "reader_operation": "op_0004_create_event_after_battle",
+          "writer_operation": "op_0005_update_windwild_poi",
+          "field_path": "poi_anchors.poi_wind_tower_gate.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.678,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 5.456,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.262,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.359,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.35,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.088,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。",
+      "operations": [
+        {
+          "op_id": "op_0001_update_enc_beast_loot",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_windwild_beasts",
+          "patch": {
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "野兽被击败后掉落钥匙以支撑塔门推进",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0002_update_sena_after_battle",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_wind_guard_sena",
+          "patch": {
+            "active_dialogue_id": "dlg_wind_guard_sena_after",
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历",
+              "引导旅者开启高塔之门"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜在野兽被清后主动提供高塔指引",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0003_create_dialogue_after",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guard_sena_after",
+          "patch": {
+            "id": "dlg_wind_guard_sena_after",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "entry_node": "node_root",
+            "status": "active",
+            "nodes": {
+              "node_root": {
+                "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+                "choices": [
+                  {
+                    "id": "c_after_ack",
+                    "text": "钥匙我拿到了，这就去开门。",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_wind_guard_sena",
+                        "delta": 10
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "windwild_tower_path_hinted",
+                        "value": true
+                      }
+                    ],
+                    "next_node": "node_mission"
+                  },
+                  {
+                    "id": "c_after_ask",
+                    "text": "高塔里还有别的危险吗？",
+                    "effects": [],
+                    "next_node": "node_tower_warn"
+                  },
+                  {
+                    "id": "c_after_leave",
+                    "text": "我先去高塔看看。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_mission": {
+                "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+                "choices": [
+                  {
+                    "id": "c_mission_back",
+                    "text": "明白。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_tower_warn": {
+                "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+                "choices": [
+                  {
+                    "id": "c_warn_back",
+                    "text": "多谢提醒。",
+                    "effects": [],
+                    "next_node": "node_root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增战后对话，瑟娜认可玩家战果并给出塔门提示",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0004_create_event_after_battle",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "wev_windwild_beasts_cleared",
+          "patch": {
+            "id": "wev_windwild_beasts_cleared",
+            "title": "荒原暂安",
+            "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+            "status": "active",
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "delay_turns": 0,
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_windwild_beasts"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "windwild_beasts_cleared",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "世界事件宣告野兽已清，指向高塔钥匙与后续道路",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0005_update_windwild_poi",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_windwild",
+          "patch": {
+            "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+            "poi_anchors": {
+              "poi_wind_tower_gate": {
+                "x": 13,
+                "y": 9,
+                "label": "高塔门前踏径"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在原营火锚点旁补注高塔前的踏径提示",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_0001_beasts_cleared_flag",
+          "path": "world_flags.windwild_beasts_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录野兽已被击退，供后续剧情与桥接逻辑读取"
+        },
+        {
+          "adjustment_id": "adj_0002_sena_disposition",
+          "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善"
+        },
+        {
+          "adjustment_id": "adj_0003_sena_region",
+          "path": "npc_runtime.npc_wind_guard_sena.region_id",
+          "value": "reg_windwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜留在荒原通路值守"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+      "base_world_version": 9,
+      "base_state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+      "base_world_version": 9,
+      "base_state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604",
+      "operations": [
+        {
+          "op_id": "op_0001_update_enc_beast_loot",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_windwild_beasts",
+          "patch": {
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "野兽被击败后掉落钥匙以支撑塔门推进",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0002_update_sena_after_battle",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_wind_guard_sena",
+          "patch": {
+            "active_dialogue_id": "dlg_wind_guard_sena_after",
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历",
+              "引导旅者开启高塔之门"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜在野兽被清后主动提供高塔指引",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0003_create_dialogue_after",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guard_sena_after",
+          "patch": {
+            "id": "dlg_wind_guard_sena_after",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "entry_node": "node_root",
+            "status": "active",
+            "nodes": {
+              "node_root": {
+                "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+                "choices": [
+                  {
+                    "id": "c_after_ack",
+                    "text": "钥匙我拿到了，这就去开门。",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_wind_guard_sena",
+                        "delta": 10
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "windwild_tower_path_hinted",
+                        "value": true
+                      }
+                    ],
+                    "next_node": "node_mission"
+                  },
+                  {
+                    "id": "c_after_ask",
+                    "text": "高塔里还有别的危险吗？",
+                    "effects": [],
+                    "next_node": "node_tower_warn"
+                  },
+                  {
+                    "id": "c_after_leave",
+                    "text": "我先去高塔看看。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_mission": {
+                "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+                "choices": [
+                  {
+                    "id": "c_mission_back",
+                    "text": "明白。",
+                    "effects": [],
+                    "next_node": null
+                  }
+                ]
+              },
+              "node_tower_warn": {
+                "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+                "choices": [
+                  {
+                    "id": "c_warn_back",
+                    "text": "多谢提醒。",
+                    "effects": [],
+                    "next_node": "node_root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增战后对话，瑟娜认可玩家战果并给出塔门提示",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0004_create_event_after_battle",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "wev_windwild_beasts_cleared",
+          "patch": {
+            "id": "wev_windwild_beasts_cleared",
+            "title": "荒原暂安",
+            "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+            "status": "active",
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "delay_turns": 0,
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_windwild_beasts"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "windwild_beasts_cleared",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "世界事件宣告野兽已清，指向高塔钥匙与后续道路",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_0005_update_windwild_poi",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_windwild",
+          "patch": {
+            "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+            "poi_anchors": {
+              "poi_wind_tower_gate": {
+                "x": 13,
+                "y": 9,
+                "label": "高塔门前踏径"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在原营火锚点旁补注高塔前的踏径提示",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_0001_beasts_cleared_flag",
+          "path": "world_flags.windwild_beasts_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录野兽已被击退，供后续剧情与桥接逻辑读取"
+        },
+        {
+          "adjustment_id": "adj_0002_sena_disposition",
+          "path": "npc_runtime.npc_wind_guard_sena.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜亲眼见玩家清剿野兽，态度由警惕转为友善"
+        },
+        {
+          "adjustment_id": "adj_0003_sena_region",
+          "path": "npc_runtime.npc_wind_guard_sena.region_id",
+          "value": "reg_windwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "瑟娜留在荒原通路值守"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "野兽被击退后，风语荒原进入新阶段：瑟娜认可玩家的战果并给出开门提示，营火旁出现野兽遗留的钥匙与通往高塔的路线，让玩家能继续推进风之宝珠的获取。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 9,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:38963ed8628d62b61a8a4374dd24e9d39b0db43a71c78a1523978893c306845e",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_east_windwild": {
+                "target_region_id": "reg_windwild",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 8
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_windwild": {
+            "id": "reg_windwild",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿以东的开阔荒原。营火边的野兽已被击退，草丛间遗落着钥匙的微光；半塌的高塔立在前方，塔门紧锁。",
+            "grid_size": {
+              "width": 16,
+              "height": 16
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 8
+            },
+            "exits": {
+              "exit_west_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_wind_camp": {
+                "x": 5,
+                "y": 12,
+                "label": "旅人营火（野兽出没）"
+              },
+              "poi_wind_tower": {
+                "x": 13,
+                "y": 8,
+                "label": "高塔遗迹（塔门紧锁）"
+              },
+              "poi_wind_tower_gate": {
+                "x": 13,
+                "y": 9,
+                "label": "高塔门前踏径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_wanderer_alan": {
+            "id": "npc_wanderer_alan",
+            "name": "旅者阿岚",
+            "role": "朝圣旅者",
+            "faction": "无阵营",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉稳、谨慎，说话简短",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_wanderer_alan_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "寻找四颗宝珠的下落",
+              "记录旅途中遇见的遗迹"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "npc_wind_guard_sena": {
+            "id": "npc_wind_guard_sena",
+            "name": "荒原守卫瑟娜",
+            "role": "风语荒原哨卫",
+            "faction": "无阵营",
+            "archetype_prefab": "npc_guard",
+            "personality": "直率、警惕，对陌生旅者先观察后信任",
+            "home_region_id": "reg_windwild",
+            "default_position": {
+              "x": 6,
+              "y": 11
+            },
+            "active_dialogue_id": "dlg_wind_guard_sena_after",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住营火与高塔间的通路",
+              "查明高塔钥匙的来历",
+              "引导旅者开启高塔之门"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_wanderer_alan_intro": {
+            "id": "dlg_wanderer_alan_intro",
+            "speaker_npc_id": "npc_wanderer_alan",
+            "status": "active",
+            "entry_node": "node_root",
+            "nodes": {
+              "node_accept": {
+                "text": "好志气。记住：四颗宝珠不是靠蛮力能全部拿到的，有的得先得人心。路上小心，我在圣殿等你回来。",
+                "choices": [
+                  {
+                    "id": "c_accept_back",
+                    "text": "告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "node_root": {
+                "text": "你回来啦。从圣殿东侧出去就是风语荒原，营火边野兽盘踞，先清掉它们再往高塔走。",
+                "choices": [
+                  {
+                    "id": "c_ask_where",
+                    "text": "风语荒原怎么走？",
+                    "next_node": "node_wind_hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我会集齐四颗宝珠。",
+                    "next_node": "node_accept",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先自己转转。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "node_wind_hint": {
+                "text": "出圣殿往东，沿草坡直走。营火旁的野兽不难对付，塔门需要钥匙——野兽身上常带着。",
+                "choices": [
+                  {
+                    "id": "c_hint_back",
+                    "text": "多谢。",
+                    "next_node": "node_root",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "dlg_wind_guard_sena": {
+            "id": "dlg_wind_guard_sena",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "status": "active",
+            "entry_node": "node_root",
+            "nodes": {
+              "node_mission": {
+                "text": "那就动手吧，别让它们跑进塔门。清干净了，我替你把塔门前的路指明白。",
+                "choices": [
+                  {
+                    "id": "c_sena_mission_back",
+                    "text": "好。",
+                    "next_node": "node_root",
+                    "effects": []
+                  }
+                ]
+              },
+              "node_orb": {
+                "text": "塔顶确有一枚会随风低鸣的珠子。塔门锁着，钥匙多半被野兽叼去了——先拿下营火旁的它们，再去开门。",
+                "choices": [
+                  {
+                    "id": "c_sena_orb_back",
+                    "text": "我记住了。",
+                    "next_node": "node_root",
+                    "effects": []
+                  }
+                ]
+              },
+              "node_root": {
+                "text": "站住。营火边的野兽昨夜又闹了一回。你从圣殿来？阿岚那老旅者总算肯派人过来了。",
+                "choices": [
+                  {
+                    "id": "c_sena_mission",
+                    "text": "我来清理营火旁的野兽。",
+                    "next_node": "node_mission",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 5,
+                        "npc_id": "npc_wind_guard_sena"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_sena_orb",
+                    "text": "你知道塔上的风之宝珠吗？",
+                    "next_node": "node_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "c_sena_leave",
+                    "text": "路过而已。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "dlg_wind_guard_sena_after": {
+            "id": "dlg_wind_guard_sena_after",
+            "speaker_npc_id": "npc_wind_guard_sena",
+            "status": "active",
+            "entry_node": "node_root",
+            "nodes": {
+              "node_root": {
+                "text": "营火边安静下来了。你手脚挺利落。野兽果然叼着塔门钥匙——去高塔吧，塔顶那枚风之宝珠在等你。",
+                "choices": [
+                  {
+                    "id": "c_after_ack",
+                    "text": "钥匙我拿到了，这就去开门。",
+                    "next_node": "node_mission",
+                    "effects": [
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 10,
+                        "npc_id": "npc_wind_guard_sena"
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "windwild_tower_path_hinted",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_after_ask",
+                    "text": "高塔里还有别的危险吗？",
+                    "next_node": "node_tower_warn",
+                    "effects": []
+                  },
+                  {
+                    "id": "c_after_leave",
+                    "text": "我先去高塔看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "node_mission": {
+                "text": "从这里往东，草坡尽头就是塔门。钥匙在门锁前会自动对上，别弄丢了。",
+                "choices": [
+                  {
+                    "id": "c_mission_back",
+                    "text": "明白。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "node_tower_warn": {
+                "text": "塔门里头是石阶，风大得能掀人。宝珠不会自己下来，到了塔顶多留意墙边的暗格。",
+                "choices": [
+                  {
+                    "id": "c_warn_back",
+                    "text": "多谢提醒。",
+                    "next_node": "node_root",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_orbs_journey": {
+            "id": "quest_orbs_journey",
+            "title": "四宝珠之旅·第一步",
+            "giver_npc_id": "npc_wanderer_alan",
+            "status": "active",
+            "optional": true,
+            "description": "旅者阿岚请你先走出圣殿，前往东方的风语荒原，并清理出没于营火旁的野兽。",
+            "objectives": {
+              "obj_clear_beasts": {
+                "description": "击退荒原营火旁的野兽",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_windwild_beasts"
+                }
+              },
+              "obj_reach_windwild": {
+                "description": "抵达风语荒原",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_windwild"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 5,
+              "items": [
+                "item_key"
+              ]
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_windwild_beasts": {
+            "id": "enc_windwild_beasts",
+            "region_id": "reg_windwild",
+            "status": "active",
+            "trigger_anchor": "poi_wind_camp",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          }
+        },
+        "world_events": {
+          "wev_wind_tower_key_hint": {
+            "id": "wev_wind_tower_key_hint",
+            "title": "荒原风声",
+            "status": "active",
+            "description": "风掠过荒原，草丛间响起细碎的金属声——营火边的野兽似乎带着塔门的钥匙。",
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_windwild"
+            },
+            "effects": [],
+            "delay_turns": 0
+          },
+          "wev_windwild_beasts_cleared": {
+            "id": "wev_windwild_beasts_cleared",
+            "title": "荒原暂安",
+            "status": "active",
+            "description": "野兽散去，营火边只剩踩乱的草丛和一枚被叼来的塔门钥匙。守卫瑟娜望向东边的高塔，示意道路已通。",
+            "affected_region_ids": [
+              "reg_windwild"
+            ],
+            "affected_npc_ids": [
+              "npc_wind_guard_sena"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_windwild_beasts"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "windwild_beasts_cleared",
+                "value": true
+              }
+            ],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_windwild",
+          "position": {
+            "x": 4,
+            "y": 11
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__evt__wev_wind_tower_key_hint": "fired",
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orbs_started": true,
+          "windwild_entered_hint_shown": false,
+          "windwild_visited": false,
+          "windwild_beasts_cleared": true
+        },
+        "npc_runtime": {
+          "npc_wanderer_alan": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 3,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "npc_wind_guard_sena": {
+            "region_id": "reg_windwild",
+            "position": {
+              "x": 6,
+              "y": 11
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_journey": {
+            "state": "in_progress",
+            "completed_objectives": [
+              "obj_reach_windwild",
+              "obj_clear_beasts"
+            ]
+          }
+        },
+        "encounter_runtime": {
+          "enc_windwild_beasts": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a5_r5 已提交（6 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家与旅者阿岚对话，选择「我会集齐四颗宝珠。」",
+            "immutable_entity_refs": [
+              "npc_wanderer_alan"
+            ]
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "quest_accepted",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「四宝珠之旅·第一步」",
+            "immutable_entity_refs": [
+              "npc_wanderer_alan",
+              "quest_orbs_journey"
+            ]
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v5_obs_000006_a2_r7 已提交（5 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 6,
+            "world_version": 7,
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_windwild",
+            "summary": "玩家从序章圣殿前往风语荒原；任务「四宝珠之旅·第一步」目标完成：抵达风语荒原；世界事件「荒原风声」发生",
+            "immutable_entity_refs": [
+              "quest_orbs_journey",
+              "wev_wind_tower_key_hint"
+            ]
+          },
+          {
+            "event_seq": 7,
+            "world_version": 8,
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_engaged",
+            "actor": "player",
+            "region_id": "reg_windwild",
+            "summary": "玩家与敌人交战",
+            "immutable_entity_refs": [
+              "enc_windwild_beasts"
+            ]
+          },
+          {
+            "event_seq": 8,
+            "world_version": 9,
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "enemy_defeated",
+            "actor": "player",
+            "region_id": "reg_windwild",
+            "summary": "玩家击败了敌人；任务「四宝珠之旅·第一步」目标完成：击退荒原营火旁的野兽",
+            "immutable_entity_refs": [
+              "enc_windwild_beasts",
+              "quest_orbs_journey"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:38963ed8628d62b61a8a4374dd24e9d39b0db43a71c78a1523978893c306845e",
+    "base_world_version": 9,
+    "base_state_hash": "sha256:483ba5975e0c6e1783c2b18deaff2929c9fb246d60d9d45972f2c6f73ddfa604",
+    "bundle_sha256": "sha256:a3e4a28441f9df069b4eaa3232f6935a40f6da41a2bf4d0f4add745b5957a5ba",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_orbs_journey": {
+          "required": false,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.047,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_windwild"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "800b43d1edea4ea3a053ee6cf1bd1271",
+      "architecture": "G1",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11"
+    }
+  },
+  "budget": {
+    "budget_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 5.826635,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10804,
+    "output_tokens_used": 1684,
+    "total_tokens_used": 12488,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003267504,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v9_obs_000009_a4_r11",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

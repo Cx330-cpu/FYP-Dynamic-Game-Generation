@@ -1,0 +1,3371 @@
+{
+  "world_context": {
+    "checkpoint_type": "quest_milestone",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "quest_accepted",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.quest_runtime.quest_orbs_plain_hunt": {
+          "from": null,
+          "to": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          }
+        }
+      },
+      "observation_id": "obs_000004",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家接受了任务「荒原的第一道试炼」",
+      "target_ids": [
+        "quest_orbs_plain_hunt",
+        "npc_sanctuary_keeper"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_plain_wanderer": {
+            "entry_node": "root",
+            "id": "dlg_plain_wanderer",
+            "nodes": {
+              "guard": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  }
+                ],
+                "text": "就在西边那根石柱附近。它们怕锋利的剑，别被围住。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "next_node": null,
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ],
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。"
+              }
+            },
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active"
+          },
+          "dlg_sanctuary_keeper": {
+            "entry_node": "root",
+            "id": "dlg_sanctuary_keeper",
+            "nodes": {
+              "bless": {
+                "choices": [
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "愿圣殿之光与你同行。去荒原上寻找第一颗宝珠的痕迹吧。"
+              },
+              "hint": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "出圣殿向北就是宝珠荒原。石柱与残碑下藏着线索，但也有守卫游荡，务必小心。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "next_node": "hint",
+                    "text": "荒原上有哪些线索？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "next_node": "bless",
+                    "text": "我愿意去寻找宝珠。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "我这就出发。"
+                  }
+                ],
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_plain_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_plain_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "reg_orbs_plain",
+            "status": "active",
+            "trigger_anchor": "poi_plain_stone_01"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper": {
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "引导获选者踏上收集四宝珠的旅途"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctuary_keeper",
+            "inventory_stock": [],
+            "name": "圣殿守护者·伊莱",
+            "personality": "沉稳而警醒，对四宝珠的传说知之甚多",
+            "relationships": {},
+            "role": "圣殿守护者"
+          },
+          "npc_wanderer_scout": {
+            "active_dialogue_id": "dlg_plain_wanderer",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 8,
+              "y": 10
+            },
+            "faction": "wanderers",
+            "goals": [
+              "在荒原中生存并记录古老传说"
+            ],
+            "home_region_id": "reg_orbs_plain",
+            "id": "npc_wanderer_scout",
+            "inventory_stock": [],
+            "name": "荒原旅人·卡娅",
+            "personality": "爽朗健谈，熟悉荒原上的每一处险地",
+            "relationships": {},
+            "role": "旅人斥候"
+          }
+        },
+        "quests": {
+          "quest_orbs_plain_hunt": {
+            "description": "荒原上的石柱守卫挡住了追寻宝珠的路，清理它们并向守护者回报。",
+            "giver_npc_id": "npc_sanctuary_keeper",
+            "id": "quest_orbs_plain_hunt",
+            "objectives": {
+              "defeat_guard": {
+                "completion_condition": {
+                  "encounter_id": "enc_plain_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败宝珠荒原上的石柱守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active",
+            "title": "荒原的第一道试炼"
+          }
+        },
+        "regions": {
+          "reg_orbs_plain": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索。",
+            "exits": {
+              "exit_to_sanctuary": {
+                "entry_coords": {
+                  "x": 8,
+                  "y": 12
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 16,
+              "width": 16
+            },
+            "id": "reg_orbs_plain",
+            "managed_by": "llm_generated",
+            "name": "宝珠荒原",
+            "poi_anchors": {
+              "poi_plain_camp": {
+                "label": "旅人营地",
+                "x": 8,
+                "y": 10
+              },
+              "poi_plain_stone_01": {
+                "label": "古老石柱",
+                "x": 4,
+                "y": 8
+              },
+              "poi_plain_stone_02": {
+                "label": "风蚀残碑",
+                "x": 12,
+                "y": 8
+              }
+            },
+            "region_type": "wilderness",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 8,
+              "y": 5
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 8,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_sanctuary_keeper": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary"
+          },
+          "npc_wanderer_scout": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "position": {
+              "x": 8,
+              "y": 10
+            },
+            "region_id": "reg_orbs_plain"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 1
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_plain_hunt": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "plain_guard_alerted": false,
+          "quest_orbs_started": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（8 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [
+              "npc_sanctuary_keeper",
+              "quest_orbs_plain_hunt"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「荒原的第一道试炼」",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "quest_accepted",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:40217d52cb0d648c323970ffc06e5430518f9959664a252181ba7131259d1b94",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "66bb9b490c704571a0fc6303d70d9a3e",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。",
+      "operations": [
+        {
+          "kind": "create_region",
+          "op_id": "op_create_reg_plain_east_ruins",
+          "reason": "为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间",
+          "region": {
+            "id": "reg_plain_east_ruins",
+            "name": "风蚀残碑废墟",
+            "region_type": "exploration",
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_ruins_wind_stone": {
+                "label": "风蚀残碑",
+                "x": 9,
+                "y": 3
+              },
+              "poi_ruins_old_camp": {
+                "label": "废弃营地",
+                "x": 3,
+                "y": 9
+              }
+            }
+          }
+        },
+        {
+          "kind": "connect_regions",
+          "op_id": "op_connect_plain_to_ruins",
+          "reason": "把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域",
+          "source_region_id": "reg_orbs_plain",
+          "exit_id": "exit_to_plain_east_ruins",
+          "exit": {
+            "target_region_id": "reg_plain_east_ruins",
+            "entry_coords": {
+              "x": 13,
+              "y": 8
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 6
+            }
+          }
+        },
+        {
+          "kind": "connect_regions",
+          "op_id": "op_connect_ruins_to_plain",
+          "reason": "保证废墟可原路返回荒原，避免玩家被困",
+          "source_region_id": "reg_plain_east_ruins",
+          "exit_id": "exit_to_orbs_plain",
+          "exit": {
+            "target_region_id": "reg_orbs_plain",
+            "entry_coords": {
+              "x": 2,
+              "y": 6
+            },
+            "target_spawn": {
+              "x": 12,
+              "y": 9
+            }
+          }
+        },
+        {
+          "kind": "standard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_plain_ruins_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op_id": "op_create_enc_plain_ruins_guard",
+          "reason": "在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏",
+          "patch": {
+            "id": "enc_plain_ruins_guard",
+            "region_id": "reg_plain_east_ruins",
+            "trigger_anchor": "poi_ruins_wind_stone",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "leader_npc_id": null,
+            "status": "active"
+          }
+        },
+        {
+          "kind": "standard",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op_id": "op_update_dlg_plain_wanderer_quest",
+          "reason": "让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择",
+          "patch": {
+            "id": "dlg_plain_wanderer",
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "plain_guard_alerted",
+                        "value": true
+                      }
+                    ],
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ]
+              },
+              "guard": {
+                "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  }
+                ]
+              },
+              "trial_hint": {
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ]
+              },
+              "ready_reply": {
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": null,
+                    "text": "这就去。"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "kind": "standard",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op_id": "op_update_reg_orbs_plain_path",
+          "reason": "在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解",
+          "patch": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_plain_ruins_visited_flag",
+          "path": "world_flags.plain_ruins_visited",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。\",\"operations\":[{\"kind\":\"create_region\",\"op_id\":\"op_create_reg_plain_east_ruins\",\"reason\":\"为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间\",\"region\":{\"id\":\"reg_plain_east_ruins\",\"name\":\"风蚀残碑废墟\",\"region_type\":\"exploration\",\"description\":\"荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。\",\"grid_size\":{\"width\":12,\"height\":12},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":2,\"y\":6},\"managed_by\":\"llm_generated\",\"spatial_layout\":{\"layout_template\":\"open_chamber\"},\"exits\":{},\"poi_anchors\":{\"poi_ruins_wind_stone\":{\"label\":\"风蚀残碑\",\"x\":9,\"y\":3},\"poi_ruins_old_camp\":{\"label\":\"废弃营地\",\"x\":3,\"y\":9}}}},{\"kind\":\"connect_regions\",\"op_id\":\"op_connect_plain_to_ruins\",\"reason\":\"把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域\",\"source_region_id\":\"reg_orbs_plain\",\"exit_id\":\"exit_to_plain_east_ruins\",\"exit\":{\"target_region_id\":\"reg_plain_east_ruins\",\"entry_coords\":{\"x\":13,\"y\":8},\"target_spawn\":{\"x\":2,\"y\":6}}},{\"kind\":\"connect_regions\",\"op_id\":\"op_connect_ruins_to_plain\",\"reason\":\"保证废墟可原路返回荒原，避免玩家被困\",\"source_region_id\":\"reg_plain_east_ruins\",\"exit_id\":\"exit_to_orbs_plain\",\"exit\":{\"target_region_id\":\"reg_orbs_plain\",\"entry_coords\":{\"x\":2,\"y\":6},\"target_spawn\":{\"x\":12,\"y\":9}}},{\"kind\":\"standard\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_plain_ruins_guard\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"op_id\":\"op_create_enc_plain_ruins_guard\",\"reason\":\"在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏\",\"patch\":{\"id\":\"enc_plain_ruins_guard\",\"region_id\":\"reg_plain_east_ruins\",\"trigger_anchor\":\"poi_ruins_wind_stone\",\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":5,\"damage\":2}],\"loot_table\":[\"item_key\",\"item_bomb\"],\"leader_npc_id\":null,\"status\":\"active\"}},{\"kind\":\"standard\",\"op\":\"update\",\"domain\":\"dialogues\",\"target_id\":\"dlg_plain_wanderer\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"op_id\":\"op_update_dlg_plain_wanderer_quest\",\"reason\":\"让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择\",\"patch\":{\"id\":\"dlg_plain_wanderer\",\"speaker_npc_id\":\"npc_wanderer_scout\",\"status\":\"active\",\"entry_node\":\"root\",\"nodes\":{\"root\":{\"text\":\"哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。\",\"choices\":[{\"id\":\"ask_guard\",\"next_node\":\"guard\",\"text\":\"守卫在哪里？\"},{\"id\":\"ask_trial\",\"next_node\":\"trial_hint\",\"text\":\"我已经接下试炼，该怎么打？\"},{\"id\":\"ready\",\"next_node\":\"ready_reply\",\"effects\":[{\"op\":\"set_flag\",\"key\":\"plain_guard_alerted\",\"value\":true}],\"text\":\"我已经准备好了。\"},{\"id\":\"bye\",\"next_node\":null,\"text\":\"先这样吧。\"}]},\"guard\":{\"text\":\"就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。\",\"choices\":[{\"id\":\"back\",\"next_node\":\"root\",\"text\":\"我去看看。\"}]},\"trial_hint\":{\"text\":\"两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。\",\"choices\":[{\"id\":\"ask_guard2\",\"next_node\":\"guard\",\"text\":\"废墟怎么走？\"},{\"id\":\"back2\",\"next_node\":\"root\",\"text\":\"明白了。\"}]},\"ready_reply\":{\"text\":\"好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。\",\"choices\":[{\"id\":\"go\",\"next_node\":null,\"text\":\"这就去。\"}]}}}},{\"kind\":\"standard\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_orbs_plain\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"op_id\":\"op_update_reg_orbs_plain_path\",\"reason\":\"在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解\",\"patch\":{\"description\":\"圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。\"}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_plain_ruins_visited_flag\",\"path\":\"world_flags.plain_ruins_visited\",\"value\":false,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "3e2e3811-255c-4393-91cf-c5aa4ef06d98",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796542940,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "66bb9b490c704571a0fc6303d70d9a3e",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9871,
+          "output_tokens": 1356,
+          "total_tokens": 11227,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1356,
+          "prompt_tokens": 9871,
+          "total_tokens": 11227,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 3087
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002594004,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6253.353,
+          "extraction_ms": null,
+          "validation_ms": 1.259
+        },
+        "started_at_utc": "2026-12-06T07:42:20.170+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:40217d52cb0d648c323970ffc06e5430518f9959664a252181ba7131259d1b94"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33954,
+      "utf8_bytes": 35464,
+      "estimated_tokens": 33978
+    },
+    "timings_ms": {
+      "total": 6258.072
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。",
+      "operations": [
+        {
+          "op_id": "op_create_reg_plain_east_ruins",
+          "reason": "为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_plain_east_ruins",
+            "name": "风蚀残碑废墟",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_ruins_wind_stone": {
+                "x": 9,
+                "y": 3,
+                "label": "风蚀残碑"
+              },
+              "poi_ruins_old_camp": {
+                "x": 3,
+                "y": 9,
+                "label": "废弃营地"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_plain_to_ruins",
+          "reason": "把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域",
+          "kind": "connect_regions",
+          "source_region_id": "reg_orbs_plain",
+          "exit_id": "exit_to_plain_east_ruins",
+          "exit": {
+            "target_region_id": "reg_plain_east_ruins",
+            "entry_coords": {
+              "x": 13,
+              "y": 8
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 6
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_connect_ruins_to_plain",
+          "reason": "保证废墟可原路返回荒原，避免玩家被困",
+          "kind": "connect_regions",
+          "source_region_id": "reg_plain_east_ruins",
+          "exit_id": "exit_to_orbs_plain",
+          "exit": {
+            "target_region_id": "reg_orbs_plain",
+            "entry_coords": {
+              "x": 2,
+              "y": 6
+            },
+            "target_spawn": {
+              "x": 12,
+              "y": 9
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_enc_plain_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_plain_ruins_guard",
+          "patch": {
+            "id": "enc_plain_ruins_guard",
+            "region_id": "reg_plain_east_ruins",
+            "trigger_anchor": "poi_ruins_wind_stone",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "leader_npc_id": null,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_dlg_plain_wanderer_quest",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "patch": {
+            "id": "dlg_plain_wanderer",
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "plain_guard_alerted",
+                        "value": true
+                      }
+                    ],
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ]
+              },
+              "guard": {
+                "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  }
+                ]
+              },
+              "trial_hint": {
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ]
+              },
+              "ready_reply": {
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": null,
+                    "text": "这就去。"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_reg_orbs_plain_path",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "patch": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_plain_ruins_visited_flag",
+          "path": "world_flags.plain_ruins_visited",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_reg_plain_east_ruins",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_plain_east_ruins"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_connect_plain_to_ruins",
+        "outputs": [
+          {
+            "operation_id": "op_connect_plain_to_ruins",
+            "path": "exits.exit_to_plain_east_ruins"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_connect_ruins_to_plain",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_plain_east_ruins",
+            "path": "exits.exit_to_orbs_plain"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_create_enc_plain_ruins_guard",
+        "outputs": [
+          {
+            "operation_id": "op_create_enc_plain_ruins_guard"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_update_dlg_plain_wanderer_quest",
+        "outputs": [
+          {
+            "operation_id": "op_update_dlg_plain_wanderer_quest"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_update_reg_orbs_plain_path",
+        "outputs": [
+          {
+            "operation_id": "op_update_reg_orbs_plain_path"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_plain_ruins_visited_flag",
+        "path": "world_flags.plain_ruins_visited"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。",
+    "operations": [
+      {
+        "op_id": "op_create_reg_plain_east_ruins",
+        "reason": "为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_plain_east_ruins",
+        "patch": {
+          "id": "reg_plain_east_ruins",
+          "name": "风蚀残碑废墟",
+          "region_type": "exploration",
+          "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+          "grid_size": {
+            "width": 12,
+            "height": 12
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 6
+          },
+          "exits": {
+            "exit_to_orbs_plain": {
+              "target_region_id": "reg_orbs_plain",
+              "entry_coords": {
+                "x": 2,
+                "y": 6
+              },
+              "target_spawn": {
+                "x": 12,
+                "y": 9
+              }
+            }
+          },
+          "poi_anchors": {
+            "poi_ruins_wind_stone": {
+              "x": 9,
+              "y": 3,
+              "label": "风蚀残碑"
+            },
+            "poi_ruins_old_camp": {
+              "x": 3,
+              "y": 9,
+              "label": "废弃营地"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_connect_plain_to_ruins",
+        "reason": "把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_orbs_plain",
+        "patch": {
+          "exits": {
+            "exit_to_plain_east_ruins": {
+              "target_region_id": "reg_plain_east_ruins",
+              "entry_coords": {
+                "x": 13,
+                "y": 8
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 6
+              }
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_enc_plain_ruins_guard",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_plain_ruins_guard",
+        "patch": {
+          "id": "enc_plain_ruins_guard",
+          "region_id": "reg_plain_east_ruins",
+          "trigger_anchor": "poi_ruins_wind_stone",
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 5,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key",
+            "item_bomb"
+          ],
+          "leader_npc_id": null,
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_dlg_plain_wanderer_quest",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_plain_wanderer",
+        "patch": {
+          "id": "dlg_plain_wanderer",
+          "speaker_npc_id": "npc_wanderer_scout",
+          "status": "active",
+          "entry_node": "root",
+          "nodes": {
+            "root": {
+              "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+              "choices": [
+                {
+                  "id": "ask_guard",
+                  "next_node": "guard",
+                  "text": "守卫在哪里？"
+                },
+                {
+                  "id": "ask_trial",
+                  "next_node": "trial_hint",
+                  "text": "我已经接下试炼，该怎么打？"
+                },
+                {
+                  "id": "ready",
+                  "next_node": "ready_reply",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "plain_guard_alerted",
+                      "value": true
+                    }
+                  ],
+                  "text": "我已经准备好了。"
+                },
+                {
+                  "id": "bye",
+                  "next_node": null,
+                  "text": "先这样吧。"
+                }
+              ]
+            },
+            "guard": {
+              "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+              "choices": [
+                {
+                  "id": "back",
+                  "next_node": "root",
+                  "text": "我去看看。"
+                }
+              ]
+            },
+            "trial_hint": {
+              "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+              "choices": [
+                {
+                  "id": "ask_guard2",
+                  "next_node": "guard",
+                  "text": "废墟怎么走？"
+                },
+                {
+                  "id": "back2",
+                  "next_node": "root",
+                  "text": "明白了。"
+                }
+              ]
+            },
+            "ready_reply": {
+              "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+              "choices": [
+                {
+                  "id": "go",
+                  "next_node": null,
+                  "text": "这就去。"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_reg_orbs_plain_path",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_orbs_plain",
+        "patch": {
+          "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_plain_ruins_visited_flag",
+        "path": "world_flags.plain_ruins_visited",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+    "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce"
+  },
+  "validation_ms": 9.667,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3_6544e6601eed",
+      "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+      "world_version": 4,
+      "world_state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_connect_plain_to_ruins",
+          "field_path": "exits.exit_to_plain_east_ruins.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_connect_plain_to_ruins",
+          "field_path": "exits.exit_to_plain_east_ruins.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_connect_plain_to_ruins",
+          "field_path": "exits.exit_to_plain_east_ruins.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_connect_plain_to_ruins",
+          "field_path": "exits.exit_to_plain_east_ruins.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_connect_plain_to_ruins",
+          "field_path": "exits.exit_to_plain_east_ruins.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orbs_plain",
+          "reader_operation": "op_create_reg_plain_east_ruins",
+          "writer_operation": "op_update_reg_orbs_plain_path",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_connect_plain_to_ruins",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_create_enc_plain_ruins_guard",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "exits.exit_to_orbs_plain.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_old_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "poi_anchors.poi_ruins_wind_stone.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_plain_east_ruins",
+          "reader_operation": "op_update_reg_orbs_plain_path",
+          "writer_operation": "op_create_reg_plain_east_ruins",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.623,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.006,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.672,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.221,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.445,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.25,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.188,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。",
+      "operations": [
+        {
+          "op_id": "op_create_reg_plain_east_ruins",
+          "reason": "为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_plain_east_ruins",
+          "patch": {
+            "id": "reg_plain_east_ruins",
+            "name": "风蚀残碑废墟",
+            "region_type": "exploration",
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_to_orbs_plain": {
+                "target_region_id": "reg_orbs_plain",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 12,
+                  "y": 9
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_wind_stone": {
+                "x": 9,
+                "y": 3,
+                "label": "风蚀残碑"
+              },
+              "poi_ruins_old_camp": {
+                "x": 3,
+                "y": 9,
+                "label": "废弃营地"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_plain_to_ruins",
+          "reason": "把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "patch": {
+            "exits": {
+              "exit_to_plain_east_ruins": {
+                "target_region_id": "reg_plain_east_ruins",
+                "entry_coords": {
+                  "x": 13,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_enc_plain_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_plain_ruins_guard",
+          "patch": {
+            "id": "enc_plain_ruins_guard",
+            "region_id": "reg_plain_east_ruins",
+            "trigger_anchor": "poi_ruins_wind_stone",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "leader_npc_id": null,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_dlg_plain_wanderer_quest",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "patch": {
+            "id": "dlg_plain_wanderer",
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "plain_guard_alerted",
+                        "value": true
+                      }
+                    ],
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ]
+              },
+              "guard": {
+                "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  }
+                ]
+              },
+              "trial_hint": {
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ]
+              },
+              "ready_reply": {
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": null,
+                    "text": "这就去。"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_reg_orbs_plain_path",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "patch": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_plain_ruins_visited_flag",
+          "path": "world_flags.plain_ruins_visited",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+      "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+      "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce",
+      "operations": [
+        {
+          "op_id": "op_create_reg_plain_east_ruins",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_plain_east_ruins",
+          "patch": {
+            "id": "reg_plain_east_ruins",
+            "name": "风蚀残碑废墟",
+            "region_type": "exploration",
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_to_orbs_plain": {
+                "target_region_id": "reg_orbs_plain",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 12,
+                  "y": 9
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_wind_stone": {
+                "x": 9,
+                "y": 3,
+                "label": "风蚀残碑"
+              },
+              "poi_ruins_old_camp": {
+                "x": 3,
+                "y": 9,
+                "label": "废弃营地"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为荒原试炼提供可到达的第二处战斗与线索地点，让任务有更明确的推进与收尾空间",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_connect_plain_to_ruins",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "patch": {
+            "exits": {
+              "exit_to_plain_east_ruins": {
+                "target_region_id": "reg_plain_east_ruins",
+                "entry_coords": {
+                  "x": 13,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把风蚀残碑废墟接入荒原，使玩家从荒原可步行抵达新战斗区域",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_enc_plain_ruins_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_plain_ruins_guard",
+          "patch": {
+            "id": "enc_plain_ruins_guard",
+            "region_id": "reg_plain_east_ruins",
+            "trigger_anchor": "poi_ruins_wind_stone",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "leader_npc_id": null,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在废墟提供第二处守卫遭遇，配合旅人提示让战斗推进更有节奏",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_dlg_plain_wanderer_quest",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "patch": {
+            "id": "dlg_plain_wanderer",
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "plain_guard_alerted",
+                        "value": true
+                      }
+                    ],
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ]
+              },
+              "guard": {
+                "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  }
+                ]
+              },
+              "trial_hint": {
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ]
+              },
+              "ready_reply": {
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": null,
+                    "text": "这就去。"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让旅人斥候回应已接受的任务、给出战斗与撤退指引，并提供一条让玩家明确行动方向的对话选择",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_reg_orbs_plain_path",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_orbs_plain",
+          "patch": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原说明中补充东侧废墟的方位，让新通路在叙事上可被玩家理解",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_plain_ruins_visited_flag",
+          "path": "world_flags.plain_ruins_visited",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化新区域相关剧情旗标，供后续检查点安全读取（未设置为 null 的旗标不会被误判为 false）"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家刚接受荒原试炼任务，需要在荒原上给出明确可执行的推进路径：扩展荒原的可探索区域（风蚀残碑一侧），新增一处可触发的石柱守卫遭遇与其线索，并让旅人斥候的对话能回应任务进度、提供战斗提示与撤退选项，使任务在现有引擎能力内可完成。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:3f8818f94eec89e19f1f027729e61134d3ac6b3277e4039798c1142a765a96eb",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_orbs_plain": {
+            "id": "reg_orbs_plain",
+            "name": "宝珠荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。",
+            "grid_size": {
+              "width": 16,
+              "height": 16
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 8,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 12
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              "exit_to_plain_east_ruins": {
+                "target_region_id": "reg_plain_east_ruins",
+                "entry_coords": {
+                  "x": 13,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_plain_camp": {
+                "x": 8,
+                "y": 10,
+                "label": "旅人营地"
+              },
+              "poi_plain_stone_01": {
+                "x": 4,
+                "y": 8,
+                "label": "古老石柱"
+              },
+              "poi_plain_stone_02": {
+                "x": 12,
+                "y": 8,
+                "label": "风蚀残碑"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_orbs_plain": {
+                "target_region_id": "reg_orbs_plain",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 5
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_plain_east_ruins": {
+            "id": "reg_plain_east_ruins",
+            "name": "风蚀残碑废墟",
+            "region_type": "exploration",
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_to_orbs_plain": {
+                "target_region_id": "reg_orbs_plain",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 12,
+                  "y": 9
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_wind_stone": {
+                "x": 9,
+                "y": 3,
+                "label": "风蚀残碑"
+              },
+              "poi_ruins_old_camp": {
+                "x": 3,
+                "y": 9,
+                "label": "废弃营地"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·伊莱",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而警醒，对四宝珠的传说知之甚多",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导获选者踏上收集四宝珠的旅途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "npc_wanderer_scout": {
+            "id": "npc_wanderer_scout",
+            "name": "荒原旅人·卡娅",
+            "role": "旅人斥候",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "爽朗健谈，熟悉荒原上的每一处险地",
+            "home_region_id": "reg_orbs_plain",
+            "default_position": {
+              "x": 8,
+              "y": 10
+            },
+            "active_dialogue_id": "dlg_plain_wanderer",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "在荒原中生存并记录古老传说"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_plain_wanderer": {
+            "id": "dlg_plain_wanderer",
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "guard": {
+                "text": "就在西边那根石柱附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "text": "我去看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "root": {
+                "text": "哟，从圣殿来的？这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "text": "守卫在哪里？",
+                    "next_node": "guard"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "text": "我已经接下试炼，该怎么打？",
+                    "next_node": "trial_hint"
+                  },
+                  {
+                    "id": "ready",
+                    "text": "我已经准备好了。",
+                    "next_node": "ready_reply",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "plain_guard_alerted",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "bye",
+                    "text": "先这样吧。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "trial_hint": {
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。",
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "text": "废墟怎么走？",
+                    "next_node": "guard"
+                  },
+                  {
+                    "id": "back2",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "ready_reply": {
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。",
+                "choices": [
+                  {
+                    "id": "go",
+                    "text": "这就去。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "dlg_sanctuary_keeper": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "bless": {
+                "text": "愿圣殿之光与你同行。去荒原上寻找第一颗宝珠的痕迹吧。",
+                "choices": [
+                  {
+                    "id": "bye",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "hint": {
+                "text": "出圣殿向北就是宝珠荒原。石柱与残碑下藏着线索，但也有守卫游荡，务必小心。",
+                "choices": [
+                  {
+                    "id": "back",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "root": {
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。",
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "text": "荒原上有哪些线索？",
+                    "next_node": "hint"
+                  },
+                  {
+                    "id": "accept_quest",
+                    "text": "我愿意去寻找宝珠。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我这就出发。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_orbs_plain_hunt": {
+            "id": "quest_orbs_plain_hunt",
+            "title": "荒原的第一道试炼",
+            "giver_npc_id": "npc_sanctuary_keeper",
+            "status": "active",
+            "optional": true,
+            "description": "荒原上的石柱守卫挡住了追寻宝珠的路，清理它们并向守护者回报。",
+            "objectives": {
+              "defeat_guard": {
+                "description": "击败宝珠荒原上的石柱守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_plain_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_plain_guard": {
+            "id": "enc_plain_guard",
+            "region_id": "reg_orbs_plain",
+            "status": "active",
+            "trigger_anchor": "poi_plain_stone_01",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "enc_plain_ruins_guard": {
+            "id": "enc_plain_ruins_guard",
+            "region_id": "reg_plain_east_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_wind_stone",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 4,
+            "y": 1
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "plain_guard_alerted": false,
+          "quest_orbs_started": false,
+          "plain_ruins_visited": false
+        },
+        "npc_runtime": {
+          "npc_sanctuary_keeper": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "npc_wanderer_scout": {
+            "region_id": "reg_orbs_plain",
+            "position": {
+              "x": 8,
+              "y": 10
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_plain_hunt": {
+            "state": "in_progress",
+            "completed_objectives": []
+          }
+        },
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（8 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "quest_accepted",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「荒原的第一道试炼」",
+            "immutable_entity_refs": [
+              "npc_sanctuary_keeper",
+              "quest_orbs_plain_hunt"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:3f8818f94eec89e19f1f027729e61134d3ac6b3277e4039798c1142a765a96eb",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:84ab5b182fb6695cd59d3e5af77ee8d56a63216e42bdf91bde407a10321335ce",
+    "bundle_sha256": "sha256:31445f93d5c19ae04eb6431b9e2f2a6d0b7868d02f093a2ef0717d8a0d46b14b",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_orbs_plain_hunt": {
+          "required": false,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 5,
+          "transitions": 9,
+          "max_depth": 2,
+          "runtime_ms": 0.136,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_orbs_plain",
+            "reg_plain_east_ruins",
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "66bb9b490c704571a0fc6303d70d9a3e",
+      "architecture": "G1",
+      "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3"
+    }
+  },
+  "budget": {
+    "budget_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.295196,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9871,
+    "output_tokens_used": 1356,
+    "total_tokens_used": 11227,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002594004,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

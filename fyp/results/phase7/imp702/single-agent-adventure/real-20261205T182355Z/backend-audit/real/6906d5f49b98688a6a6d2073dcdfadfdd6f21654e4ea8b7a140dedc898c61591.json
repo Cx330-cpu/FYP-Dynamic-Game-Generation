@@ -1,0 +1,3559 @@
+{
+  "opening_attempt": 19,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:a4373fa4987deb01900a25c93e7015f22ea1c860efa74cd0baa0794b41401fbf",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "20090a334a75442a94359639bf916d13",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。",
+      "operations": [
+        {
+          "op_id": "op_create_region_corridor_001",
+          "kind": "create_region",
+          "reason": "为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。",
+          "region": {
+            "id": "reg_temple_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_spikes": {
+                "x": 8,
+                "y": 4,
+                "label": "旋刺聚集处"
+              },
+              "poi_corridor_warden": {
+                "x": 4,
+                "y": 6,
+                "label": "守廊人"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_corridor_001",
+          "kind": "connect_regions",
+          "reason": "从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_to_temple_corridor",
+          "exit": {
+            "target_region_id": "reg_temple_corridor",
+            "entry_coords": {
+              "x": 2,
+              "y": 5
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 5
+            },
+            "locked": false
+          }
+        },
+        {
+          "op_id": "op_create_npc_warden_001",
+          "kind": "create_npc",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+          "npc": {
+            "id": "npc_corridor_warden",
+            "name": "守廊人伊兰",
+            "role": "圣殿回廊看守",
+            "faction": "temple_keepers",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+            "home_region_id": "reg_temple_corridor",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_warden_001",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "守住回廊",
+              "指引持宝珠使命者"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "runtime": {
+            "region_id": "reg_temple_corridor",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "alive": true,
+            "affinity_to_player": 0,
+            "disposition_to_player": "neutral"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_warden_001",
+          "kind": "standard",
+          "domain": "dialogues",
+          "op": "create",
+          "target_id": "dlg_warden_001",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。",
+          "patch": {
+            "id": "dlg_warden_001",
+            "speaker_npc_id": "npc_corridor_warden",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+                "choices": [
+                  {
+                    "id": "ask_orbs",
+                    "text": "土之宝珠在哪儿？",
+                    "next_node": "about_earth",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我先去清掉那些旋刺。",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "about_earth": {
+                "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "我记住了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_encounter_spikes_001",
+          "kind": "standard",
+          "domain": "encounters",
+          "op": "create",
+          "target_id": "enc_temple_spikes_001",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。",
+          "patch": {
+            "id": "enc_temple_spikes_001",
+            "region_id": "reg_temple_corridor",
+            "trigger_anchor": "poi_corridor_spikes",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_quest_earth_orb_001",
+          "kind": "standard",
+          "domain": "quests",
+          "op": "create",
+          "target_id": "quest_earth_orb",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。",
+          "patch": {
+            "id": "quest_earth_orb",
+            "title": "回廊试炼：土之宝珠",
+            "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+            "giver_npc_id": "npc_corridor_warden",
+            "optional": false,
+            "status": "active",
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "defeat_spikes": {
+                "description": "击败回廊中的旋刺",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_temple_spikes_001"
+                }
+              },
+              "obtain_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_world_flag_warden_met_001",
+          "path": "world_flags.corridor_warden_met",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_region_corridor_001\",\n      \"kind\": \"create_region\",\n      \"reason\": \"为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。\",\n      \"region\": {\n        \"id\": \"reg_temple_corridor\",\n        \"name\": \"圣殿回廊\",\n        \"region_type\": \"exploration\",\n        \"description\": \"圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。\",\n        \"grid_size\": {\"width\": 12, \"height\": 10},\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": {\"x\": 2, \"y\": 5},\n        \"managed_by\": \"llm_generated\",\n        \"status\": \"active\",\n        \"spatial_layout\": {\n          \"layout_template\": \"open_chamber\",\n          \"corridors\": [],\n          \"blocked_zones\": []\n        },\n        \"exits\": {\n          \"exit_back_sanctuary\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": {\"x\": 3, \"y\": 3},\n            \"target_spawn\": {\"x\": 3, \"y\": 5},\n            \"locked\": false\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_corridor_spikes\": {\"x\": 8, \"y\": 4, \"label\": \"旋刺聚集处\"},\n          \"poi_corridor_warden\": {\"x\": 4, \"y\": 6, \"label\": \"守廊人\"}\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_sanctuary_to_corridor_001\",\n      \"kind\": \"connect_regions\",\n      \"reason\": \"从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。\",\n      \"source_region_id\": \"reg_sanctuary\",\n      \"exit_id\": \"exit_to_temple_corridor\",\n      \"exit\": {\n        \"target_region_id\": \"reg_temple_corridor\",\n        \"entry_coords\": {\"x\": 2, \"y\": 5},\n        \"target_spawn\": {\"x\": 2, \"y\": 5},\n        \"locked\": false\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_warden_001\",\n      \"kind\": \"create_npc\",\n      \"reason\": \"守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。\",\n      \"npc\": {\n        \"id\": \"npc_corridor_warden\",\n        \"name\": \"守廊人伊兰\",\n        \"role\": \"圣殿回廊看守\",\n        \"faction\": \"temple_keepers\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉稳、警惕，对完成使命的人抱以敬意\",\n        \"home_region_id\": \"reg_temple_corridor\",\n        \"default_position\": {\"x\": 4, \"y\": 6},\n        \"active_dialogue_id\": \"dlg_warden_001\",\n        \"allowed_behaviors\": [\"talk\", \"idle\"],\n        \"goals\": [\"守住回廊\", \"指引持宝珠使命者\"],\n        \"inventory_stock\": [],\n        \"relationships\": {}\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_temple_corridor\",\n        \"position\": {\"x\": 4, \"y\": 6},\n        \"alive\": true,\n        \"affinity_to_player\": 0,\n        \"disposition_to_player\": \"neutral\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_warden_001\",\n      \"kind\": \"standard\",\n      \"domain\": \"dialogues\",\n      \"op\": \"create\",\n      \"target_id\": \"dlg_warden_001\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。\",\n      \"patch\": {\n        \"id\": \"dlg_warden_001\",\n        \"speaker_npc_id\": \"npc_corridor_warden\",\n        \"entry_node\": \"greet\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"greet\": {\n            \"text\": \"圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_orbs\",\n                \"text\": \"土之宝珠在哪儿？\",\n                \"next_node\": \"about_earth\",\n                \"effects\": [\n                  {\"op\": \"set_flag\", \"key\": \"corridor_warden_met\", \"value\": true}\n                ]\n              },\n              {\n                \"id\": \"farewell\",\n                \"text\": \"我先去清掉那些旋刺。\",\n                \"next_node\": null,\n                \"effects\": [\n                  {\"op\": \"set_flag\", \"key\": \"corridor_warden_met\", \"value\": true}\n                ]\n              }\n            ]\n          },\n          \"about_earth\": {\n            \"text\": \"穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。\",\n            \"choices\": [\n              {\n                \"id\": \"thanks\",\n                \"text\": \"我记住了。\",\n                \"next_node\": null\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_encounter_spikes_001\",\n      \"kind\": \"standard\",\n      \"domain\": \"encounters\",\n      \"op\": \"create\",\n      \"target_id\": \"enc_temple_spikes_001\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。\",\n      \"patch\": {\n        \"id\": \"enc_temple_spikes_001\",\n        \"region_id\": \"reg_temple_corridor\",\n        \"trigger_anchor\": \"poi_corridor_spikes\",\n        \"leader_npc_id\": null,\n        \"status\": \"active\",\n        \"enemies\": [\n          {\n            \"archetype_prefab\": \"spike_spin\",\n            \"count\": 2,\n            \"hp\": 6,\n            \"damage\": 2\n          }\n        ],\n        \"loot_table\": [\"item_key\"]\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_earth_orb_001\",\n      \"kind\": \"standard\",\n      \"domain\": \"quests\",\n      \"op\": \"create\",\n      \"target_id\": \"quest_earth_orb\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。\",\n      \"patch\": {\n        \"id\": \"quest_earth_orb\",\n        \"title\": \"回廊试炼：土之宝珠\",\n        \"description\": \"守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。\",\n        \"giver_npc_id\": \"npc_corridor_warden\",\n        \"optional\": false,\n        \"status\": \"active\",\n        \"prerequisite_quest_ids\": [],\n        \"rewards\": {\"gold\": 5, \"items\": []},\n        \"objectives\": {\n          \"defeat_spikes\": {\n            \"description\": \"击败回廊中的旋刺\",\n            \"completion_condition\": {\n              \"predicate\": \"encounter_defeated\",\n              \"encounter_id\": \"enc_temple_spikes_001\"\n            }\n          },\n          \"obtain_earth_orb\": {\n            \"description\": \"取得土之宝珠\",\n            \"completion_condition\": {\n              \"predicate\": \"has_item\",\n              \"item_id\": \"item_orb_earth\",\n              \"quantity\": 1\n            }\n          }\n        }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_world_flag_warden_met_001\",\n      \"path\": \"world_flags.corridor_warden_met\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "7dace5ee-d7c4-43e2-a4ea-5474a89f61da",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796495199,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "20090a334a75442a94359639bf916d13",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8278,
+          "output_tokens": 2052,
+          "total_tokens": 10330,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2052,
+          "prompt_tokens": 8278,
+          "total_tokens": 10330,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 1494
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002951304,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6423.998,
+          "extraction_ms": null,
+          "validation_ms": 0.624
+        },
+        "started_at_utc": "2026-12-05T18:26:39.701+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:a4373fa4987deb01900a25c93e7015f22ea1c860efa74cd0baa0794b41401fbf"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29643,
+      "utf8_bytes": 30333,
+      "estimated_tokens": 29667
+    },
+    "timings_ms": {
+      "total": 6426.557
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。",
+      "operations": [
+        {
+          "op_id": "op_create_region_corridor_001",
+          "reason": "为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_temple_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_spikes": {
+                "x": 8,
+                "y": 4,
+                "label": "旋刺聚集处"
+              },
+              "poi_corridor_warden": {
+                "x": 4,
+                "y": 6,
+                "label": "守廊人"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_corridor_001",
+          "reason": "从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_to_temple_corridor",
+          "exit": {
+            "target_region_id": "reg_temple_corridor",
+            "entry_coords": {
+              "x": 2,
+              "y": 5
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 5
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_npc_warden_001",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_corridor_warden",
+            "name": "守廊人伊兰",
+            "role": "圣殿回廊看守",
+            "faction": "temple_keepers",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+            "home_region_id": "reg_temple_corridor",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_warden_001",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住回廊",
+              "指引持宝珠使命者"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_temple_corridor",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_warden_001",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_warden_001",
+          "patch": {
+            "id": "dlg_warden_001",
+            "speaker_npc_id": "npc_corridor_warden",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+                "choices": [
+                  {
+                    "id": "ask_orbs",
+                    "text": "土之宝珠在哪儿？",
+                    "next_node": "about_earth",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我先去清掉那些旋刺。",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "about_earth": {
+                "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "我记住了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_encounter_spikes_001",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_temple_spikes_001",
+          "patch": {
+            "id": "enc_temple_spikes_001",
+            "region_id": "reg_temple_corridor",
+            "trigger_anchor": "poi_corridor_spikes",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_quest_earth_orb_001",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_earth_orb",
+          "patch": {
+            "id": "quest_earth_orb",
+            "title": "回廊试炼：土之宝珠",
+            "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+            "giver_npc_id": "npc_corridor_warden",
+            "optional": false,
+            "status": "active",
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "defeat_spikes": {
+                "description": "击败回廊中的旋刺",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_temple_spikes_001"
+                }
+              },
+              "obtain_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_world_flag_warden_met_001",
+          "path": "world_flags.corridor_warden_met",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_region_corridor_001",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_corridor_001"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_connect_sanctuary_to_corridor_001",
+        "outputs": [
+          {
+            "operation_id": "op_connect_sanctuary_to_corridor_001",
+            "path": "exits.exit_to_temple_corridor"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_create_npc_warden_001",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_warden_001"
+          },
+          {
+            "adjustment_id": "op_create_npc_warden_001__runtime",
+            "path": "npc_runtime.npc_corridor_warden"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_create_dialogue_warden_001",
+        "outputs": [
+          {
+            "operation_id": "op_create_dialogue_warden_001"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_create_encounter_spikes_001",
+        "outputs": [
+          {
+            "operation_id": "op_create_encounter_spikes_001"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_create_quest_earth_orb_001",
+        "outputs": [
+          {
+            "operation_id": "op_create_quest_earth_orb_001"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_world_flag_warden_met_001",
+        "path": "world_flags.corridor_warden_met"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。",
+    "operations": [
+      {
+        "op_id": "op_create_region_corridor_001",
+        "reason": "为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_temple_corridor",
+        "patch": {
+          "id": "reg_temple_corridor",
+          "name": "圣殿回廊",
+          "region_type": "exploration",
+          "status": "active",
+          "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+          "grid_size": {
+            "width": 12,
+            "height": 10
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 5
+          },
+          "exits": {
+            "exit_back_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 3,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_corridor_spikes": {
+              "x": 8,
+              "y": 4,
+              "label": "旋刺聚集处"
+            },
+            "poi_corridor_warden": {
+              "x": 4,
+              "y": 6,
+              "label": "守廊人"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "blocked_zones": [],
+            "corridors": []
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_connect_sanctuary_to_corridor_001",
+        "reason": "从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "exits": {
+            "exit_to_temple_corridor": {
+              "target_region_id": "reg_temple_corridor",
+              "entry_coords": {
+                "x": 2,
+                "y": 5
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 5
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_warden_001",
+        "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_corridor_warden",
+        "patch": {
+          "id": "npc_corridor_warden",
+          "name": "守廊人伊兰",
+          "role": "圣殿回廊看守",
+          "faction": "temple_keepers",
+          "archetype_prefab": "npc_guard",
+          "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+          "home_region_id": "reg_temple_corridor",
+          "default_position": {
+            "x": 4,
+            "y": 6
+          },
+          "active_dialogue_id": "dlg_warden_001",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "守住回廊",
+            "指引持宝珠使命者"
+          ],
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_warden_001",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_warden_001",
+        "patch": {
+          "id": "dlg_warden_001",
+          "speaker_npc_id": "npc_corridor_warden",
+          "entry_node": "greet",
+          "status": "active",
+          "nodes": {
+            "greet": {
+              "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+              "choices": [
+                {
+                  "id": "ask_orbs",
+                  "text": "土之宝珠在哪儿？",
+                  "next_node": "about_earth",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "corridor_warden_met",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "id": "farewell",
+                  "text": "我先去清掉那些旋刺。",
+                  "next_node": null,
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "corridor_warden_met",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "about_earth": {
+              "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+              "choices": [
+                {
+                  "id": "thanks",
+                  "text": "我记住了。",
+                  "next_node": null
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_encounter_spikes_001",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_temple_spikes_001",
+        "patch": {
+          "id": "enc_temple_spikes_001",
+          "region_id": "reg_temple_corridor",
+          "trigger_anchor": "poi_corridor_spikes",
+          "leader_npc_id": null,
+          "status": "active",
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_quest_earth_orb_001",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_earth_orb",
+        "patch": {
+          "id": "quest_earth_orb",
+          "title": "回廊试炼：土之宝珠",
+          "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+          "giver_npc_id": "npc_corridor_warden",
+          "optional": false,
+          "status": "active",
+          "prerequisite_quest_ids": [],
+          "rewards": {
+            "gold": 5,
+            "items": []
+          },
+          "objectives": {
+            "defeat_spikes": {
+              "description": "击败回廊中的旋刺",
+              "completion_condition": {
+                "predicate": "encounter_defeated",
+                "encounter_id": "enc_temple_spikes_001"
+              }
+            },
+            "obtain_earth_orb": {
+              "description": "取得土之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_earth",
+                "quantity": 1
+              }
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_world_flag_warden_met_001",
+        "path": "world_flags.corridor_warden_met",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。"
+      },
+      {
+        "adjustment_id": "op_create_npc_warden_001__runtime",
+        "path": "npc_runtime.npc_corridor_warden",
+        "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+        "value": {
+          "region_id": "reg_temple_corridor",
+          "position": {
+            "x": 4,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+    "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 5.547,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19_883ba169e7ae",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_COMPLETION_INFEASIBLE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "quest_earth_orb",
+            "item_orb_earth"
+          ],
+          "involved_operations": [
+            "op_create_quest_earth_orb_001"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_earth_orb' cannot be completed in the fully explored model state space: objectives never satisfied: ['obtain_earth_orb']; required items never obtained: ['item_orb_earth'] [field_path=content_definitions.quests.quest_earth_orb]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_corridor_001",
+          "writer_operation": "op_connect_sanctuary_to_corridor_001",
+          "field_path": "exits.exit_to_temple_corridor.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_connect_sanctuary_to_corridor_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "nodes.about_earth.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "nodes.about_earth.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_warden_001",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_dialogue_warden_001",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_npc_warden_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_dialogue_warden_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_spikes.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "poi_anchors.poi_corridor_warden.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_temple_corridor",
+          "reader_operation": "op_create_encounter_spikes_001",
+          "writer_operation": "op_create_region_corridor_001",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "enemies",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "leader_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_temple_spikes_001",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_encounter_spikes_001",
+          "field_path": "trigger_anchor",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_corridor_warden",
+          "reader_operation": "op_create_quest_earth_orb_001",
+          "writer_operation": "op_create_npc_warden_001",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.223,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 2.545,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.074,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.093,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.09,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "FAILED",
+        "reason": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.859,
+        "finding_count": 1
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。",
+      "operations": [
+        {
+          "op_id": "op_create_region_corridor_001",
+          "reason": "为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_temple_corridor",
+          "patch": {
+            "id": "reg_temple_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_spikes": {
+                "x": 8,
+                "y": 4,
+                "label": "旋刺聚集处"
+              },
+              "poi_corridor_warden": {
+                "x": 4,
+                "y": 6,
+                "label": "守廊人"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_corridor_001",
+          "reason": "从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_temple_corridor": {
+                "target_region_id": "reg_temple_corridor",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_warden_001",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_corridor_warden",
+          "patch": {
+            "id": "npc_corridor_warden",
+            "name": "守廊人伊兰",
+            "role": "圣殿回廊看守",
+            "faction": "temple_keepers",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+            "home_region_id": "reg_temple_corridor",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_warden_001",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住回廊",
+              "指引持宝珠使命者"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_warden_001",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_warden_001",
+          "patch": {
+            "id": "dlg_warden_001",
+            "speaker_npc_id": "npc_corridor_warden",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+                "choices": [
+                  {
+                    "id": "ask_orbs",
+                    "text": "土之宝珠在哪儿？",
+                    "next_node": "about_earth",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我先去清掉那些旋刺。",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "about_earth": {
+                "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "我记住了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_spikes_001",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_temple_spikes_001",
+          "patch": {
+            "id": "enc_temple_spikes_001",
+            "region_id": "reg_temple_corridor",
+            "trigger_anchor": "poi_corridor_spikes",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_earth_orb_001",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_earth_orb",
+          "patch": {
+            "id": "quest_earth_orb",
+            "title": "回廊试炼：土之宝珠",
+            "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+            "giver_npc_id": "npc_corridor_warden",
+            "optional": false,
+            "status": "active",
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "defeat_spikes": {
+                "description": "击败回廊中的旋刺",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_temple_spikes_001"
+                }
+              },
+              "obtain_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_world_flag_warden_met_001",
+          "path": "world_flags.corridor_warden_met",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。"
+        },
+        {
+          "adjustment_id": "op_create_npc_warden_001__runtime",
+          "path": "npc_runtime.npc_corridor_warden",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+          "value": {
+            "region_id": "reg_temple_corridor",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_create_region_corridor_001",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_temple_corridor",
+          "patch": {
+            "id": "reg_temple_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_spikes": {
+                "x": 8,
+                "y": 4,
+                "label": "旋刺聚集处"
+              },
+              "poi_corridor_warden": {
+                "x": 4,
+                "y": 6,
+                "label": "守廊人"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为开场后提供可走出的第一个探索区域，连接圣殿并放置遭遇与 NPC。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_corridor_001",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_temple_corridor": {
+                "target_region_id": "reg_temple_corridor",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "从序章圣殿开启一条通往圣殿回廊的出口，使玩家开场后即可继续探索。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_warden_001",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_corridor_warden",
+          "patch": {
+            "id": "npc_corridor_warden",
+            "name": "守廊人伊兰",
+            "role": "圣殿回廊看守",
+            "faction": "temple_keepers",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+            "home_region_id": "reg_temple_corridor",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_warden_001",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住回廊",
+              "指引持宝珠使命者"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_warden_001",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_warden_001",
+          "patch": {
+            "id": "dlg_warden_001",
+            "speaker_npc_id": "npc_corridor_warden",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+                "choices": [
+                  {
+                    "id": "ask_orbs",
+                    "text": "土之宝珠在哪儿？",
+                    "next_node": "about_earth",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我先去清掉那些旋刺。",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "about_earth": {
+                "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "我记住了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给守廊人提供开场后的对话，交代回廊的危险与土之宝珠地窖的入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_spikes_001",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_temple_spikes_001",
+          "patch": {
+            "id": "enc_temple_spikes_001",
+            "region_id": "reg_temple_corridor",
+            "trigger_anchor": "poi_corridor_spikes",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在回廊放置一场低难度遭遇，让玩家开场后有可战胜的战斗与少量战利品。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_earth_orb_001",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_earth_orb",
+          "patch": {
+            "id": "quest_earth_orb",
+            "title": "回廊试炼：土之宝珠",
+            "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+            "giver_npc_id": "npc_corridor_warden",
+            "optional": false,
+            "status": "active",
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "defeat_spikes": {
+                "description": "击败回廊中的旋刺",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_temple_spikes_001"
+                }
+              },
+              "obtain_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "通过守廊人给玩家一个明确的短期目标：击败回廊守卫并取得土之宝珠，保证开场后有可完成的目标。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_world_flag_warden_met_001",
+          "path": "world_flags.corridor_warden_met",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化守廊人对话相关的游戏标记，便于后续条件可达性判定。"
+        },
+        {
+          "adjustment_id": "op_create_npc_warden_001__runtime",
+          "path": "npc_runtime.npc_corridor_warden",
+          "value": {
+            "region_id": "reg_temple_corridor",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守廊人是开场后第一个给予玩家目标与信息线索的 NPC，站在回廊中。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "开场结束后，在序章圣殿外开放一条可玩的探索路线：新区域「圣殿回廊」作为过渡地带，由一位守廊人提供任务线索与第一个宝珠挑战入口（土之宝珠地窖），并放置一场可击败的遭遇，保证玩家有明确可推进的短期目标。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:3e2c1f47bb89afec6a88167a03a21a1fbc0e5a5ba4a9877d0cbc26707912ba91",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_temple_corridor": {
+                "target_region_id": "reg_temple_corridor",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_temple_corridor": {
+            "id": "reg_temple_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外侧的古老回廊，石柱间游荡着尖锐的旋刺。回廊尽头有一道通往地窖的石阶。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_spikes": {
+                "x": 8,
+                "y": 4,
+                "label": "旋刺聚集处"
+              },
+              "poi_corridor_warden": {
+                "x": 4,
+                "y": 6,
+                "label": "守廊人"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_corridor_warden": {
+            "id": "npc_corridor_warden",
+            "name": "守廊人伊兰",
+            "role": "圣殿回廊看守",
+            "faction": "temple_keepers",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、警惕，对完成使命的人抱以敬意",
+            "home_region_id": "reg_temple_corridor",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_warden_001",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住回廊",
+              "指引持宝珠使命者"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_warden_001": {
+            "id": "dlg_warden_001",
+            "speaker_npc_id": "npc_corridor_warden",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "圣殿之声已经对你说话了？我是守廊人伊兰。回廊里有旋刺，别大意——地窖里藏着土之宝珠。",
+                "choices": [
+                  {
+                    "id": "ask_orbs",
+                    "text": "土之宝珠在哪儿？",
+                    "next_node": "about_earth",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我先去清掉那些旋刺。",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "corridor_warden_met",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "about_earth": {
+                "text": "穿过回廊东侧的石阶就是地窖。那里的守卫很凶，但击败它就能拿到土之宝珠。其余三颗宝珠，你得走得更远。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "我记住了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_earth_orb": {
+            "id": "quest_earth_orb",
+            "title": "回廊试炼：土之宝珠",
+            "giver_npc_id": "npc_corridor_warden",
+            "status": "active",
+            "optional": false,
+            "description": "守廊人伊兰指点你：清理回廊中的旋刺，前往地窖取得土之宝珠。",
+            "objectives": {
+              "defeat_spikes": {
+                "description": "击败回廊中的旋刺",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_temple_spikes_001"
+                }
+              },
+              "obtain_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_temple_spikes_001": {
+            "id": "enc_temple_spikes_001",
+            "region_id": "reg_temple_corridor",
+            "status": "active",
+            "trigger_anchor": "poi_corridor_spikes",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "corridor_warden_met": false
+        },
+        "npc_runtime": {
+          "npc_corridor_warden": {
+            "region_id": "reg_temple_corridor",
+            "position": {
+              "x": 4,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:3e2c1f47bb89afec6a88167a03a21a1fbc0e5a5ba4a9877d0cbc26707912ba91",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:90fd7455129913f60545c032e21c565f257bd74c97abc876bc12c342b24e3370",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:19a92fdf4c6ab1a34f9a54c40df7b85685290527c3454505984ff30bb8490d96",
+        "fingerprint": "sha256:91b9a43e896f8b30845f3a3dfb4eb117c09c98b0e8ccf1210be9cc24c6ff03c1",
+        "stage": "functional_validation",
+        "field_path": "content_definitions.quests.quest_earth_orb",
+        "baseline": false,
+        "details": {
+          "summary": "objectives never satisfied: ['obtain_earth_orb']; required items never obtained: ['item_orb_earth']",
+          "entities": [
+            "item_orb_earth"
+          ],
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_temple_corridor"
+          ]
+        }
+      }
+    ],
+    "functional": {
+      "status": "FAILED",
+      "detail": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_earth_orb": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obtain_earth_orb']; required items never obtained: ['item_orb_earth']",
+            "entities": [
+              "item_orb_earth"
+            ],
+            "regions_reached": [
+              "reg_sanctuary",
+              "reg_temple_corridor"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 32,
+          "transitions": 64,
+          "max_depth": 6,
+          "runtime_ms": 0.368,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_temple_corridor"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "permissive": {
+          "states": 32,
+          "transitions": 80,
+          "max_depth": 6,
+          "runtime_ms": 0.397,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_temple_corridor"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "20090a334a75442a94359639bf916d13",
+      "architecture": "G1",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19"
+    }
+  },
+  "budget": {
+    "budget_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.451511,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8278,
+    "output_tokens_used": 2052,
+    "total_tokens_used": 10330,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002951304,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a19_r19",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

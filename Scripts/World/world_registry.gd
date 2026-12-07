@@ -32,6 +32,7 @@ const CHECKPOINT_FOR_ACTION := {
 	"enemy_engaged": "combat_resolved", "enemy_defeated": "combat_resolved", "region_transition": "region_transition",
 	"region_enter": "region_transition", "dialogue_choice": "dialogue_completed", "quest_accepted": "quest_milestone",
 	"quest_completed": "quest_milestone", "item_pickup": "item_interaction", "checkpoint_sync": "manual_debug",
+	"opening_completed": "dialogue_completed", "player_respawned": "region_transition", "goal_completed": "manual_debug",
 }
 ## WorldContext.checkpoint_type enum (v1.2.1).
 const CHECKPOINT_TYPES := ["quest_milestone", "combat_resolved", "dialogue_completed", "region_transition",
@@ -56,6 +57,9 @@ signal content_published(snapshot_version: int)
 signal experiment_reset_done(generation: int)
 
 var catalog: WorldCatalog
+## Active environment profile (WorldProfiles); fixed for the process unless select_profile() is called.
+var profile_id := ""
+var profile: Dictionary = {}
 var config := DEFAULT_CONFIG.duplicate(true)
 var generation := 0
 var world_version := 0
@@ -84,14 +88,71 @@ var _applied_effect_keys := {}
 var _awaiting_baseline := true
 var _token_seq := 0
 var _in_hooks := false
+var _respawn_pending := false
 
 
 func _ready() -> void:
+	_load_profile(WorldProfiles.resolve())
+	_reset_state()
+	_apply_start_kit()
+
+
+func _load_profile(id: String) -> void:
+	if not WorldProfiles.PROFILES.has(id):
+		push_error("Unknown world profile '%s'; using %s" % [id, WorldProfiles.DEFAULT])
+		_diag("UNKNOWN_WORLD_PROFILE", id)
+		id = WorldProfiles.DEFAULT
+	profile_id = id
+	profile = WorldProfiles.get_profile(id)
+	config = _profile_config()
 	catalog = WorldCatalog.new()
-	if not catalog.build():
+	if not catalog.build(profile.regions, profile.item_descriptions):
 		for e in catalog.errors:
 			_diag("CATALOG_ERROR", str(e))
-	_reset_state()
+
+
+func _profile_config() -> Dictionary:
+	return (profile.config if not profile.get("config", {}).is_empty() else DEFAULT_CONFIG).duplicate(true)
+
+
+## Switches the environment profile and starts a fresh run in it (debug scenes that
+## reproduce historical evidence select legacy_arcane_v1). No-op for the active profile.
+func select_profile(id: String) -> void:
+	if id == profile_id:
+		return
+	_load_profile(id)
+	experiment_reset()
+
+
+func uses_goal_objective() -> bool:
+	return profile.get("goal_objective", false) == true
+
+
+func home_region_id() -> String:
+	return str(profile.get("home_region_id", "reg_prologue"))
+
+
+func start_scene() -> String:
+	return str(profile.get("start_scene", "res://Scenes/Levels/prologue_start.tscn"))
+
+
+## Main menu Play: a goal-world game always starts from a fresh S0 with the start kit;
+## the legacy profile keeps the original behaviour (no reset).
+func start_new_game() -> String:
+	if uses_goal_objective():
+		experiment_reset()
+	return start_scene()
+
+
+func _apply_start_kit() -> void:
+	var items: Dictionary = profile.get("start_inventory", {})
+	if not items.is_empty() or int(profile.get("start_gold", 0)) != 0:
+		_write_inventory(int(profile.get("start_gold", 0)), items)
+
+
+## Death in the goal world: the next region entry (the sanctuary) is recorded as a respawn.
+func note_respawn() -> void:
+	_respawn_pending = true
 
 
 func _reset_state() -> void:
@@ -130,7 +191,7 @@ func _cancel_orphan(reason: String) -> void:
 ## (version 1) is created when the next player spawns.
 func experiment_reset(overrides: Dictionary = {}) -> void:
 	generation += 1
-	config = DEFAULT_CONFIG.duplicate(true)
+	config = _profile_config()
 	for k in overrides:
 		config[k] = overrides[k]
 	pending = {}
@@ -148,7 +209,9 @@ func experiment_reset(overrides: Dictionary = {}) -> void:
 	diagnostics = []
 	_applied_effect_keys = {}
 	_awaiting_baseline = true
+	_respawn_pending = false
 	Globals.reset_inventory_for_experiment()
+	_apply_start_kit()
 	experiment_reset_done.emit(generation)
 
 
@@ -307,7 +370,7 @@ func publish_candidate(candidate: Dictionary, summary: String, update_record: Di
 	history_events.append({
 		"event_seq": event_seq, "world_version": world_version, "timestamp": _timestamp(event_seq),
 		"type": "content_update", "actor": "system",
-		"region_id": current_region_id if current_region_id != "" else "reg_prologue", "summary": summary,
+		"region_id": current_region_id if current_region_id != "" else home_region_id(), "summary": summary,
 		"immutable_entity_refs": [],
 	})
 	_trim_history()
@@ -318,7 +381,6 @@ func publish_candidate(candidate: Dictionary, summary: String, update_record: Di
 	rec["s2_world_version"] = world_version
 	rec["s2_state_hash"] = last_committed.state_hash
 	content_updates.append(rec)
-	content_published.emit(world_version)
 	return {"ok": true, "world_version": world_version, "state_hash": last_committed.state_hash}
 
 
@@ -334,7 +396,7 @@ func effect_key_used(key: String) -> bool:
 
 func default_npc_runtime(npc_id: String) -> Dictionary:
 	var npc: Dictionary = content_definitions.get("npcs", {}).get(npc_id, {})
-	return {"region_id": npc.get("home_region_id", "reg_prologue"),
+	return {"region_id": npc.get("home_region_id", home_region_id()),
 		"position": npc.get("default_position", {"x": 0, "y": 0}).duplicate(), "alive": true,
 		"disposition_to_player": "neutral", "affinity_to_player": 0}
 
@@ -405,10 +467,8 @@ func exit_id(node: Node) -> String:
 	var info := _locate(node)
 	if info.region_id == "":
 		return ""
-	for spec in WorldCatalog.REGIONS:
-		if spec.id == info.region_id:
-			return "exit_%s_%s" % [spec.key, WorldCatalog.sanitize(info.path)]
-	return ""
+	var key := catalog.region_key(info.region_id)
+	return "exit_%s_%s" % [key, WorldCatalog.sanitize(info.path)] if key != "" else ""
 
 
 func chest_summary(chest_type: int, num_coins: int) -> String:
@@ -517,7 +577,12 @@ func on_player_spawned(spawn: Node, token: int) -> void:
 	if from_region != "" and from_region != region_id:
 		summary = "玩家从%s前往%s" % [region_name_of(from_region), region_name]
 	var targets: Array = pending.get("target_ids", []) if pending.get("token", -1) == token else []
-	amend_action(token, region_id, targets + [region_id])
+	if _respawn_pending:
+		_respawn_pending = false
+		summary = "玩家倒下后在%s复活" % region_name
+		amend_action(token, region_id, targets + [region_id], "player_respawned")
+	else:
+		amend_action(token, region_id, targets + [region_id])
 	commit_action(token, summary)
 
 
@@ -572,7 +637,18 @@ func export_world_context(checkpoint_type: String = "") -> Dictionary:
 		return snap
 	if observations.is_empty():
 		return {"ok": false, "error": "NO_PLAYER_OBSERVATION"}
-	var obs: Dictionary = observations[-1].observation
+	var obs: Dictionary = {}
+	for i in range(observations.size() - 1, -1, -1):
+		var entry: Dictionary = observations[i]
+		var row: Dictionary = entry.observation
+		if row.world_version_after < world_version:
+			break
+		if row.world_version_after == world_version and row.world_version_before + 1 == world_version \
+				and not row.committed_state_deltas.is_empty() and entry.s1.state_hash == snap.snapshot.state_hash:
+			obs = row
+			break
+	if obs.is_empty():
+		return {"ok": false, "error": "NO_MATCHING_PLAYER_OBSERVATION"}
 	if checkpoint_type == "":
 		checkpoint_type = CHECKPOINT_FOR_ACTION.get(obs.action_type, "manual_debug")
 	if not CHECKPOINT_TYPES.has(checkpoint_type):
@@ -599,10 +675,13 @@ func check_candidate_base(base_version: int, base_hash: String) -> Dictionary:
 
 
 ## Live runtime (player position, inventory, flags...) equals the committed snapshot.
-func live_matches_committed() -> bool:
+func live_matches_committed(allow_position_delta: bool = false) -> bool:
 	if last_committed.is_empty():
 		return false
-	var a := CanonicalHash.plain_json(_capture_runtime())
+	var runtime := _capture_runtime()
+	if allow_position_delta:
+		runtime.player_state.position = last_committed.runtime_state.player_state.position
+	var a := CanonicalHash.plain_json(runtime)
 	var b := CanonicalHash.plain_json(last_committed.runtime_state)
 	return a.ok and b.ok and a.text == b.text
 
@@ -691,7 +770,7 @@ func _capture_player() -> Dictionary:
 		if int(inv.dynamic_items[item]) > 0:
 			items[item] = int(inv.dynamic_items[item])
 	var ps := {
-		"current_region_id": current_region_id if current_region_id != "" else "reg_prologue",
+		"current_region_id": current_region_id if current_region_id != "" else home_region_id(),
 		"position": last_committed_player.get("position", {"x": 0, "y": 0}),
 		"hp": last_committed_player.get("hp", 0), "max_hp": last_committed_player.get("max_hp", 1),
 		"gold": inv.coins, "equipped_weapon_id": last_committed_player.get("equipped_weapon_id", null),

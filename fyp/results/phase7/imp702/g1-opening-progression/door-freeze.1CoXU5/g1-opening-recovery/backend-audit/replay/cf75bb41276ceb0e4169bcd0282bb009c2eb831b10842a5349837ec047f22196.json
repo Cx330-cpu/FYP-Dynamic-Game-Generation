@@ -1,0 +1,2376 @@
+{
+  "world_context": {
+    "checkpoint_type": "quest_milestone",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "quest_accepted",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.quest_runtime.quest_four_orbs": {
+          "from": null,
+          "to": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          }
+        }
+      },
+      "observation_id": "obs_000003",
+      "region_id": "reg_crossroads",
+      "summary": "玩家接受了任务「四宝珠的召唤」",
+      "target_ids": [
+        "quest_four_orbs",
+        "npc_crossroads_guard"
+      ],
+      "world_version_after": 5,
+      "world_version_before": 4
+    },
+    "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_crossroads_guard": {
+            "entry_node": "root",
+            "id": "dlg_crossroads_guard",
+            "nodes": {
+              "accepted": {
+                "choices": [],
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+              },
+              "explain": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_accepted",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_crossroads_guard",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "accept_after_explain",
+                    "next_node": "accepted",
+                    "text": "我明白了，我接受使命。"
+                  },
+                  {
+                    "id": "leave_after_explain",
+                    "next_node": "farewell",
+                    "text": "容我再考虑。"
+                  }
+                ],
+                "text": "火之宝珠在西方熔岩深处，水之宝珠沉于东方静湖，风之宝珠悬于北方高塔，土之宝珠藏于南方古墓。四坛之路尚未开启，待你准备好，我再为你指路。"
+              },
+              "farewell": {
+                "choices": [],
+                "text": "使命不急于一时。四风岔路随时欢迎你回来。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_accepted",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_crossroads_guard",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "accept",
+                    "next_node": "accepted",
+                    "text": "我愿踏上寻找四宝珠的旅程。"
+                  },
+                  {
+                    "id": "ask",
+                    "next_node": "explain",
+                    "text": "先告诉我宝珠都在哪里。"
+                  },
+                  {
+                    "id": "leave",
+                    "next_node": "farewell",
+                    "text": "我还需要再想想。"
+                  }
+                ],
+                "text": "旅人，圣殿之声已经向你开口了吧？四座石坛分别指向火、水、风、土四颗宝珠的所在。路途凶险，你可愿担起这份使命？"
+              }
+            },
+            "speaker_npc_id": "npc_crossroads_guard",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_earth_guardian": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 8
+              }
+            ],
+            "id": "enc_earth_guardian",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_earth"
+            ],
+            "region_id": "reg_earth_tomb",
+            "status": "active",
+            "trigger_anchor": "poi_earth_core"
+          },
+          "enc_fire_guardian": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_fire_guardian",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "reg_fire_depths",
+            "status": "active",
+            "trigger_anchor": "poi_fire_altar"
+          },
+          "enc_water_guardian": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_water_guardian",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_water"
+            ],
+            "region_id": "reg_water_lake",
+            "status": "active",
+            "trigger_anchor": "poi_water_shrine"
+          },
+          "enc_wind_guardian": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_wind_guardian",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_wind"
+            ],
+            "region_id": "reg_wind_tower",
+            "status": "active",
+            "trigger_anchor": "poi_wind_top"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_crossroads_guard": {
+            "active_dialogue_id": "dlg_crossroads_guard",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "faction": "圣殿守望者",
+            "goals": [
+              "指引旅人寻找四颗宝珠",
+              "守护四风岔路"
+            ],
+            "home_region_id": "reg_crossroads",
+            "id": "npc_crossroads_guard",
+            "inventory_stock": [],
+            "name": "巡路守卫·凯尔",
+            "personality": "沉稳寡言，但对宝珠传说知之甚详，愿为有使命的旅人指路。",
+            "relationships": {},
+            "role": "四风岔路守卫",
+            "status": "active"
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "description": "圣殿之声托付你集齐火、水、风、土四颗远古宝珠，以拯救世界。",
+            "giver_npc_id": "npc_crossroads_guard",
+            "id": "quest_four_orbs",
+            "objectives": {
+              "obj_earth_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_earth",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得土之宝珠"
+              },
+              "obj_fire_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_fire",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得火之宝珠"
+              },
+              "obj_water_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_water",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得水之宝珠"
+              },
+              "obj_wind_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_wind",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得风之宝珠"
+              }
+            },
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 50,
+              "items": []
+            },
+            "status": "active",
+            "title": "四宝珠的召唤"
+          }
+        },
+        "regions": {
+          "reg_crossroads": {
+            "description": "圣殿外的古老岔路口，四座石坛朝向四方，分别刻着火、水、风、土的纹样，标记着四颗宝珠所在的方位。",
+            "exits": {
+              "exit_to_earth": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false,
+                "target_region_id": "reg_earth_tomb",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 1
+                }
+              },
+              "exit_to_fire": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "reg_fire_depths",
+                "target_spawn": {
+                  "x": 6,
+                  "y": 8
+                }
+              },
+              "exit_to_sanctuary": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              "exit_to_water": {
+                "entry_coords": {
+                  "x": 7,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "reg_water_lake",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 8
+                }
+              },
+              "exit_to_wind": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 1
+                },
+                "locked": false,
+                "target_region_id": "reg_wind_tower",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 8
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_crossroads",
+            "name": "四风岔路",
+            "poi_anchors": {
+              "poi_crossroads_center": {
+                "label": "四方石坛",
+                "x": 4,
+                "y": 4
+              },
+              "poi_crossroads_guard": {
+                "label": "巡路守卫",
+                "x": 4,
+                "y": 6
+              }
+            },
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_earth_tomb": {
+            "description": "古墓深埋地下，石棺与土偶静默而立，土之宝珠封存于墓室核心。",
+            "exits": {
+              "exit_to_crossroads": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 1
+                },
+                "locked": false,
+                "target_region_id": "reg_crossroads",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_earth_tomb",
+            "name": "沉土古墓",
+            "poi_anchors": {
+              "poi_earth_core": {
+                "label": "墓室核心",
+                "x": 4,
+                "y": 6
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 4,
+              "y": 1
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_fire_depths": {
+            "description": "灼热的岩浆在石缝间流淌，火之宝珠就在最炽热的岩心里跳动。",
+            "exits": {
+              "exit_to_crossroads": {
+                "entry_coords": {
+                  "x": 6,
+                  "y": 8
+                },
+                "locked": false,
+                "target_region_id": "reg_crossroads",
+                "target_spawn": {
+                  "x": 1,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_fire_depths",
+            "name": "熔岩深处",
+            "poi_anchors": {
+              "poi_fire_altar": {
+                "label": "熔岩祭坛",
+                "x": 4,
+                "y": 4
+              },
+              "poi_fire_orb": {
+                "label": "火焰宝珠",
+                "x": 6,
+                "y": 2
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 6,
+              "y": 8
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_crossroads": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "locked": false,
+                "target_region_id": "reg_crossroads",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_water_lake": {
+            "description": "湖面如镜，水之宝珠沉在湖心深处，被幽光守护。",
+            "exits": {
+              "exit_to_crossroads": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 8
+                },
+                "locked": false,
+                "target_region_id": "reg_crossroads",
+                "target_spawn": {
+                  "x": 7,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_water_lake",
+            "name": "静水之湖",
+            "poi_anchors": {
+              "poi_water_shrine": {
+                "label": "湖心水祠",
+                "x": 4,
+                "y": 3
+              }
+            },
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 2,
+              "y": 8
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_wind_tower": {
+            "description": "高塔破空而立，风声在石阶间呼啸，风之宝珠悬于塔顶。",
+            "exits": {
+              "exit_to_crossroads": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "locked": false,
+                "target_region_id": "reg_crossroads",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 1
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_wind_tower",
+            "name": "风鸣高塔",
+            "poi_anchors": {
+              "poi_wind_top": {
+                "label": "塔顶风眼",
+                "x": 4,
+                "y": 2
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 4,
+              "y": 8
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_crossroads",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 7
+          }
+        },
+        "quest_runtime": {
+          "quest_four_orbs": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orbs_accepted": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（14 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_crossroads",
+            "summary": "玩家从序章圣殿前往四风岔路",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [
+              "npc_crossroads_guard",
+              "quest_four_orbs"
+            ],
+            "region_id": "reg_crossroads",
+            "summary": "玩家接受了任务「四宝珠的召唤」",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "quest_accepted",
+            "world_version": 5
+          }
+        ]
+      },
+      "world_version": 5
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.2",
+  "prompt_sha256": "sha256:563a369c6b609f06e284aefcf12cf8de052eccb2aeea447c67e35eddd652cc2d",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "7da29113d5c7442095d47f0ff8a3f4e4",
+    "status": "SUCCESS",
+    "mode": "MOCK_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。",
+      "operations": [
+        {
+          "op_id": "op_v6_001",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_crossroads_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。",
+          "patch": {
+            "nodes": {
+              "accepted": {
+                "choices": [
+                  {
+                    "id": "track_remind",
+                    "next_node": "track_remind",
+                    "text": "再为我讲讲四颗宝珠的方位。"
+                  },
+                  {
+                    "id": "track_farewell",
+                    "next_node": "farewell",
+                    "text": "我该出发了。"
+                  }
+                ],
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+              },
+              "track_remind": {
+                "choices": [
+                  {
+                    "id": "track_back_accepted",
+                    "next_node": "accepted",
+                    "text": "我记下了，这就去。"
+                  }
+                ],
+                "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_v6_002",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_crossroads",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。",
+          "patch": {
+            "poi_anchors": {
+              "poi_fire_altar_mark": {
+                "label": "火坛·西向熔岩",
+                "x": 1,
+                "y": 3
+              },
+              "poi_water_shrine_mark": {
+                "label": "水坛·东向静湖",
+                "x": 7,
+                "y": 3
+              },
+              "poi_wind_eye_mark": {
+                "label": "风坛·北向高塔",
+                "x": 3,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。\",\"operations\":[{\"op_id\":\"op_v6_001\",\"op\":\"update\",\"domain\":\"dialogues\",\"target_id\":\"dlg_crossroads_guard\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。\",\"patch\":{\"nodes\":{\"accepted\":{\"choices\":[{\"id\":\"track_remind\",\"next_node\":\"track_remind\",\"text\":\"再为我讲讲四颗宝珠的方位。\"},{\"id\":\"track_farewell\",\"next_node\":\"farewell\",\"text\":\"我该出发了。\"}],\"text\":\"好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。\"},\"track_remind\":{\"choices\":[{\"id\":\"track_back_accepted\",\"next_node\":\"accepted\",\"text\":\"我记下了，这就去。\"}],\"text\":\"四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。\"}}}}, {\"op_id\":\"op_v6_002\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_crossroads\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。\",\"patch\":{\"poi_anchors\":{\"poi_fire_altar_mark\":{\"label\":\"火坛·西向熔岩\",\"x\":1,\"y\":3},\"poi_water_shrine_mark\":{\"label\":\"水坛·东向静湖\",\"x\":7,\"y\":3},\"poi_wind_eye_mark\":{\"label\":\"风坛·北向高塔\",\"x\":3,\"y\":1}}}}],\"runtime_adjustments\":[]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "replay:g1_opening_recovery",
+      "system_fingerprint": null,
+      "provider_request_id": "mock-req",
+      "response_id": null,
+      "finish_reason": "stop",
+      "refusal": null
+    },
+    "attempts": [
+      {
+        "call_id": "7da29113d5c7442095d47f0ff8a3f4e4",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "MOCK_MODEL_CALL",
+        "provider": "mock",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "replay:g1_opening_recovery",
+        "returned_model": "replay:g1_opening_recovery",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10,
+          "output_tokens": 297,
+          "total_tokens": 307,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 297,
+          "total_tokens": 307
+        },
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": null,
+          "pricing_source": null,
+          "pricing_effective_date": null,
+          "rule": "no researcher-confirmed pricing configured"
+        },
+        "timings": {
+          "budget_wait_ms": 0.004,
+          "retry_wait_ms": 0.0,
+          "request_ms": 0.175,
+          "extraction_ms": null,
+          "validation_ms": 0.177
+        },
+        "started_at_utc": "2026-12-06T06:53:15.310+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "g1_replay",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "replay:g1_opening_recovery",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": null
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_schema",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": [
+        "/$defs/BaselineOperation: optional properties ['patch', 'repaired_from_op_id']",
+        "/$defs/BaselineOperation/properties/patch: object is open (additionalProperties=True)",
+        "/$defs/BaselineOperation/properties/repaired_from_op_id: keyword 'default'"
+      ],
+      "note": "strict json_schema cannot express this contract losslessly; full schema sent in the prompt and the full Pydantic contract validates the output"
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:563a369c6b609f06e284aefcf12cf8de052eccb2aeea447c67e35eddd652cc2d"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "none",
+      "version": "n/a"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 32981,
+      "utf8_bytes": 34790,
+      "estimated_tokens": 33005
+    },
+    "timings_ms": {
+      "total": 0.848
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。",
+      "operations": [
+        {
+          "op_id": "op_v6_001",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_crossroads_guard",
+          "patch": {
+            "nodes": {
+              "accepted": {
+                "choices": [
+                  {
+                    "id": "track_remind",
+                    "next_node": "track_remind",
+                    "text": "再为我讲讲四颗宝珠的方位。"
+                  },
+                  {
+                    "id": "track_farewell",
+                    "next_node": "farewell",
+                    "text": "我该出发了。"
+                  }
+                ],
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+              },
+              "track_remind": {
+                "choices": [
+                  {
+                    "id": "track_back_accepted",
+                    "next_node": "accepted",
+                    "text": "我记下了，这就去。"
+                  }
+                ],
+                "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_v6_002",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_crossroads",
+          "patch": {
+            "poi_anchors": {
+              "poi_fire_altar_mark": {
+                "label": "火坛·西向熔岩",
+                "x": 1,
+                "y": 3
+              },
+              "poi_water_shrine_mark": {
+                "label": "水坛·东向静湖",
+                "x": 7,
+                "y": 3
+              },
+              "poi_wind_eye_mark": {
+                "label": "风坛·北向高塔",
+                "x": 3,
+                "y": 1
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。",
+    "operations": [
+      {
+        "op_id": "op_v6_001",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_crossroads_guard",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。",
+        "patch": {
+          "nodes": {
+            "accepted": {
+              "choices": [
+                {
+                  "id": "track_remind",
+                  "next_node": "track_remind",
+                  "text": "再为我讲讲四颗宝珠的方位。"
+                },
+                {
+                  "id": "track_farewell",
+                  "next_node": "farewell",
+                  "text": "我该出发了。"
+                }
+              ],
+              "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+            },
+            "track_remind": {
+              "choices": [
+                {
+                  "id": "track_back_accepted",
+                  "next_node": "accepted",
+                  "text": "我记下了，这就去。"
+                }
+              ],
+              "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_v6_002",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_crossroads",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。",
+        "patch": {
+          "poi_anchors": {
+            "poi_fire_altar_mark": {
+              "label": "火坛·西向熔岩",
+              "x": 1,
+              "y": 3
+            },
+            "poi_water_shrine_mark": {
+              "label": "水坛·东向静湖",
+              "x": 7,
+              "y": 3
+            },
+            "poi_wind_eye_mark": {
+              "label": "风坛·北向高塔",
+              "x": 3,
+              "y": 1
+            }
+          }
+        }
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+    "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+    "base_world_version": 5,
+    "base_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5"
+  },
+  "validation_ms": 8.863,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4_b7135026c9a0",
+      "bundle_id": "b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+      "world_version": 5,
+      "world_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.712,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.094,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.166,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.035,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.168,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 3.365,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。",
+      "operations": [
+        {
+          "op_id": "op_v6_001",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_crossroads_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。",
+          "patch": {
+            "nodes": {
+              "accepted": {
+                "choices": [
+                  {
+                    "id": "track_remind",
+                    "next_node": "track_remind",
+                    "text": "再为我讲讲四颗宝珠的方位。"
+                  },
+                  {
+                    "id": "track_farewell",
+                    "next_node": "farewell",
+                    "text": "我该出发了。"
+                  }
+                ],
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+              },
+              "track_remind": {
+                "choices": [
+                  {
+                    "id": "track_back_accepted",
+                    "next_node": "accepted",
+                    "text": "我记下了，这就去。"
+                  }
+                ],
+                "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_v6_002",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_crossroads",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。",
+          "patch": {
+            "poi_anchors": {
+              "poi_fire_altar_mark": {
+                "label": "火坛·西向熔岩",
+                "x": 1,
+                "y": 3
+              },
+              "poi_water_shrine_mark": {
+                "label": "水坛·东向静湖",
+                "x": 7,
+                "y": 3
+              },
+              "poi_wind_eye_mark": {
+                "label": "风坛·北向高塔",
+                "x": 3,
+                "y": 1
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+      "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+      "base_world_version": 5,
+      "base_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+      "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+      "base_world_version": 5,
+      "base_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5",
+      "operations": [
+        {
+          "op_id": "op_v6_001",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_crossroads_guard",
+          "patch": {
+            "nodes": {
+              "accepted": {
+                "choices": [
+                  {
+                    "id": "track_remind",
+                    "next_node": "track_remind",
+                    "text": "再为我讲讲四颗宝珠的方位。"
+                  },
+                  {
+                    "id": "track_farewell",
+                    "next_node": "farewell",
+                    "text": "我该出发了。"
+                  }
+                ],
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。"
+              },
+              "track_remind": {
+                "choices": [
+                  {
+                    "id": "track_back_accepted",
+                    "next_node": "accepted",
+                    "text": "我记下了，这就去。"
+                  }
+                ],
+                "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充任务接受后的追踪对话节点，让守卫可持续提供四宝珠方位指引，提升任务可玩性。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_v6_002",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_crossroads",
+          "patch": {
+            "poi_anchors": {
+              "poi_fire_altar_mark": {
+                "label": "火坛·西向熔岩",
+                "x": 1,
+                "y": 3
+              },
+              "poi_water_shrine_mark": {
+                "label": "水坛·东向静湖",
+                "x": 7,
+                "y": 3
+              },
+              "poi_wind_eye_mark": {
+                "label": "风坛·北向高塔",
+                "x": 3,
+                "y": 1
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四风岔路补充四座石坛的方位标记 POI，帮助玩家辨识四个方向的出口；保留已有几何与出口不变。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {},
+      "generation_intent": "玩家接受「四宝珠的召唤」后，任务进入进行中阶段。为强化任务指引与可达性，为守卫凯尔补充接受任务后的追踪对话（可随时查看四宝珠方位与进度提示），并在四风岔路添加四座石坛的方位标记 POI，方便玩家辨识四个出口方向；不改变任何数值、历史与不可变路径。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 5,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:8b208206a0b3b507f59f81aeb3fb2a4edf424db7aa6494aaa5283318fc24fabb",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_crossroads": {
+            "id": "reg_crossroads",
+            "name": "四风岔路",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外的古老岔路口，四座石坛朝向四方，分别刻着火、水、风、土的纹样，标记着四颗宝珠所在的方位。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_to_earth": {
+                "target_region_id": "reg_earth_tomb",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 1
+                },
+                "locked": false
+              },
+              "exit_to_fire": {
+                "target_region_id": "reg_fire_depths",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 8
+                },
+                "locked": false
+              },
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_to_water": {
+                "target_region_id": "reg_water_lake",
+                "entry_coords": {
+                  "x": 7,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 8
+                },
+                "locked": false
+              },
+              "exit_to_wind": {
+                "target_region_id": "reg_wind_tower",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 8
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_crossroads_center": {
+                "x": 4,
+                "y": 4,
+                "label": "四方石坛"
+              },
+              "poi_crossroads_guard": {
+                "x": 4,
+                "y": 6,
+                "label": "巡路守卫"
+              },
+              "poi_fire_altar_mark": {
+                "x": 1,
+                "y": 3,
+                "label": "火坛·西向熔岩"
+              },
+              "poi_water_shrine_mark": {
+                "x": 7,
+                "y": 3,
+                "label": "水坛·东向静湖"
+              },
+              "poi_wind_eye_mark": {
+                "x": 3,
+                "y": 1,
+                "label": "风坛·北向高塔"
+              }
+            }
+          },
+          "reg_earth_tomb": {
+            "id": "reg_earth_tomb",
+            "name": "沉土古墓",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "古墓深埋地下，石棺与土偶静默而立，土之宝珠封存于墓室核心。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 1
+            },
+            "exits": {
+              "exit_to_crossroads": {
+                "target_region_id": "reg_crossroads",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_earth_core": {
+                "x": 4,
+                "y": 6,
+                "label": "墓室核心"
+              }
+            }
+          },
+          "reg_fire_depths": {
+            "id": "reg_fire_depths",
+            "name": "熔岩深处",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "灼热的岩浆在石缝间流淌，火之宝珠就在最炽热的岩心里跳动。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 6,
+              "y": 8
+            },
+            "exits": {
+              "exit_to_crossroads": {
+                "target_region_id": "reg_crossroads",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 4
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_fire_altar": {
+                "x": 4,
+                "y": 4,
+                "label": "熔岩祭坛"
+              },
+              "poi_fire_orb": {
+                "x": 6,
+                "y": 2,
+                "label": "火焰宝珠"
+              }
+            }
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_crossroads": {
+                "target_region_id": "reg_crossroads",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_water_lake": {
+            "id": "reg_water_lake",
+            "name": "静水之湖",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "湖面如镜，水之宝珠沉在湖心深处，被幽光守护。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 8
+            },
+            "exits": {
+              "exit_to_crossroads": {
+                "target_region_id": "reg_crossroads",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 4
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_water_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "湖心水祠"
+              }
+            }
+          },
+          "reg_wind_tower": {
+            "id": "reg_wind_tower",
+            "name": "风鸣高塔",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "高塔破空而立，风声在石阶间呼啸，风之宝珠悬于塔顶。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 8
+            },
+            "exits": {
+              "exit_to_crossroads": {
+                "target_region_id": "reg_crossroads",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 1
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_wind_top": {
+                "x": 4,
+                "y": 2,
+                "label": "塔顶风眼"
+              }
+            }
+          }
+        },
+        "npcs": {
+          "npc_crossroads_guard": {
+            "id": "npc_crossroads_guard",
+            "name": "巡路守卫·凯尔",
+            "role": "四风岔路守卫",
+            "faction": "圣殿守望者",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉稳寡言，但对宝珠传说知之甚详，愿为有使命的旅人指路。",
+            "home_region_id": "reg_crossroads",
+            "default_position": {
+              "x": 4,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_crossroads_guard",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引旅人寻找四颗宝珠",
+              "守护四风岔路"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_crossroads_guard": {
+            "id": "dlg_crossroads_guard",
+            "speaker_npc_id": "npc_crossroads_guard",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "accepted": {
+                "text": "好。愿四风指引你的脚步，集齐宝珠之日，世界将重获安宁。",
+                "choices": [
+                  {
+                    "id": "track_remind",
+                    "text": "再为我讲讲四颗宝珠的方位。",
+                    "next_node": "track_remind"
+                  },
+                  {
+                    "id": "track_farewell",
+                    "text": "我该出发了。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "explain": {
+                "text": "火之宝珠在西方熔岩深处，水之宝珠沉于东方静湖，风之宝珠悬于北方高塔，土之宝珠藏于南方古墓。四坛之路尚未开启，待你准备好，我再为你指路。",
+                "choices": [
+                  {
+                    "id": "accept_after_explain",
+                    "text": "我明白了，我接受使命。",
+                    "next_node": "accepted",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_accepted",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 10,
+                        "npc_id": "npc_crossroads_guard"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave_after_explain",
+                    "text": "容我再考虑。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "使命不急于一时。四风岔路随时欢迎你回来。",
+                "choices": []
+              },
+              "root": {
+                "text": "旅人，圣殿之声已经向你开口了吧？四座石坛分别指向火、水、风、土四颗宝珠的所在。路途凶险，你可愿担起这份使命？",
+                "choices": [
+                  {
+                    "id": "accept",
+                    "text": "我愿踏上寻找四宝珠的旅程。",
+                    "next_node": "accepted",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_accepted",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 10,
+                        "npc_id": "npc_crossroads_guard"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask",
+                    "text": "先告诉我宝珠都在哪里。",
+                    "next_node": "explain"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还需要再想想。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "track_remind": {
+                "text": "四坛之路已在你眼前铺开：西行至熔岩深处取火之宝珠，东至静水之湖取水之宝珠，北登风鸣高塔取风之宝珠，南入沉土古墓取土之宝珠。归来时，四宝珠齐聚便足以唤醒圣殿之力。",
+                "choices": [
+                  {
+                    "id": "track_back_accepted",
+                    "text": "我记下了，这就去。",
+                    "next_node": "accepted"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠的召唤",
+            "giver_npc_id": "npc_crossroads_guard",
+            "status": "active",
+            "optional": false,
+            "description": "圣殿之声托付你集齐火、水、风、土四颗远古宝珠，以拯救世界。",
+            "objectives": {
+              "obj_earth_orb": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_wind_orb": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_earth_guardian": {
+            "id": "enc_earth_guardian",
+            "region_id": "reg_earth_tomb",
+            "status": "active",
+            "trigger_anchor": "poi_earth_core",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          },
+          "enc_fire_guardian": {
+            "id": "enc_fire_guardian",
+            "region_id": "reg_fire_depths",
+            "status": "active",
+            "trigger_anchor": "poi_fire_altar",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "enc_water_guardian": {
+            "id": "enc_water_guardian",
+            "region_id": "reg_water_lake",
+            "status": "active",
+            "trigger_anchor": "poi_water_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_water"
+            ]
+          },
+          "enc_wind_guardian": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_wind_tower",
+            "status": "active",
+            "trigger_anchor": "poi_wind_top",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_crossroads",
+          "position": {
+            "x": 4,
+            "y": 7
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_orbs_accepted": false
+        },
+        "npc_runtime": {},
+        "quest_runtime": {
+          "quest_four_orbs": {
+            "state": "in_progress",
+            "completed_objectives": []
+          }
+        },
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（14 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_crossroads",
+            "summary": "玩家从序章圣殿前往四风岔路",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "quest_accepted",
+            "actor": "player",
+            "region_id": "reg_crossroads",
+            "summary": "玩家接受了任务「四宝珠的召唤」",
+            "immutable_entity_refs": [
+              "npc_crossroads_guard",
+              "quest_four_orbs"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:8b208206a0b3b507f59f81aeb3fb2a4edf424db7aa6494aaa5283318fc24fabb",
+    "base_world_version": 5,
+    "base_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5",
+    "bundle_sha256": "sha256:18f2b443dbd3ea0584d3d06d7eb66abb36197eeaabb6c356e3fab0f4ad8c08ec",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_four_orbs": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 333,
+          "transitions": 732,
+          "max_depth": 11,
+          "runtime_ms": 3.294,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_crossroads",
+            "reg_earth_tomb",
+            "reg_fire_depths",
+            "reg_sanctuary",
+            "reg_water_lake",
+            "reg_wind_tower"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "MOCK_MODEL_CALL",
+      "call_id": "7da29113d5c7442095d47f0ff8a3f4e4",
+      "architecture": "G1",
+      "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4"
+    }
+  },
+  "budget": {
+    "budget_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": null,
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.016823,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10,
+    "output_tokens_used": 297,
+    "total_tokens_used": 307,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "e156b2c9d8328bd762b58c41_g1_req_world_goal_orbs_001_v5_obs_000003_a0_r4",
+  "generation_source": {
+    "script_id": "g1_opening_recovery",
+    "script_sha256": "sha256:9556dcf63cc586218cb129d6dcbeb56987c6195f9c3f1eb447175b0df223eb2a",
+    "cursor": 3,
+    "session": "e156b2c9d8328bd762b58c41_g1",
+    "script_restarted": false,
+    "base_world_version": 5,
+    "base_state_hash": "sha256:6284ad94659f6e82458bc22e14445c7056f9a01d04ba804aa1faef6c9ebccef5",
+    "observation_action": "quest_accepted",
+    "decision": "STEP",
+    "step_id": "archived_quest_followup",
+    "label": "ARCHIVED_MODEL_OUTPUT",
+    "raw_sha256": "sha256:23bfb9000ff750dee3ecc28049076dc8f8eb58aa4f42a64ef5e58890d08904cc",
+    "origin": {
+      "file": "fyp/results/phase7/imp702/single-agent-adventure/real-20261205T120925Z/backend-audit/real/453d84e7d5cb4de8aa09b861e230aeb0536b779cd543a0214802443160256241.json",
+      "json_pointer": "/model_call/raw_text",
+      "file_sha256": "sha256:f926be1c3f28752d107d6d5c2efc595c02c5876c3d7abf53149cec430132013e"
+    },
+    "raw_chars": 1189
+  }
+}

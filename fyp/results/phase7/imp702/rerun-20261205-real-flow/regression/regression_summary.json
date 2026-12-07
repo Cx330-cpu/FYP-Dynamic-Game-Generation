@@ -1,0 +1,39 @@
+{
+ "task": "IMP-702 real-flow round regression",
+ "date": "2026-12-05",
+ "upstream_llm_calls": 0,
+ "reason": "Re-run after the DynamicExit arrival guard (U-35, shared runtime), the adventure per-call overrides (RD-021, backend) and the new exit_arrival probe; earlier rerun directories are kept unchanged.",
+ "environment": {
+  "godot": "4.3.stable.official.77dcf97d8 (/Applications/Godot.app/Contents/MacOS/Godot)",
+  "python": ["3.13 (backend/.venv)", "3.14 (backend/.venv314)"],
+  "real_calls": "FYP_LLM_API_KEY unset, FYP_LLM_REAL_CALLS=0 for every runner"
+ },
+ "python": {
+  "py313": "743 passed (pytest_venv.txt)",
+  "py314": "743 passed (pytest_venv314.txt)",
+  "difference_to_feedback_round": "740 -> 743: +3 backend/tests/test_imp702_adventure_session.py (per-call overrides); no test removed"
+ },
+ "godot": {
+  "imp702": {
+   "dir": "../runtime-tests/summary.json",
+   "probes": 9,
+   "checks": "100/100 PASS (initial_world 18, legacy_isolation 12, orb_objective 16, checkpoint_policy 11, a1 7, a2 10, b1 16, exit_arrival 4, adventure_dry_run 6)",
+   "legacy_isolation_script_error": "pre-existing PCamAddon index error, identical to the Gate G and feedback-round runs"
+  },
+  "original_game": {
+   "dir": "original_game/",
+   "counts": {"PASS": 56, "FAIL": 4, "ERROR": 0, "NOT IMPLEMENTED": 5, "MANUAL REQUIRED": 4, "NOT VERIFIED": 1},
+   "failures": ["orphan_imports", "shutdown_leak", "enemy_animation", "game_probe_log"],
+   "difference_to_feedback_round": "none (same four failures; shutdown_leak is nondeterministic, see the feedback-round summary)"
+  },
+  "imp401": {"dir": "imp401/", "result": "log identical to the feedback-round run apart from timings and temporary paths"},
+  "imp501": {
+   "dir": "imp501/",
+   "checks": {"applier_core": "34/34", "vertical_slice": "25/25", "dynamic_region": "27/27", "world_events": "18/18",
+              "seven_domain_integration": "19/19", "reset_isolation": "9/9"},
+   "capability_admission": "PASS (33 admitted, none unexercised)"
+  },
+  "imp701_coin_pickup": {"dir": "imp701/", "result": "all 8 cases PASS"},
+  "imp701_quest_milestone": {"dir": "imp701_quest_milestone/", "result": "quest_mock PASS (17 checks)"}
+ }
+}

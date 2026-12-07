@@ -1,0 +1,2740 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "dialogue_choice",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.scribe_signed_23": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000014",
+      "region_id": "reg_prologue",
+      "summary": "玩家与巡游书记对话，选择「签下记录」",
+      "target_ids": [
+        "npc_g1_scribe",
+        "dlg_g1_scribe"
+      ],
+      "world_version_after": 25,
+      "world_version_before": 24
+    },
+    "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_g1_scribe": {
+            "entry_node": "start",
+            "id": "dlg_g1_scribe",
+            "nodes": {
+              "start": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "scribe_signed_23",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "sign",
+                    "text": "签下记录"
+                  },
+                  {
+                    "effects": [],
+                    "id": "leave",
+                    "text": "告辞"
+                  }
+                ],
+                "text": "我已记下你在这里的行动。这是第 23 卷记录。"
+              }
+            },
+            "speaker_npc_id": "npc_g1_scribe"
+          }
+        },
+        "encounters": {
+          "enc_level1_fireorb_spikespin": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_level1_fireorb_spikespin",
+            "loot_table": [],
+            "region_id": "reg_level1_fireorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level1_fireorb_spikespin"
+          },
+          "enc_level2_waterorb_leftroom_boss_spikespin": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 6,
+                "hp": 30
+              }
+            ],
+            "id": "enc_level2_waterorb_leftroom_boss_spikespin",
+            "loot_table": [],
+            "region_id": "reg_level2_waterorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level2_waterorb_leftroom_boss_spikespin"
+          },
+          "enc_level2_waterorb_middlepart_spikespin_nearwater": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_level2_waterorb_middlepart_spikespin_nearwater",
+            "loot_table": [],
+            "region_id": "reg_level2_waterorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level2_waterorb_middlepart_spikespin_nearwater"
+          },
+          "enc_level_final_finalboss": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 18,
+                "hp": 500
+              }
+            ],
+            "id": "enc_level_final_finalboss",
+            "loot_table": [],
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_finalboss"
+          },
+          "enc_level_final_spikespin": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_level_final_spikespin",
+            "loot_table": [],
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin"
+          },
+          "enc_level_final_spikespin2": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_level_final_spikespin2",
+            "loot_table": [],
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin2"
+          },
+          "enc_level_final_spikespin3": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_level_final_spikespin3",
+            "loot_table": [],
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin3"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙；由水流之境首领房间的宝箱获得。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "背包中存在的首领钥匙标记；当前关卡中没有发放它的宝箱。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器，由火焰之境的宝箱获得。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，由终焉之地的宝箱获得。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_g1_scribe": {
+            "active_dialogue_id": "dlg_g1_scribe",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 2,
+              "y": 3
+            },
+            "faction": "travellers",
+            "home_region_id": "reg_prologue",
+            "id": "npc_g1_scribe",
+            "name": "巡游书记",
+            "personality": "好奇",
+            "role": "scribe"
+          }
+        },
+        "quests": {},
+        "regions": {
+          "reg_epilogue": {
+            "description": "旅程结束的区域，根据宝珠收集情况播放不同结局。",
+            "exits": {},
+            "grid_size": {
+              "height": 35,
+              "width": 47
+            },
+            "id": "reg_epilogue",
+            "managed_by": "developer_base",
+            "name": "尾声",
+            "poi_anchors": {},
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 22,
+              "y": 15
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_level1_fireorb": {
+            "description": "火之宝珠所在的地牢，包含钥匙门、开关门与弓箭宝箱。",
+            "exits": {
+              "exit_level1_fireorb_levelexit": {
+                "entry_coords": {
+                  "x": 20,
+                  "y": 0
+                },
+                "locked": false,
+                "target_region_id": "reg_level2_waterorb",
+                "target_spawn": {
+                  "x": 42,
+                  "y": 38
+                }
+              }
+            },
+            "grid_size": {
+              "height": 25,
+              "width": 50
+            },
+            "id": "reg_level1_fireorb",
+            "managed_by": "developer_base",
+            "name": "火焰之境",
+            "poi_anchors": {
+              "obj_level1_fireorb_coins_coin": {
+                "label": "coin:Coin",
+                "x": 40,
+                "y": 11
+              },
+              "obj_level1_fireorb_coins_coin2": {
+                "label": "coin:Coin2",
+                "x": 41,
+                "y": 11
+              },
+              "obj_level1_fireorb_coins_coin3": {
+                "label": "coin:Coin3",
+                "x": 42,
+                "y": 11
+              },
+              "obj_level1_fireorb_coins_coin4": {
+                "label": "coin:Coin4",
+                "x": 49,
+                "y": 17
+              },
+              "obj_level1_fireorb_coins_coin5": {
+                "label": "coin:Coin5",
+                "x": 41,
+                "y": 24
+              },
+              "obj_level1_fireorb_coins_coin6": {
+                "label": "coin:Coin6",
+                "x": 1,
+                "y": 14
+              },
+              "obj_level1_fireorb_coins_coin7": {
+                "label": "coin:Coin7",
+                "x": 2,
+                "y": 19
+              },
+              "obj_level1_fireorb_coins_coin8": {
+                "label": "coin:Coin8",
+                "x": 13,
+                "y": 11
+              },
+              "obj_level1_fireorb_coins_coin9": {
+                "label": "coin:Coin9",
+                "x": 27,
+                "y": 11
+              },
+              "obj_level1_fireorb_door": {
+                "label": "key_door:Door",
+                "x": 20,
+                "y": 10
+              },
+              "obj_level1_fireorb_key": {
+                "label": "key:Key",
+                "x": 4,
+                "y": 17
+              },
+              "obj_level1_fireorb_orb": {
+                "label": "orb:Orb",
+                "x": 20,
+                "y": 3
+              },
+              "obj_level1_fireorb_treasurechest": {
+                "label": "chest_bow:TreasureChest",
+                "x": 41,
+                "y": 17
+              },
+              "poi_enc_level1_fireorb_spikespin": {
+                "label": "enemy:SpikeSpin",
+                "x": 45,
+                "y": 17
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 20,
+              "y": 24
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_level2_waterorb": {
+            "description": "水之宝珠所在的地牢，包含首领房间、炸弹宝箱与可破坏墙。",
+            "exits": {
+              "exit_level2_waterorb_levelexit": {
+                "entry_coords": {
+                  "x": 19,
+                  "y": 26
+                },
+                "locked": false,
+                "target_region_id": "reg_level_final",
+                "target_spawn": {
+                  "x": 7,
+                  "y": 27
+                }
+              }
+            },
+            "grid_size": {
+              "height": 40,
+              "width": 88
+            },
+            "id": "reg_level2_waterorb",
+            "managed_by": "developer_base",
+            "name": "水流之境",
+            "poi_anchors": {
+              "obj_level2_waterorb_coins_coin": {
+                "label": "coin:Coin",
+                "x": 82,
+                "y": 27
+              },
+              "obj_level2_waterorb_coins_coin10": {
+                "label": "coin:Coin10",
+                "x": 1,
+                "y": 2
+              },
+              "obj_level2_waterorb_coins_coin11": {
+                "label": "coin:Coin11",
+                "x": 1,
+                "y": 10
+              },
+              "obj_level2_waterorb_coins_coin12": {
+                "label": "coin:Coin12",
+                "x": 11,
+                "y": 2
+              },
+              "obj_level2_waterorb_coins_coin13": {
+                "label": "coin:Coin13",
+                "x": 11,
+                "y": 10
+              },
+              "obj_level2_waterorb_coins_coin2": {
+                "label": "coin:Coin2",
+                "x": 77,
+                "y": 6
+              },
+              "obj_level2_waterorb_coins_coin3": {
+                "label": "coin:Coin3",
+                "x": 60,
+                "y": 9
+              },
+              "obj_level2_waterorb_coins_coin4": {
+                "label": "coin:Coin4",
+                "x": 57,
+                "y": 9
+              },
+              "obj_level2_waterorb_coins_coin5": {
+                "label": "coin:Coin5",
+                "x": 57,
+                "y": 10
+              },
+              "obj_level2_waterorb_coins_coin6": {
+                "label": "coin:Coin6",
+                "x": 57,
+                "y": 11
+              },
+              "obj_level2_waterorb_coins_coin7": {
+                "label": "coin:Coin7",
+                "x": 47,
+                "y": 6
+              },
+              "obj_level2_waterorb_coins_coin8": {
+                "label": "coin:Coin8",
+                "x": 48,
+                "y": 6
+              },
+              "obj_level2_waterorb_coins_coin9": {
+                "label": "coin:Coin9",
+                "x": 50,
+                "y": 6
+              },
+              "obj_level2_waterorb_leftroom_bombs_treasurechest": {
+                "label": "chest_bomb:Bombs-TreasureChest",
+                "x": 3,
+                "y": 6
+              },
+              "obj_level2_waterorb_middlepart_coins_treasurechest": {
+                "label": "chest_coins:Coins-TreasureChest",
+                "x": 57,
+                "y": 35
+              },
+              "obj_level2_waterorb_orb": {
+                "label": "orb:Orb",
+                "x": 19,
+                "y": 23
+              },
+              "obj_level2_waterorb_toppart_coins_top_treasurechest": {
+                "label": "chest_coins:COINS-TOP-TreasureChest",
+                "x": 62,
+                "y": 10
+              },
+              "obj_level2_waterorb_toppart_door_bottomway": {
+                "label": "key_door:Door-BottomWay",
+                "x": 61,
+                "y": 8
+              },
+              "obj_level2_waterorb_toppart_key_treasurechest": {
+                "label": "chest_key:KEY-TreasureChest",
+                "x": 74,
+                "y": 1
+              },
+              "poi_enc_level2_waterorb_leftroom_boss_spikespin": {
+                "label": "enemy:BOSS-SpikeSpin",
+                "x": 6,
+                "y": 6
+              },
+              "poi_enc_level2_waterorb_middlepart_spikespin_nearwater": {
+                "label": "enemy:SpikeSpin-NearWater",
+                "x": 81,
+                "y": 28
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 42,
+              "y": 38
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_level_final": {
+            "description": "最终首领与风、土宝珠所在的区域，包含剑宝箱与镜面激光机关。",
+            "exits": {
+              "exit_level_final_levelexit": {
+                "entry_coords": {
+                  "x": 7,
+                  "y": 2
+                },
+                "locked": false,
+                "target_region_id": "reg_epilogue",
+                "target_spawn": {
+                  "x": 22,
+                  "y": 15
+                }
+              }
+            },
+            "grid_size": {
+              "height": 29,
+              "width": 15
+            },
+            "id": "reg_level_final",
+            "managed_by": "developer_base",
+            "name": "终焉之地",
+            "poi_anchors": {
+              "obj_level_final_orb": {
+                "label": "orb:Orb",
+                "x": 5,
+                "y": 1
+              },
+              "obj_level_final_orb2": {
+                "label": "orb:Orb2",
+                "x": 9,
+                "y": 1
+              },
+              "obj_level_final_sword_treasurechest": {
+                "label": "chest_sword:SWORD-TreasureChest",
+                "x": 7,
+                "y": 22
+              },
+              "poi_enc_level_final_finalboss": {
+                "label": "enemy:FinalBoss",
+                "x": 7,
+                "y": 5
+              },
+              "poi_enc_level_final_spikespin": {
+                "label": "enemy:SpikeSpin",
+                "x": 4,
+                "y": 11
+              },
+              "poi_enc_level_final_spikespin2": {
+                "label": "enemy:SpikeSpin2",
+                "x": 10,
+                "y": 11
+              },
+              "poi_enc_level_final_spikespin3": {
+                "label": "enemy:SpikeSpin3",
+                "x": 7,
+                "y": 16
+              }
+            },
+            "region_type": "dungeon",
+            "spawn_point": {
+              "x": 7,
+              "y": 27
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_prologue": {
+            "description": "旅程开始的圣殿，圣殿之声在此交代宝珠的使命。",
+            "exits": {
+              "exit_prologue_levelexit": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 0
+                },
+                "locked": false,
+                "target_region_id": "reg_level1_fireorb",
+                "target_spawn": {
+                  "x": 20,
+                  "y": 24
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_prologue",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_prologue_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_prologue_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "收集散落在各地牢中的四颗远古宝珠，击败终焉之地的首领并回到圣殿。",
+        "seed_snapshot": false,
+        "title": "奥术征途",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_arcane_quest_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "enc_level1_fireorb_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level2_waterorb_leftroom_boss_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level2_waterorb_middlepart_spikespin_nearwater": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_finalboss": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin2": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin3": {
+            "defeated": false,
+            "engaged": false
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_prologue",
+          "equipped_weapon_id": null,
+          "gold": 2,
+          "hp": 20,
+          "inventory": {},
+          "max_hp": 20,
+          "position": {
+            "x": 2,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "obj_level1_fireorb_coins_coin2__collected": false,
+          "obj_level1_fireorb_coins_coin3__collected": false,
+          "obj_level1_fireorb_coins_coin4__collected": false,
+          "obj_level1_fireorb_coins_coin5__collected": false,
+          "obj_level1_fireorb_coins_coin6__collected": false,
+          "obj_level1_fireorb_coins_coin7__collected": false,
+          "obj_level1_fireorb_coins_coin8__collected": false,
+          "obj_level1_fireorb_coins_coin9__collected": false,
+          "obj_level1_fireorb_coins_coin__collected": false,
+          "obj_level1_fireorb_door__unlocked": false,
+          "obj_level1_fireorb_key__collected": false,
+          "obj_level1_fireorb_orb__collected": false,
+          "obj_level1_fireorb_treasurechest__opened": false,
+          "obj_level2_waterorb_coins_coin10__collected": false,
+          "obj_level2_waterorb_coins_coin11__collected": false,
+          "obj_level2_waterorb_coins_coin12__collected": false,
+          "obj_level2_waterorb_coins_coin13__collected": false,
+          "obj_level2_waterorb_coins_coin2__collected": false,
+          "obj_level2_waterorb_coins_coin3__collected": false,
+          "obj_level2_waterorb_coins_coin4__collected": false,
+          "obj_level2_waterorb_coins_coin5__collected": false,
+          "obj_level2_waterorb_coins_coin6__collected": false,
+          "obj_level2_waterorb_coins_coin7__collected": false,
+          "obj_level2_waterorb_coins_coin8__collected": false,
+          "obj_level2_waterorb_coins_coin9__collected": false,
+          "obj_level2_waterorb_coins_coin__collected": false,
+          "obj_level2_waterorb_leftroom_bombs_treasurechest__opened": false,
+          "obj_level2_waterorb_middlepart_coins_treasurechest__opened": false,
+          "obj_level2_waterorb_orb__collected": false,
+          "obj_level2_waterorb_toppart_coins_top_treasurechest__opened": false,
+          "obj_level2_waterorb_toppart_door_bottomway__unlocked": false,
+          "obj_level2_waterorb_toppart_key_treasurechest__opened": false,
+          "obj_level_final_orb2__collected": false,
+          "obj_level_final_orb__collected": false,
+          "obj_level_final_sword_treasurechest__opened": false,
+          "obj_prologue_secretcoins_coinmarker1_coin__collected": true,
+          "obj_prologue_secretcoins_coinmarker2_coin__collected": true,
+          "scribe_signed_11": true,
+          "scribe_signed_13": true,
+          "scribe_signed_15": true,
+          "scribe_signed_17": true,
+          "scribe_signed_19": true,
+          "scribe_signed_21": true,
+          "scribe_signed_23": true,
+          "scribe_signed_3": true,
+          "scribe_signed_5": true,
+          "scribe_signed_7": true,
+          "scribe_signed_9": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "玩家拾取了一枚金币",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "coin_pickup",
+            "world_version": 2
+          },
+          {
+            "actor": "player",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "玩家拾取了一枚金币",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "coin_pickup",
+            "world_version": 3
+          },
+          {
+            "actor": "system",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v3_obs_000002 已提交（2 项操作）",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "content_update",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "dialogue_choice",
+            "world_version": 5
+          },
+          {
+            "actor": "system",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v5_obs_000004 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "content_update",
+            "world_version": 6
+          },
+          {
+            "actor": "player",
+            "event_seq": 6,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "dialogue_choice",
+            "world_version": 7
+          },
+          {
+            "actor": "system",
+            "event_seq": 7,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v7_obs_000005 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "content_update",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "dialogue_choice",
+            "world_version": 9
+          },
+          {
+            "actor": "system",
+            "event_seq": 9,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v9_obs_000006 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "world_version": 10
+          },
+          {
+            "actor": "player",
+            "event_seq": 10,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "dialogue_choice",
+            "world_version": 11
+          },
+          {
+            "actor": "system",
+            "event_seq": 11,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v11_obs_000007 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "content_update",
+            "world_version": 12
+          },
+          {
+            "actor": "player",
+            "event_seq": 12,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "dialogue_choice",
+            "world_version": 13
+          },
+          {
+            "actor": "system",
+            "event_seq": 13,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v13_obs_000008 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "content_update",
+            "world_version": 14
+          },
+          {
+            "actor": "player",
+            "event_seq": 14,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "dialogue_choice",
+            "world_version": 15
+          },
+          {
+            "actor": "system",
+            "event_seq": 15,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v15_obs_000009 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "content_update",
+            "world_version": 16
+          },
+          {
+            "actor": "player",
+            "event_seq": 16,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:16Z",
+            "type": "dialogue_choice",
+            "world_version": 17
+          },
+          {
+            "actor": "system",
+            "event_seq": 17,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v17_obs_000010 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:17Z",
+            "type": "content_update",
+            "world_version": 18
+          },
+          {
+            "actor": "player",
+            "event_seq": 18,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:18Z",
+            "type": "dialogue_choice",
+            "world_version": 19
+          },
+          {
+            "actor": "system",
+            "event_seq": 19,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v19_obs_000011 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:19Z",
+            "type": "content_update",
+            "world_version": 20
+          },
+          {
+            "actor": "player",
+            "event_seq": 20,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:20Z",
+            "type": "dialogue_choice",
+            "world_version": 21
+          },
+          {
+            "actor": "system",
+            "event_seq": 21,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v21_obs_000012 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:21Z",
+            "type": "content_update",
+            "world_version": 22
+          },
+          {
+            "actor": "player",
+            "event_seq": 22,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:22Z",
+            "type": "dialogue_choice",
+            "world_version": 23
+          },
+          {
+            "actor": "system",
+            "event_seq": 23,
+            "immutable_entity_refs": [],
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v23_obs_000013 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:23Z",
+            "type": "content_update",
+            "world_version": 24
+          },
+          {
+            "actor": "player",
+            "event_seq": 24,
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ],
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "timestamp": "2026-01-01T00:00:24Z",
+            "type": "dialogue_choice",
+            "world_version": 25
+          }
+        ]
+      },
+      "world_version": 25
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "c961a2394c164097a42fd962c5dfd43b",
+    "status": "SUCCESS",
+    "mode": "MOCK_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "op": "update",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_25",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩"
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"decision\": \"update\", \"generation_intent\": \"本地模拟记录玩家行动\", \"operations\": [{\"op_id\": \"op_dlg_g1_scribe\", \"domain\": \"dialogues\", \"target_id\": \"dlg_g1_scribe\", \"op\": \"update\", \"patch\": {\"nodes\": {\"start\": {\"text\": \"我已记下你在这里的行动。这是第 25 卷记录。\", \"choices\": [{\"id\": \"sign\", \"text\": \"签下记录\", \"effects\": [{\"op\": \"set_flag\", \"key\": \"scribe_signed_25\", \"value\": true}]}, {\"id\": \"leave\", \"text\": \"告辞\", \"effects\": []}]}}}, \"agent_id\": \"single_agent_baseline\", \"task_id\": \"g1\", \"reason\": \"本地模拟试玩\"}], \"runtime_adjustments\": []}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "mock-model",
+      "system_fingerprint": null,
+      "provider_request_id": "mock-req",
+      "response_id": null,
+      "finish_reason": "stop",
+      "refusal": null
+    },
+    "attempts": [
+      {
+        "call_id": "c961a2394c164097a42fd962c5dfd43b",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "MOCK_MODEL_CALL",
+        "provider": "mock",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1",
+        "requested_model": "scripted",
+        "returned_model": "mock-model",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10,
+          "output_tokens": 127,
+          "total_tokens": 137,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 127,
+          "total_tokens": 137
+        },
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": null,
+          "pricing_source": null,
+          "pricing_effective_date": null,
+          "rule": "no researcher-confirmed pricing configured"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 350.672,
+          "extraction_ms": null,
+          "validation_ms": 0.369
+        },
+        "started_at_utc": "2026-12-04T09:32:45.919+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "g1_playtest",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "scripted",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": null
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_schema",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": [
+        "/$defs/BaselineOperation: optional properties ['patch', 'repaired_from_op_id']",
+        "/$defs/BaselineOperation/properties/patch: object is open (additionalProperties=True)",
+        "/$defs/BaselineOperation/properties/repaired_from_op_id: keyword 'default'"
+      ],
+      "note": "strict json_schema cannot express this contract losslessly; full schema sent in the prompt and the full Pydantic contract validates the output"
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1",
+      "sha256": "sha256:8cdb9a1ed1a9454d8b57556ee707012a184f9614a9aeb3a13ae7e2ccac174103"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "none",
+      "version": "n/a"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 38067,
+      "utf8_bytes": 39563,
+      "estimated_tokens": 38091
+    },
+    "timings_ms": {
+      "total": 351.627
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_25",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "本地模拟记录玩家行动",
+    "operations": [
+      {
+        "op_id": "op_dlg_g1_scribe",
+        "domain": "dialogues",
+        "target_id": "dlg_g1_scribe",
+        "op": "update",
+        "patch": {
+          "nodes": {
+            "start": {
+              "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+              "choices": [
+                {
+                  "id": "sign",
+                  "text": "签下记录",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "scribe_signed_25",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "id": "leave",
+                  "text": "告辞",
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "本地模拟试玩"
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+    "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+    "base_world_version": 25,
+    "base_state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707"
+  },
+  "validation_ms": 14.522,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014_e9c35bfecd85",
+      "bundle_id": "b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+      "world_version": 25,
+      "world_state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 4.982,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 8.167,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.242,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.038,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.504,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.112,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "op": "update",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_25",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩"
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+      "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+      "base_world_version": 25,
+      "base_state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+      "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+      "base_world_version": 25,
+      "base_state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_25",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {},
+      "generation_intent": "本地模拟记录玩家行动",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 25,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:c7eaf9943f925b1009ba17478cfbab715c918718787cfd6bf368bd77386a7ec8",
+      "meta": {
+        "world_id": "world_arcane_quest_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途",
+        "macro_goal": "收集散落在各地牢中的四颗远古宝珠，击败终焉之地的首领并回到圣殿。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_epilogue": {
+            "id": "reg_epilogue",
+            "name": "尾声",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "旅程结束的区域，根据宝珠收集情况播放不同结局。",
+            "grid_size": {
+              "width": 47,
+              "height": 35
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 22,
+              "y": 15
+            },
+            "exits": {},
+            "poi_anchors": {},
+            "managed_by": "developer_base"
+          },
+          "reg_level1_fireorb": {
+            "id": "reg_level1_fireorb",
+            "name": "火焰之境",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "火之宝珠所在的地牢，包含钥匙门、开关门与弓箭宝箱。",
+            "grid_size": {
+              "width": 50,
+              "height": 25
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 20,
+              "y": 24
+            },
+            "exits": {
+              "exit_level1_fireorb_levelexit": {
+                "target_region_id": "reg_level2_waterorb",
+                "entry_coords": {
+                  "x": 20,
+                  "y": 0
+                },
+                "target_spawn": {
+                  "x": 42,
+                  "y": 38
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_level1_fireorb_coins_coin": {
+                "x": 40,
+                "y": 11,
+                "label": "coin:Coin"
+              },
+              "obj_level1_fireorb_coins_coin2": {
+                "x": 41,
+                "y": 11,
+                "label": "coin:Coin2"
+              },
+              "obj_level1_fireorb_coins_coin3": {
+                "x": 42,
+                "y": 11,
+                "label": "coin:Coin3"
+              },
+              "obj_level1_fireorb_coins_coin4": {
+                "x": 49,
+                "y": 17,
+                "label": "coin:Coin4"
+              },
+              "obj_level1_fireorb_coins_coin5": {
+                "x": 41,
+                "y": 24,
+                "label": "coin:Coin5"
+              },
+              "obj_level1_fireorb_coins_coin6": {
+                "x": 1,
+                "y": 14,
+                "label": "coin:Coin6"
+              },
+              "obj_level1_fireorb_coins_coin7": {
+                "x": 2,
+                "y": 19,
+                "label": "coin:Coin7"
+              },
+              "obj_level1_fireorb_coins_coin8": {
+                "x": 13,
+                "y": 11,
+                "label": "coin:Coin8"
+              },
+              "obj_level1_fireorb_coins_coin9": {
+                "x": 27,
+                "y": 11,
+                "label": "coin:Coin9"
+              },
+              "obj_level1_fireorb_door": {
+                "x": 20,
+                "y": 10,
+                "label": "key_door:Door"
+              },
+              "obj_level1_fireorb_key": {
+                "x": 4,
+                "y": 17,
+                "label": "key:Key"
+              },
+              "obj_level1_fireorb_orb": {
+                "x": 20,
+                "y": 3,
+                "label": "orb:Orb"
+              },
+              "obj_level1_fireorb_treasurechest": {
+                "x": 41,
+                "y": 17,
+                "label": "chest_bow:TreasureChest"
+              },
+              "poi_enc_level1_fireorb_spikespin": {
+                "x": 45,
+                "y": 17,
+                "label": "enemy:SpikeSpin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_level2_waterorb": {
+            "id": "reg_level2_waterorb",
+            "name": "水流之境",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "水之宝珠所在的地牢，包含首领房间、炸弹宝箱与可破坏墙。",
+            "grid_size": {
+              "width": 88,
+              "height": 40
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 42,
+              "y": 38
+            },
+            "exits": {
+              "exit_level2_waterorb_levelexit": {
+                "target_region_id": "reg_level_final",
+                "entry_coords": {
+                  "x": 19,
+                  "y": 26
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 27
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_level2_waterorb_coins_coin": {
+                "x": 82,
+                "y": 27,
+                "label": "coin:Coin"
+              },
+              "obj_level2_waterorb_coins_coin10": {
+                "x": 1,
+                "y": 2,
+                "label": "coin:Coin10"
+              },
+              "obj_level2_waterorb_coins_coin11": {
+                "x": 1,
+                "y": 10,
+                "label": "coin:Coin11"
+              },
+              "obj_level2_waterorb_coins_coin12": {
+                "x": 11,
+                "y": 2,
+                "label": "coin:Coin12"
+              },
+              "obj_level2_waterorb_coins_coin13": {
+                "x": 11,
+                "y": 10,
+                "label": "coin:Coin13"
+              },
+              "obj_level2_waterorb_coins_coin2": {
+                "x": 77,
+                "y": 6,
+                "label": "coin:Coin2"
+              },
+              "obj_level2_waterorb_coins_coin3": {
+                "x": 60,
+                "y": 9,
+                "label": "coin:Coin3"
+              },
+              "obj_level2_waterorb_coins_coin4": {
+                "x": 57,
+                "y": 9,
+                "label": "coin:Coin4"
+              },
+              "obj_level2_waterorb_coins_coin5": {
+                "x": 57,
+                "y": 10,
+                "label": "coin:Coin5"
+              },
+              "obj_level2_waterorb_coins_coin6": {
+                "x": 57,
+                "y": 11,
+                "label": "coin:Coin6"
+              },
+              "obj_level2_waterorb_coins_coin7": {
+                "x": 47,
+                "y": 6,
+                "label": "coin:Coin7"
+              },
+              "obj_level2_waterorb_coins_coin8": {
+                "x": 48,
+                "y": 6,
+                "label": "coin:Coin8"
+              },
+              "obj_level2_waterorb_coins_coin9": {
+                "x": 50,
+                "y": 6,
+                "label": "coin:Coin9"
+              },
+              "obj_level2_waterorb_leftroom_bombs_treasurechest": {
+                "x": 3,
+                "y": 6,
+                "label": "chest_bomb:Bombs-TreasureChest"
+              },
+              "obj_level2_waterorb_middlepart_coins_treasurechest": {
+                "x": 57,
+                "y": 35,
+                "label": "chest_coins:Coins-TreasureChest"
+              },
+              "obj_level2_waterorb_orb": {
+                "x": 19,
+                "y": 23,
+                "label": "orb:Orb"
+              },
+              "obj_level2_waterorb_toppart_coins_top_treasurechest": {
+                "x": 62,
+                "y": 10,
+                "label": "chest_coins:COINS-TOP-TreasureChest"
+              },
+              "obj_level2_waterorb_toppart_door_bottomway": {
+                "x": 61,
+                "y": 8,
+                "label": "key_door:Door-BottomWay"
+              },
+              "obj_level2_waterorb_toppart_key_treasurechest": {
+                "x": 74,
+                "y": 1,
+                "label": "chest_key:KEY-TreasureChest"
+              },
+              "poi_enc_level2_waterorb_leftroom_boss_spikespin": {
+                "x": 6,
+                "y": 6,
+                "label": "enemy:BOSS-SpikeSpin"
+              },
+              "poi_enc_level2_waterorb_middlepart_spikespin_nearwater": {
+                "x": 81,
+                "y": 28,
+                "label": "enemy:SpikeSpin-NearWater"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_level_final": {
+            "id": "reg_level_final",
+            "name": "终焉之地",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "最终首领与风、土宝珠所在的区域，包含剑宝箱与镜面激光机关。",
+            "grid_size": {
+              "width": 15,
+              "height": 29
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 7,
+              "y": 27
+            },
+            "exits": {
+              "exit_level_final_levelexit": {
+                "target_region_id": "reg_epilogue",
+                "entry_coords": {
+                  "x": 7,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 22,
+                  "y": 15
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_level_final_orb": {
+                "x": 5,
+                "y": 1,
+                "label": "orb:Orb"
+              },
+              "obj_level_final_orb2": {
+                "x": 9,
+                "y": 1,
+                "label": "orb:Orb2"
+              },
+              "obj_level_final_sword_treasurechest": {
+                "x": 7,
+                "y": 22,
+                "label": "chest_sword:SWORD-TreasureChest"
+              },
+              "poi_enc_level_final_finalboss": {
+                "x": 7,
+                "y": 5,
+                "label": "enemy:FinalBoss"
+              },
+              "poi_enc_level_final_spikespin": {
+                "x": 4,
+                "y": 11,
+                "label": "enemy:SpikeSpin"
+              },
+              "poi_enc_level_final_spikespin2": {
+                "x": 10,
+                "y": 11,
+                "label": "enemy:SpikeSpin2"
+              },
+              "poi_enc_level_final_spikespin3": {
+                "x": 7,
+                "y": 16,
+                "label": "enemy:SpikeSpin3"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_prologue": {
+            "id": "reg_prologue",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿，圣殿之声在此交代宝珠的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_prologue_levelexit": {
+                "target_region_id": "reg_level1_fireorb",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 0
+                },
+                "target_spawn": {
+                  "x": 20,
+                  "y": 24
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_prologue_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_prologue_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          }
+        },
+        "npcs": {
+          "npc_g1_scribe": {
+            "id": "npc_g1_scribe",
+            "name": "巡游书记",
+            "role": "scribe",
+            "faction": "travellers",
+            "archetype_prefab": "npc_guard",
+            "personality": "好奇",
+            "home_region_id": "reg_prologue",
+            "default_position": {
+              "x": 2,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_g1_scribe",
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙；由水流之境首领房间的宝箱获得。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "背包中存在的首领钥匙标记；当前关卡中没有发放它的宝箱。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器，由火焰之境的宝箱获得。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，由终焉之地的宝箱获得。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_g1_scribe": {
+            "id": "dlg_g1_scribe",
+            "speaker_npc_id": "npc_g1_scribe",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 25 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_25",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {
+          "enc_level1_fireorb_spikespin": {
+            "id": "enc_level1_fireorb_spikespin",
+            "region_id": "reg_level1_fireorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level1_fireorb_spikespin",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level2_waterorb_leftroom_boss_spikespin": {
+            "id": "enc_level2_waterorb_leftroom_boss_spikespin",
+            "region_id": "reg_level2_waterorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level2_waterorb_leftroom_boss_spikespin",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 30,
+                "damage": 6
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level2_waterorb_middlepart_spikespin_nearwater": {
+            "id": "enc_level2_waterorb_middlepart_spikespin_nearwater",
+            "region_id": "reg_level2_waterorb",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level2_waterorb_middlepart_spikespin_nearwater",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level_final_finalboss": {
+            "id": "enc_level_final_finalboss",
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_finalboss",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 500,
+                "damage": 18
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level_final_spikespin": {
+            "id": "enc_level_final_spikespin",
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level_final_spikespin2": {
+            "id": "enc_level_final_spikespin2",
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin2",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "enc_level_final_spikespin3": {
+            "id": "enc_level_final_spikespin3",
+            "region_id": "reg_level_final",
+            "status": "active",
+            "trigger_anchor": "poi_enc_level_final_spikespin3",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 5,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_prologue",
+          "position": {
+            "x": 2,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 2,
+          "equipped_weapon_id": null,
+          "inventory": {}
+        },
+        "world_flags": {
+          "obj_level1_fireorb_coins_coin2__collected": false,
+          "obj_level1_fireorb_coins_coin3__collected": false,
+          "obj_level1_fireorb_coins_coin4__collected": false,
+          "obj_level1_fireorb_coins_coin5__collected": false,
+          "obj_level1_fireorb_coins_coin6__collected": false,
+          "obj_level1_fireorb_coins_coin7__collected": false,
+          "obj_level1_fireorb_coins_coin8__collected": false,
+          "obj_level1_fireorb_coins_coin9__collected": false,
+          "obj_level1_fireorb_coins_coin__collected": false,
+          "obj_level1_fireorb_door__unlocked": false,
+          "obj_level1_fireorb_key__collected": false,
+          "obj_level1_fireorb_orb__collected": false,
+          "obj_level1_fireorb_treasurechest__opened": false,
+          "obj_level2_waterorb_coins_coin10__collected": false,
+          "obj_level2_waterorb_coins_coin11__collected": false,
+          "obj_level2_waterorb_coins_coin12__collected": false,
+          "obj_level2_waterorb_coins_coin13__collected": false,
+          "obj_level2_waterorb_coins_coin2__collected": false,
+          "obj_level2_waterorb_coins_coin3__collected": false,
+          "obj_level2_waterorb_coins_coin4__collected": false,
+          "obj_level2_waterorb_coins_coin5__collected": false,
+          "obj_level2_waterorb_coins_coin6__collected": false,
+          "obj_level2_waterorb_coins_coin7__collected": false,
+          "obj_level2_waterorb_coins_coin8__collected": false,
+          "obj_level2_waterorb_coins_coin9__collected": false,
+          "obj_level2_waterorb_coins_coin__collected": false,
+          "obj_level2_waterorb_leftroom_bombs_treasurechest__opened": false,
+          "obj_level2_waterorb_middlepart_coins_treasurechest__opened": false,
+          "obj_level2_waterorb_orb__collected": false,
+          "obj_level2_waterorb_toppart_coins_top_treasurechest__opened": false,
+          "obj_level2_waterorb_toppart_door_bottomway__unlocked": false,
+          "obj_level2_waterorb_toppart_key_treasurechest__opened": false,
+          "obj_level_final_orb2__collected": false,
+          "obj_level_final_orb__collected": false,
+          "obj_level_final_sword_treasurechest__opened": false,
+          "obj_prologue_secretcoins_coinmarker1_coin__collected": true,
+          "obj_prologue_secretcoins_coinmarker2_coin__collected": true,
+          "scribe_signed_11": true,
+          "scribe_signed_13": true,
+          "scribe_signed_15": true,
+          "scribe_signed_17": true,
+          "scribe_signed_19": true,
+          "scribe_signed_21": true,
+          "scribe_signed_23": true,
+          "scribe_signed_3": true,
+          "scribe_signed_5": true,
+          "scribe_signed_7": true,
+          "scribe_signed_9": true
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {
+          "enc_level1_fireorb_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level2_waterorb_leftroom_boss_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level2_waterorb_middlepart_spikespin_nearwater": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_finalboss": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin2": {
+            "defeated": false,
+            "engaged": false
+          },
+          "enc_level_final_spikespin3": {
+            "defeated": false,
+            "engaged": false
+          }
+        },
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "coin_pickup",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家拾取了一枚金币",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "coin_pickup",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家拾取了一枚金币",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v3_obs_000002 已提交（2 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v5_obs_000004 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 6,
+            "world_version": 7,
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 7,
+            "world_version": 8,
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v7_obs_000005 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 8,
+            "world_version": 9,
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 9,
+            "world_version": 10,
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v9_obs_000006 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 10,
+            "world_version": 11,
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 11,
+            "world_version": 12,
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v11_obs_000007 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 12,
+            "world_version": 13,
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 13,
+            "world_version": 14,
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v13_obs_000008 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 14,
+            "world_version": 15,
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 15,
+            "world_version": 16,
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v15_obs_000009 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 16,
+            "world_version": 17,
+            "timestamp": "2026-01-01T00:00:16Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 17,
+            "world_version": 18,
+            "timestamp": "2026-01-01T00:00:17Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v17_obs_000010 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 18,
+            "world_version": 19,
+            "timestamp": "2026-01-01T00:00:18Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 19,
+            "world_version": 20,
+            "timestamp": "2026-01-01T00:00:19Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v19_obs_000011 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 20,
+            "world_version": 21,
+            "timestamp": "2026-01-01T00:00:20Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 21,
+            "world_version": 22,
+            "timestamp": "2026-01-01T00:00:21Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v21_obs_000012 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 22,
+            "world_version": 23,
+            "timestamp": "2026-01-01T00:00:22Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          },
+          {
+            "event_seq": 23,
+            "world_version": 24,
+            "timestamp": "2026-01-01T00:00:23Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_prologue",
+            "summary": "内容更新 b0_288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v23_obs_000013 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 24,
+            "world_version": 25,
+            "timestamp": "2026-01-01T00:00:24Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_prologue",
+            "summary": "玩家与巡游书记对话，选择「签下记录」",
+            "immutable_entity_refs": [
+              "npc_g1_scribe"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:c7eaf9943f925b1009ba17478cfbab715c918718787cfd6bf368bd77386a7ec8",
+    "base_world_version": 25,
+    "base_state_hash": "sha256:57d038fcd015ee8a743c19353c5b99d11daa5ba080b5f225ce25f8ad1cf9f707",
+    "bundle_sha256": "sha256:5114c9eebfa7a9fffbd240f2333b5b9babc648a5c9116b241c5410cf8b1642eb",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.094,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_prologue"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:f01d75ad192113706684621a04ad8333712da789b8af4bb0442706b7288cd62a",
+    "provenance": {
+      "label": "MOCK_MODEL_CALL",
+      "call_id": "c961a2394c164097a42fd962c5dfd43b",
+      "architecture": "G1",
+      "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014"
+    }
+  },
+  "budget": {
+    "budget_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": null,
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.375704,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10,
+    "output_tokens_used": 127,
+    "total_tokens_used": 137,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "288180db6069b7c4c3bb0b31_g0_req_world_arcane_quest_001_v25_obs_000014"
+}

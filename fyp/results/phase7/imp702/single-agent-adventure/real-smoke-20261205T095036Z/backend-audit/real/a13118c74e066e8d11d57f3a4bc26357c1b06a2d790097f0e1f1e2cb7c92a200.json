@@ -1,0 +1,756 @@
+{
+  "world_context": {
+    "checkpoint_type": "combat_resolved",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "player_damaged",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.hp": {
+          "from": 17,
+          "to": 16
+        }
+      },
+      "observation_id": "obs_000005",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家受到1点伤害，生命值17→16",
+      "target_ids": [],
+      "world_version_after": 6,
+      "world_version_before": 5
+    },
+    "request_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 16,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:cd4630accfecb6fb2c3be9a9e9d032edd4f163218eb7dd1a5eb72ce7fa6b96bf",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "player",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "player_damaged",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值19→18",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "player_damaged",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值18→17",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "player_damaged",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值17→16",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "player_damaged",
+            "world_version": 6
+          }
+        ]
+      },
+      "world_version": 6
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "9acbe9645d18417b988303bdb8fbc033",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "no_update",
+      "generation_intent": "玩家在序章圣殿因环境危险受到第5次1点伤害（HP 17→16，仍高于0），这仅是既有危险源的持续结算，没有产生新的叙事分支、实体状态变化或可达性改变。当前世界只有圣殿一个起始区域、无NPC/任务/遭遇，宏观目标（集齐四宝珠）的后续内容尚未搭建；一次轻微扣血不构成生成新内容（区域、NPC、遭遇或世界事件）的合理触发点。保持现状以避免凭空添加与玩家观察无因果关联的实体，等待更具生成意义的检查点（如HP危险警戒线、玩家主动求医或离开圣殿）。",
+      "operations": [],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"decision\":\"no_update\",\"generation_intent\":\"玩家在序章圣殿因环境危险受到第5次1点伤害（HP 17→16，仍高于0），这仅是既有危险源的持续结算，没有产生新的叙事分支、实体状态变化或可达性改变。当前世界只有圣殿一个起始区域、无NPC/任务/遭遇，宏观目标（集齐四宝珠）的后续内容尚未搭建；一次轻微扣血不构成生成新内容（区域、NPC、遭遇或世界事件）的合理触发点。保持现状以避免凭空添加与玩家观察无因果关联的实体，等待更具生成意义的检查点（如HP危险警戒线、玩家主动求医或离开圣殿）。\",\"operations\":[],\"runtime_adjustments\":[]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "ac562f9b-cd99-4c10-b62f-dadaa753851e",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796464256,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "9acbe9645d18417b988303bdb8fbc033",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7580,
+          "output_tokens": 163,
+          "total_tokens": 7743,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 163,
+          "prompt_tokens": 7580,
+          "total_tokens": 7743,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 1820
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00077616,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.008,
+          "retry_wait_ms": 0.0,
+          "request_ms": 1273.829,
+          "extraction_ms": null,
+          "validation_ms": 0.101
+        },
+        "started_at_utc": "2026-12-05T09:50:56.394+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:3bc65a1655b20941e11e6551dd5a4c4277328e18aa5c76d65211a194d7d9c417"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 26654,
+      "utf8_bytes": 27402,
+      "estimated_tokens": 26678
+    },
+    "timings_ms": {
+      "total": 1274.485
+    },
+    "parsed": {
+      "decision": "no_update",
+      "generation_intent": "玩家在序章圣殿因环境危险受到第5次1点伤害（HP 17→16，仍高于0），这仅是既有危险源的持续结算，没有产生新的叙事分支、实体状态变化或可达性改变。当前世界只有圣殿一个起始区域、无NPC/任务/遭遇，宏观目标（集齐四宝珠）的后续内容尚未搭建；一次轻微扣血不构成生成新内容（区域、NPC、遭遇或世界事件）的合理触发点。保持现状以避免凭空添加与玩家观察无因果关联的实体，等待更具生成意义的检查点（如HP危险警戒线、玩家主动求医或离开圣殿）。",
+      "operations": [],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "玩家在序章圣殿因环境危险受到第5次1点伤害（HP 17→16，仍高于0），这仅是既有危险源的持续结算，没有产生新的叙事分支、实体状态变化或可达性改变。当前世界只有圣殿一个起始区域、无NPC/任务/遭遇，宏观目标（集齐四宝珠）的后续内容尚未搭建；一次轻微扣血不构成生成新内容（区域、NPC、遭遇或世界事件）的合理触发点。保持现状以避免凭空添加与玩家观察无因果关联的实体，等待更具生成意义的检查点（如HP危险警戒线、玩家主动求医或离开圣殿）。",
+    "operations": [],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+    "request_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+    "base_world_version": 6,
+    "base_state_hash": "sha256:cd4630accfecb6fb2c3be9a9e9d032edd4f163218eb7dd1a5eb72ce7fa6b96bf"
+  },
+  "validation_ms": 1.928,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "NO_UPDATE_DECLARED",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005_60c569783ff0",
+      "bundle_id": "b0_946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+      "world_version": 6,
+      "world_state_hash": "sha256:cd4630accfecb6fb2c3be9a9e9d032edd4f163218eb7dd1a5eb72ce7fa6b96bf",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: NO_UPDATE_DECLARED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [],
+      "warnings": [
+        "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.928,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.002,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "NO_UPDATE_DECLARED",
+        "duration_ms": 0.849,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "NOT_APPLICABLE",
+        "reason": "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "NOT_APPLICABLE",
+        "reason": "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "NOT_APPLICABLE",
+        "reason": "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "NO_UPDATE_DECLARED: the candidate equals S1, so candidate-level checks have nothing to examine; a no-op does not prove that the update intent is satisfied",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家在序章圣殿因环境危险受到第5次1点伤害（HP 17→16，仍高于0），这仅是既有危险源的持续结算，没有产生新的叙事分支、实体状态变化或可达性改变。当前世界只有圣殿一个起始区域、无NPC/任务/遭遇，宏观目标（集齐四宝珠）的后续内容尚未搭建；一次轻微扣血不构成生成新内容（区域、NPC、遭遇或世界事件）的合理触发点。保持现状以避免凭空添加与玩家观察无因果关联的实体，等待更具生成意义的检查点（如HP危险警戒线、玩家主动求医或离开圣殿）。",
+      "operations": [],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+      "request_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+      "base_world_version": 6,
+      "base_state_hash": "sha256:cd4630accfecb6fb2c3be9a9e9d032edd4f163218eb7dd1a5eb72ce7fa6b96bf"
+    },
+    "resolved_bundle": null,
+    "temp_id_map": {},
+    "candidate_world": null,
+    "candidate_state_hash": null,
+    "base_world_version": 6,
+    "base_state_hash": "sha256:cd4630accfecb6fb2c3be9a9e9d032edd4f163218eb7dd1a5eb72ce7fa6b96bf",
+    "bundle_sha256": "sha256:aed9680b13a5628feb0a1fa55ec6a239e1f4cf1f181d7997c87b24fd6d9c68d8",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": null,
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "9acbe9645d18417b988303bdb8fbc033",
+      "architecture": "G1",
+      "request_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005"
+    }
+  },
+  "budget": {
+    "budget_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.03846,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 1.284583,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7580,
+    "output_tokens_used": 163,
+    "total_tokens_used": 7743,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00077616,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "NO_UPDATE_DECLARED",
+  "request_id": "946f3fe02b94a483354f8acb_g1_req_world_goal_orbs_001_v6_obs_000005",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

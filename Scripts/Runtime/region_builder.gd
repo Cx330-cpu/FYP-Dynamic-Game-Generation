@@ -16,7 +16,7 @@ const WALL_LAYER := 16
 const TEMPLATES := ["open_chamber"]
 const THEMES := {
 	"ground_tileset": {"ground": "res://Scenes/Levels/Tilesets/ground_tileset.tres",
-		"border": "res://Scenes/Levels/Tilesets/border_tileset.tres", "reference_scene": "res://Scenes/Levels/prologue_start.tscn"},
+		"border": "res://Scenes/Levels/Tilesets/border_tileset.tres", "reference_scene": "res://Scenes/Levels/sanctuary_start.tscn"},
 }
 const ZONE_KEYS := ["x", "y", "w", "h"]
 const CORRIDOR_KEYS := ["from", "to", "width"]
@@ -84,15 +84,7 @@ static func plan(region: Dictionary) -> Dictionary:
 
 ## Every exit entry, POI and listed extra cell must be reachable from spawn (4-neighbour BFS).
 static func reachability_errors(region: Dictionary, p: Dictionary, extra: Dictionary = {}) -> Array:
-	var seen := {p.spawn: true}
-	var queue: Array = [p.spawn]
-	while not queue.is_empty():
-		var c: Vector2i = queue.pop_front()
-		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-			var n: Vector2i = c + d
-			if n.x >= 0 and n.y >= 0 and n.x < p.w and n.y < p.h and not p.blocked.has(n) and not seen.has(n):
-				seen[n] = true
-				queue.append(n)
+	var seen := connected_cells(p, p.spawn)
 	var errors: Array = []
 	var targets := {}
 	for exit_id in region.get("exits", {}):
@@ -106,6 +98,19 @@ static func reachability_errors(region: Dictionary, p: Dictionary, extra: Dictio
 			errors.append("%s at %s is not reachable from spawn" % [label, str(targets[label])])
 	errors.sort()
 	return errors
+
+
+static func connected_cells(p: Dictionary, start: Vector2i) -> Dictionary:
+	var seen := {start: true}
+	var queue: Array = [start]
+	while not queue.is_empty():
+		var c: Vector2i = queue.pop_front()
+		for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var n: Vector2i = c + d
+			if n.x >= 0 and n.y >= 0 and n.x < p.w and n.y < p.h and not p.blocked.has(n) and not seen.has(n):
+				seen[n] = true
+				queue.append(n)
+	return seen
 
 
 ## Builds tile layers and wall collision under `root` (which may be off-tree).

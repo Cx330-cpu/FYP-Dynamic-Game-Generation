@@ -1,0 +1,83 @@
+{
+  "registered": "2026-12-04",
+  "decision": "Researcher decision 2026-12-04/05 (IMP-701 final acceptance + Round-5 diagnostic closure): R2–R5 are independent Natural Conflict Candidates, positioned as development/diagnostic cases. Not held-out formal evaluation samples. No Gold Standard without independent human ground-truth review. Raw evidence retained permanently. Human-corrected bundles do not count as LLM success or RQ2.",
+  "evaluation_role": "development_diagnostic",
+  "held_out": false,
+  "gold_standard": false,
+  "review_status": "PENDING_INDEPENDENT_HUMAN_REVIEW",
+  "candidates": [
+    {
+      "sample_id": "NCC-IMP701-R2",
+      "model": "deepseek-flash",
+      "prompt_version": "1",
+      "request_id": "e90ac1c10d55f88fcb39a3a3_g0_req_world_arcane_quest_001_v6_obs_000005",
+      "raw_audit": "fyp/results/phase7/imp701/real-quest-manual-20261204/requests/real/1523882aa317294e41f474207d692882ab5db5c03d14ffd0f1374f742614ed3e.json",
+      "raw_audit_sha256": "976d5e91a4b0f8e63de769e778bdf21f79f38841ebc15fd2e4d5fdb929038463",
+      "blocking_conflicts": [
+        "CONF-001 DANGLING_REFERENCE npcs.npc_gen_herbalist.relationships.player",
+        "CONF-002 DANGLING_REFERENCE npcs.npc_gen_warden.relationships.player"
+      ],
+      "attribution": "Prompt v1 did not state NPC-only relationship keys; clarified in v1.1",
+      "open_observations": "see fyp/docs/phase7/IMP-701_Implementation_Report.md (round 2)"
+    },
+    {
+      "sample_id": "NCC-IMP701-R3",
+      "model": "deepseek-flash",
+      "prompt_version": "1.1",
+      "request_id": "7b502dc150e96be0db1fc2a2_g0_req_world_arcane_quest_001_v6_obs_000005",
+      "raw_audit": "fyp/results/phase7/imp701/real-quest-v1_1-manual-20261204/requests/real/2d8cb1452ff91802269043ed7f826dda9c095bc3955e7f997613fc662d0b60ae.json",
+      "raw_audit_sha256": "f061f8d93c21af00cb0c44c922152c7646634659002f703cd54237493ccef7b1",
+      "blocking_conflicts": [
+        "CONF-001 IMMUTABLE_ENTITY_RUNTIME_MODIFIED runtime_state.npc_runtime.npc_gen_warden (affinity_to_player)"
+      ],
+      "attribution": "model violated a rule stated in v1.1",
+      "open_observations": [
+        "generation intent mentions a quest update but the bundle has no quest operation",
+        "thanks choice may add affinity repeatedly",
+        "flag is written but not used to gate dialogue"
+      ],
+      "review_record": "fyp/results/phase7/imp701/real-quest-v1_1-manual-20261204/reviewed/review.json"
+    },
+    {
+      "sample_id": "NCC-IMP701-R4",
+      "model": "deepseek-v4-pro",
+      "prompt_version": "1.1",
+      "request_id": "67427bc550f498b2a620e217_g0_req_world_arcane_quest_001_v6_obs_000004",
+      "raw_audit": "fyp/results/phase7/imp701/pro-integration-20261204/live/requests/real/f8146c09e928a277bbd38c8212deb987ef708841c6ff8a8f8094ddef17301f26.json",
+      "raw_audit_sha256": "1738a00de2976697c5304286200d693a6b287bc9fdbcb49ddb061cb1d096c363",
+      "blocking_conflicts": [
+        "CONF-001 CANDIDATE_SCHEMA_INVALID content_definitions.dialogues.dialogue_gen_warden_talk.nodes.__DELETE__"
+      ],
+      "attribution": "patch structure error by the model, together with the U-20 contract-expression gap (clarified in shared block v1.2; real-model compliance not verified)",
+      "detail": "fyp/results/phase7/imp701/pro-integration-20261204/round4-review/natural_conflict_candidate_r4.json",
+      "human_corrected_diagnostic": "fyp/results/phase7/imp701/pro-integration-20261204/counterfactual/ (HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE; not LLM success; not RQ2)"
+    },
+    {
+      "sample_id": "NCC-IMP701-R5",
+      "model": "deepseek-v4-pro",
+      "prompt_version": "1.2",
+      "profile": "deepseek_pro_integration_diagnostic",
+      "request_id": "03b95cabd9d73e7f25c366d5_g0_req_world_arcane_quest_001_v6_obs_000004",
+      "raw_audit": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/live/requests/real/64d81ac730073592af9a2c41fc84fd0d766cb0087ad75a5caa866ce5cc75f7f7.json",
+      "raw_audit_sha256": "92a1a6d59e6c40320b93f21987e5ef0f0a66397d619dbab0e3809aaf723f4512",
+      "termination_status": "REJECTED_KEEP_S1",
+      "conflict_class": "FUNCTIONAL_UNKNOWN_INCONCLUSIVE",
+      "blocking_conflicts": [
+        "CONF-001 FUNCTIONAL:QUEST_FEASIBILITY_UNMODELLED content_definitions.quests.quest_gen_fire_key_quest"
+      ],
+      "distinctions": {
+        "deterministic_structural_error": false,
+        "proven_functional_infeasible": false,
+        "unmodelled_uncertainty": true,
+        "actual_engine_playability": "NOT_VERIFIED_ON_ORIGINAL_CANDIDATE; human-corrected path playable in Godot"
+      },
+      "attribution": "Layer A functional search returned UNMODELLED for required active quest quest_gen_fire_key_quest; unknown_policy=reject => overall_valid false. Not a BFS init bug: S1 completed herb quest is in initial completed. Diagnosis text 'prerequisite never completed' is misleading (checks completed_found goals only; U-21). Relevant unmodelled npc_inventory_stock:npc_gen_herbalist overlaps item_gen_herb still listed by _items_that_matter, not item_key (U-22). Original candidate has no item_key acquisition source. Non-stackable duplicate charm reward also blocks Godot turn-in until human edit.",
+      "functional_diagnosis": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/functional-diagnosis/diagnosis.json",
+      "human_corrected_diagnostic": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/counterfactual-run2/",
+      "gold_standard": false,
+      "evaluation_role": "development_diagnostic",
+      "held_out": false,
+      "review_status": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    }
+  ]
+}

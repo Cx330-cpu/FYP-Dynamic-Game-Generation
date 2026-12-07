@@ -1,0 +1,1833 @@
+{
+  "opening_attempt": 18,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.2",
+  "prompt_sha256": "sha256:1741f1b34d0b3807ae93d1dc8a58c4683e6c08e6c6a94ffffb982bef12a711fa",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "b510e54e572e4fd19d575a5398a793bc",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场完成后，在序章圣殿加入一位引导者 NPC（圣殿守护者）及其对话，向玩家说明四宝珠的目标并指引他们离开圣殿、开始探索；同时在圣殿东侧开设通往荒野地区的出口与第一个可探索区域，并放置第一场遭遇与宝珠线索，使主线可推进。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_guardian",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个常驻 NPC 承接开场后的指引与对白。",
+          "patch": {
+            "id": "npc_sanctuary_guardian",
+            "name": "圣殿守护者·伊莱",
+            "role": "守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、恭敬，对四宝珠的传说深信不疑。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_guardian",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引玩家启程",
+              "守护圣殿"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_dlg_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 提供开场后的引导对白，并设置启程旗标。",
+          "patch": {
+            "id": "dlg_sanctuary_guardian",
+            "speaker_npc_id": "npc_sanctuary_guardian",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "圣殿之声已经向你低语了吧？四颗宝珠——火、水、风、土——散落在世界各处。唯有集齐它们，才能阻止那场灾祸。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "where": {
+                "text": "圣殿东门之外是翠野荒原，那里有古老的遗迹与守卫。先去那里历练，再循着宝珠的微光前行。",
+                "choices": [
+                  {
+                    "id": "ready2",
+                    "text": "明白了。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "ready": {
+                "text": "愿四宝珠的辉光指引你。我会在这里为你祈祷。",
+                "choices": []
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在序章圣殿开设通往第一片荒野的东门出口，并保留原有几何。",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_greenwild",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_sanctuary_east_gate": {
+                "x": 6,
+                "y": 3,
+                "label": "东门"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_region_greenwild",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_greenwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，并承接圣殿东门。",
+          "patch": {
+            "id": "reg_greenwild",
+            "name": "翠野荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的开阔荒野，草木间散落着古老遗迹。传闻风之宝珠的气息曾在此掠过。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 3
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_greenwild_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_greenwild_ruins": {
+                "x": 5,
+                "y": 5,
+                "label": "遗迹入口"
+              },
+              "anchor_greenwild_clearing": {
+                "x": 7,
+                "y": 2,
+                "label": "林间空地"
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_greenwild",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_greenwild_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒野设置第一场简单遭遇，作为启程后的挑战。",
+          "patch": {
+            "id": "enc_greenwild_spikes",
+            "region_id": "reg_greenwild",
+            "trigger_anchor": "anchor_greenwild_clearing",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin",
+              "item_key"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs_hunt",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_gather_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标落成一个可接取、可追踪的主线任务。",
+          "patch": {
+            "id": "quest_gather_orbs",
+            "title": "四宝珠的召唤",
+            "description": "收集火、水、风、土四颗宝珠，拯救世界。先去翠野荒原历练，寻找宝珠的线索。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_leave_sanctuary": {
+                "description": "离开序章圣殿，踏入翠野荒原。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_greenwild"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化启程旗标，供对话与后续任务门控使用。"
+        },
+        {
+          "adjustment_id": "adj_init_guardian_runtime",
+          "path": "npc_runtime.npc_sanctuary_guardian",
+          "value": {
+            "npc_id": "npc_sanctuary_guardian",
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 3
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为历史新 NPC 建立完整运行时状态。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"开场完成后，在序章圣殿加入一位引导者 NPC（圣殿守护者）及其对话，向玩家说明四宝珠的目标并指引他们离开圣殿、开始探索；同时在圣殿东侧开设通往荒野地区的出口与第一个可探索区域，并放置第一场遭遇与宝珠线索，使主线可推进。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_npc_guardian\",\n      \"op\": \"create\",\n      \"domain\": \"npcs\",\n      \"target_id\": \"npc_sanctuary_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"圣殿需要一个常驻 NPC 承接开场后的指引与对白。\",\n      \"patch\": {\n        \"id\": \"npc_sanctuary_guardian\",\n        \"name\": \"圣殿守护者·伊莱\",\n        \"role\": \"守护者\",\n        \"faction\": \"sanctuary\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉稳、恭敬，对四宝珠的传说深信不疑。\",\n        \"home_region_id\": \"reg_sanctuary\",\n        \"default_position\": {\"x\": 3, \"y\": 3},\n        \"active_dialogue_id\": \"dlg_sanctuary_guardian\",\n        \"allowed_behaviors\": [\"talk\", \"idle\"],\n        \"goals\": [\"指引玩家启程\", \"守护圣殿\"],\n        \"inventory_stock\": [],\n        \"relationships\": {}\n      }\n    },\n    {\n      \"op_id\": \"op_create_dlg_guardian\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_sanctuary_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"为新 NPC 提供开场后的引导对白，并设置启程旗标。\",\n      \"patch\": {\n        \"id\": \"dlg_sanctuary_guardian\",\n        \"speaker_npc_id\": \"npc_sanctuary_guardian\",\n        \"entry_node\": \"start\",\n        \"nodes\": {\n          \"start\": {\n            \"text\": \"圣殿之声已经向你低语了吧？四颗宝珠——火、水、风、土——散落在世界各处。唯有集齐它们，才能阻止那场灾祸。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_where\",\n                \"text\": \"我该从哪里开始？\",\n                \"next_node\": \"where\"\n              },\n              {\n                \"id\": \"ready\",\n                \"text\": \"我准备好了，这就出发。\",\n                \"next_node\": \"ready\",\n                \"effects\": [\n                  {\"op\": \"set_flag\", \"key\": \"quest_orbs_started\", \"value\": true}\n                ]\n              }\n            ]\n          },\n          \"where\": {\n            \"text\": \"圣殿东门之外是翠野荒原，那里有古老的遗迹与守卫。先去那里历练，再循着宝珠的微光前行。\",\n            \"choices\": [\n              {\n                \"id\": \"ready2\",\n                \"text\": \"明白了。\",\n                \"next_node\": \"ready\",\n                \"effects\": [\n                  {\"op\": \"set_flag\", \"key\": \"quest_orbs_started\", \"value\": true}\n                ]\n              }\n            ]\n          },\n          \"ready\": {\n            \"text\": \"愿四宝珠的辉光指引你。我会在这里为你祈祷。\",\n            \"choices\": []\n          }\n        },\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_update_region_sanctuary\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_sanctuary\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在序章圣殿开设通往第一片荒野的东门出口，并保留原有几何。\",\n      \"patch\": {\n        \"exits\": {\n          \"exit_sanctuary_east\": {\n            \"target_region_id\": \"reg_greenwild\",\n            \"entry_coords\": {\"x\": 6, \"y\": 3},\n            \"target_spawn\": {\"x\": 1, \"y\": 3},\n            \"locked\": false,\n            \"lock_item_id\": null,\n            \"unlock_condition\": null\n          }\n        },\n        \"poi_anchors\": {\n          \"anchor_sanctuary_east_gate\": {\"x\": 6, \"y\": 3, \"label\": \"东门\"}\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_region_greenwild\",\n      \"op\": \"create\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_greenwild\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"为序章之后提供第一个可探索区域，并承接圣殿东门。\",\n      \"patch\": {\n        \"id\": \"reg_greenwild\",\n        \"name\": \"翠野荒原\",\n        \"region_type\": \"wilderness\",\n        \"description\": \"圣殿之外的开阔荒野，草木间散落着古老遗迹。传闻风之宝珠的气息曾在此掠过。\",\n        \"grid_size\": {\"width\": 10, \"height\": 10},\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": {\"x\": 1, \"y\": 3},\n        \"managed_by\": \"llm_generated\",\n        \"spatial_layout\": {\"layout_template\": \"open_chamber\", \"corridors\": [], \"blocked_zones\": []},\n        \"exits\": {\n          \"exit_greenwild_west\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": {\"x\": 0, \"y\": 3},\n            \"target_spawn\": {\"x\": 6, \"y\": 3},\n            \"locked\": false,\n            \"lock_item_id\": null,\n            \"unlock_condition\": null\n          }\n        },\n        \"poi_anchors\": {\n          \"anchor_greenwild_ruins\": {\"x\": 5, \"y\": 5, \"label\": \"遗迹入口\"},\n          \"anchor_greenwild_clearing\": {\"x\": 7, \"y\": 2, \"label\": \"林间空地\"}\n        },\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_encounter_greenwild\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_greenwild_spikes\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在荒野设置第一场简单遭遇，作为启程后的挑战。\",\n      \"patch\": {\n        \"id\": \"enc_greenwild_spikes\",\n        \"region_id\": \"reg_greenwild\",\n        \"trigger_anchor\": \"anchor_greenwild_clearing\",\n        \"leader_npc_id\": null,\n        \"enemies\": [\n          {\"archetype_prefab\": \"spike_spin\", \"count\": 2, \"hp\": 6, \"damage\": 2}\n        ],\n        \"loot_table\": [\"item_coin\", \"item_key\"],\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_orbs_hunt\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_gather_orbs\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"把宏观目标落成一个可接取、可追踪的主线任务。\",\n      \"patch\": {\n        \"id\": \"quest_gather_orbs\",\n        \"title\": \"四宝珠的召唤\",\n        \"description\": \"收集火、水、风、土四颗宝珠，拯救世界。先去翠野荒原历练，寻找宝珠的线索。\",\n        \"giver_npc_id\": \"npc_sanctuary_guardian\",\n        \"optional\": true,\n        \"prerequisite_quest_ids\": [],\n        \"objectives\": {\n          \"obj_leave_sanctuary\": {\n            \"description\": \"离开序章圣殿，踏入翠野荒原。\",\n            \"completion_condition\": {\"predicate\": \"in_region\", \"region_id\": \"reg_greenwild\"}\n          }\n        },\n        \"rewards\": {\"gold\": 10, \"items\": []},\n        \"status\": \"active\"\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_quest_flag\",\n      \"path\": \"world_flags.quest_orbs_started\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化启程旗标，供对话与后续任务门控使用。\"\n    },\n    {\n      \"adjustment_id\": \"adj_init_guardian_runtime\",\n      \"path\": \"npc_runtime.npc_sanctuary_guardian\",\n      \"value\": {\n        \"npc_id\": \"npc_sanctuary_guardian\",\n        \"alive\": true,\n        \"affinity_to_player\": 0,\n        \"position\": {\"x\": 3, \"y\": 3},\n        \"region_id\": \"reg_sanctuary\",\n        \"disposition_to_player\": \"friendly\"\n      },\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"为历史新 NPC 建立完整运行时状态。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "22108b7b-a33a-4463-b825-8c8529ff3c85",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796634497,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "b510e54e572e4fd19d575a5398a793bc",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7334,
+          "output_tokens": 2198,
+          "total_tokens": 9532,
+          "cached_input_tokens": 5888,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2198,
+          "prompt_tokens": 7334,
+          "total_tokens": 9532,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5888,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5888,
+          "prompt_cache_miss_tokens": 1446
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003106728,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.007,
+          "retry_wait_ms": 0.0,
+          "request_ms": 13156.204,
+          "extraction_ms": null,
+          "validation_ms": 1.214
+        },
+        "started_at_utc": "2026-12-07T09:08:17.751+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:1741f1b34d0b3807ae93d1dc8a58c4683e6c08e6c6a94ffffb982bef12a711fa"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25938,
+      "utf8_bytes": 26628,
+      "estimated_tokens": 25962
+    },
+    "timings_ms": {
+      "total": 13158.323
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场完成后，在序章圣殿加入一位引导者 NPC（圣殿守护者）及其对话，向玩家说明四宝珠的目标并指引他们离开圣殿、开始探索；同时在圣殿东侧开设通往荒野地区的出口与第一个可探索区域，并放置第一场遭遇与宝珠线索，使主线可推进。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_guardian",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "patch": {
+            "id": "npc_sanctuary_guardian",
+            "name": "圣殿守护者·伊莱",
+            "role": "守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、恭敬，对四宝珠的传说深信不疑。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_guardian",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引玩家启程",
+              "守护圣殿"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个常驻 NPC 承接开场后的指引与对白。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dlg_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "patch": {
+            "id": "dlg_sanctuary_guardian",
+            "speaker_npc_id": "npc_sanctuary_guardian",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "圣殿之声已经向你低语了吧？四颗宝珠——火、水、风、土——散落在世界各处。唯有集齐它们，才能阻止那场灾祸。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "where": {
+                "text": "圣殿东门之外是翠野荒原，那里有古老的遗迹与守卫。先去那里历练，再循着宝珠的微光前行。",
+                "choices": [
+                  {
+                    "id": "ready2",
+                    "text": "明白了。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "ready": {
+                "text": "愿四宝珠的辉光指引你。我会在这里为你祈祷。",
+                "choices": []
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 提供开场后的引导对白，并设置启程旗标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_greenwild",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_sanctuary_east_gate": {
+                "x": 6,
+                "y": 3,
+                "label": "东门"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在序章圣殿开设通往第一片荒野的东门出口，并保留原有几何。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_region_greenwild",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_greenwild",
+          "patch": {
+            "id": "reg_greenwild",
+            "name": "翠野荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的开阔荒野，草木间散落着古老遗迹。传闻风之宝珠的气息曾在此掠过。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 3
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_greenwild_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_greenwild_ruins": {
+                "x": 5,
+                "y": 5,
+                "label": "遗迹入口"
+              },
+              "anchor_greenwild_clearing": {
+                "x": 7,
+                "y": 2,
+                "label": "林间空地"
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，并承接圣殿东门。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_greenwild",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_greenwild_spikes",
+          "patch": {
+            "id": "enc_greenwild_spikes",
+            "region_id": "reg_greenwild",
+            "trigger_anchor": "anchor_greenwild_clearing",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin",
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒野设置第一场简单遭遇，作为启程后的挑战。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_orbs_hunt",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_gather_orbs",
+          "patch": {
+            "id": "quest_gather_orbs",
+            "title": "四宝珠的召唤",
+            "description": "收集火、水、风、土四颗宝珠，拯救世界。先去翠野荒原历练，寻找宝珠的线索。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_leave_sanctuary": {
+                "description": "离开序章圣殿，踏入翠野荒原。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_greenwild"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标落成一个可接取、可追踪的主线任务。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化启程旗标，供对话与后续任务门控使用。"
+        },
+        {
+          "adjustment_id": "adj_init_guardian_runtime",
+          "path": "npc_runtime.npc_sanctuary_guardian",
+          "value": {
+            "npc_id": "npc_sanctuary_guardian",
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 3
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为历史新 NPC 建立完整运行时状态。"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "开场完成后，在序章圣殿加入一位引导者 NPC（圣殿守护者）及其对话，向玩家说明四宝珠的目标并指引他们离开圣殿、开始探索；同时在圣殿东侧开设通往荒野地区的出口与第一个可探索区域，并放置第一场遭遇与宝珠线索，使主线可推进。",
+    "operations": [
+      {
+        "op_id": "op_create_npc_guardian",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_sanctuary_guardian",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "圣殿需要一个常驻 NPC 承接开场后的指引与对白。",
+        "patch": {
+          "id": "npc_sanctuary_guardian",
+          "name": "圣殿守护者·伊莱",
+          "role": "守护者",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_guard",
+          "personality": "沉稳、恭敬，对四宝珠的传说深信不疑。",
+          "home_region_id": "reg_sanctuary",
+          "default_position": {
+            "x": 3,
+            "y": 3
+          },
+          "active_dialogue_id": "dlg_sanctuary_guardian",
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ],
+          "goals": [
+            "指引玩家启程",
+            "守护圣殿"
+          ],
+          "inventory_stock": [],
+          "relationships": {}
+        }
+      },
+      {
+        "op_id": "op_create_dlg_guardian",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctuary_guardian",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新 NPC 提供开场后的引导对白，并设置启程旗标。",
+        "patch": {
+          "id": "dlg_sanctuary_guardian",
+          "speaker_npc_id": "npc_sanctuary_guardian",
+          "entry_node": "start",
+          "nodes": {
+            "start": {
+              "text": "圣殿之声已经向你低语了吧？四颗宝珠——火、水、风、土——散落在世界各处。唯有集齐它们，才能阻止那场灾祸。",
+              "choices": [
+                {
+                  "id": "ask_where",
+                  "text": "我该从哪里开始？",
+                  "next_node": "where"
+                },
+                {
+                  "id": "ready",
+                  "text": "我准备好了，这就出发。",
+                  "next_node": "ready",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "quest_orbs_started",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "where": {
+              "text": "圣殿东门之外是翠野荒原，那里有古老的遗迹与守卫。先去那里历练，再循着宝珠的微光前行。",
+              "choices": [
+                {
+                  "id": "ready2",
+                  "text": "明白了。",
+                  "next_node": "ready",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "quest_orbs_started",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "ready": {
+              "text": "愿四宝珠的辉光指引你。我会在这里为你祈祷。",
+              "choices": []
+            }
+          },
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_update_region_sanctuary",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在序章圣殿开设通往第一片荒野的东门出口，并保留原有几何。",
+        "patch": {
+          "exits": {
+            "exit_sanctuary_east": {
+              "target_region_id": "reg_greenwild",
+              "entry_coords": {
+                "x": 6,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 1,
+                "y": 3
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "anchor_sanctuary_east_gate": {
+              "x": 6,
+              "y": 3,
+              "label": "东门"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_region_greenwild",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_greenwild",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为序章之后提供第一个可探索区域，并承接圣殿东门。",
+        "patch": {
+          "id": "reg_greenwild",
+          "name": "翠野荒原",
+          "region_type": "wilderness",
+          "description": "圣殿之外的开阔荒野，草木间散落着古老遗迹。传闻风之宝珠的气息曾在此掠过。",
+          "grid_size": {
+            "width": 10,
+            "height": 10
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 1,
+            "y": 3
+          },
+          "managed_by": "llm_generated",
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "corridors": [],
+            "blocked_zones": []
+          },
+          "exits": {
+            "exit_greenwild_west": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 0,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 6,
+                "y": 3
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "anchor_greenwild_ruins": {
+              "x": 5,
+              "y": 5,
+              "label": "遗迹入口"
+            },
+            "anchor_greenwild_clearing": {
+              "x": 7,
+              "y": 2,
+              "label": "林间空地"
+            }
+          },
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_create_encounter_greenwild",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_greenwild_spikes",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在荒野设置第一场简单遭遇，作为启程后的挑战。",
+        "patch": {
+          "id": "enc_greenwild_spikes",
+          "region_id": "reg_greenwild",
+          "trigger_anchor": "anchor_greenwild_clearing",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_coin",
+            "item_key"
+          ],
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_create_quest_orbs_hunt",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_gather_orbs",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "把宏观目标落成一个可接取、可追踪的主线任务。",
+        "patch": {
+          "id": "quest_gather_orbs",
+          "title": "四宝珠的召唤",
+          "description": "收集火、水、风、土四颗宝珠，拯救世界。先去翠野荒原历练，寻找宝珠的线索。",
+          "giver_npc_id": "npc_sanctuary_guardian",
+          "optional": true,
+          "prerequisite_quest_ids": [],
+          "objectives": {
+            "obj_leave_sanctuary": {
+              "description": "离开序章圣殿，踏入翠野荒原。",
+              "completion_condition": {
+                "predicate": "in_region",
+                "region_id": "reg_greenwild"
+              }
+            }
+          },
+          "rewards": {
+            "gold": 10,
+            "items": []
+          },
+          "status": "active"
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_quest_flag",
+        "path": "world_flags.quest_orbs_started",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化启程旗标，供对话与后续任务门控使用。"
+      },
+      {
+        "adjustment_id": "adj_init_guardian_runtime",
+        "path": "npc_runtime.npc_sanctuary_guardian",
+        "value": {
+          "npc_id": "npc_sanctuary_guardian",
+          "alive": true,
+          "affinity_to_player": 0,
+          "position": {
+            "x": 3,
+            "y": 3
+          },
+          "region_id": "reg_sanctuary",
+          "disposition_to_player": "friendly"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为历史新 NPC 建立完整运行时状态。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 5.252,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "REJECTED_CANDIDATE_INVALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18_75f87d779563",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: REJECTED_CANDIDATE_INVALID"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "STRUCTURAL",
+          "subtype": "CANDIDATE_SCHEMA_INVALID",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "npc_sanctuary_guardian"
+          ],
+          "involved_operations": [
+            "op_create_npc_guardian"
+          ],
+          "involved_adjustments": [
+            "adj_init_guardian_runtime"
+          ],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "candidate_world_matches_domain_model",
+          "evidence": "candidate.runtime_state.npc_runtime.npc_sanctuary_guardian.npc_id: Extra inputs are not permitted [field_path=runtime_state.npc_runtime.npc_sanctuary_guardian.npc_id]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.049,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "FAILED",
+        "reason": "REJECTED_CANDIDATE_INVALID",
+        "duration_ms": 2.708,
+        "finding_count": 1
+      },
+      {
+        "name": "referential_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_CANDIDATE_INVALID); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场完成后，在序章圣殿加入一位引导者 NPC（圣殿守护者）及其对话，向玩家说明四宝珠的目标并指引他们离开圣殿、开始探索；同时在圣殿东侧开设通往荒野地区的出口与第一个可探索区域，并放置第一场遭遇与宝珠线索，使主线可推进。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_guardian",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个常驻 NPC 承接开场后的指引与对白。",
+          "patch": {
+            "id": "npc_sanctuary_guardian",
+            "name": "圣殿守护者·伊莱",
+            "role": "守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳、恭敬，对四宝珠的传说深信不疑。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_guardian",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "指引玩家启程",
+              "守护圣殿"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_dlg_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 提供开场后的引导对白，并设置启程旗标。",
+          "patch": {
+            "id": "dlg_sanctuary_guardian",
+            "speaker_npc_id": "npc_sanctuary_guardian",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "圣殿之声已经向你低语了吧？四颗宝珠——火、水、风、土——散落在世界各处。唯有集齐它们，才能阻止那场灾祸。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "where": {
+                "text": "圣殿东门之外是翠野荒原，那里有古老的遗迹与守卫。先去那里历练，再循着宝珠的微光前行。",
+                "choices": [
+                  {
+                    "id": "ready2",
+                    "text": "明白了。",
+                    "next_node": "ready",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_orbs_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "ready": {
+                "text": "愿四宝珠的辉光指引你。我会在这里为你祈祷。",
+                "choices": []
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在序章圣殿开设通往第一片荒野的东门出口，并保留原有几何。",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_greenwild",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_sanctuary_east_gate": {
+                "x": 6,
+                "y": 3,
+                "label": "东门"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_region_greenwild",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_greenwild",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，并承接圣殿东门。",
+          "patch": {
+            "id": "reg_greenwild",
+            "name": "翠野荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的开阔荒野，草木间散落着古老遗迹。传闻风之宝珠的气息曾在此掠过。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 3
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_greenwild_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 3
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "anchor_greenwild_ruins": {
+                "x": 5,
+                "y": 5,
+                "label": "遗迹入口"
+              },
+              "anchor_greenwild_clearing": {
+                "x": 7,
+                "y": 2,
+                "label": "林间空地"
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_greenwild",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_greenwild_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒野设置第一场简单遭遇，作为启程后的挑战。",
+          "patch": {
+            "id": "enc_greenwild_spikes",
+            "region_id": "reg_greenwild",
+            "trigger_anchor": "anchor_greenwild_clearing",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin",
+              "item_key"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs_hunt",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_gather_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标落成一个可接取、可追踪的主线任务。",
+          "patch": {
+            "id": "quest_gather_orbs",
+            "title": "四宝珠的召唤",
+            "description": "收集火、水、风、土四颗宝珠，拯救世界。先去翠野荒原历练，寻找宝珠的线索。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_leave_sanctuary": {
+                "description": "离开序章圣殿，踏入翠野荒原。",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_greenwild"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_flag",
+          "path": "world_flags.quest_orbs_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化启程旗标，供对话与后续任务门控使用。"
+        },
+        {
+          "adjustment_id": "adj_init_guardian_runtime",
+          "path": "npc_runtime.npc_sanctuary_guardian",
+          "value": {
+            "npc_id": "npc_sanctuary_guardian",
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 3,
+              "y": 3
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为历史新 NPC 建立完整运行时状态。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": null,
+    "temp_id_map": {},
+    "candidate_world": null,
+    "candidate_state_hash": null,
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:28c703013f3252c87e7245c6537701c81d45d00c2dd3c31cce18efb682989d8a",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:0ea616d1637e0ec7a7d2e5e14a6ee192bb10e5813feef9a613e9f0d7ad9b70c9",
+        "fingerprint": "sha256:8d8b9f024e4bfec7db30a464f204a6b58d925c07b0b9abb95dc3999528a8a14d",
+        "stage": "patch_processing",
+        "field_path": "runtime_state.npc_runtime.npc_sanctuary_guardian.npc_id",
+        "baseline": false,
+        "details": {
+          "type": "extra_forbidden",
+          "input": "npc_sanctuary_guardian"
+        }
+      }
+    ],
+    "functional": null,
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "b510e54e572e4fd19d575a5398a793bc",
+      "architecture": "G1",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18"
+    }
+  },
+  "budget": {
+    "budget_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 13.191057,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7334,
+    "output_tokens_used": 2198,
+    "total_tokens_used": 9532,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003106728,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a18_r18",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

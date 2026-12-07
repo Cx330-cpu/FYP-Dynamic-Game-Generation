@@ -80,12 +80,16 @@ func _run(bundle: Dictionary, provenance: Dictionary, keep_base: bool, timings: 
 
 ## POST with a timeout; the body is parsed with the int64-preserving reader.
 func post_json(path: String, text: String) -> Dictionary:
+	return await exchange(path, text, HTTPClient.METHOD_POST, TIMEOUT_S)
+
+
+func exchange(path: String, text: String, method: int, timeout: float) -> Dictionary:
 	var req := HTTPRequest.new()
-	req.timeout = TIMEOUT_S
+	req.timeout = timeout
 	req.use_threads = false
 	add_child(req)
 	last_request_bytes = text.to_utf8_buffer().size()
-	var err := req.request(base_url + path, PackedStringArray(["Content-Type: application/json"]), HTTPClient.METHOD_POST, text)
+	var err := req.request(base_url + path, PackedStringArray(["Content-Type: application/json"]), method, text)
 	if err != OK:
 		req.queue_free()
 		return {"ok": false, "code": "HTTP_REQUEST_FAILED", "detail": error_string(err)}
@@ -100,7 +104,7 @@ func post_json(path: String, text: String) -> Dictionary:
 	var parsed := CanonicalHash.parse_json(raw.get_string_from_utf8())
 	if not parsed.ok:
 		return {"ok": false, "code": "HTTP_RESPONSE_NOT_JSON", "detail": str(parsed.error)}
-	if status != 200:
+	if status not in [200, 202]:
 		return {"ok": false, "code": "HTTP_%d" % status, "detail": str(parsed.value)}
 	return {"ok": true, "value": parsed.value, "status": status}
 

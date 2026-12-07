@@ -10,6 +10,11 @@ const TEXTURES := {
 	"weapon_bow": "res://Art/Entities/Objects/weapon_bow.png", "treasure_chest": "res://Art/Entities/Objects/chest.png",
 	"bomb": "res://Art/Entities/Objects/crate_small.png",
 }
+## The four fixed objective orbs keep their own shipped sprites (IMP-702).
+const ORB_TEXTURES := {
+	"item_orb_fire": "res://Art/Entities/Objects/orb_red.png", "item_orb_water": "res://Art/Entities/Objects/orb_blue.png",
+	"item_orb_wind": "res://Art/Entities/Objects/orb_yellow.png", "item_orb_earth": "res://Art/Entities/Objects/orb_green.png",
+}
 const DEFAULT_TEXTURE := "res://Art/Entities/Objects/chest.png"
 const INTERACTION_SCENE := "res://Scenes/Entities/Interactables/interaction.tscn"
 
@@ -29,7 +34,7 @@ static func create(enc_id: String, item: Dictionary, flag: String) -> DynamicPic
 	p.collision_mask = 0
 	p.z_index = 2
 	var sprite := Sprite2D.new()
-	var tex: Texture2D = load(TEXTURES.get(item.get("archetype_prefab", ""), DEFAULT_TEXTURE))
+	var tex: Texture2D = load(ORB_TEXTURES.get(item.id, TEXTURES.get(item.get("archetype_prefab", ""), DEFAULT_TEXTURE)))
 	if item.get("archetype_prefab", "") == "key":
 		var atlas := AtlasTexture.new()
 		atlas.atlas = tex

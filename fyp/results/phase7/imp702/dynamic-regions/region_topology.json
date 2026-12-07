@@ -1,0 +1,109 @@
+{
+ "artefact": "region_topology.json",
+ "derived_from": "human-control-full-adventure/b1_full_adventure_results.json",
+ "source_sha256": "51c976d60c7e79677812d57fbbc364938896adecf814dc4c1f1e6275374c7ee3",
+ "note": "Derived view of the B1 Godot run (no separate probe). Regions and exits (content_definitions.regions.<id>.exits) are read from the final committed snapshot.",
+ "graph_check": {
+  "id": "B15",
+  "status": "PASS",
+  "actual": {
+   "reg_sanctuary": [
+    "region_gen_ash",
+    "region_gen_tide"
+   ],
+   "region_gen_ash": [
+    "reg_sanctuary"
+   ],
+   "region_gen_tide": [
+    "reg_sanctuary",
+    "region_gen_wind"
+   ],
+   "region_gen_wind": [
+    "region_gen_tide"
+   ]
+  }
+ },
+ "return_path_check": {
+  "id": "B04",
+  "status": "PASS",
+  "actual": {
+   "back": true,
+   "exits": [
+    "exit_sanctuary_to_ash",
+    "exit_sanctuary_to_tide"
+   ]
+  }
+ },
+ "revisit_persistence_check": {
+  "id": "B09",
+  "status": "PASS",
+  "actual": {
+   "fisher": true,
+   "live_pool_enemies": 0,
+   "pool_defeated": true,
+   "quest": "completed",
+   "region": "region_gen_tide"
+  }
+ },
+ "regions": {
+  "reg_sanctuary": {
+   "name": "序章圣殿",
+   "origin": "static",
+   "status": "active"
+  },
+  "region_gen_ash": {
+   "name": "灰烬荒原",
+   "origin": "generated",
+   "status": "active"
+  },
+  "region_gen_tide": {
+   "name": "潮汐洞窟",
+   "origin": "generated",
+   "status": "active"
+  },
+  "region_gen_wind": {
+   "name": "风语高地",
+   "origin": "generated",
+   "status": "active"
+  }
+ },
+ "exits": {
+  "exit_sanctuary_to_ash": {
+   "from": "reg_sanctuary",
+   "to": "region_gen_ash",
+   "locked": false
+  },
+  "exit_sanctuary_to_tide": {
+   "from": "reg_sanctuary",
+   "to": "region_gen_tide",
+   "locked": false
+  },
+  "exit_ash_to_sanctuary": {
+   "from": "region_gen_ash",
+   "to": "reg_sanctuary",
+   "locked": false
+  },
+  "exit_tide_to_sanctuary": {
+   "from": "region_gen_tide",
+   "to": "reg_sanctuary",
+   "locked": false
+  },
+  "exit_tide_to_wind": {
+   "from": "region_gen_tide",
+   "to": "region_gen_wind",
+   "locked": false
+  },
+  "exit_wind_to_tide": {
+   "from": "region_gen_wind",
+   "to": "region_gen_tide",
+   "locked": false
+  }
+ },
+ "victory": {
+  "world_version": 28,
+  "state_hash": "sha256:6cb94fc77b2908bb31c6d3fa480a3bbe32049f83aaa0d1d3b9f859ea9ebfed95",
+  "generated_regions": 3,
+  "content_updates": 4,
+  "play_time_s": 92.58
+ }
+}

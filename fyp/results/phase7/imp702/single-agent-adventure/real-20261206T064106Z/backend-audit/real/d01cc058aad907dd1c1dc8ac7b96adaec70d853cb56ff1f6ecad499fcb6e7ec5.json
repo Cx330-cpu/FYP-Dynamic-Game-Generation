@@ -1,0 +1,3370 @@
+{
+  "opening_attempt": 1,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:fe85f6d9c93d1aae03db0d1282be0f3f0e526fd4fa500dafd1184bdad18ad4d8",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "1209dfa665204d8a9f0a128b929ffbd4",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_reg_breeze_court",
+          "reason": "为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_breeze_court",
+            "name": "微风外庭",
+            "region_type": "exploration",
+            "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_court_coin": {
+                "x": 6,
+                "y": 3,
+                "label": "secret_coin:Coin"
+              },
+              "poi_court_chest": {
+                "x": 7,
+                "y": 6,
+                "label": "chest:TreasureChest"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_breeze",
+          "reason": "把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_to_breeze_court",
+          "exit": {
+            "target_region_id": "reg_breeze_court",
+            "entry_coords": {
+              "x": 6,
+              "y": 3
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 4
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_npc_breeze_warden",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_breeze_warden",
+            "name": "守望者·艾岚",
+            "role": "四宝珠线索守望者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+            "home_region_id": "reg_breeze_court",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_breeze_warden_intro",
+            "goals": [
+              "记录四颗宝珠的下落",
+              "引导被选中的旅人踏上征途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "runtime": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5,
+            "alive": true
+          }
+        },
+        {
+          "op_id": "op_create_dlg_breeze_warden",
+          "reason": "为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_breeze_warden_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_breeze_warden_intro",
+            "speaker_npc_id": "npc_breeze_warden",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "它们分别在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hint": {
+                "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "我记下了。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bless": {
+                "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_runtime_npc_warden",
+          "reason": "确保守望者的运行时位置与所在区域与新区域一致。",
+          "kind": "standard",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "home_region_id": "reg_breeze_court",
+            "active_dialogue_id": "dlg_breeze_warden_intro"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_warden_runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5,
+            "alive": true
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。"
+        },
+        {
+          "adjustment_id": "adj_flag_orbs_hunt_started",
+          "path": "world_flags.flag_orbs_hunt_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_reg_breeze_court\",\n      \"reason\": \"为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_breeze_court\",\n        \"name\": \"微风外庭\",\n        \"region_type\": \"exploration\",\n        \"description\": \"圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。\",\n        \"grid_size\": { \"width\": 9, \"height\": 9 },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": { \"x\": 2, \"y\": 4 },\n        \"managed_by\": \"llm_generated\",\n        \"spatial_layout\": { \"layout_template\": \"open_chamber\" },\n        \"exits\": {\n          \"exit_to_sanctuary\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": { \"x\": 1, \"y\": 4 },\n            \"target_spawn\": { \"x\": 3, \"y\": 5 },\n            \"locked\": false,\n            \"lock_item_id\": null,\n            \"unlock_condition\": null\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_court_coin\": { \"x\": 6, \"y\": 3, \"label\": \"secret_coin:Coin\" },\n          \"poi_court_chest\": { \"x\": 7, \"y\": 6, \"label\": \"chest:TreasureChest\" }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_sanctuary_breeze\",\n      \"reason\": \"把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_sanctuary\",\n      \"exit_id\": \"exit_to_breeze_court\",\n      \"exit\": {\n        \"target_region_id\": \"reg_breeze_court\",\n        \"entry_coords\": { \"x\": 6, \"y\": 3 },\n        \"target_spawn\": { \"x\": 2, \"y\": 4 },\n        \"locked\": false,\n        \"lock_item_id\": null,\n        \"unlock_condition\": null\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_breeze_warden\",\n      \"reason\": \"在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"npc_breeze_warden\",\n        \"name\": \"守望者·艾岚\",\n        \"role\": \"四宝珠线索守望者\",\n        \"faction\": \"sanctuary_order\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉稳而警醒，愿意指引旅人但不轻信。\",\n        \"home_region_id\": \"reg_breeze_court\",\n        \"default_position\": { \"x\": 4, \"y\": 4 },\n        \"active_dialogue_id\": \"dlg_breeze_warden_intro\",\n        \"goals\": [\"记录四颗宝珠的下落\", \"引导被选中的旅人踏上征途\"],\n        \"allowed_behaviors\": [\"talk\", \"idle\"],\n        \"inventory_stock\": [],\n        \"relationships\": {}\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_breeze_court\",\n        \"position\": { \"x\": 4, \"y\": 4 },\n        \"disposition_to_player\": \"friendly\",\n        \"affinity_to_player\": 5,\n        \"alive\": true\n      }\n    },\n    {\n      \"op_id\": \"op_create_dlg_breeze_warden\",\n      \"reason\": \"为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_breeze_warden_intro\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"dlg_breeze_warden_intro\",\n        \"speaker_npc_id\": \"npc_breeze_warden\",\n        \"entry_node\": \"root\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_where\",\n                \"text\": \"它们分别在哪里？\",\n                \"next_node\": \"hint\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"ask_ready\",\n                \"text\": \"我准备好了，这就出发。\",\n                \"next_node\": \"bless\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"flag_orbs_hunt_started\", \"value\": true }\n                ]\n              }\n            ]\n          },\n          \"hint\": {\n            \"text\": \"火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。\",\n            \"choices\": [\n              {\n                \"id\": \"back_root\",\n                \"text\": \"我记下了。\",\n                \"next_node\": \"bless\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"flag_orbs_hunt_started\", \"value\": true }\n                ]\n              }\n            ]\n          },\n          \"bless\": {\n            \"text\": \"愿风向护你。庭院里有些旧物，带上它们再走。\",\n            \"choices\": []\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_runtime_npc_warden\",\n      \"reason\": \"确保守望者的运行时位置与所在区域与新区域一致。\",\n      \"kind\": \"standard\",\n      \"op\": \"update\",\n      \"domain\": \"npcs\",\n      \"target_id\": \"npc_breeze_warden\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"default_position\": { \"x\": 4, \"y\": 4 },\n        \"home_region_id\": \"reg_breeze_court\",\n        \"active_dialogue_id\": \"dlg_breeze_warden_intro\"\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_npc_warden_runtime\",\n      \"path\": \"npc_runtime.npc_breeze_warden\",\n      \"value\": {\n        \"region_id\": \"reg_breeze_court\",\n        \"position\": { \"x\": 4, \"y\": 4 },\n        \"disposition_to_player\": \"friendly\",\n        \"affinity_to_player\": 5,\n        \"alive\": true\n      },\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。\"\n    },\n    {\n      \"adjustment_id\": \"adj_flag_orbs_hunt_started\",\n      \"path\": \"world_flags.flag_orbs_hunt_started\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "5eab671d-115d-40da-994d-08d009224be7",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796539276,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "1209dfa665204d8a9f0a128b929ffbd4",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8280,
+          "output_tokens": 1869,
+          "total_tokens": 10149,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1869,
+          "prompt_tokens": 8280,
+          "total_tokens": 10149,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 1496
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002732304,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6574.971,
+          "extraction_ms": null,
+          "validation_ms": 1.678
+        },
+        "started_at_utc": "2026-12-06T06:41:16.659+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:fe85f6d9c93d1aae03db0d1282be0f3f0e526fd4fa500dafd1184bdad18ad4d8"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29641,
+      "utf8_bytes": 30331,
+      "estimated_tokens": 29665
+    },
+    "timings_ms": {
+      "total": 6578.424
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_reg_breeze_court",
+          "reason": "为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_breeze_court",
+            "name": "微风外庭",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_court_coin": {
+                "x": 6,
+                "y": 3,
+                "label": "secret_coin:Coin"
+              },
+              "poi_court_chest": {
+                "x": 7,
+                "y": 6,
+                "label": "chest:TreasureChest"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_breeze",
+          "reason": "把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_to_breeze_court",
+          "exit": {
+            "target_region_id": "reg_breeze_court",
+            "entry_coords": {
+              "x": 6,
+              "y": 3
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 4
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_npc_breeze_warden",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_breeze_warden",
+            "name": "守望者·艾岚",
+            "role": "四宝珠线索守望者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+            "home_region_id": "reg_breeze_court",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_breeze_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "记录四颗宝珠的下落",
+              "引导被选中的旅人踏上征途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5
+          }
+        },
+        {
+          "op_id": "op_create_dlg_breeze_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_breeze_warden_intro",
+          "patch": {
+            "id": "dlg_breeze_warden_intro",
+            "speaker_npc_id": "npc_breeze_warden",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "它们分别在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hint": {
+                "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "我记下了。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bless": {
+                "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_runtime_npc_warden",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "patch": {
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "home_region_id": "reg_breeze_court",
+            "active_dialogue_id": "dlg_breeze_warden_intro"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确保守望者的运行时位置与所在区域与新区域一致。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_warden_runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5,
+            "alive": true
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。"
+        },
+        {
+          "adjustment_id": "adj_flag_orbs_hunt_started",
+          "path": "world_flags.flag_orbs_hunt_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_reg_breeze_court",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_breeze_court"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_connect_sanctuary_breeze",
+        "outputs": [
+          {
+            "operation_id": "op_connect_sanctuary_breeze",
+            "path": "exits.exit_to_breeze_court"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_create_npc_breeze_warden",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_breeze_warden"
+          },
+          {
+            "adjustment_id": "op_create_npc_breeze_warden__runtime",
+            "path": "npc_runtime.npc_breeze_warden"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_create_dlg_breeze_warden",
+        "outputs": [
+          {
+            "operation_id": "op_create_dlg_breeze_warden"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_update_runtime_npc_warden",
+        "outputs": [
+          {
+            "operation_id": "op_update_runtime_npc_warden"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_npc_warden_runtime",
+        "path": "npc_runtime.npc_breeze_warden"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_flag_orbs_hunt_started",
+        "path": "world_flags.flag_orbs_hunt_started"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。",
+    "operations": [
+      {
+        "op_id": "op_create_reg_breeze_court",
+        "reason": "为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_breeze_court",
+        "patch": {
+          "id": "reg_breeze_court",
+          "name": "微风外庭",
+          "region_type": "exploration",
+          "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 4
+          },
+          "exits": {
+            "exit_to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 1,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_court_coin": {
+              "x": 6,
+              "y": 3,
+              "label": "secret_coin:Coin"
+            },
+            "poi_court_chest": {
+              "x": 7,
+              "y": 6,
+              "label": "chest:TreasureChest"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_connect_sanctuary_breeze",
+        "reason": "把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "exits": {
+            "exit_to_breeze_court": {
+              "target_region_id": "reg_breeze_court",
+              "entry_coords": {
+                "x": 6,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 4
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_breeze_warden",
+        "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_breeze_warden",
+        "patch": {
+          "id": "npc_breeze_warden",
+          "name": "守望者·艾岚",
+          "role": "四宝珠线索守望者",
+          "faction": "sanctuary_order",
+          "archetype_prefab": "npc_guard",
+          "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+          "home_region_id": "reg_breeze_court",
+          "default_position": {
+            "x": 4,
+            "y": 4
+          },
+          "active_dialogue_id": "dlg_breeze_warden_intro",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "记录四颗宝珠的下落",
+            "引导被选中的旅人踏上征途"
+          ],
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dlg_breeze_warden",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_breeze_warden_intro",
+        "patch": {
+          "id": "dlg_breeze_warden_intro",
+          "speaker_npc_id": "npc_breeze_warden",
+          "entry_node": "root",
+          "status": "active",
+          "nodes": {
+            "root": {
+              "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+              "choices": [
+                {
+                  "id": "ask_where",
+                  "text": "它们分别在哪里？",
+                  "next_node": "hint",
+                  "effects": []
+                },
+                {
+                  "id": "ask_ready",
+                  "text": "我准备好了，这就出发。",
+                  "next_node": "bless",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_orbs_hunt_started",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "hint": {
+              "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+              "choices": [
+                {
+                  "id": "back_root",
+                  "text": "我记下了。",
+                  "next_node": "bless",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_orbs_hunt_started",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "bless": {
+              "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+              "choices": []
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_runtime_npc_warden",
+        "op": "update",
+        "domain": "npcs",
+        "target_id": "npc_breeze_warden",
+        "patch": {
+          "default_position": {
+            "x": 4,
+            "y": 4
+          },
+          "home_region_id": "reg_breeze_court",
+          "active_dialogue_id": "dlg_breeze_warden_intro"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "确保守望者的运行时位置与所在区域与新区域一致。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_npc_warden_runtime",
+        "path": "npc_runtime.npc_breeze_warden",
+        "value": {
+          "region_id": "reg_breeze_court",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 5,
+          "alive": true
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。"
+      },
+      {
+        "adjustment_id": "adj_flag_orbs_hunt_started",
+        "path": "world_flags.flag_orbs_hunt_started",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。"
+      },
+      {
+        "adjustment_id": "op_create_npc_breeze_warden__runtime",
+        "path": "npc_runtime.npc_breeze_warden",
+        "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+        "value": {
+          "region_id": "reg_breeze_court",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 5
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 5.724,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1_03cba1e08061",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_breeze_court",
+          "writer_operation": "op_connect_sanctuary_breeze",
+          "field_path": "exits.exit_to_breeze_court.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_connect_sanctuary_breeze",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.bless.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.bless.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_create_npc_breeze_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_create_npc_breeze_warden",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_update_runtime_npc_warden",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_update_runtime_npc_warden",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_update_runtime_npc_warden",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_breeze_warden",
+          "reader_operation": "op_create_dlg_breeze_warden",
+          "writer_operation": "op_update_runtime_npc_warden",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.bless.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.bless.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_breeze_warden_intro",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_dlg_breeze_warden",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "exits.exit_to_sanctuary.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "poi_anchors.poi_court_coin.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_breeze_court",
+          "reader_operation": "op_update_runtime_npc_warden",
+          "writer_operation": "op_create_reg_breeze_court",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.587,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.009,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 2.729,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.339,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.097,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.132,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.053,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_reg_breeze_court",
+          "reason": "为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_breeze_court",
+          "patch": {
+            "id": "reg_breeze_court",
+            "name": "微风外庭",
+            "region_type": "exploration",
+            "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_court_coin": {
+                "x": 6,
+                "y": 3,
+                "label": "secret_coin:Coin"
+              },
+              "poi_court_chest": {
+                "x": 7,
+                "y": 6,
+                "label": "chest:TreasureChest"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_breeze",
+          "reason": "把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_breeze_court": {
+                "target_region_id": "reg_breeze_court",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_breeze_warden",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "patch": {
+            "id": "npc_breeze_warden",
+            "name": "守望者·艾岚",
+            "role": "四宝珠线索守望者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+            "home_region_id": "reg_breeze_court",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_breeze_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "记录四颗宝珠的下落",
+              "引导被选中的旅人踏上征途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dlg_breeze_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_breeze_warden_intro",
+          "patch": {
+            "id": "dlg_breeze_warden_intro",
+            "speaker_npc_id": "npc_breeze_warden",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "它们分别在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hint": {
+                "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "我记下了。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bless": {
+                "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_runtime_npc_warden",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "patch": {
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "home_region_id": "reg_breeze_court",
+            "active_dialogue_id": "dlg_breeze_warden_intro"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确保守望者的运行时位置与所在区域与新区域一致。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_warden_runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5,
+            "alive": true
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。"
+        },
+        {
+          "adjustment_id": "adj_flag_orbs_hunt_started",
+          "path": "world_flags.flag_orbs_hunt_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。"
+        },
+        {
+          "adjustment_id": "op_create_npc_breeze_warden__runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_create_reg_breeze_court",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_breeze_court",
+          "patch": {
+            "id": "reg_breeze_court",
+            "name": "微风外庭",
+            "region_type": "exploration",
+            "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_court_coin": {
+                "x": 6,
+                "y": 3,
+                "label": "secret_coin:Coin"
+              },
+              "poi_court_chest": {
+                "x": 7,
+                "y": 6,
+                "label": "chest:TreasureChest"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为完成开场的玩家提供可立即进入的第一个探索区域，承接宝珠主线。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_connect_sanctuary_breeze",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_breeze_court": {
+                "target_region_id": "reg_breeze_court",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把序章圣殿与实际新区域连成可走通的路径，作为开场后的第一个可玩方向。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_breeze_warden",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "patch": {
+            "id": "npc_breeze_warden",
+            "name": "守望者·艾岚",
+            "role": "四宝珠线索守望者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+            "home_region_id": "reg_breeze_court",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_breeze_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "记录四颗宝珠的下落",
+              "引导被选中的旅人踏上征途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dlg_breeze_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_breeze_warden_intro",
+          "patch": {
+            "id": "dlg_breeze_warden_intro",
+            "speaker_npc_id": "npc_breeze_warden",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "它们分别在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hint": {
+                "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "我记下了。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bless": {
+                "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者提供开场后的第一段指引对话，说明四宝珠分散于世界各处并给出探索方向。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_runtime_npc_warden",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_breeze_warden",
+          "patch": {
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "home_region_id": "reg_breeze_court",
+            "active_dialogue_id": "dlg_breeze_warden_intro"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "确保守望者的运行时位置与所在区域与新区域一致。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_warden_runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5,
+            "alive": true
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新 NPC 的运行时状态需显式登记到 runtime_state，便于引擎定位其位置与关系。"
+        },
+        {
+          "adjustment_id": "adj_flag_orbs_hunt_started",
+          "path": "world_flags.flag_orbs_hunt_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线探索标记为明确 false，避免未设置键被读作 null 导致条件判断歧义。"
+        },
+        {
+          "adjustment_id": "op_create_npc_breeze_warden__runtime",
+          "path": "npc_runtime.npc_breeze_warden",
+          "value": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在新区域放置一名守望者，给玩家提供宝珠线索与下一步目标，构成可用对话推进。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "在序章圣殿东侧开启一扇通往「微风外庭」的出口，让完成开场的玩家立刻有可探索的第一个区域；在该外庭设置一名会指引宝珠线索的守卫 NPC 及其对话，并放入少量金币与钥匙宝箱的锚点，使章节具备可玩路径（探索→对话→拾取），同时不提早给予任何宝珠。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:5fda2bd01451ab7038b1b9db18ffdfcc63d5eba82c6252c80cc20ae9c7a4871f",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_breeze_court": {
+                "target_region_id": "reg_breeze_court",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_breeze_court": {
+            "id": "reg_breeze_court",
+            "name": "微风外庭",
+            "region_type": "exploration",
+            "description": "圣殿外的碎石庭院，风从残破石柱间穿过。据说这里是守望者清点四宝珠线索的地方。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_court_coin": {
+                "x": 6,
+                "y": 3,
+                "label": "secret_coin:Coin"
+              },
+              "poi_court_chest": {
+                "x": 7,
+                "y": 6,
+                "label": "chest:TreasureChest"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_breeze_warden": {
+            "id": "npc_breeze_warden",
+            "name": "守望者·艾岚",
+            "role": "四宝珠线索守望者",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而警醒，愿意指引旅人但不轻信。",
+            "home_region_id": "reg_breeze_court",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_breeze_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "记录四颗宝珠的下落",
+              "引导被选中的旅人踏上征途"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_breeze_warden_intro": {
+            "id": "dlg_breeze_warden_intro",
+            "speaker_npc_id": "npc_breeze_warden",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "你能活着走出圣殿，说明那声音选中了你。四颗宝珠——火、水、风、土——早已不在同一处。我在这里守望多年，只记下它们散落的方向。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "它们分别在哪里？",
+                    "next_node": "hint",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_ready",
+                    "text": "我准备好了，这就出发。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "hint": {
+                "text": "火藏于灼热之地，水沉于深处，风在残塔间游荡，土则埋在最古老的岩石之下。先去庭院里找找，或许能寻得些行装。",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "我记下了。",
+                    "next_node": "bless",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_orbs_hunt_started",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "bless": {
+                "text": "愿风向护你。庭院里有些旧物，带上它们再走。",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {},
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_orbs_hunt_started": false
+        },
+        "npc_runtime": {
+          "npc_breeze_warden": {
+            "region_id": "reg_breeze_court",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 5
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:5fda2bd01451ab7038b1b9db18ffdfcc63d5eba82c6252c80cc20ae9c7a4871f",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:3c772326352ee83f780d97283abb39af243c40962d60a9022ece93ad743a8b55",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.032,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "1209dfa665204d8a9f0a128b929ffbd4",
+      "architecture": "G1",
+      "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1"
+    },
+    "opening_paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_breeze_court",
+            "target": "reg_breeze_court"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_breeze_court",
+            "id": "npc_breeze_warden",
+            "dialogue": "dlg_breeze_warden_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 1,
+                "id": "ask_ready"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_breeze_court",
+            "target": "reg_breeze_court"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_breeze_court",
+            "id": "npc_breeze_warden",
+            "dialogue": "dlg_breeze_warden_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 0,
+                "id": "ask_where"
+              },
+              {
+                "node": "hint",
+                "index": 0,
+                "id": "back_root"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "opening_playability": {
+    "status": "PATHS_FOUND",
+    "paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_breeze_court",
+            "target": "reg_breeze_court"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_breeze_court",
+            "id": "npc_breeze_warden",
+            "dialogue": "dlg_breeze_warden_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 1,
+                "id": "ask_ready"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_breeze_court",
+            "target": "reg_breeze_court"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_breeze_court",
+            "id": "npc_breeze_warden",
+            "dialogue": "dlg_breeze_warden_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 0,
+                "id": "ask_where"
+              },
+              {
+                "node": "hint",
+                "index": 0,
+                "id": "back_root"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "budget_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.608169,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8280,
+    "output_tokens_used": 1869,
+    "total_tokens_used": 10149,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002732304,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "74bd3632d2abeeb9c213d8a7_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

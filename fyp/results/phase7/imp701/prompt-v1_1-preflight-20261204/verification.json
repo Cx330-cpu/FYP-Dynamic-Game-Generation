@@ -1,0 +1,173 @@
+{
+  "generated_for": "IMP-701 Prompt v1.1 preflight & Round-2 Natural Conflict Candidate archival",
+  "round2_raw_evidence": {
+    "audit_file": "fyp/results/phase7/imp701/real-quest-manual-20261204/requests/real/1523882aa317294e41f474207d692882ab5db5c03d14ffd0f1374f742614ed3e.json",
+    "audit_bytes": 127365,
+    "audit_sha256": "976d5e91a4b0f8e63de769e778bdf21f79f38841ebc15fd2e4d5fdb929038463",
+    "godot_journal_copy": "fyp/results/phase7/imp701/prompt-v1_1-preflight-20261204/round2_godot_journal_e90ac1c10d55f88fcb39a3a3.jsonl",
+    "godot_journal_copy_bytes": 11897,
+    "godot_journal_copy_sha256": "dc1bb671de14bc1a01608e6133428312903deda1c76d2aeb116f9deb467a01eb",
+    "sample_classification": "Natural Conflict Candidate",
+    "marked_as_reviewed_gold_standard": false
+  },
+  "prompt_diff_and_preservation": {
+    "active_prompt_version": "1.1",
+    "registered_versions": [
+      "1",
+      "1.1"
+    ],
+    "v1_round1_sha256_matches_historical": true,
+    "v1_round2_sha256_matches_historical": true,
+    "v1_round2_sha256": "sha256:394b89508e252dc59fd58d17b92054fe55a8c41f1d95b3703ae689c7cc77b109",
+    "v1_1_round2_sha256": "sha256:6ef787cc55e881aea5d2d9f3d4a571a0875dfee6ba023d0eeebee2cc30d84363",
+    "v1_system_chars": 1460,
+    "v1_1_system_chars": 4003,
+    "shared_semantics_chars": 2542,
+    "user_template_unchanged": true,
+    "only_addition_is_shared_semantics": true,
+    "system_sentence_diff": [
+      "--- PROMPT_V1.system",
+      "+++ PROMPT_V1_1.system",
+      "@@ -15,6 +15,12 @@",
+      " Runtime adjustments support npc_runtime, faction_affinity and game world_flags, excluding engine-owned flags",
+      " Static regions allow descriptive fields and additions to exits/poi_anchors, static items allow name, description and value_gold, static encounters allow loot_table",
+      " Leave native geometry and existing exits intact",
+      "+Contract and engine semantics: 1) NPC relationships vs player state: npcs.<id>.relationships keys must reference existing or same-bundle created npcs entity IDs (NPC-to-NPC only); 'player' is not in the npcs domain and must never be a relationships key",
+      "+NPC-to-player state is represented in runtime_state.npc_runtime.<npc_id>; never write historical NPC affinity_to_player (or alive) via candidate patches or runtime_adjustments—express affinity changes via dialogue or world_event modify_npc_affinity effects",
+      "+runtime_adjustments require parent dicts to exist: update leaf fields (position, region_id, disposition_to_player) when npc_runtime.<npc_id> already exists in S1, or write a complete NpcRuntimeState object at npc_runtime.<npc_id> (keeping alive=true and affinity_to_player=0 for historical NPCs) when absent",
+      "+2) Condition and flag semantics: unset world_flags keys read as null in the Godot runtime, never false; flag_equals compares exact JSON value and type (never treat a missing flag as false: use value=null for a null/unset flag, value=false only when explicitly set to false, and initialize new game flags in runtime_adjustments when gating required quest steps so quest reachability sees the flag)",
+      "+Committed S1 world_flags cannot be overwritten, and engine-reserved flags ('__*' or 'obj_*__(collected|opened|unlocked)') cannot be written or targeted by set_flag",
+      "+3) Runtime limits: no active use-item action exists, so items.<id>.effects must be [] (shipped orb items cannot be removed via remove_item, and item_key stacks up to 8); encounters.<id>.leader_npc_id must be null, total enemies per encounter must be 1..20, and trigger_anchor must be a walkable poi_anchors key with nearby free cells; generated regions support layout_template='open_chamber' only with grid_size width/height 4..64 (outer ring is wall except exits.*.entry_coords; corridors width 1..3; spawn_point, exits, poi_anchors and resident NPC positions must be unblocked and 4-neighbour reachable from spawn_point); every NPC position, poi_anchor and static-region new exit entry_coords must sit on an unblocked walkable cell within grid_size; quests.<id>.rewards.gold must be 0..99 (player gold cap 99); adjustable runtime roots are npc_runtime, world_flags (new non-reserved keys) and faction_affinity; entity IDs are globally unique across all domains (lowercase snake_case permanent IDs 2..128 chars, or $tmp_<name> 6..65 chars); required quests (optional=false) must be completable via modelled exits, encounters/loot or dialogue choice effects",
+      " Never emit scripts",
+      " Output schema: {schema}",
+      " Entity schemas: {entities}."
+    ]
+  },
+  "zero_answer_leakage": {
+    "checked_forbidden_tokens_count": 25,
+    "leaked_tokens": [],
+    "no_update_autonomy_preserved": true,
+    "passed": true
+  },
+  "budget_headroom": {
+    "round1_coin_pickup": {
+      "v1_estimated_tokens": 31903,
+      "v1_1_estimated_tokens": 34446,
+      "delta_estimated_tokens": 2543,
+      "max_input_tokens": 40000,
+      "headroom_tokens": 5554,
+      "ceiling_cost_usd": 0.0127914,
+      "max_cost_usd": 0.01446,
+      "within_budget": true
+    },
+    "round2_manual_quest_v6": {
+      "v1_estimated_tokens": 35951,
+      "v1_1_estimated_tokens": 38494,
+      "delta_estimated_tokens": 2543,
+      "max_input_tokens": 40000,
+      "headroom_tokens": 1506,
+      "ceiling_cost_usd": 0.0140058,
+      "max_cost_usd": 0.01446,
+      "within_budget": true
+    },
+    "probe_quest_v6": {
+      "v1_estimated_tokens": null,
+      "v1_1_estimated_tokens": 38489,
+      "delta_estimated_tokens": null,
+      "max_input_tokens": 40000,
+      "headroom_tokens": 1511,
+      "ceiling_cost_usd": 0.0140043,
+      "max_cost_usd": 0.01446,
+      "within_budget": true
+    }
+  },
+  "validator_semantic_checks": {
+    "original_round2_b0_still_rejected": {
+      "overall_valid": false,
+      "conflicts": [
+        {
+          "id": "CONF-001",
+          "subtype": "DANGLING_REFERENCE",
+          "entities": [
+            "npc_gen_herbalist",
+            "player"
+          ],
+          "ops": [
+            "op_g1_npc_herbalist_update"
+          ]
+        },
+        {
+          "id": "CONF-002",
+          "subtype": "DANGLING_REFERENCE",
+          "entities": [
+            "npc_gen_warden",
+            "player"
+          ],
+          "ops": [
+            "op_g1_npc_warden_update"
+          ]
+        }
+      ],
+      "passed": true
+    },
+    "legal_npc_to_npc_relationships": {
+      "overall_valid": true,
+      "temp_id_map": {
+        "$tmp_scout": "npc_gen_scout"
+      },
+      "conflicts": [],
+      "passed": true
+    },
+    "legal_npc_to_player_state_and_u19": {
+      "legal_expressions_valid": true,
+      "missing_parent_leaf_rejected": [
+        "RUNTIME_PATH_PARENT_MISSING"
+      ],
+      "historical_affinity_bypass_blocked_by_u19": [
+        "IMMUTABLE_ENTITY_RUNTIME_MODIFIED"
+      ],
+      "passed": true
+    },
+    "null_vs_false_condition_semantics": {
+      "python_model_holds_unset_eq_null": false,
+      "python_model_holds_unset_eq_false": false,
+      "python_model_holds_explicit_null_eq_null": true,
+      "python_model_holds_explicit_false_eq_false": true,
+      "python_model_holds_explicit_false_eq_null": false,
+      "quest_gated_on_unset_eq_false_overall_valid": false,
+      "quest_gated_on_null_flag_eq_null_overall_valid": true,
+      "quest_gated_on_null_flag_eq_false_overall_valid": false,
+      "quest_gated_on_false_flag_eq_false_overall_valid": true,
+      "python_vs_godot_unset_key_note": "Godot ConditionExecutor reads absent world_flags[key] as null (json_equal(null, null)==true, json_equal(null, false)==false); Python functional_validation._Model.holds uses dict(st.flags).get(key) which returns Python None rather than b'null' when key is absent from world_flags, so required-quest gates should initialize new game flags in runtime_adjustments.",
+      "passed": true
+    }
+  },
+  "runtime_source_consistency": {
+    "checks": {
+      "max_enemies_per_encounter_20": true,
+      "max_reward_gold_99": true,
+      "enemy_spread_3": true,
+      "item_effects_empty_required": true,
+      "leader_npc_id_null_required": true,
+      "open_chamber_only": true,
+      "grid_size_4_to_64": true,
+      "corridor_width_1_to_3": true,
+      "flag_equals_json_equal_on_get": true,
+      "gold_cap_99_and_non_removable_orbs": true
+    },
+    "all_consistent": true
+  },
+  "counterfactual_boundary_disclosure": {
+    "previous_turn_interrupted_command_status": "INTERRUPTED_NOT_COUNTED_AS_PASS",
+    "python_in_memory_diagnostic_check": {
+      "executed": true,
+      "overall_valid": true,
+      "conflicts": []
+    },
+    "godot_applier_counterfactual_on_stripped_round2_b0": {
+      "executed": false,
+      "status": "NOT_EXECUTED"
+    },
+    "counts_as_rq2_repair_evidence": false
+  }
+}

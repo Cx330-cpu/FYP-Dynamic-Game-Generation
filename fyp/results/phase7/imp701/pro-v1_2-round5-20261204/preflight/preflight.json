@@ -1,0 +1,84 @@
+{
+  "label": "ROUND5_OFFLINE_PREFLIGHT (no real API request; in-memory transport with placeholder key)",
+  "context_source": {
+    "path": "fyp/results/phase7/imp701/pro-integration-20261204/live/requests/real/f8146c09e928a277bbd38c8212deb987ef708841c6ff8a8f8094ddef17301f26.json",
+    "sha256": "1738a00de2976697c5304286200d693a6b287bc9fdbcb49ddb061cb1d096c363",
+    "note": "R4 S1 checkpoint as proxy; the live estimate depends on the actual session context"
+  },
+  "prompt": {
+    "version": "1.2",
+    "sha256_on_r4_context": "sha256:71761f9f7406e211d793c3b0b29d21c4a5e1df52a242f76ce7d983a2ed3a0016",
+    "v1_1_sha256_on_r4_context": "sha256:041a17c163f4f754ab8e367e2b90ed4ae5cc425e191b714b50e3c5853d607bc9",
+    "system_message_sha256": "8dadc53aed3ba2d2f69f58b6672871f5ce90fa66f73c5d6dbbab6405160fedce",
+    "system_message_chars": 20737,
+    "delete_rule_rendered": "4) Deletion: in update/deactivate patches a member is deleted only when its value is \"__DELETE__\", e.g. {\"existing_key\": \"__DELETE__\"} or {\"parent\": {\"existing_key\": \"__DELETE__\"}}; never use it as a key ({\"__DELETE__\": null} is invalid). Omitting a field keeps it unchanged; null sets an explicit null (nullable fields only); neither deletes. The marker is kept as literal text inside arrays, create patches and objects not already present at that path. A runtime_adjustments value \"__DELETE__\" removes that leaf (never a RuntimeState root)."
+  },
+  "outbound_request": {
+    "url": "https://api.deepseek.com/chat/completions",
+    "keys": [
+      "max_tokens",
+      "messages",
+      "model",
+      "response_format",
+      "stream",
+      "thinking"
+    ],
+    "model": "deepseek-v4-pro",
+    "max_tokens": 2048,
+    "thinking": {
+      "type": "disabled"
+    },
+    "response_format": {
+      "type": "json_object"
+    },
+    "stream": false
+  },
+  "budget": {
+    "estimated_input_tokens": 39060,
+    "max_input_tokens": 40000,
+    "margin": 940,
+    "max_calls": 1,
+    "ceiling_cost_usd": 0.06091008,
+    "max_cost_usd": 0.06091008
+  },
+  "termination_status_with_offline_response": "INVALID_MODEL_OUTPUT",
+  "launcher": {
+    "path": "fyp/tests/imp701/start_pro_v1_2_round5.zsh",
+    "sha256": "2daf00b8c19580d5361877d5d443723201eb4d901e7ab0af2d82d39b75c02228",
+    "guards": {
+      "no_argument": {
+        "exit_code": 2,
+        "stderr": "Requires explicit researcher approval for one Pro request with PROMPT v1.2, then --authorized-once."
+      },
+      "wrong_argument": {
+        "exit_code": 2,
+        "stderr": "Requires explicit researcher approval for one Pro request with PROMPT v1.2, then --authorized-once."
+      },
+      "syntax_check_exit_code": 0
+    },
+    "port": 8785,
+    "live_directory": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/live"
+  },
+  "checks": {
+    "default_prompt_still_v1_1": true,
+    "v1_1_hash_on_r4_context_unchanged": true,
+    "exactly_one_upstream_request": true,
+    "second_checkpoint_refused_429": true,
+    "outbound_messages_equal_v1_2_render": true,
+    "outbound_contains_delete_rule": true,
+    "audit_prompt_v1_2_hash": true,
+    "requested_config_prompt_version_1_2": true,
+    "model_deepseek_v4_pro": true,
+    "thinking_disabled": true,
+    "max_tokens_2048": true,
+    "zero_retries": true,
+    "layer_b_and_rq2_off": true,
+    "estimate_within_40000": true,
+    "cost_cap_0_06091008": true,
+    "placeholder_key_not_in_audit": true,
+    "launcher_requires_authorization": true,
+    "launcher_syntax_ok": true,
+    "live_directory_absent_before_session": true
+  },
+  "status": "PASS"
+}

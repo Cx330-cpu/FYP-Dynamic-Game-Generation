@@ -1,0 +1,1860 @@
+{
+  "world_context": {
+    "checkpoint_type": "combat_resolved",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "player_damaged",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.hp": {
+          "from": 20,
+          "to": 19
+        }
+      },
+      "observation_id": "obs_000010",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家受到1点伤害，生命值20→19",
+      "target_ids": [],
+      "world_version_after": 12,
+      "world_version_before": 11
+    },
+    "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_sanctum_keeper_intro": {
+            "entry_node": "start",
+            "id": "dlg_sanctum_keeper_intro",
+            "nodes": {
+              "blessing": {
+                "choices": [],
+                "text": "去吧。愿四方的风为你引路，愿你归来时世界仍有晨光。"
+              },
+              "start": {
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "next_node": "wind_detail",
+                    "text": "回廊里有什么？"
+                  },
+                  {
+                    "id": "farewell",
+                    "next_node": "blessing",
+                    "text": "我这就上路。"
+                  }
+                ],
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。"
+              },
+              "wind_detail": {
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "next_node": "blessing",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctum_keeper"
+          }
+        },
+        "encounters": {
+          "enc_wind_altar_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_wind_altar_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_wind"
+            ],
+            "region_id": "reg_whisper_paths",
+            "trigger_anchor": "poi_wind_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctum_keeper": {
+            "active_dialogue_id": "dlg_sanctum_keeper_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "faction": "sanctum",
+            "goals": [
+              "指引旅人寻找四颗宝珠",
+              "守住圣殿的秘密"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctum_keeper",
+            "inventory_stock": [],
+            "name": "守殿者伊莱",
+            "personality": "沉稳而多忧，说话像在读古老的铭文",
+            "relationships": {},
+            "role": "圣殿引导者"
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠以拯救世界。守殿者伊莱指引你先往低语回廊取回风之宝珠。",
+            "giver_npc_id": "npc_sanctum_keeper",
+            "id": "quest_four_orbs",
+            "objectives": {
+              "all_orbs": {
+                "completion_condition": {
+                  "conditions": [
+                    {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_water",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_earth",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    }
+                  ],
+                  "predicate": "all_of"
+                },
+                "description": "集齐四颗宝珠",
+                "optional": true
+              },
+              "get_wind_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_wind",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得风之宝珠"
+              }
+            },
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 20,
+              "items": [
+                "item_key"
+              ]
+            },
+            "title": "四宝珠之誓"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_whisper_paths": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false,
+                "target_region_id": "reg_whisper_paths",
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_whisper_paths": {
+            "description": "圣殿延伸出的古老回廊，石壁上流转着风纹。回廊深处有座风之祭坛，据说风之宝珠被供奉其上，却由一具旋转的石刺守卫看守。",
+            "exits": {
+              "exit_back_sanctuary": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_whisper_paths",
+            "managed_by": "llm_generated",
+            "name": "低语回廊",
+            "poi_anchors": {
+              "poi_whisper_cache": {
+                "label": "回声石堆",
+                "x": 3,
+                "y": 6
+              },
+              "poi_wind_altar": {
+                "label": "风之祭坛",
+                "x": 9,
+                "y": 2
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "corridors": [],
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 19,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_four_orbs_offered": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "region_transition",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "player_damaged",
+            "world_version": 6
+          },
+          {
+            "actor": "player",
+            "event_seq": 6,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "region_transition",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "region_transition",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "player_damaged",
+            "world_version": 9
+          },
+          {
+            "actor": "player",
+            "event_seq": 9,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "region_transition",
+            "world_version": 10
+          },
+          {
+            "actor": "player",
+            "event_seq": 10,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "region_transition",
+            "world_version": 11
+          },
+          {
+            "actor": "player",
+            "event_seq": 11,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "player_damaged",
+            "world_version": 12
+          }
+        ]
+      },
+      "world_version": 12
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "39c5d326f5b640688dd8f8404b074a4a",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs10_upd_dlg_keeper",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctum_keeper_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "回廊里有什么？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "ask_wounded",
+                    "text": "我在回廊里被石刺划伤了……",
+                    "next_node": "wounded_advice"
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我这就上路。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wounded_advice": {
+                "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+                "choices": [
+                  {
+                    "id": "wounded_to_detail",
+                    "text": "风之宝珠就在祭坛上吗？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "wounded_to_blessing",
+                    "text": "我记下了，多谢。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wind_detail": {
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "text": "明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。\",\"operations\":[{\"op_id\":\"op_g1_obs10_upd_dlg_keeper\",\"op\":\"update\",\"domain\":\"dialogues\",\"target_id\":\"dlg_sanctum_keeper_intro\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。\",\"patch\":{\"nodes\":{\"start\":{\"text\":\"你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。\",\"choices\":[{\"id\":\"ask_wind\",\"text\":\"回廊里有什么？\",\"next_node\":\"wind_detail\"},{\"id\":\"ask_wounded\",\"text\":\"我在回廊里被石刺划伤了……\",\"next_node\":\"wounded_advice\"},{\"id\":\"farewell\",\"text\":\"我这就上路。\",\"next_node\":\"blessing\"}]},\"wounded_advice\":{\"text\":\"伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。\",\"choices\":[{\"id\":\"wounded_to_detail\",\"text\":\"风之宝珠就在祭坛上吗？\",\"next_node\":\"wind_detail\"},{\"id\":\"wounded_to_blessing\",\"text\":\"我记下了，多谢。\",\"next_node\":\"blessing\"}]},\"wind_detail\":{\"text\":\"风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。\",\"choices\":[{\"id\":\"to_blessing\",\"text\":\"明白了。\",\"next_node\":\"blessing\"}]}}}}],\"runtime_adjustments\":[]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "0eba67c0-c010-48a8-bde9-a976c0b0eb30",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796464132,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "39c5d326f5b640688dd8f8404b074a4a",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9064,
+          "output_tokens": 485,
+          "total_tokens": 9549,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 485,
+          "prompt_tokens": 9064,
+          "total_tokens": 9549,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 3304
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00160776,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.004,
+          "retry_wait_ms": 0.0,
+          "request_ms": 2370.244,
+          "extraction_ms": null,
+          "validation_ms": 0.298
+        },
+        "started_at_utc": "2026-12-05T09:48:52.037+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:9c6e4dc5008fcd676a12aa840e969cf4e9fc3619161b88e79f5387315cd8669d"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 30612,
+      "utf8_bytes": 32160,
+      "estimated_tokens": 30636
+    },
+    "timings_ms": {
+      "total": 2371.006
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs10_upd_dlg_keeper",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctum_keeper_intro",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "回廊里有什么？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "ask_wounded",
+                    "text": "我在回廊里被石刺划伤了……",
+                    "next_node": "wounded_advice"
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我这就上路。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wounded_advice": {
+                "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+                "choices": [
+                  {
+                    "id": "wounded_to_detail",
+                    "text": "风之宝珠就在祭坛上吗？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "wounded_to_blessing",
+                    "text": "我记下了，多谢。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wind_detail": {
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "text": "明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。",
+    "operations": [
+      {
+        "op_id": "op_g1_obs10_upd_dlg_keeper",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctum_keeper_intro",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。",
+        "patch": {
+          "nodes": {
+            "start": {
+              "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+              "choices": [
+                {
+                  "id": "ask_wind",
+                  "text": "回廊里有什么？",
+                  "next_node": "wind_detail"
+                },
+                {
+                  "id": "ask_wounded",
+                  "text": "我在回廊里被石刺划伤了……",
+                  "next_node": "wounded_advice"
+                },
+                {
+                  "id": "farewell",
+                  "text": "我这就上路。",
+                  "next_node": "blessing"
+                }
+              ]
+            },
+            "wounded_advice": {
+              "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+              "choices": [
+                {
+                  "id": "wounded_to_detail",
+                  "text": "风之宝珠就在祭坛上吗？",
+                  "next_node": "wind_detail"
+                },
+                {
+                  "id": "wounded_to_blessing",
+                  "text": "我记下了，多谢。",
+                  "next_node": "blessing"
+                }
+              ]
+            },
+            "wind_detail": {
+              "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+              "choices": [
+                {
+                  "id": "to_blessing",
+                  "text": "明白了。",
+                  "next_node": "blessing"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+    "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+    "base_world_version": 12,
+    "base_state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900"
+  },
+  "validation_ms": 7.334,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010_13aa6728de28",
+      "bundle_id": "b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+      "world_version": 12,
+      "world_state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.197,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.909,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.171,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.255,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.241,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.192,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs10_upd_dlg_keeper",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctum_keeper_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "回廊里有什么？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "ask_wounded",
+                    "text": "我在回廊里被石刺划伤了……",
+                    "next_node": "wounded_advice"
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我这就上路。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wounded_advice": {
+                "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+                "choices": [
+                  {
+                    "id": "wounded_to_detail",
+                    "text": "风之宝珠就在祭坛上吗？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "wounded_to_blessing",
+                    "text": "我记下了，多谢。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wind_detail": {
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "text": "明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+      "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+      "base_world_version": 12,
+      "base_state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+      "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+      "base_world_version": 12,
+      "base_state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900",
+      "operations": [
+        {
+          "op_id": "op_g1_obs10_upd_dlg_keeper",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctum_keeper_intro",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "回廊里有什么？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "ask_wounded",
+                    "text": "我在回廊里被石刺划伤了……",
+                    "next_node": "wounded_advice"
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我这就上路。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wounded_advice": {
+                "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+                "choices": [
+                  {
+                    "id": "wounded_to_detail",
+                    "text": "风之宝珠就在祭坛上吗？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "wounded_to_blessing",
+                    "text": "我记下了，多谢。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wind_detail": {
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "text": "明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充受伤归来后的对话分支，呼应玩家反复受石刺伤害的经历并给出可执行提示。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {},
+      "generation_intent": "玩家在低语回廊与石刺守卫反复交战受伤后逃回圣殿，守殿者伊莱应就此给出安抚与提醒（回廊石刺的节奏、可折返修整），并把低语回廊作为可反复进出的地点补上回程出口指向；仅做小范围叙事与空间补充，不改动既有几何与玩家状态。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 12,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:9f1590b96f81155fbd5da68964ce0965217c6ac5f5226bbf114b38b3359ec768",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_whisper_paths": {
+                "target_region_id": "reg_whisper_paths",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_whisper_paths": {
+            "id": "reg_whisper_paths",
+            "name": "低语回廊",
+            "region_type": "exploration",
+            "description": "圣殿延伸出的古老回廊，石壁上流转着风纹。回廊深处有座风之祭坛，据说风之宝珠被供奉其上，却由一具旋转的石刺守卫看守。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 10
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_whisper_cache": {
+                "x": 3,
+                "y": 6,
+                "label": "回声石堆"
+              },
+              "poi_wind_altar": {
+                "x": 9,
+                "y": 2,
+                "label": "风之祭坛"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_sanctum_keeper": {
+            "id": "npc_sanctum_keeper",
+            "name": "守殿者伊莱",
+            "role": "圣殿引导者",
+            "faction": "sanctum",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳而多忧，说话像在读古老的铭文",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_sanctum_keeper_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引旅人寻找四颗宝珠",
+              "守住圣殿的秘密"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_sanctum_keeper_intro": {
+            "id": "dlg_sanctum_keeper_intro",
+            "speaker_npc_id": "npc_sanctum_keeper",
+            "entry_node": "start",
+            "nodes": {
+              "blessing": {
+                "text": "去吧。愿四方的风为你引路，愿你归来时世界仍有晨光。",
+                "choices": []
+              },
+              "start": {
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "回廊里有什么？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "ask_wounded",
+                    "text": "我在回廊里被石刺划伤了……",
+                    "next_node": "wounded_advice"
+                  },
+                  {
+                    "id": "farewell",
+                    "text": "我这就上路。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wind_detail": {
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。",
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "text": "明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "wounded_advice": {
+                "text": "伤口不深，但别小看那些石刺。它们只会转，不会追——你需要的是等它转开的那一刻，而不是抢着穿过。回圣殿喘口气也无妨，殿里的光会慢慢把你缝好。",
+                "choices": [
+                  {
+                    "id": "wounded_to_detail",
+                    "text": "风之宝珠就在祭坛上吗？",
+                    "next_node": "wind_detail"
+                  },
+                  {
+                    "id": "wounded_to_blessing",
+                    "text": "我记下了，多谢。",
+                    "next_node": "blessing"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "giver_npc_id": "npc_sanctum_keeper",
+            "optional": false,
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠以拯救世界。守殿者伊莱指引你先往低语回廊取回风之宝珠。",
+            "objectives": {
+              "all_orbs": {
+                "description": "集齐四颗宝珠",
+                "completion_condition": {
+                  "predicate": "all_of",
+                  "conditions": [
+                    {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_fire",
+                      "quantity": 1
+                    },
+                    {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    },
+                    {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_wind",
+                      "quantity": 1
+                    },
+                    {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_earth",
+                      "quantity": 1
+                    }
+                  ]
+                },
+                "optional": true
+              },
+              "get_wind_orb": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 20,
+              "items": [
+                "item_key"
+              ]
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_wind_altar_guard": {
+            "id": "enc_wind_altar_guard",
+            "region_id": "reg_whisper_paths",
+            "trigger_anchor": "poi_wind_altar",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 19,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_four_orbs_offered": true
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（6 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 6,
+            "world_version": 7,
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 7,
+            "world_version": 8,
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 8,
+            "world_version": 9,
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 9,
+            "world_version": 10,
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 10,
+            "world_version": 11,
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 11,
+            "world_version": 12,
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:9f1590b96f81155fbd5da68964ce0965217c6ac5f5226bbf114b38b3359ec768",
+    "base_world_version": 12,
+    "base_state_hash": "sha256:77a1a037de4d17d745c23046e21b62714f42972980f66a62ed3a8ab5773b9900",
+    "bundle_sha256": "sha256:a16c888aff863927fbaf13e5554ca5b6c75904f0e2071dfb3043611cbf15104b",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_four_orbs": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 7,
+          "transitions": 10,
+          "max_depth": 3,
+          "runtime_ms": 0.142,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_whisper_paths"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "39c5d326f5b640688dd8f8404b074a4a",
+      "architecture": "G1",
+      "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010"
+    }
+  },
+  "budget": {
+    "budget_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.03846,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 2.395189,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9064,
+    "output_tokens_used": 485,
+    "total_tokens_used": 9549,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00160776,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "d41693eb4389045fd21bc4d3_g1_req_world_goal_orbs_001_v12_obs_000010",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

@@ -10,6 +10,7 @@ extends Node
 ## AtomicPatchApplier publish. Derived runtime state (quest objectives, world events)
 ## is computed inside the commit of the player action that caused it.
 
+const GenerationClient = preload("res://Scripts/World/generated_checkpoint.gd")
 const NPC_PREFABS := {
 	"npc_villager": {"scene": "res://Scenes/Entities/Characters/npc.tscn", "tint": Color(1.0, 0.9, 0.75)},
 	"npc_guard": {"scene": "res://Scenes/Entities/Characters/npc.tscn", "tint": Color(0.7, 0.8, 1.0)},
@@ -36,7 +37,10 @@ var region_id := ""
 var nodes := {}
 var session := {}
 var tracker: QuestTracker
-var checkpoint: CheckpointClient
+var checkpoint: GenerationClient
+var goal: GoalObjective
+var policy: CheckpointPolicy
+var adventure_start: AdventureStart
 var event_log: Array = []
 var _region_request := {}
 var _blocked_cache := {}
@@ -49,7 +53,7 @@ func _ready() -> void:
 	tracker = QuestTracker.new()
 	tracker.name = "QuestTracker"
 	add_child(tracker)
-	checkpoint = CheckpointClient.new()
+	checkpoint = GenerationClient.new()
 	checkpoint.name = "CheckpointClient"
 	var url := OS.get_environment("FYP_BACKEND_URL")
 	for a in OS.get_cmdline_user_args():
@@ -58,11 +62,22 @@ func _ready() -> void:
 	if url != "":
 		checkpoint.base_url = url
 	add_child(checkpoint)
+	# After _derive_state, so orb records see the inventory that this commit produces.
+	goal = GoalObjective.new()
+	goal.name = "GoalObjective"
+	add_child(goal)
+	policy = CheckpointPolicy.new()
+	policy.name = "CheckpointPolicy"
+	add_child(policy)
+	adventure_start = AdventureStart.new()
+	adventure_start.name = "AdventureStart"
+	add_child(adventure_start)
 
 
 func _on_reset(_generation: int) -> void:
 	applier.cancel_all("experiment_reset")
 	_close_session()
+	_blocked_cache = {}
 	for n in nodes.values():
 		if is_instance_valid(n):
 			n.queue_free()
@@ -140,8 +155,11 @@ func desired_specs(rid: String, defs: Dictionary, rt: Dictionary) -> Array:
 	for exit_id in exit_ids:
 		if static_exits.has(exit_id):
 			continue
+		var exit_def: Dictionary = region.exits[exit_id]
+		var target: String = exit_def.target_region_id
+		var destination: String = defs.regions.get(target, {}).get("name", target)
 		out.append({"key": "exit:%s:%s" % [rid, exit_id], "kind": "exit", "id": exit_id,
-			"sig": _sig(region.exits[exit_id])})
+			"destination": destination, "sig": _sig([exit_def, destination])})
 	var enc_ids: Array = defs.get("encounters", {}).keys()
 	enc_ids.sort()
 	for enc_id in enc_ids:
@@ -191,7 +209,7 @@ func build_node(spec: Dictionary, defs: Dictionary, _rt: Dictionary) -> Node:
 			node = actor
 		"exit":
 			var ex: Dictionary = defs.regions[rid].exits[spec.id]
-			node = DynamicExit.create(rid, spec.id, ex.entry_coords, origin)
+			node = DynamicExit.create(rid, spec.id, ex.entry_coords, origin, spec.destination)
 		"enemy":
 			var enc: Dictionary = defs.encounters[spec.id]
 			var anchor: Dictionary = defs.regions[rid].get("poi_anchors", {}).get(enc.get("trigger_anchor", ""), {})
@@ -545,10 +563,7 @@ func _cell_free(rid: String, cell: Variant, defs: Dictionary) -> bool:
 			return false
 		var key := "%s:%d:%d" % [rid, cell.x, cell.y]
 		if not _blocked_cache.has(key):
-			var scene := ""
-			for spec in WorldCatalog.REGIONS:
-				if spec.id == rid:
-					scene = spec.scene
+			var scene: String = WorldRegistry.catalog.region_spec(rid).get("scene", "")
 			_blocked_cache[key] = RegionBuilder.static_cell_blocked(scene, g.origin, cell)
 		return not _blocked_cache[key]
 	var region: Dictionary = defs.get("regions", {}).get(rid, {})
@@ -807,17 +822,24 @@ func _close_session() -> void:
 # --- quests -------------------------------------------------------------------------
 
 func quest_can_accept(q: String) -> bool:
-	var defs: Dictionary = WorldRegistry.content_definitions
+	return quest_can_accept_in(q, WorldRegistry.live_state())
+
+
+func quest_can_accept_in(q: String, state: Dictionary, expected_giver: String = "") -> bool:
+	var defs: Dictionary = state.content_definitions
 	var quest: Dictionary = defs.get("quests", {}).get(q, {})
+	var quests: Dictionary = state.runtime_state.quest_runtime
 	if quest.is_empty() or quest.get("status", "active") != "active":
 		return false
-	if WorldRegistry.quest_runtime.get(q, {}).get("state", "not_started") != "not_started":
+	if quests.get(q, {}).get("state", "not_started") != "not_started":
 		return false
 	var giver: String = quest.get("giver_npc_id", "")
-	if giver != "" and ConditionExecutor.evaluate({"predicate": "npc_alive", "npc_id": giver}, WorldRegistry.live_state()).status != ConditionExecutor.SATISFIED:
+	if expected_giver != "" and giver != expected_giver:
+		return false
+	if giver != "" and ConditionExecutor.evaluate({"predicate": "npc_alive", "npc_id": giver}, state).status != ConditionExecutor.SATISFIED:
 		return false
 	for pre in quest.get("prerequisite_quest_ids", []):
-		if WorldRegistry.quest_runtime.get(pre, {}).get("state", "") != "completed":
+		if quests.get(pre, {}).get("state", "") != "completed":
 			return false
 	return true
 
@@ -910,12 +932,15 @@ func _spawn_missing(filter: Callable) -> void:
 # --- exits ------------------------------------------------------------------------
 
 func exit_unlocked(rid: String, exit_id: String) -> bool:
-	var ex: Dictionary = WorldRegistry.content_definitions.get("regions", {}).get(rid, {}).get("exits", {}).get(exit_id, {})
+	return exit_unlocked_in(rid, exit_id, WorldRegistry.live_state())
+
+
+func exit_unlocked_in(rid: String, exit_id: String, state: Dictionary) -> bool:
+	var ex: Dictionary = state.content_definitions.get("regions", {}).get(rid, {}).get("exits", {}).get(exit_id, {})
 	if ex.is_empty():
 		return false
-	if ex.get("locked", false) != true or WorldRegistry.world_flags.get(EffectExecutor.exit_unlock_flag(rid, exit_id)) == true:
+	if ex.get("locked", false) != true or state.runtime_state.world_flags.get(EffectExecutor.exit_unlock_flag(rid, exit_id)) == true:
 		return true
-	var state := WorldRegistry.live_state()
 	if ex.get("lock_item_id") != null and ConditionExecutor.evaluate({"predicate": "has_item", "item_id": ex.lock_item_id}, state).status == ConditionExecutor.SATISFIED:
 		return true
 	if ex.get("unlock_condition") != null and ConditionExecutor.evaluate(ex.unlock_condition, state).status == ConditionExecutor.SATISFIED:
@@ -939,9 +964,7 @@ func use_exit(rid: String, exit_id: String) -> Dictionary:
 		WorldRegistry.fail_action(txn, "%s目前无法进入" % WorldRegistry.region_name_of(target))
 		return {"ok": false, "error": "TARGET_INACTIVE"}
 	if is_static_region(target):
-		for spec in WorldCatalog.REGIONS:
-			if spec.id == target:
-				SceneManager.change_scene(spec.scene)
+		SceneManager.change_scene(WorldRegistry.catalog.region_spec(target).scene)
 	else:
 		_region_request = {"region_id": target, "spawn": ex.get("target_spawn", {})}
 		SceneManager.change_scene(DYNAMIC_REGION_SCENE)

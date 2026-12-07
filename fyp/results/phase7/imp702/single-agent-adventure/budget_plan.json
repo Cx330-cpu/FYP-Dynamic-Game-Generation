@@ -1,0 +1,228 @@
+{
+  "schema": "imp702.single_agent_budget_plan.v1",
+  "method": "offline; no model call. Worst case = per-call reservation ceiling (guard input + output ceiling at profile pricing). Expected upper = estimated input x max observed provider/estimate ratio, max observed output tokens, profile pricing (peak rates, no cache discount)",
+  "profile_id": "deepseek_flash_dev",
+  "profile_status": "development profile; formal model selection DEC-U10 remains Open",
+  "prompt_version": "1.2",
+  "world_profile": "goal_world_v1",
+  "pricing": {
+    "currency": "USD",
+    "input_per_million": 0.3,
+    "output_per_million": 1.2,
+    "cached_input_per_million": 0.006,
+    "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+    "effective_date": "2026-12-03"
+  },
+  "per_call_limits": {
+    "max_calls": 1,
+    "max_input_tokens": 40000,
+    "max_output_tokens": 2048,
+    "max_total_tokens": null,
+    "max_wall_clock_s": 60.0,
+    "max_api_retries": 0,
+    "max_concurrent_calls": null,
+    "max_cost": 0.01446,
+    "cost_currency": "USD",
+    "stage_call_limits": {},
+    "max_rq1_replans": null,
+    "max_rq2_repair_iterations": 0,
+    "max_rq2_scope_expansions": null
+  },
+  "per_call_ceiling_usd": 0.0144576,
+  "session_reservation_per_call_usd": 0.01446,
+  "real_call_samples": [
+    {
+      "audit": "fyp/results/phase7/imp701/pro-integration-20261204/live/requests/real/f8146c09e928a277bbd38c8212deb987ef708841c6ff8a8f8094ddef17301f26.json",
+      "profile_id": "deepseek_pro_integration_diagnostic",
+      "estimated_input_tokens": 38517,
+      "provider_input_tokens": 11740,
+      "provider_output_tokens": 978,
+      "provider_to_estimate_ratio": 0.3048,
+      "cost_usd": 0.01936968,
+      "request_ms": 10261.48
+    },
+    {
+      "audit": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/live/requests/real/64d81ac730073592af9a2c41fc84fd0d766cb0087ad75a5caa866ce5cc75f7f7.json",
+      "profile_id": "deepseek_pro_integration_diagnostic",
+      "estimated_input_tokens": 39060,
+      "provider_input_tokens": 11873,
+      "provider_output_tokens": 969,
+      "provider_to_estimate_ratio": 0.304,
+      "cost_usd": 0.0195096,
+      "request_ms": 11182.556
+    },
+    {
+      "audit": "fyp/results/phase7/imp701/real-live-20261204/requests/real/a3dd04c2bc4cff4af5b34a103dc3ce8c625678825436e108c269044f792e06bb.json",
+      "profile_id": "deepseek_flash_dev",
+      "estimated_input_tokens": 31903,
+      "provider_input_tokens": 9727,
+      "provider_output_tokens": 73,
+      "provider_to_estimate_ratio": 0.3049,
+      "cost_usd": 0.0030057,
+      "request_ms": 928.069
+    },
+    {
+      "audit": "fyp/results/phase7/imp701/real-quest-manual-20261204/requests/real/1523882aa317294e41f474207d692882ab5db5c03d14ffd0f1374f742614ed3e.json",
+      "profile_id": "deepseek_flash_dev",
+      "estimated_input_tokens": 35951,
+      "provider_input_tokens": 11122,
+      "provider_output_tokens": 929,
+      "provider_to_estimate_ratio": 0.3094,
+      "cost_usd": 0.003096648,
+      "request_ms": 5240.831
+    },
+    {
+      "audit": "fyp/results/phase7/imp701/real-quest-v1_1-manual-20261204/requests/real/2d8cb1452ff91802269043ed7f826dda9c095bc3955e7f997613fc662d0b60ae.json",
+      "profile_id": "deepseek_flash_dev",
+      "estimated_input_tokens": 38517,
+      "provider_input_tokens": 11746,
+      "provider_output_tokens": 623,
+      "provider_to_estimate_ratio": 0.305,
+      "cost_usd": 0.004233768,
+      "request_ms": 4044.518
+    }
+  ],
+  "observed": {
+    "flash_provider_to_estimate_ratio_max": 0.3094,
+    "output_tokens_max": 978,
+    "request_ms_max": 11182.556,
+    "per_call_wall_clock_limit_s": 60.0
+  },
+  "b1_trajectory_projection": {
+    "source": "fyp/results/phase7/imp702/continuous-generation/budget_measurement.json",
+    "checkpoints": [
+      {
+        "world_version": 2,
+        "replay_termination": "VALIDATED_UPDATE",
+        "estimated_input_tokens": 25954,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0102438,
+        "expected_cost_usd_upper": 0.0035829
+      },
+      {
+        "world_version": 4,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 28371,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0109689,
+        "expected_cost_usd_upper": 0.003807
+      },
+      {
+        "world_version": 9,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 29320,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0112536,
+        "expected_cost_usd_upper": 0.0038952
+      },
+      {
+        "world_version": 10,
+        "replay_termination": "VALIDATED_UPDATE",
+        "estimated_input_tokens": 29985,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0114531,
+        "expected_cost_usd_upper": 0.003957
+      },
+      {
+        "world_version": 13,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 32537,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0122187,
+        "expected_cost_usd_upper": 0.0041937
+      },
+      {
+        "world_version": 14,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 32780,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0122916,
+        "expected_cost_usd_upper": 0.0042165
+      },
+      {
+        "world_version": 16,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 33388,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.012474,
+        "expected_cost_usd_upper": 0.0042729
+      },
+      {
+        "world_version": 17,
+        "replay_termination": "VALIDATED_UPDATE",
+        "estimated_input_tokens": 34038,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.012669,
+        "expected_cost_usd_upper": 0.0043332
+      },
+      {
+        "world_version": 19,
+        "replay_termination": "NO_UPDATE_DECLARED",
+        "estimated_input_tokens": 35924,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0132348,
+        "expected_cost_usd_upper": 0.0045081
+      },
+      {
+        "world_version": 20,
+        "replay_termination": "VALIDATED_UPDATE",
+        "estimated_input_tokens": 36573,
+        "within_guard": true,
+        "reservation_ceiling_usd": 0.0134295,
+        "expected_cost_usd_upper": 0.0045684
+      }
+    ],
+    "expected_upper_usd_total": 0.041335,
+    "note": "B1 is the human-authored control; a real model's world grows differently, so this is a scale reference, not a forecast"
+  },
+  "session_options": [
+    {
+      "FYP_G1_SESSION_MAX_CALLS": 8,
+      "FYP_G1_SESSION_MAX_COST_USD": 0.11568,
+      "worst_case_usd": 0.11568,
+      "expected_upper_usd": 0.03655
+    },
+    {
+      "FYP_G1_SESSION_MAX_CALLS": 12,
+      "FYP_G1_SESSION_MAX_COST_USD": 0.17352,
+      "worst_case_usd": 0.17352,
+      "expected_upper_usd": 0.05482
+    },
+    {
+      "FYP_G1_SESSION_MAX_CALLS": 16,
+      "FYP_G1_SESSION_MAX_COST_USD": 0.23136,
+      "worst_case_usd": 0.23136,
+      "expected_upper_usd": 0.07309
+    },
+    {
+      "FYP_G1_SESSION_MAX_CALLS": 20,
+      "FYP_G1_SESSION_MAX_COST_USD": 0.2892,
+      "worst_case_usd": 0.2892,
+      "expected_upper_usd": 0.09137
+    }
+  ],
+  "guard_options": [
+    {
+      "id": "G-keep",
+      "change": "none",
+      "max_input_tokens": 40000,
+      "per_call_ceiling_usd": 0.0144576,
+      "effect": "B1-like growth (3527.7 estimated tokens per validated update from 25954) leaves 3427 tokens after four updates; a longer or more verbose real run is refused locally (BUDGET_EXHAUSTED, calls_sent 0, cost 0), which still uses one admitted session call"
+    },
+    {
+      "id": "G-raise-60k",
+      "change": "REAL_LIMITS.max_input_tokens 40000 -> 60000 (code change, needs approval)",
+      "max_input_tokens": 60000,
+      "per_call_ceiling_usd": 0.0204576,
+      "effect": "about five more validated updates of headroom; per-call ceiling and session worst case rise"
+    },
+    {
+      "id": "G-calibrate",
+      "change": "reserve on a calibrated estimate (estimate x observed ratio x safety margin) instead of characters (code change, needs approval)",
+      "max_input_tokens": 40000,
+      "per_call_ceiling_usd": 0.0144576,
+      "effect": "observed provider/estimate ratio <= 0.3094; the 40,000 guard would then admit far larger contexts"
+    }
+  ],
+  "status": "PREPARED — awaiting researcher authorisation; no option selected, no real call made"
+}

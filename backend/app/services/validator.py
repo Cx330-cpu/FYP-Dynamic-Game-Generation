@@ -63,6 +63,7 @@ from app.services.validation_rules import (
     check_bundle_capabilities,
     check_candidate_capabilities,
     check_engine_reserved,
+    check_objective_items,
     check_references,
     check_spatial_layouts,
     check_state_integrity,
@@ -113,9 +114,15 @@ class ValidationConfig:
     run_semantic_when_deterministic_fails: bool = False
     extra_protected_paths: Tuple[str, ...] = ()
     max_input_bytes: int = 2_000_000
+    # Rule set IMP-702.1 (OBJECTIVE_ITEM_DEFINITION_IMMUTABLE); False reproduces the earlier rule set.
+    objective_item_integrity: bool = True
 
     def fingerprint(self) -> str:
-        data = json.dumps(dataclasses.asdict(self), sort_keys=True, default=str)
+        fields = dataclasses.asdict(self)
+        if not fields["objective_item_integrity"]:
+            # the earlier rule set had no such field; its fingerprints must stay reproducible
+            del fields["objective_item_integrity"]
+        data = json.dumps(fields, sort_keys=True, default=str)
         return "sha256:" + hashlib.sha256(data.encode("utf-8")).hexdigest()
 
 
@@ -426,6 +433,8 @@ def _deterministic(world_context: Any, bundle: Any, capabilities: Optional[Engin
 
     t = time.perf_counter()
     f = check_state_integrity(s1_dict, cand)
+    if config.objective_item_integrity:
+        f += check_objective_items(s1_dict, cand)
     run.findings += f
     run.record("world_state_integrity", _status_of(f), "", t, len(f))
 

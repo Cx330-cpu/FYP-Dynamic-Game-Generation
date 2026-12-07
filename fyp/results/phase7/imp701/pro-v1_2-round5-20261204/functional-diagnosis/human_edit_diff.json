@@ -1,0 +1,39 @@
+{
+  "label": "HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE",
+  "edits": [
+    {
+      "op": "add",
+      "path": "/operations/upd_dialogue_gen_warden_talk_v2/patch/nodes/new_quest/choices/0/effects/-",
+      "value": {
+        "op": "give_item",
+        "item_id": "item_key",
+        "quantity": 1
+      },
+      "previous_effects": [
+        {
+          "op": "set_flag",
+          "key": "fire_key_quest_offered",
+          "value": true
+        }
+      ],
+      "rationale": "Add an engine-supported give_item acquisition path for item_key so functional search can prove FOUND."
+    },
+    {
+      "op": "replace",
+      "path": "/operations/create_quest_gen_fire_key_quest/patch/rewards",
+      "previous_value": {
+        "gold": 5,
+        "items": [
+          "item_gen_charm"
+        ]
+      },
+      "value": {
+        "gold": 5,
+        "items": []
+      },
+      "rationale": "Remove duplicate non-stackable item_gen_charm reward so Godot turn-in can succeed while retaining herb charm."
+    }
+  ],
+  "counts_as_llm_success": false,
+  "counts_as_rq2": false
+}

@@ -1,0 +1,224 @@
+{
+ "decision": "update",
+ "generation_intent": "取得火之宝珠后，圣殿西门通往潮汐洞窟；渔夫委托玩家清除潮池怪物，奖励水之宝珠。",
+ "operations": [
+  {
+   "op_id": "op_region_tide",
+   "op": "create",
+   "domain": "regions",
+   "target_id": "$tmp_tide",
+   "patch": {
+    "name": "潮汐洞窟",
+    "region_type": "dungeon",
+    "status": "active",
+    "description": "圣殿西侧的海蚀洞窟，潮水在石缝间回响。",
+    "grid_size": {
+     "width": 10,
+     "height": 8
+    },
+    "tile_theme": "ground_tileset",
+    "spawn_point": {
+     "x": 2,
+     "y": 4
+    },
+    "exits": {
+     "exit_tide_to_sanctuary": {
+      "target_region_id": "reg_sanctuary",
+      "entry_coords": {
+       "x": 0,
+       "y": 4
+      },
+      "target_spawn": {
+       "x": 3,
+       "y": 5
+      },
+      "locked": false
+     }
+    },
+    "poi_anchors": {
+     "poi_pool": {
+      "x": 6,
+      "y": 2,
+      "label": "被怪物占据的潮池"
+     },
+     "poi_dock": {
+      "x": 7,
+      "y": 6,
+      "label": "渔夫的小码头"
+     }
+    },
+    "spatial_layout": {
+     "layout_template": "open_chamber",
+     "walkable_bounds": {
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 8
+     },
+     "blocked_zones": [],
+     "corridors": []
+    },
+    "managed_by": "llm_generated"
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "第二个生成区域"
+  },
+  {
+   "op_id": "op_sanctuary_exit_tide",
+   "op": "update",
+   "domain": "regions",
+   "target_id": "reg_sanctuary",
+   "patch": {
+    "exits": {
+     "exit_sanctuary_to_tide": {
+      "target_region_id": "$tmp_tide",
+      "entry_coords": {
+       "x": 1,
+       "y": 4
+      },
+      "target_spawn": {
+       "x": 2,
+       "y": 4
+      },
+      "locked": false
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "圣殿西门"
+  },
+  {
+   "op_id": "op_npc_fisher",
+   "op": "create",
+   "domain": "npcs",
+   "target_id": "$tmp_fisher",
+   "patch": {
+    "name": "渔夫洛恩",
+    "role": "fisher",
+    "faction": "sanctuary",
+    "archetype_prefab": "npc_villager",
+    "status": "active",
+    "personality": "朴实、焦急",
+    "home_region_id": "$tmp_tide",
+    "default_position": {
+     "x": 3,
+     "y": 2
+    },
+    "active_dialogue_id": "$tmp_fisher_talk",
+    "inventory_stock": [],
+    "relationships": {},
+    "goals": [
+     "夺回潮池"
+    ],
+    "allowed_behaviors": [
+     "talk"
+    ]
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "委托人"
+  },
+  {
+   "op_id": "op_dlg_fisher",
+   "op": "create",
+   "domain": "dialogues",
+   "target_id": "$tmp_fisher_talk",
+   "patch": {
+    "speaker_npc_id": "$tmp_fisher",
+    "status": "active",
+    "entry_node": "greet",
+    "nodes": {
+     "greet": {
+      "text": "潮池里的怪物抢走了水之宝珠……谁能赶走它们，我就把宝珠交给谁。",
+      "choices": [
+       {
+        "id": "promise",
+        "text": "交给我吧。",
+        "next_node": null,
+        "effects": []
+       }
+      ]
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "委托对话"
+  },
+  {
+   "op_id": "op_enc_tide",
+   "op": "create",
+   "domain": "encounters",
+   "target_id": "$tmp_tide_enc",
+   "patch": {
+    "region_id": "$tmp_tide",
+    "status": "active",
+    "trigger_anchor": "poi_pool",
+    "enemies": [
+     {
+      "archetype_prefab": "spike_spin",
+      "count": 2,
+      "hp": 2,
+      "damage": 1
+     }
+    ],
+    "loot_table": []
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "潮池怪物"
+  },
+  {
+   "op_id": "op_quest_tide",
+   "op": "create",
+   "domain": "quests",
+   "target_id": "$tmp_tide_quest",
+   "patch": {
+    "title": "平息潮汐",
+    "giver_npc_id": "$tmp_fisher",
+    "status": "active",
+    "optional": false,
+    "description": "赶走潮池里的尖刺怪，然后回到渔夫洛恩身边领取水之宝珠。",
+    "objectives": {
+     "clear": {
+      "description": "击败潮池里的尖刺怪",
+      "completion_condition": {
+       "predicate": "encounter_defeated",
+       "encounter_id": "$tmp_tide_enc"
+      },
+      "optional": false
+     }
+    },
+    "rewards": {
+     "gold": 5,
+     "items": [
+      "item_orb_water"
+     ]
+    },
+    "prerequisite_quest_ids": []
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "水之宝珠任务"
+  },
+  {
+   "op_id": "op_dlg_keeper_west",
+   "op": "update",
+   "domain": "dialogues",
+   "target_id": "dialogue_gen_keeper_talk",
+   "patch": {
+    "nodes": {
+     "greet": {
+      "text": "火之宝珠回来了！西边的潮汐洞窟里，渔夫洛恩正在等人帮忙。"
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "指引下一站"
+  }
+ ],
+ "runtime_adjustments": []
+}

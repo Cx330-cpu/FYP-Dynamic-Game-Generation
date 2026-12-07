@@ -62,6 +62,8 @@ func _ensure_label() -> void:
 
 
 func _run() -> void:
+	# Historical IMP-501 scenario: legacy environment (IMP-702 RD-001).
+	WorldRegistry.select_profile(WorldProfiles.LEGACY)
 	_ensure_label()
 	_status("IMP-501 演示：切换到主菜单…")
 	await get_tree().process_frame

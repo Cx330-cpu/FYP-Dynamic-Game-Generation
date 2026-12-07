@@ -1,0 +1,52 @@
+{
+  "sample_id": "NCC-IMP701-R4",
+  "classification": "Natural Conflict Candidate",
+  "gold_standard": false,
+  "evaluation_role": "development_diagnostic",
+  "held_out": false,
+  "review_status": "PENDING_INDEPENDENT_HUMAN_REVIEW",
+  "original_audit": "fyp/results/phase7/imp701/pro-integration-20261204/live/requests/real/f8146c09e928a277bbd38c8212deb987ef708841c6ff8a8f8094ddef17301f26.json",
+  "original_audit_sha256": "1738a00de2976697c5304286200d693a6b287bc9fdbcb49ddb061cb1d096c363",
+  "original_preserved_unchanged": true,
+  "request_id": "67427bc550f498b2a620e217_g0_req_world_arcane_quest_001_v6_obs_000004",
+  "model": {"requested": "deepseek-v4-pro", "returned": "deepseek-v4-pro", "system_fingerprint": "d400d062347a13495558bb956f2a0a0c", "snapshot_confirmed": false},
+  "prompt": {"version": "1.1", "rendered_sha256": "sha256:041a17c163f4f754ab8e367e2b90ed4ae5cc425e191b714b50e3c5853d607bc9"},
+  "s1": {"world_version": 6, "state_hash": "sha256:c372a0f054e1b5fa5a8b336ae4d9ba958ed6e66e8371afdf66cf3ac7d193b730", "same_as_round3": true},
+  "b0_sha256": "sha256:1a1f420276d479f7405feadc34eb884acb588770d1a93124401c4c06d1b7e96a",
+  "blocking_conflict": {
+    "conflict_id": "CONF-001",
+    "category": "STRUCTURAL",
+    "subtype": "CANDIDATE_SCHEMA_INVALID",
+    "stage": "patch_processing",
+    "field_path": "content_definitions.dialogues.dialogue_gen_warden_talk.nodes.__DELETE__",
+    "operation": "op_update_dialogue_warden_talk",
+    "mechanism": "The reserved sentinel __DELETE__ was emitted as an object key with value null. recursive_merge only deletes when the value equals \"__DELETE__\"; a key named __DELETE__ is merged as an ordinary member, producing a dialogue node whose value is null.",
+    "source": ["backend/app/services/patch_semantics.py:25-36", "Scripts/World/patch_semantics.gd:37"],
+    "validator_verdict_correct_under_declared_semantics": true
+  },
+  "conflict_scope": {
+    "blocking_members": 1,
+    "affected_operations": ["op_update_dialogue_warden_talk"],
+    "affected_path": "operations[1].patch.nodes.__DELETE__"
+  },
+  "valid_content_under_deterministic_checks_after_single_member_removal": {
+    "operations": ["op_update_npc_warden_dialogue", "op_update_dialogue_warden_talk (other members)", "op_create_world_event"],
+    "runtime_adjustments": ["adj_mark_herb_quest_event"],
+    "evidence": "fyp/results/phase7/imp701/pro-integration-20261204/round4-review/offline_replay.json (H3)"
+  },
+  "unreached_checks_on_original": ["referential_integrity", "engine_compatibility", "world_state_integrity", "functional_validation"],
+  "potential_functional_or_semantic_observations_pending_review": [
+    "guide node says the gate to the fire realm is on the eastern road; S1 reg_prologue exit is at (3,0) on the north edge",
+    "greet node text still asks the player to fetch the herb after the quest is completed; only the choices are gated",
+    "thanks_done says '拿好这些' but carries no effects; the reward was already granted at turn-in, so no duplicate reward occurs, but the line implies one",
+    "the world event has trigger_condition null and empty effects; in Godot it fires on the first player action after commit and is reported inside that dialogue-choice observation",
+    "world flag we_herb_quest_completed_active is written but nothing reads it"
+  ],
+  "contract_expression_note": "PROMPT v1.1 states only 'deletes a key with __DELETE__'; neither the prompt nor the BaselineOperation schema shows that the sentinel is a value. Recorded as U-20; whether the model's output was caused by this wording cannot be established from one sample. The shared block v1.2 (PROMPT v1.2) clarifies the rule offline; real-model compliance is not verified.",
+  "counterfactual": {
+    "label": "HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE",
+    "counts_as_llm_success": false,
+    "counts_as_rq2": false,
+    "runs": "fyp/results/phase7/imp701/pro-integration-20261204/counterfactual/"
+  }
+}

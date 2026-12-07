@@ -121,6 +121,8 @@ def run(project, output, binary, files, pristine):
     env = dict(os.environ, HOME=str(userdata), CFFIXED_USER_HOME=str(userdata),
                XDG_DATA_HOME=str(userdata / "data"), XDG_CONFIG_HOME=str(userdata / "config"),
                XDG_CACHE_HOME=str(userdata / "cache"))
+    # Original-game regression runs in the legacy environment (IMP-702).
+    env.setdefault("FYP_WORLD_PROFILE", "legacy_arcane_v1")
     def invoke(key, args, limit=90):
         meta, stdout = command([binary, *args], logs / (key + ".log"), project, env, limit)
         commands[key] = meta

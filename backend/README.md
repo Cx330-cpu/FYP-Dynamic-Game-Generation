@@ -17,8 +17,14 @@ Unified Contract **v1.2.1** backend (IMP-601 foundation, IMP-602 shared Validato
 - `schemas/` — 22 JSON Schemas (Draft 2020-12) generated from the models. Do not edit by hand.
 - `test_vectors/canonical_hash_vectors.json` — cross-language hash vectors for the Godot side (IMP-401).
 
-Not implemented here: Godot patch applier, agents, Manager, scheduler, repair, `/v1/world/update`, S2 commit, experiments.
-There is no HTTP endpoint for the Validator or the model client.
+Added since IMP-602 (current state 2026-12-05):
+
+- IMP-701: `app/api/world_update.py`, which serves `POST /v1/world/update` as an asynchronous job with poll and cancel. It runs the single-agent baseline G1 (`app/services/single_agent.py`): prompt → strict JSON → BaselineProposal → B0 → Shared Validator → envelope. The Godot side performs CAS, staging and the atomic S2 commit.
+- IMP-702: Human Output Control (`app/services/g1_replay.py`). `FYP_G1_MODE=replay` with `FYP_G1_REPLAY_SCRIPT=<script.json>` feeds scripted raw responses through the same chain, accounted as `MOCK_MODEL_CALL` with no upstream call. Job responses and audits carry `generation_source` (`ARCHIVED_MODEL_OUTPUT`, `HUMAN_CORRECTED_MODEL_OUTPUT`, `HUMAN_AUTHORED_CONTROL`, `MOCK_PLAYTEST_OUTPUT`). `FYP_G1_MODE` is `mock` (default), `replay` or `real`; real mode keeps the IMP-701 single-call guards.
+- Playtest launcher with zero real calls: `fyp/tests/imp702/start_playtest.zsh` (see `fyp/docs/phase7/IMP-702_Manual_Playtest_Guide.md`).
+
+Not implemented here: agents, Manager, scheduler (IMP-801), repair (IMP-901), experiment runner (IMP-1001).
+There is no HTTP endpoint for the Validator or the model client on their own.
 
 ## Environment
 
@@ -49,6 +55,7 @@ backend/.venv/bin/python backend/scripts/export_schemas.py --check    # fail on 
 backend/.venv/bin/python backend/scripts/generate_hash_vectors.py [--check]
 backend/.venv/bin/python backend/scripts/run_integration_check.py    # S1 -> candidate data chain
 backend/.venv/bin/python backend/scripts/render_issue_register.py [--check]  # fyp/docs/development_issue_register.md
+backend/.venv/bin/python backend/scripts/render_decision_register.py [--check]  # fyp/docs/research_decision_register.md
 backend/.venv/bin/python backend/scripts/run_imp602_demos.py          # validator + mock model-client demos -> fyp/results/phase6/imp602/
 backend/.venv/bin/python backend/scripts/llm_smoke_test.py            # real smoke tests; blocked unless authorised (below)
 backend/.venv/bin/python backend/scripts/replay_semantic_evidence.py  # offline re-check of a recorded real semantic output
@@ -149,3 +156,9 @@ Issues are tracked only in `fyp/docs/development_issue_register.json`.
 "Structurally valid" is not "ready to commit". Semantic, cross-domain, S1-dependent player-outcome (dead NPC revival,
 defeated encounter reset, completed quest reversal) and reachability checks are done by the shared Validator
 (`app/services/validator.py`), and Godot performs the authoritative CAS and atomic commit.
+
+### G1 playable opening
+
+The real adventure launcher defaults to Prompt 1.3 and accounting-only mode (`FYP_G1_UNCAPPED_ADVENTURE=1`). The opening regenerates until a playable update commits or the player cancels. Both opening and continuation record calls, tokens and costs without local session, call-count, input-token or cost caps. Request timeouts and the provider response-length setting still apply. Use `--bounded --max-calls N --max-cost-usd X` for research budgets, with `--opening-attempts 1` for a single-attempt opening. Real adventure jobs check opening paths after the Shared Validator. The client verifies a witness in the staged scene before committing. The offline launcher `fyp/tests/imp702/start_playtest.zsh g1-opening` enables the same gate explicitly for an archived replay.
+
+The audit saves the model output contract, prompt version, raw response, B0, and the typed conversion's operation and runtime-path mapping. The validator report, resolved bundle, and Godot S2 can be joined by request and bundle IDs. The session ledger distinguishes actual calls, budget refusals and unsettled provider usage. See the IMP-702 implementation report for evidence and operating commands.

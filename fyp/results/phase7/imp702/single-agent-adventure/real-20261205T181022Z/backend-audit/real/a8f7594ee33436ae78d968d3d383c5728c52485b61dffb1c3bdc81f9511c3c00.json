@@ -1,0 +1,950 @@
+{
+  "world_context": {
+    "checkpoint_type": "quest_milestone",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "quest_accepted",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.quest_runtime.quest_ruins_altar": {
+          "from": null,
+          "to": {
+            "completed_objectives": [
+              "obj_clear_altar_guard"
+            ],
+            "state": "in_progress"
+          }
+        }
+      },
+      "observation_id": "obs_000007",
+      "region_id": "reg_whisper_ruins",
+      "summary": "玩家接受了任务「祭坛的守卫」；任务「祭坛的守卫」目标完成：击败祭坛的守卫",
+      "target_ids": [
+        "quest_ruins_altar",
+        "npc_ruins_warden"
+      ],
+      "world_version_after": 8,
+      "world_version_before": 7
+    },
+    "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v8_obs_000007_a0_r5",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_ruins_warden_intro": {
+            "entry_node": "start",
+            "id": "dlg_ruins_warden_intro",
+            "nodes": {
+              "altar": {
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "next_node": "start",
+                    "text": "我会小心的。"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "ruins_altar_known",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_altar_mark",
+                    "next_node": "start",
+                    "text": "记下祭坛的位置。"
+                  }
+                ],
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。"
+              },
+              "door": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "ruins_door_hint_known",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_door_mark",
+                    "next_node": "start",
+                    "text": "我去找琳。"
+                  }
+                ],
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。"
+              },
+              "start": {
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "next_node": "altar",
+                    "text": "祭坛上有什么？"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "next_node": "door",
+                    "text": "那道石门怎么开？"
+                  },
+                  {
+                    "id": "c_leave",
+                    "next_node": null,
+                    "text": "我只是路过。"
+                  }
+                ],
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？"
+              }
+            },
+            "speaker_npc_id": "npc_ruins_warden",
+            "status": "active"
+          },
+          "dlg_scavenger_lin_intro": {
+            "entry_node": "start",
+            "id": "dlg_scavenger_lin_intro",
+            "nodes": {
+              "rumor": {
+                "choices": [
+                  {
+                    "id": "c_rumor_back",
+                    "next_node": "start",
+                    "text": "我明白了。"
+                  }
+                ],
+                "text": "有人说祭坛上供着一颗土色宝珠，可没人拿得走——石门后头的守卫太凶了。你要真想去，先弄把钥匙。"
+              },
+              "start": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "item_id": "item_key",
+                        "op": "give_item",
+                        "quantity": 1
+                      },
+                      {
+                        "key": "scavenger_met",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_scavenger_lin",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "c_take_key",
+                    "next_node": "thanks",
+                    "text": "接过钥匙（获得钥匙）"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "scavenger_rumor_heard",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_ask_rumor",
+                    "next_node": "rumor",
+                    "text": "遗迹里到底有什么？"
+                  }
+                ],
+                "text": "哟，从圣殿出来的？这年头肯往遗迹里钻的人不多了。北边那道石门锁得死死的，我这有把旧钥匙，换你一句忠告：门后那东西会发烫。"
+              },
+              "thanks": {
+                "choices": [
+                  {
+                    "id": "c_thanks_end",
+                    "next_node": null,
+                    "text": "一定。"
+                  }
+                ],
+                "text": "拿好，别弄丢了。要是你从遗迹活着回来，记得跟我说说里面的样子。"
+              }
+            },
+            "speaker_npc_id": "npc_scavenger_lin",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_ruins_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 3,
+                "hp": 6
+              }
+            ],
+            "id": "enc_ruins_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_earth"
+            ],
+            "region_id": "reg_whisper_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_ruins_warden": {
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "faction": "wanderers",
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "home_region_id": "reg_whisper_ruins",
+            "id": "npc_ruins_warden",
+            "inventory_stock": [],
+            "name": "遗迹守墓人·柯尔",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "relationships": {},
+            "role": "守墓人"
+          },
+          "npc_scavenger_lin": {
+            "active_dialogue_id": "dlg_scavenger_lin_intro",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 6,
+              "y": 4
+            },
+            "faction": "wanderers",
+            "goals": [
+              "弄清楚遗迹石门的来历"
+            ],
+            "home_region_id": "reg_scavenger_gallery",
+            "id": "npc_scavenger_lin",
+            "inventory_stock": [],
+            "name": "拾荒者琳",
+            "personality": "谨慎但热心，喜欢用情报换故事",
+            "relationships": {},
+            "role": "拾荒者"
+          }
+        },
+        "quests": {
+          "quest_ruins_altar": {
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "giver_npc_id": "npc_ruins_warden",
+            "id": "quest_ruins_altar",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "completion_condition": {
+                  "encounter_id": "enc_ruins_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败祭坛的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 15,
+              "items": []
+            },
+            "status": "active",
+            "title": "祭坛的守卫"
+          },
+          "quest_ruins_hint": {
+            "description": "拾荒者琳提到遗迹石门后藏有土色宝珠。前往低语遗迹一探究竟。",
+            "giver_npc_id": "npc_scavenger_lin",
+            "id": "quest_ruins_hint",
+            "objectives": {
+              "obj_enter_ruins": {
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_whisper_ruins"
+                },
+                "description": "抵达低语遗迹"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active",
+            "title": "石门后的低语"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声交代了四颗宝珠的使命。如今东侧回廊与北面遗迹的道路已经显现。",
+            "exits": {
+              "exit_sanctuary_east": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_region_id": "reg_scavenger_gallery",
+                "target_spawn": {
+                  "x": 6,
+                  "y": 8
+                }
+              },
+              "exit_sanctuary_north": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_whisper_ruins",
+                "target_spawn": {
+                  "x": 6,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_scavenger_gallery": {
+            "description": "圣殿东侧一条被废弃的石廊，散落着旧箱子与苔藓。有人在此扎营。",
+            "exits": {
+              "exit_gallery_to_sanctuary": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 8
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 10,
+              "width": 12
+            },
+            "id": "reg_scavenger_gallery",
+            "managed_by": "llm_generated",
+            "name": "拾荒者回廊",
+            "poi_anchors": {
+              "poi_gallery_camp": {
+                "label": "拾荒者营地",
+                "x": 6,
+                "y": 4
+              },
+              "poi_gallery_rubble": {
+                "label": "碎石堆",
+                "x": 9,
+                "y": 6
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 6,
+              "y": 8
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_whisper_ruins": {
+            "description": "圣殿北面的残破遗迹，风中似有低语。断墙之间藏着上锁的石门，门后隐约透出大地的气息。",
+            "exits": {
+              "exit_ruins_to_sanctuary": {
+                "entry_coords": {
+                  "x": 6,
+                  "y": 1
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 10,
+              "width": 12
+            },
+            "id": "reg_whisper_ruins",
+            "managed_by": "llm_generated",
+            "name": "低语遗迹",
+            "poi_anchors": {
+              "poi_ruins_altar": {
+                "label": "土之祭坛",
+                "x": 8,
+                "y": 3
+              },
+              "poi_ruins_door": {
+                "label": "上锁的石门",
+                "x": 4,
+                "y": 3
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 6,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "enc_ruins_guard": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_ruins_warden": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "region_id": "reg_whisper_ruins"
+          },
+          "npc_scavenger_lin": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 6,
+              "y": 4
+            },
+            "region_id": "reg_scavenger_gallery"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_whisper_ruins",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 6,
+            "y": 6
+          }
+        },
+        "quest_runtime": {
+          "quest_ruins_altar": {
+            "completed_objectives": [
+              "obj_clear_altar_guard"
+            ],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "ruins_altar_known": false,
+          "ruins_door_hint_known": false,
+          "scavenger_met": false,
+          "scavenger_rumor_heard": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:b66ff758a765b8f4e48b7a86ebd0eb422d4033cb222df2a35586c05241ef79e8",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v2_obs_000001_a3_r3 已提交（9 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家从序章圣殿前往低语遗迹",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "system",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_ruins",
+            "summary": "内容更新 b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [
+              "enc_ruins_guard"
+            ],
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "enemy_engaged",
+            "world_version": 6
+          },
+          {
+            "actor": "player",
+            "event_seq": 6,
+            "immutable_entity_refs": [
+              "enc_ruins_guard"
+            ],
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家击败了敌人",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "enemy_defeated",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [
+              "npc_ruins_warden",
+              "quest_ruins_altar"
+            ],
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家接受了任务「祭坛的守卫」；任务「祭坛的守卫」目标完成：击败祭坛的守卫",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "quest_accepted",
+            "world_version": 8
+          }
+        ]
+      },
+      "world_version": 8
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": null,
+  "structured_proposal_received": false,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:7f76e085c4ab2cb6df3542fff3d7157b5697566a343fd838690476f8f157da2b",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "00f76312154c45d5a9bbb70dc67c4e94",
+    "status": "CANCELLED",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": "CANCELLED",
+    "error_message": null,
+    "termination_reason": "cancelled while the request was in flight; the late response, if any, is discarded",
+    "parsed_json": null,
+    "raw_text": null,
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {},
+    "attempts": [
+      {
+        "call_id": "00f76312154c45d5a9bbb70dc67c4e94",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": null,
+        "system_fingerprint": null,
+        "provider_request_id": null,
+        "sent": true,
+        "status": "CANCELLED",
+        "error_class": "CANCELLED",
+        "error_message": "cancelled while the request was in flight; provider-side cost may still be incurred",
+        "finish_reason": null,
+        "usage": {
+          "status": "UNKNOWN",
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "request abandoned locally"
+        },
+        "raw_usage": null,
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "usage unknown"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 2899.299,
+          "extraction_ms": null,
+          "validation_ms": null
+        },
+        "started_at_utc": "2026-12-05T18:11:39.147+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:7f76e085c4ab2cb6df3542fff3d7157b5697566a343fd838690476f8f157da2b"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 36559,
+      "utf8_bytes": 38608,
+      "estimated_tokens": 36583
+    },
+    "timings_ms": {
+      "total": 2901.615
+    },
+    "parsed": null
+  },
+  "budget": {
+    "budget_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v8_obs_000007_a0_r5",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.04584,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 2.911489,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 36583,
+    "output_tokens_used": 8192,
+    "total_tokens_used": 44775,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0208053,
+    "unknown_usage_calls": 1,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "cancelled",
+  "termination_status": "REQUEST_CANCELLED",
+  "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v8_obs_000007_a0_r5",
+  "generation_source": {
+    "label": "REAL_CALL_NO_OUTPUT"
+  }
+}

@@ -1,0 +1,83 @@
+{
+ "decision": "update",
+ "generation_intent": "取得风之宝珠后，高地山顶的石灵开始躁动；击退它们会唤醒大地，土之宝珠随之出现。",
+ "operations": [
+  {
+   "op_id": "op_enc_peak",
+   "op": "create",
+   "domain": "encounters",
+   "target_id": "$tmp_peak_enc",
+   "patch": {
+    "region_id": "region_gen_wind",
+    "status": "active",
+    "trigger_anchor": "poi_peak",
+    "enemies": [
+     {
+      "archetype_prefab": "spike_spin",
+      "count": 3,
+      "hp": 2,
+      "damage": 1
+     }
+    ],
+    "loot_table": []
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "山顶石灵"
+  },
+  {
+   "op_id": "op_evt_earth",
+   "op": "create",
+   "domain": "world_events",
+   "target_id": "$tmp_earth_awakening",
+   "patch": {
+    "title": "大地苏醒",
+    "status": "active",
+    "description": "石灵被击退后，大地回应了旅人，土之宝珠从石塚中升起。",
+    "affected_region_ids": [
+     "region_gen_wind"
+    ],
+    "affected_npc_ids": [
+     "npc_gen_hermit"
+    ],
+    "trigger_condition": {
+     "predicate": "encounter_defeated",
+     "encounter_id": "$tmp_peak_enc"
+    },
+    "effects": [
+     {
+      "op": "give_item",
+      "item_id": "item_orb_earth",
+      "quantity": 1
+     },
+     {
+      "op": "set_flag",
+      "key": "earth_awakened",
+      "value": true
+     }
+    ],
+    "delay_turns": 0
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "土之宝珠"
+  },
+  {
+   "op_id": "op_dlg_hermit_peak",
+   "op": "update",
+   "domain": "dialogues",
+   "target_id": "dialogue_gen_hermit_talk",
+   "patch": {
+    "nodes": {
+     "gift": {
+      "text": "山顶的石灵在躁动……击退它们，大地会回应你。"
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "指引最后一颗宝珠"
+  }
+ ],
+ "runtime_adjustments": []
+}

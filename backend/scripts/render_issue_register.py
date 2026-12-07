@@ -18,7 +18,7 @@ REPO_ROOT = _bootstrap.BACKEND_ROOT.parent
 REGISTER_JSON = REPO_ROOT / "fyp" / "docs" / "development_issue_register.json"
 REGISTER_MD = REGISTER_JSON.with_suffix(".md")
 PROGRESS_KEYS = (("IMP-601", "imp601_progress"), ("IMP-401", "imp401_progress"), ("IMP-602", "imp602_progress"),
-                 ("IMP-501", "imp501_progress"))
+                 ("IMP-501", "imp501_progress"), ("IMP-701", "imp701_progress"), ("IMP-702", "imp702_progress"))
 ISSUE_EXTRA_FIELDS = (("researcher_decision", "研究人员决定"), ("prompt_v2_real_result", "提示 v2 真实复核结果"), ("impact", "影响范围"), ("follow_up", "后续任务"),
                       ("blocks_imp501", "是否阻塞 IMP-501"))
 

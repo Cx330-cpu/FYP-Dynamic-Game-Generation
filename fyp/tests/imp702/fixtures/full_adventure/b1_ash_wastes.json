@@ -1,0 +1,206 @@
+{
+ "decision": "update",
+ "generation_intent": "圣殿东门通往灰烬荒原；守望者指引方向；击败余烬中的尖刺怪可以取回火之宝珠。",
+ "operations": [
+  {
+   "op_id": "op_region_ash",
+   "op": "create",
+   "domain": "regions",
+   "target_id": "$tmp_ash",
+   "patch": {
+    "name": "灰烬荒原",
+    "region_type": "wilderness",
+    "status": "active",
+    "description": "圣殿东门外被火焰灼烧过的荒原，一道焦黑的断墙横在中央。",
+    "grid_size": {
+     "width": 10,
+     "height": 8
+    },
+    "tile_theme": "ground_tileset",
+    "spawn_point": {
+     "x": 2,
+     "y": 4
+    },
+    "exits": {
+     "exit_ash_to_sanctuary": {
+      "target_region_id": "reg_sanctuary",
+      "entry_coords": {
+       "x": 0,
+       "y": 4
+      },
+      "target_spawn": {
+       "x": 3,
+       "y": 5
+      },
+      "locked": false
+     }
+    },
+    "poi_anchors": {
+     "poi_embers": {
+      "x": 7,
+      "y": 3,
+      "label": "余烬中盘旋的尖刺怪"
+     },
+     "poi_ruin": {
+      "x": 7,
+      "y": 6,
+      "label": "坍塌的火神祭坛"
+     }
+    },
+    "spatial_layout": {
+     "layout_template": "open_chamber",
+     "walkable_bounds": {
+      "x": 0,
+      "y": 0,
+      "w": 10,
+      "h": 8
+     },
+     "blocked_zones": [
+      {
+       "x": 5,
+       "y": 1,
+       "w": 1,
+       "h": 5
+      }
+     ],
+     "corridors": [
+      {
+       "from": {
+        "x": 4,
+        "y": 3
+       },
+       "to": {
+        "x": 6,
+        "y": 3
+       },
+       "width": 1
+      }
+     ]
+    },
+    "managed_by": "llm_generated"
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "第一个生成区域"
+  },
+  {
+   "op_id": "op_sanctuary_exit_ash",
+   "op": "update",
+   "domain": "regions",
+   "target_id": "reg_sanctuary",
+   "patch": {
+    "exits": {
+     "exit_sanctuary_to_ash": {
+      "target_region_id": "$tmp_ash",
+      "entry_coords": {
+       "x": 5,
+       "y": 4
+      },
+      "target_spawn": {
+       "x": 2,
+       "y": 4
+      },
+      "locked": false
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "圣殿东门"
+  },
+  {
+   "op_id": "op_npc_keeper",
+   "op": "create",
+   "domain": "npcs",
+   "target_id": "$tmp_keeper",
+   "patch": {
+    "name": "圣殿守望者塞拉",
+    "role": "guide",
+    "faction": "sanctuary",
+    "archetype_prefab": "npc_villager",
+    "status": "active",
+    "personality": "沉稳、慈祥",
+    "home_region_id": "reg_sanctuary",
+    "default_position": {
+     "x": 2,
+     "y": 2
+    },
+    "active_dialogue_id": "$tmp_keeper_talk",
+    "inventory_stock": [],
+    "relationships": {},
+    "goals": [
+     "指引旅人寻找四颗宝珠"
+    ],
+    "allowed_behaviors": [
+     "talk"
+    ]
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "向导"
+  },
+  {
+   "op_id": "op_dlg_keeper",
+   "op": "create",
+   "domain": "dialogues",
+   "target_id": "$tmp_keeper_talk",
+   "patch": {
+    "speaker_npc_id": "$tmp_keeper",
+    "status": "active",
+    "entry_node": "greet",
+    "nodes": {
+     "greet": {
+      "text": "东边的门后升起了灰烬。火之宝珠的气息就在那片荒原里。",
+      "choices": [
+       {
+        "id": "ask",
+        "text": "我该怎么做？",
+        "next_node": "advice",
+        "effects": []
+       },
+       {
+        "id": "leave",
+        "text": "我这就出发。",
+        "next_node": null,
+        "effects": []
+       }
+      ]
+     },
+     "advice": {
+      "text": "荒原上的尖刺怪守着余烬。击败它们，宝珠自会现身。",
+      "choices": []
+     }
+    }
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "向导对话"
+  },
+  {
+   "op_id": "op_enc_ash",
+   "op": "create",
+   "domain": "encounters",
+   "target_id": "$tmp_ash_enc",
+   "patch": {
+    "region_id": "$tmp_ash",
+    "status": "active",
+    "trigger_anchor": "poi_embers",
+    "enemies": [
+     {
+      "archetype_prefab": "spike_spin",
+      "count": 2,
+      "hp": 2,
+      "damage": 1
+     }
+    ],
+    "loot_table": [
+     "item_orb_fire"
+    ]
+   },
+   "agent_id": "single_agent_baseline",
+   "task_id": "g1",
+   "reason": "火之宝珠的守卫"
+  }
+ ],
+ "runtime_adjustments": []
+}

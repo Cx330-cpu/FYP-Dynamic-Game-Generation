@@ -15,6 +15,9 @@ func _ready() -> void:
 func spawn_player() -> void:
 	var txn := WorldRegistry.begin_region_entry()
 	var playerNode = player.instantiate() as Player
+	if ContentRuntime.adventure_start.pending:
+		playerNode.lock_controls()
+		playerNode.process_mode = Node.PROCESS_MODE_DISABLED
 	get_parent().add_child.call_deferred(playerNode)
 	playerNode.global_position = spawn_location.global_position
 

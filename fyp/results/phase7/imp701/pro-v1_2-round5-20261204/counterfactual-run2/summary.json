@@ -1,0 +1,115 @@
+{
+  "label": "HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE",
+  "ncc_id": "NCC-IMP701-R5",
+  "original_request_id": "03b95cabd9d73e7f25c366d5_g0_req_world_arcane_quest_001_v6_obs_000004",
+  "passed": true,
+  "counts_as_llm_success": false,
+  "counts_as_rq2": false,
+  "human_edit": {
+    "label": "HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE",
+    "edits": [
+      {
+        "op": "add",
+        "path": "/operations/upd_dialogue_gen_warden_talk_v2/patch/nodes/new_quest/choices/0/effects/-",
+        "value": {
+          "op": "give_item",
+          "item_id": "item_key",
+          "quantity": 1
+        },
+        "previous_effects": [
+          {
+            "op": "set_flag",
+            "key": "fire_key_quest_offered",
+            "value": true
+          }
+        ],
+        "rationale": "Add an engine-supported give_item acquisition path for item_key so functional search can prove FOUND."
+      },
+      {
+        "op": "replace",
+        "path": "/operations/create_quest_gen_fire_key_quest/patch/rewards",
+        "previous_value": {
+          "gold": 5,
+          "items": [
+            "item_gen_charm"
+          ]
+        },
+        "value": {
+          "gold": 5,
+          "items": []
+        },
+        "rationale": "Remove duplicate non-stackable item_gen_charm reward so Godot turn-in can succeed while retaining herb charm."
+      }
+    ],
+    "counts_as_llm_success": false,
+    "counts_as_rq2": false
+  },
+  "checks": {
+    "menu": "PASS",
+    "play": "PASS",
+    "seed": "PASS",
+    "exact_context": "PASS",
+    "herb_completed_s1": "PASS",
+    "herb_reward_s1": "PASS",
+    "commit": "PASS",
+    "s2_hash": "PASS",
+    "herb_preserved_s2": "PASS",
+    "fire_quest_defined": "PASS",
+    "post_s2_choices": "PASS",
+    "got_key": "PASS",
+    "fire_accepted_or_ready": "PASS",
+    "turn_in_clicked": "PASS",
+    "fire_completed": "PASS",
+    "herb_still_completed": "PASS",
+    "rewards_retained": "PASS"
+  },
+  "python_verification": {
+    "after_context": {
+      "kind": "WorldContext",
+      "status": "PASS",
+      "capability_gap_errors": [],
+      "other_errors": []
+    },
+    "after_key_context": {
+      "kind": "WorldContext",
+      "status": "PASS",
+      "capability_gap_errors": [],
+      "other_errors": []
+    },
+    "s1_context": {
+      "kind": "WorldContext",
+      "status": "PASS",
+      "capability_gap_errors": [],
+      "other_errors": []
+    },
+    "s2_snapshot": {
+      "kind": "WorldSnapshot",
+      "stage": "S2_COMMITTED",
+      "status": "PASS",
+      "errors": [],
+      "hash_recomputes": true,
+      "model_valid": true
+    },
+    "s2_derivation:human_corrected": {
+      "status": "PASS",
+      "checks": {
+        "event_type_content_update": true,
+        "event_world_version": true,
+        "hash_recomputes": true,
+        "equals_candidate_plus_rule": true,
+        "model_valid": true
+      },
+      "candidate_state_hash": "sha256:27e64dfc2fb89daf00bf74d75f7c6cf4d6400827fa0e69fec3b60f8ae168f4b0",
+      "s2_state_hash": "sha256:6cb5ba67fa47ab264538a84fd106c5a27f6e434c55794d73a3c5fd8c3af036aa"
+    }
+  },
+  "engine": {
+    "exit": 0,
+    "killed": null,
+    "seconds": 5.043,
+    "timeout": 180,
+    "log": "logs/engine.log",
+    "script_errors": []
+  },
+  "provider_calls": 0
+}

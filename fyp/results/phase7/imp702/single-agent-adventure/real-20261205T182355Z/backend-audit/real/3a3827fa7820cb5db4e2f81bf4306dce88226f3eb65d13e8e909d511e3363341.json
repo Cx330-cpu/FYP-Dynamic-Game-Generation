@@ -1,0 +1,3827 @@
+{
+  "opening_attempt": 2,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:c608917630823f7bcb8b38811e656e9d0cbaa4f142b06b154ac74b5f52d8ce92",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "cc1179f9777547f89cad3adb679e3181",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wind_corridor",
+          "reason": "为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_wind_corridor",
+            "name": "风回廊",
+            "region_type": "exploration",
+            "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [
+                {
+                  "from": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "to": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "width": 1
+                }
+              ],
+              "blocked_zones": [],
+              "walkable_bounds": null
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_corridor_relief": {
+                "x": 9,
+                "y": 3,
+                "label": "风之浮雕"
+              },
+              "poi_wind_corridor_gust": {
+                "x": 6,
+                "y": 7,
+                "label": "穿堂风口"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_wind_corridor",
+          "reason": "在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_east",
+          "exit": {
+            "target_region_id": "reg_wind_corridor",
+            "entry_coords": {
+              "x": 6,
+              "y": 3
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 5
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_connect_wind_corridor_back_to_sanctuary",
+          "reason": "风回廊西侧设返回圣殿的出口，保证双向往返，玩家不会被困。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_wind_corridor",
+          "exit_id": "exit_wind_corridor_west",
+          "exit": {
+            "target_region_id": "reg_sanctuary",
+            "entry_coords": {
+              "x": 5,
+              "y": 5
+            },
+            "target_spawn": {
+              "x": 5,
+              "y": 5
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_npc_temple_keeper_lin",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_keeper_lin",
+            "name": "守殿者琳",
+            "role": "守殿者",
+            "faction": "圣殿",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静、耐心，对古老传说如数家珍",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_keeper_lin_intro",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "引导迷途者踏上四宝珠之路"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "runtime": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dlg_keeper_lin_intro",
+          "reason": "创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_keeper_lin_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_keeper_lin_intro",
+            "speaker_npc_id": "npc_keeper_lin",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "我该先去哪儿？",
+                    "next_node": "advice"
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我愿承担此任。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "advice": {
+                "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+                "choices": [
+                  {
+                    "id": "c_advice_accept",
+                    "text": "好，我这就去。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_wind_corridor",
+          "reason": "给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_wind_corridor",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "quest_wind_corridor",
+            "title": "风之回廊的低语",
+            "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+            "giver_npc_id": "npc_keeper_lin",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "objectives": {
+              "obj_enter_wind_corridor": {
+                "description": "抵达风回廊",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_wind_corridor"
+                }
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_update_sanctuary_desc",
+          "reason": "在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。",
+          "kind": "standard",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_wind_corridor_flag",
+          "path": "world_flags.quest_wind_corridor_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。\",\"operations\":[{\"op_id\":\"op_create_region_wind_corridor\",\"reason\":\"为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。\",\"kind\":\"create_region\",\"region\":{\"id\":\"reg_wind_corridor\",\"name\":\"风回廊\",\"region_type\":\"exploration\",\"description\":\"圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。\",\"grid_size\":{\"width\":12,\"height\":10},\"tile_theme\":\"ground_tileset\",\"managed_by\":\"llm_generated\",\"spawn_point\":{\"x\":2,\"y\":5},\"spatial_layout\":{\"layout_template\":\"open_chamber\",\"corridors\":[{\"from\":{\"x\":11,\"y\":5},\"to\":{\"x\":11,\"y\":5},\"width\":1}],\"blocked_zones\":[],\"walkable_bounds\":null},\"exits\":{},\"poi_anchors\":{\"poi_wind_corridor_relief\":{\"x\":9,\"y\":3,\"label\":\"风之浮雕\"},\"poi_wind_corridor_gust\":{\"x\":6,\"y\":7,\"label\":\"穿堂风口\"}}}},{\"op_id\":\"op_connect_sanctuary_to_wind_corridor\",\"reason\":\"在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。\",\"kind\":\"connect_regions\",\"source_region_id\":\"reg_sanctuary\",\"exit_id\":\"exit_sanctuary_east\",\"exit\":{\"target_region_id\":\"reg_wind_corridor\",\"entry_coords\":{\"x\":6,\"y\":3},\"target_spawn\":{\"x\":2,\"y\":5},\"locked\":false,\"lock_item_id\":null,\"unlock_condition\":null}},{\"op_id\":\"op_connect_wind_corridor_back_to_sanctuary\",\"reason\":\"风回廊西侧设返回圣殿的出口，保证双向往返，玩家不会被困。\",\"kind\":\"connect_regions\",\"source_region_id\":\"reg_wind_corridor\",\"exit_id\":\"exit_wind_corridor_west\",\"exit\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":5,\"y\":5},\"target_spawn\":{\"x\":5,\"y\":5},\"locked\":false,\"lock_item_id\":null,\"unlock_condition\":null}},{\"op_id\":\"op_create_npc_temple_keeper_lin\",\"reason\":\"在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。\",\"kind\":\"create_npc\",\"npc\":{\"id\":\"npc_keeper_lin\",\"name\":\"守殿者琳\",\"role\":\"守殿者\",\"faction\":\"圣殿\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"沉静、耐心，对古老传说如数家珍\",\"home_region_id\":\"reg_sanctuary\",\"default_position\":{\"x\":4,\"y\":4},\"active_dialogue_id\":\"dlg_keeper_lin_intro\",\"allowed_behaviors\":[\"talk\",\"idle\"],\"goals\":[\"引导迷途者踏上四宝珠之路\"],\"inventory_stock\":[],\"relationships\":{}},\"runtime\":{\"region_id\":\"reg_sanctuary\",\"position\":{\"x\":4,\"y\":4},\"alive\":true,\"disposition_to_player\":\"friendly\",\"affinity_to_player\":0}},{\"op_id\":\"op_create_dlg_keeper_lin_intro\",\"reason\":\"创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。\",\"kind\":\"standard\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_keeper_lin_intro\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"patch\":{\"id\":\"dlg_keeper_lin_intro\",\"speaker_npc_id\":\"npc_keeper_lin\",\"entry_node\":\"start\",\"status\":\"active\",\"nodes\":{\"start\":{\"text\":\"你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。\",\"choices\":[{\"id\":\"c_ask_wind\",\"text\":\"我该先去哪儿？\",\"next_node\":\"advice\"},{\"id\":\"c_accept\",\"text\":\"我愿承担此任。\",\"next_node\":\"blessing\",\"effects\":[{\"op\":\"set_flag\",\"key\":\"quest_wind_corridor_started\",\"value\":true},{\"op\":\"give_item\",\"item_id\":\"item_key\",\"quantity\":1},{\"op\":\"modify_npc_affinity\",\"npc_id\":\"npc_keeper_lin\",\"delta\":5}]}]},\"advice\":{\"text\":\"东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。\",\"choices\":[{\"id\":\"c_advice_accept\",\"text\":\"好，我这就去。\",\"next_node\":\"blessing\",\"effects\":[{\"op\":\"set_flag\",\"key\":\"quest_wind_corridor_started\",\"value\":true},{\"op\":\"give_item\",\"item_id\":\"item_key\",\"quantity\":1},{\"op\":\"modify_npc_affinity\",\"npc_id\":\"npc_keeper_lin\",\"delta\":5}]}]},\"blessing\":{\"text\":\"愿风为你开路。这把钥匙收好，前路或许还有锁上的门。\",\"choices\":[]}}}},{\"op_id\":\"op_create_quest_wind_corridor\",\"reason\":\"给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。\",\"kind\":\"standard\",\"op\":\"create\",\"domain\":\"quests\",\"target_id\":\"quest_wind_corridor\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"patch\":{\"id\":\"quest_wind_corridor\",\"title\":\"风之回廊的低语\",\"description\":\"守殿者琳请你先到东侧的风回廊查看古老浮雕。\",\"giver_npc_id\":\"npc_keeper_lin\",\"optional\":false,\"prerequisite_quest_ids\":[],\"rewards\":{\"gold\":10,\"items\":[]},\"objectives\":{\"obj_enter_wind_corridor\":{\"description\":\"抵达风回廊\",\"optional\":false,\"completion_condition\":{\"predicate\":\"in_region\",\"region_id\":\"reg_wind_corridor\"}}},\"status\":\"active\"}},{\"op_id\":\"op_update_sanctuary_desc\",\"reason\":\"在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。\",\"kind\":\"standard\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"patch\":{\"description\":\"旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。\"}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_init_wind_corridor_flag\",\"path\":\"world_flags.quest_wind_corridor_started\",\"value\":false,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "18a85ded-232c-4153-9248-f133bb05814d",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796495052,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "cc1179f9777547f89cad3adb679e3181",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8278,
+          "output_tokens": 1715,
+          "total_tokens": 9993,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1715,
+          "prompt_tokens": 8278,
+          "total_tokens": 9993,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 1494
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002546904,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.01,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6727.653,
+          "extraction_ms": null,
+          "validation_ms": 1.683
+        },
+        "started_at_utc": "2026-12-05T18:24:12.560+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:c608917630823f7bcb8b38811e656e9d0cbaa4f142b06b154ac74b5f52d8ce92"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29641,
+      "utf8_bytes": 30331,
+      "estimated_tokens": 29665
+    },
+    "timings_ms": {
+      "total": 6731.802
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wind_corridor",
+          "reason": "为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_wind_corridor",
+            "name": "风回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_corridor_relief": {
+                "x": 9,
+                "y": 3,
+                "label": "风之浮雕"
+              },
+              "poi_wind_corridor_gust": {
+                "x": 6,
+                "y": 7,
+                "label": "穿堂风口"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "to": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "width": 1
+                }
+              ]
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_wind_corridor",
+          "reason": "在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_east",
+          "exit": {
+            "target_region_id": "reg_wind_corridor",
+            "entry_coords": {
+              "x": 6,
+              "y": 3
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 5
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_connect_wind_corridor_back_to_sanctuary",
+          "reason": "风回廊西侧设返回圣殿的出口，保证双向往返，玩家不会被困。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_wind_corridor",
+          "exit_id": "exit_wind_corridor_west",
+          "exit": {
+            "target_region_id": "reg_sanctuary",
+            "entry_coords": {
+              "x": 5,
+              "y": 5
+            },
+            "target_spawn": {
+              "x": 5,
+              "y": 5
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_npc_temple_keeper_lin",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_keeper_lin",
+            "name": "守殿者琳",
+            "role": "守殿者",
+            "faction": "圣殿",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "沉静、耐心，对古老传说如数家珍",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_keeper_lin_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导迷途者踏上四宝珠之路"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dlg_keeper_lin_intro",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_keeper_lin_intro",
+          "patch": {
+            "id": "dlg_keeper_lin_intro",
+            "speaker_npc_id": "npc_keeper_lin",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "我该先去哪儿？",
+                    "next_node": "advice"
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我愿承担此任。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "advice": {
+                "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+                "choices": [
+                  {
+                    "id": "c_advice_accept",
+                    "text": "好，我这就去。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_quest_wind_corridor",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_wind_corridor",
+          "patch": {
+            "id": "quest_wind_corridor",
+            "title": "风之回廊的低语",
+            "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+            "giver_npc_id": "npc_keeper_lin",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "objectives": {
+              "obj_enter_wind_corridor": {
+                "description": "抵达风回廊",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_wind_corridor"
+                }
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_sanctuary_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_wind_corridor_flag",
+          "path": "world_flags.quest_wind_corridor_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_region_wind_corridor",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_wind_corridor"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_connect_sanctuary_to_wind_corridor",
+        "outputs": [
+          {
+            "operation_id": "op_connect_sanctuary_to_wind_corridor",
+            "path": "exits.exit_sanctuary_east"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_connect_wind_corridor_back_to_sanctuary",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_wind_corridor",
+            "path": "exits.exit_wind_corridor_west"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_create_npc_temple_keeper_lin",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_temple_keeper_lin"
+          },
+          {
+            "adjustment_id": "op_create_npc_temple_keeper_lin__runtime",
+            "path": "npc_runtime.npc_keeper_lin"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_create_dlg_keeper_lin_intro",
+        "outputs": [
+          {
+            "operation_id": "op_create_dlg_keeper_lin_intro"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_create_quest_wind_corridor",
+        "outputs": [
+          {
+            "operation_id": "op_create_quest_wind_corridor"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "op_id": "op_update_sanctuary_desc",
+        "outputs": [
+          {
+            "operation_id": "op_update_sanctuary_desc"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_wind_corridor_flag",
+        "path": "world_flags.quest_wind_corridor_started"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。",
+    "operations": [
+      {
+        "op_id": "op_create_region_wind_corridor",
+        "reason": "为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_wind_corridor",
+        "patch": {
+          "id": "reg_wind_corridor",
+          "name": "风回廊",
+          "region_type": "exploration",
+          "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+          "grid_size": {
+            "width": 12,
+            "height": 10
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 5
+          },
+          "exits": {
+            "exit_wind_corridor_west": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 5,
+                "y": 5
+              },
+              "target_spawn": {
+                "x": 5,
+                "y": 5
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_wind_corridor_relief": {
+              "x": 9,
+              "y": 3,
+              "label": "风之浮雕"
+            },
+            "poi_wind_corridor_gust": {
+              "x": 6,
+              "y": 7,
+              "label": "穿堂风口"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "walkable_bounds": null,
+            "blocked_zones": [],
+            "corridors": [
+              {
+                "from": {
+                  "x": 11,
+                  "y": 5
+                },
+                "to": {
+                  "x": 11,
+                  "y": 5
+                },
+                "width": 1
+              }
+            ]
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_connect_sanctuary_to_wind_corridor",
+        "reason": "在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "exits": {
+            "exit_sanctuary_east": {
+              "target_region_id": "reg_wind_corridor",
+              "entry_coords": {
+                "x": 6,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 5
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_temple_keeper_lin",
+        "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_keeper_lin",
+        "patch": {
+          "id": "npc_keeper_lin",
+          "name": "守殿者琳",
+          "role": "守殿者",
+          "faction": "圣殿",
+          "archetype_prefab": "npc_villager",
+          "personality": "沉静、耐心，对古老传说如数家珍",
+          "home_region_id": "reg_sanctuary",
+          "default_position": {
+            "x": 4,
+            "y": 4
+          },
+          "active_dialogue_id": "dlg_keeper_lin_intro",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "引导迷途者踏上四宝珠之路"
+          ],
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dlg_keeper_lin_intro",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_keeper_lin_intro",
+        "patch": {
+          "id": "dlg_keeper_lin_intro",
+          "speaker_npc_id": "npc_keeper_lin",
+          "entry_node": "start",
+          "status": "active",
+          "nodes": {
+            "start": {
+              "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+              "choices": [
+                {
+                  "id": "c_ask_wind",
+                  "text": "我该先去哪儿？",
+                  "next_node": "advice"
+                },
+                {
+                  "id": "c_accept",
+                  "text": "我愿承担此任。",
+                  "next_node": "blessing",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "quest_wind_corridor_started",
+                      "value": true
+                    },
+                    {
+                      "op": "give_item",
+                      "item_id": "item_key",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_keeper_lin",
+                      "delta": 5
+                    }
+                  ]
+                }
+              ]
+            },
+            "advice": {
+              "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+              "choices": [
+                {
+                  "id": "c_advice_accept",
+                  "text": "好，我这就去。",
+                  "next_node": "blessing",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "quest_wind_corridor_started",
+                      "value": true
+                    },
+                    {
+                      "op": "give_item",
+                      "item_id": "item_key",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_keeper_lin",
+                      "delta": 5
+                    }
+                  ]
+                }
+              ]
+            },
+            "blessing": {
+              "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+              "choices": []
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_quest_wind_corridor",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_wind_corridor",
+        "patch": {
+          "id": "quest_wind_corridor",
+          "title": "风之回廊的低语",
+          "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+          "giver_npc_id": "npc_keeper_lin",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "rewards": {
+            "gold": 10,
+            "items": []
+          },
+          "objectives": {
+            "obj_enter_wind_corridor": {
+              "description": "抵达风回廊",
+              "optional": false,
+              "completion_condition": {
+                "predicate": "in_region",
+                "region_id": "reg_wind_corridor"
+              }
+            }
+          },
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_sanctuary_desc",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_wind_corridor_flag",
+        "path": "world_flags.quest_wind_corridor_started",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。"
+      },
+      {
+        "adjustment_id": "op_create_npc_temple_keeper_lin__runtime",
+        "path": "npc_runtime.npc_keeper_lin",
+        "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+        "value": {
+          "region_id": "reg_sanctuary",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 7.051,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2_6b2273aa3599",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_wind_corridor",
+          "writer_operation": "op_update_sanctuary_desc",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.walkable_bounds",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_connect_sanctuary_to_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.advice.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.advice.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.blessing.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.blessing.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.start.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "nodes.start.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_keeper_lin_intro",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_create_dlg_keeper_lin_intro",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_connect_sanctuary_to_wind_corridor",
+          "field_path": "exits.exit_sanctuary_east.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_npc_temple_keeper_lin",
+          "writer_operation": "op_update_sanctuary_desc",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_dlg_keeper_lin_intro",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_keeper_lin",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_npc_temple_keeper_lin",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.walkable_bounds",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_create_quest_wind_corridor",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.lock_item_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "exits.exit_wind_corridor_west.unlock_condition",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_gust.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "poi_anchors.poi_wind_corridor_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spatial_layout.walkable_bounds",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_wind_corridor",
+          "reader_operation": "op_update_sanctuary_desc",
+          "writer_operation": "op_create_region_wind_corridor",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.701,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.007,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.742,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.178,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.154,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.135,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.289,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。",
+      "operations": [
+        {
+          "op_id": "op_create_region_wind_corridor",
+          "reason": "为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_wind_corridor",
+          "patch": {
+            "id": "reg_wind_corridor",
+            "name": "风回廊",
+            "region_type": "exploration",
+            "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_wind_corridor_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_wind_corridor_relief": {
+                "x": 9,
+                "y": 3,
+                "label": "风之浮雕"
+              },
+              "poi_wind_corridor_gust": {
+                "x": 6,
+                "y": 7,
+                "label": "穿堂风口"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "to": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "width": 1
+                }
+              ]
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_wind_corridor",
+          "reason": "在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_wind_corridor",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_temple_keeper_lin",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_keeper_lin",
+          "patch": {
+            "id": "npc_keeper_lin",
+            "name": "守殿者琳",
+            "role": "守殿者",
+            "faction": "圣殿",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静、耐心，对古老传说如数家珍",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_keeper_lin_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导迷途者踏上四宝珠之路"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dlg_keeper_lin_intro",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_keeper_lin_intro",
+          "patch": {
+            "id": "dlg_keeper_lin_intro",
+            "speaker_npc_id": "npc_keeper_lin",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "我该先去哪儿？",
+                    "next_node": "advice"
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我愿承担此任。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "advice": {
+                "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+                "choices": [
+                  {
+                    "id": "c_advice_accept",
+                    "text": "好，我这就去。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_wind_corridor",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_wind_corridor",
+          "patch": {
+            "id": "quest_wind_corridor",
+            "title": "风之回廊的低语",
+            "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+            "giver_npc_id": "npc_keeper_lin",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "objectives": {
+              "obj_enter_wind_corridor": {
+                "description": "抵达风回廊",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_wind_corridor"
+                }
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_sanctuary_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_wind_corridor_flag",
+          "path": "world_flags.quest_wind_corridor_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。"
+        },
+        {
+          "adjustment_id": "op_create_npc_temple_keeper_lin__runtime",
+          "path": "npc_runtime.npc_keeper_lin",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+          "value": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_create_region_wind_corridor",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_wind_corridor",
+          "patch": {
+            "id": "reg_wind_corridor",
+            "name": "风回廊",
+            "region_type": "exploration",
+            "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_wind_corridor_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_wind_corridor_relief": {
+                "x": 9,
+                "y": 3,
+                "label": "风之浮雕"
+              },
+              "poi_wind_corridor_gust": {
+                "x": 6,
+                "y": 7,
+                "label": "穿堂风口"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "to": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "width": 1
+                }
+              ]
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为开场后的玩家提供可到达、可探索的第一个区域，承载推进路径与首颗宝珠线索的伏笔。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_connect_sanctuary_to_wind_corridor",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_wind_corridor",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在序章圣殿东墙开出通往风回廊的出口，使开场后的玩家有真实可行走的下一步。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_temple_keeper_lin",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_keeper_lin",
+          "patch": {
+            "id": "npc_keeper_lin",
+            "name": "守殿者琳",
+            "role": "守殿者",
+            "faction": "圣殿",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静、耐心，对古老传说如数家珍",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_keeper_lin_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导迷途者踏上四宝珠之路"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dlg_keeper_lin_intro",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_keeper_lin_intro",
+          "patch": {
+            "id": "dlg_keeper_lin_intro",
+            "speaker_npc_id": "npc_keeper_lin",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "我该先去哪儿？",
+                    "next_node": "advice"
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我愿承担此任。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "advice": {
+                "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+                "choices": [
+                  {
+                    "id": "c_advice_accept",
+                    "text": "好，我这就去。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_keeper_lin",
+                        "delta": 5
+                      }
+                    ]
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建守殿者琳的对话，包含接受任务并给予钥匙的选项效果，使玩家能实际推进。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_wind_corridor",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_wind_corridor",
+          "patch": {
+            "id": "quest_wind_corridor",
+            "title": "风之回廊的低语",
+            "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+            "giver_npc_id": "npc_keeper_lin",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "objectives": {
+              "obj_enter_wind_corridor": {
+                "description": "抵达风回廊",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_wind_corridor"
+                }
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "给玩家一个立即可完成的首个任务：抵达风回廊，奖励少量金币并与守殿者建立联系。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_sanctuary_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿描述中加入东侧出口与守殿者，帮助玩家理解新开的路径。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_wind_corridor_flag",
+          "path": "world_flags.quest_wind_corridor_started",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化任务门槛旗标，保证后续读取时为显式 false 而非 null。"
+        },
+        {
+          "adjustment_id": "op_create_npc_temple_keeper_lin__runtime",
+          "path": "npc_runtime.npc_keeper_lin",
+          "value": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿放置一位可对话的守殿者，通过对话选项交代四宝珠使命、给出首个小任务与钥匙，形成可玩的推进循环。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "开场结束后，玩家位于仅有宝珠硬币与封闭区块的序章圣殿，没有任何出口与 NPC，无法推进宏大目标。本次在圣殿东侧开出一条通往『风回廊』的探索出口，并放置一位守殿者 NPC：她提供可立即完成的首个小任务（探索风回廊），以对话选项推进世界状态并给出钥匙，使玩家有明确的可行进目标与下一步奖励，同时为后续四宝珠之路做铺垫。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:e423665f9001a563a820e9a69a105ebd975ea316e2c3929c76954b4ebb684474",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。守殿者琳立于殿中，东墙的裂口通向风声呼啸的回廊。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_wind_corridor",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_wind_corridor": {
+            "id": "reg_wind_corridor",
+            "name": "风回廊",
+            "region_type": "exploration",
+            "description": "圣殿东侧的一条高挑回廊，风从破损的窗棂间穿过，墙上的古老浮雕隐约描绘着四枚环列的石珠。回廊尽头似乎还通往更深处。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_wind_corridor_west": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_wind_corridor_relief": {
+                "x": 9,
+                "y": 3,
+                "label": "风之浮雕"
+              },
+              "poi_wind_corridor_gust": {
+                "x": 6,
+                "y": 7,
+                "label": "穿堂风口"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": null,
+              "blocked_zones": [],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "to": {
+                    "x": 11,
+                    "y": 5
+                  },
+                  "width": 1
+                }
+              ]
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_keeper_lin": {
+            "id": "npc_keeper_lin",
+            "name": "守殿者琳",
+            "role": "守殿者",
+            "faction": "圣殿",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静、耐心，对古老传说如数家珍",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_keeper_lin_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导迷途者踏上四宝珠之路"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_keeper_lin_intro": {
+            "id": "dlg_keeper_lin_intro",
+            "speaker_npc_id": "npc_keeper_lin",
+            "status": "active",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你听完了圣殿之声的呼唤吧。四颗宝珠散落世间——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "我该先去哪儿？",
+                    "next_node": "advice"
+                  },
+                  {
+                    "id": "c_accept",
+                    "text": "我愿承担此任。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 5,
+                        "npc_id": "npc_keeper_lin"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "advice": {
+                "text": "东侧的风回廊是第一站。浮雕上刻着宝珠的方位，去看一眼，答案自会浮现。",
+                "choices": [
+                  {
+                    "id": "c_advice_accept",
+                    "text": "好，我这就去。",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "quest_wind_corridor_started",
+                        "value": true
+                      },
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 5,
+                        "npc_id": "npc_keeper_lin"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿风为你开路。这把钥匙收好，前路或许还有锁上的门。",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_wind_corridor": {
+            "id": "quest_wind_corridor",
+            "title": "风之回廊的低语",
+            "giver_npc_id": "npc_keeper_lin",
+            "status": "active",
+            "optional": false,
+            "description": "守殿者琳请你先到东侧的风回廊查看古老浮雕。",
+            "objectives": {
+              "obj_enter_wind_corridor": {
+                "description": "抵达风回廊",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_wind_corridor"
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {},
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_wind_corridor_started": false
+        },
+        "npc_runtime": {
+          "npc_keeper_lin": {
+            "region_id": "reg_sanctuary",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:e423665f9001a563a820e9a69a105ebd975ea316e2c3929c76954b4ebb684474",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:4ef9ff70df2bbec45dd22f835869cc06d32599cb9c4c875f6461d202923b6fa2",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_wind_corridor": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 6,
+          "transitions": 14,
+          "max_depth": 2,
+          "runtime_ms": 0.223,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_wind_corridor"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "cc1179f9777547f89cad3adb679e3181",
+      "architecture": "G1",
+      "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2"
+    },
+    "opening_paths": [
+      {
+        "steps": [
+          {
+            "kind": "quest",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "quest": "quest_wind_corridor"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "dialogue",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "dialogue": "dlg_keeper_lin_intro",
+            "choices": [
+              {
+                "node": "start",
+                "index": 1,
+                "id": "c_accept"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "dialogue",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "dialogue": "dlg_keeper_lin_intro",
+            "choices": [
+              {
+                "node": "start",
+                "index": 0,
+                "id": "c_ask_wind"
+              },
+              {
+                "node": "advice",
+                "index": 0,
+                "id": "c_advice_accept"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "opening_playability": {
+    "status": "PATHS_FOUND",
+    "paths": [
+      {
+        "steps": [
+          {
+            "kind": "quest",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "quest": "quest_wind_corridor"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "dialogue",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "dialogue": "dlg_keeper_lin_intro",
+            "choices": [
+              {
+                "node": "start",
+                "index": 1,
+                "id": "c_accept"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "dialogue",
+            "region": "reg_sanctuary",
+            "id": "npc_keeper_lin",
+            "dialogue": "dlg_keeper_lin_intro",
+            "choices": [
+              {
+                "node": "start",
+                "index": 0,
+                "id": "c_ask_wind"
+              },
+              {
+                "node": "advice",
+                "index": 0,
+                "id": "c_advice_accept"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "budget_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.768597,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8278,
+    "output_tokens_used": 1715,
+    "total_tokens_used": 9993,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002546904,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

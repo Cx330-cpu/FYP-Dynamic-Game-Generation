@@ -1,0 +1,3915 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "3fb388ee406945d1b651a5a52e78ea30",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。",
+      "operations": [
+        {
+          "op_id": "op_create_region_windfield",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_windfield",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为完成任务提供第一处探索区域，并让圣殿出口有合法目标。",
+          "patch": {
+            "id": "reg_windfield",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "anchor_wind_shrine": {
+                "x": 9,
+                "y": 9,
+                "label": "风之石阵"
+              },
+              "anchor_wind_camp": {
+                "x": 4,
+                "y": 4,
+                "label": "荒原营地"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。",
+          "patch": {
+            "exits": {
+              "to_windfield": {
+                "target_region_id": "reg_windfield",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_wind_guide",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_wind_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原营地提供宝珠线索与任务交代的指引者。",
+          "patch": {
+            "id": "npc_wind_guide",
+            "name": "荒原守望者 塞拉",
+            "role": "守望者",
+            "faction": "windfield_watchers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+            "home_region_id": "reg_windfield",
+            "default_position": {
+              "x": 4,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_wind_guide",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "守护荒原石阵",
+              "指引旅人寻找四宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_encounter_wind_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。",
+          "patch": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_windfield",
+            "trigger_anchor": "anchor_wind_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_wind_guide",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。",
+          "patch": {
+            "id": "dlg_wind_guide",
+            "speaker_npc_id": "npc_wind_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind"
+                  },
+                  {
+                    "id": "c_ask_others",
+                    "text": "另外三颗宝珠呢？",
+                    "next_node": "others"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先走了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind": {
+                "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+                "choices": [
+                  {
+                    "id": "c_wind_ok",
+                    "text": "我明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "others": {
+                "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+                "choices": [
+                  {
+                    "id": "c_others_ok",
+                    "text": "谢谢你，守望者。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_four_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_wind_guide",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_wind_orb": {
+                "description": "击败荒原石阵的守卫，取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "寻得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "寻得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_earth_orb": {
+                "description": "寻得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            }
+          }
+        },
+        {
+          "op_id": "op_create_event_first_wind",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "ev_first_wind",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。",
+          "patch": {
+            "id": "ev_first_wind",
+            "title": "荒原的第一阵风",
+            "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "__goal__opening_done",
+              "value": true
+            },
+            "affected_npc_ids": [
+              "npc_wind_guide"
+            ],
+            "affected_region_ids": [
+              "reg_windfield"
+            ],
+            "effects": [
+              {
+                "op": "modify_npc_affinity",
+                "npc_id": "npc_wind_guide",
+                "delta": 5
+              }
+            ],
+            "delay_turns": 0,
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_runtime_wind_guide",
+          "path": "npc_runtime.npc_wind_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "region_id": "reg_windfield",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建指引 NPC 建立运行时状态，确保其位于荒原营地。"
+        },
+        {
+          "adjustment_id": "adj_flag_quest_started",
+          "path": "world_flags.quest_four_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录主任务已开启，便于后续任务步骤与条件判定。"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。\",\"operations\":[{\"op_id\":\"op_create_region_windfield\",\"op\":\"create\",\"domain\":\"regions\",\"target_id\":\"reg_windfield\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为完成任务提供第一处探索区域，并让圣殿出口有合法目标。\",\"patch\":{\"id\":\"reg_windfield\",\"name\":\"风语荒原\",\"region_type\":\"wilderness\",\"description\":\"圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。\",\"grid_size\":{\"width\":12,\"height\":12},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":2,\"y\":2},\"managed_by\":\"llm_generated\",\"spatial_layout\":{\"layout_template\":\"open_chamber\"},\"exits\":{\"to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":2,\"y\":2},\"target_spawn\":{\"x\":3,\"y\":4}}},\"poi_anchors\":{\"anchor_wind_shrine\":{\"x\":9,\"y\":9,\"label\":\"风之石阵\"},\"anchor_wind_camp\":{\"x\":4,\"y\":4,\"label\":\"荒原营地\"}}}},{\"op_id\":\"op_update_region_sanctuary_exit\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。\",\"patch\":{\"exits\":{\"to_windfield\":{\"target_region_id\":\"reg_windfield\",\"entry_coords\":{\"x\":2,\"y\":2},\"target_spawn\":{\"x\":2,\"y\":2}}}}},{\"op_id\":\"op_create_npc_wind_guide\",\"op\":\"create\",\"domain\":\"npcs\",\"target_id\":\"npc_wind_guide\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在荒原营地提供宝珠线索与任务交代的指引者。\",\"patch\":{\"id\":\"npc_wind_guide\",\"name\":\"荒原守望者 塞拉\",\"role\":\"守望者\",\"faction\":\"windfield_watchers\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"谨慎而坚毅，对圣殿的旧誓约抱有敬畏\",\"home_region_id\":\"reg_windfield\",\"default_position\":{\"x\":4,\"y\":5},\"active_dialogue_id\":\"dlg_wind_guide\",\"allowed_behaviors\":[\"talk\",\"idle\"],\"goals\":[\"守护荒原石阵\",\"指引旅人寻找四宝珠\"],\"inventory_stock\":[],\"relationships\":{}}},{\"op_id\":\"op_create_encounter_wind_guardian\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_wind_guardian\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。\",\"patch\":{\"id\":\"enc_wind_guardian\",\"region_id\":\"reg_windfield\",\"trigger_anchor\":\"anchor_wind_shrine\",\"leader_npc_id\":null,\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":8,\"damage\":2}],\"loot_table\":[\"item_orb_wind\"]}},{\"op_id\":\"op_create_dialogue_wind_guide\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_wind_guide\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。\",\"patch\":{\"id\":\"dlg_wind_guide\",\"speaker_npc_id\":\"npc_wind_guide\",\"entry_node\":\"root\",\"nodes\":{\"root\":{\"text\":\"风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。\",\"choices\":[{\"id\":\"c_ask_wind\",\"text\":\"风之宝珠在哪里？\",\"next_node\":\"wind\"},{\"id\":\"c_ask_others\",\"text\":\"另外三颗宝珠呢？\",\"next_node\":\"others\"},{\"id\":\"c_leave\",\"text\":\"我先走了。\",\"next_node\":null}]},\"wind\":{\"text\":\"荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。\",\"choices\":[{\"id\":\"c_wind_ok\",\"text\":\"我明白了。\",\"next_node\":\"root\"}]},\"others\":{\"text\":\"火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。\",\"choices\":[{\"id\":\"c_others_ok\",\"text\":\"谢谢你，守望者。\",\"next_node\":\"root\"}]}}}},{\"op_id\":\"op_create_quest_four_orbs\",\"op\":\"create\",\"domain\":\"quests\",\"target_id\":\"quest_four_orbs\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。\",\"patch\":{\"id\":\"quest_four_orbs\",\"title\":\"四宝珠之誓\",\"description\":\"圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。\",\"giver_npc_id\":\"npc_wind_guide\",\"status\":\"active\",\"optional\":false,\"prerequisite_quest_ids\":[],\"objectives\":{\"obj_wind_orb\":{\"description\":\"击败荒原石阵的守卫，取得风之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_wind\",\"quantity\":1}},\"obj_fire_orb\":{\"description\":\"寻得火之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_fire\",\"quantity\":1}},\"obj_water_orb\":{\"description\":\"寻得水之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_water\",\"quantity\":1}},\"obj_earth_orb\":{\"description\":\"寻得土之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_earth\",\"quantity\":1}}},\"rewards\":{\"gold\":50,\"items\":[]}}},{\"op_id\":\"op_create_event_first_wind\",\"op\":\"create\",\"domain\":\"world_events\",\"target_id\":\"ev_first_wind\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。\",\"patch\":{\"id\":\"ev_first_wind\",\"title\":\"荒原的第一阵风\",\"description\":\"守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。\",\"trigger_condition\":{\"predicate\":\"flag_equals\",\"key\":\"__goal__opening_done\",\"value\":true},\"affected_npc_ids\":[\"npc_wind_guide\"],\"affected_region_ids\":[\"reg_windfield\"],\"effects\":[{\"op\":\"modify_npc_affinity\",\"npc_id\":\"npc_wind_guide\",\"delta\":5}],\"delay_turns\":0,\"status\":\"active\"}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_npc_runtime_wind_guide\",\"path\":\"npc_runtime.npc_wind_guide\",\"value\":{\"alive\":true,\"affinity_to_player\":0,\"position\":{\"x\":4,\"y\":5},\"region_id\":\"reg_windfield\",\"disposition_to_player\":\"neutral\"},\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为新建指引 NPC 建立运行时状态，确保其位于荒原营地。\"},{\"adjustment_id\":\"adj_flag_quest_started\",\"path\":\"world_flags.quest_four_orbs_started\",\"value\":true,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"记录主任务已开启，便于后续任务步骤与条件判定。\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "f744f701-aca3-4e0c-8606-c6a56e71c20f",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796487603,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "3fb388ee406945d1b651a5a52e78ea30",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7328,
+          "output_tokens": 1892,
+          "total_tokens": 9220,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1892,
+          "prompt_tokens": 7328,
+          "total_tokens": 9220,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 1568
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00277536,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 7258.835,
+          "extraction_ms": null,
+          "validation_ms": 1.563
+        },
+        "started_at_utc": "2026-12-05T16:20:03.435+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:bef9d24ce034cc73d281c84eec89a95ec5c51457f3e134f4de5919a39ac74430"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25930,
+      "utf8_bytes": 26620,
+      "estimated_tokens": 25954
+    },
+    "timings_ms": {
+      "total": 7261.073
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。",
+      "operations": [
+        {
+          "op_id": "op_create_region_windfield",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_windfield",
+          "patch": {
+            "id": "reg_windfield",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "anchor_wind_shrine": {
+                "x": 9,
+                "y": 9,
+                "label": "风之石阵"
+              },
+              "anchor_wind_camp": {
+                "x": 4,
+                "y": 4,
+                "label": "荒原营地"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为完成任务提供第一处探索区域，并让圣殿出口有合法目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "to_windfield": {
+                "target_region_id": "reg_windfield",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_wind_guide",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_wind_guide",
+          "patch": {
+            "id": "npc_wind_guide",
+            "name": "荒原守望者 塞拉",
+            "role": "守望者",
+            "faction": "windfield_watchers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+            "home_region_id": "reg_windfield",
+            "default_position": {
+              "x": 4,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_wind_guide",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "守护荒原石阵",
+              "指引旅人寻找四宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原营地提供宝珠线索与任务交代的指引者。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wind_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_guardian",
+          "patch": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_windfield",
+            "trigger_anchor": "anchor_wind_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_wind_guide",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guide",
+          "patch": {
+            "id": "dlg_wind_guide",
+            "speaker_npc_id": "npc_wind_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind"
+                  },
+                  {
+                    "id": "c_ask_others",
+                    "text": "另外三颗宝珠呢？",
+                    "next_node": "others"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先走了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind": {
+                "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+                "choices": [
+                  {
+                    "id": "c_wind_ok",
+                    "text": "我明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "others": {
+                "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+                "choices": [
+                  {
+                    "id": "c_others_ok",
+                    "text": "谢谢你，守望者。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_four_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_wind_guide",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_wind_orb": {
+                "description": "击败荒原石阵的守卫，取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "寻得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "寻得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_earth_orb": {
+                "description": "寻得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_event_first_wind",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "ev_first_wind",
+          "patch": {
+            "id": "ev_first_wind",
+            "title": "荒原的第一阵风",
+            "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "__goal__opening_done",
+              "value": true
+            },
+            "affected_npc_ids": [
+              "npc_wind_guide"
+            ],
+            "affected_region_ids": [
+              "reg_windfield"
+            ],
+            "effects": [
+              {
+                "op": "modify_npc_affinity",
+                "npc_id": "npc_wind_guide",
+                "delta": 5
+              }
+            ],
+            "delay_turns": 0,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_runtime_wind_guide",
+          "path": "npc_runtime.npc_wind_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "region_id": "reg_windfield",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建指引 NPC 建立运行时状态，确保其位于荒原营地。"
+        },
+        {
+          "adjustment_id": "adj_flag_quest_started",
+          "path": "world_flags.quest_four_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录主任务已开启，便于后续任务步骤与条件判定。"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。",
+    "operations": [
+      {
+        "op_id": "op_create_region_windfield",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_windfield",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为完成任务提供第一处探索区域，并让圣殿出口有合法目标。",
+        "patch": {
+          "id": "reg_windfield",
+          "name": "风语荒原",
+          "region_type": "wilderness",
+          "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+          "grid_size": {
+            "width": 12,
+            "height": 12
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 2
+          },
+          "managed_by": "llm_generated",
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "exits": {
+            "to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 2,
+                "y": 2
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 4
+              }
+            }
+          },
+          "poi_anchors": {
+            "anchor_wind_shrine": {
+              "x": 9,
+              "y": 9,
+              "label": "风之石阵"
+            },
+            "anchor_wind_camp": {
+              "x": 4,
+              "y": 4,
+              "label": "荒原营地"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_update_region_sanctuary_exit",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。",
+        "patch": {
+          "exits": {
+            "to_windfield": {
+              "target_region_id": "reg_windfield",
+              "entry_coords": {
+                "x": 2,
+                "y": 2
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 2
+              }
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_wind_guide",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_wind_guide",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在荒原营地提供宝珠线索与任务交代的指引者。",
+        "patch": {
+          "id": "npc_wind_guide",
+          "name": "荒原守望者 塞拉",
+          "role": "守望者",
+          "faction": "windfield_watchers",
+          "archetype_prefab": "npc_villager",
+          "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+          "home_region_id": "reg_windfield",
+          "default_position": {
+            "x": 4,
+            "y": 5
+          },
+          "active_dialogue_id": "dlg_wind_guide",
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ],
+          "goals": [
+            "守护荒原石阵",
+            "指引旅人寻找四宝珠"
+          ],
+          "inventory_stock": [],
+          "relationships": {}
+        }
+      },
+      {
+        "op_id": "op_create_encounter_wind_guardian",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_wind_guardian",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。",
+        "patch": {
+          "id": "enc_wind_guardian",
+          "region_id": "reg_windfield",
+          "trigger_anchor": "anchor_wind_shrine",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 8,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_orb_wind"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_wind_guide",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_wind_guide",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。",
+        "patch": {
+          "id": "dlg_wind_guide",
+          "speaker_npc_id": "npc_wind_guide",
+          "entry_node": "root",
+          "nodes": {
+            "root": {
+              "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+              "choices": [
+                {
+                  "id": "c_ask_wind",
+                  "text": "风之宝珠在哪里？",
+                  "next_node": "wind"
+                },
+                {
+                  "id": "c_ask_others",
+                  "text": "另外三颗宝珠呢？",
+                  "next_node": "others"
+                },
+                {
+                  "id": "c_leave",
+                  "text": "我先走了。",
+                  "next_node": null
+                }
+              ]
+            },
+            "wind": {
+              "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+              "choices": [
+                {
+                  "id": "c_wind_ok",
+                  "text": "我明白了。",
+                  "next_node": "root"
+                }
+              ]
+            },
+            "others": {
+              "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+              "choices": [
+                {
+                  "id": "c_others_ok",
+                  "text": "谢谢你，守望者。",
+                  "next_node": "root"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_quest_four_orbs",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_four_orbs",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。",
+        "patch": {
+          "id": "quest_four_orbs",
+          "title": "四宝珠之誓",
+          "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+          "giver_npc_id": "npc_wind_guide",
+          "status": "active",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "objectives": {
+            "obj_wind_orb": {
+              "description": "击败荒原石阵的守卫，取得风之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_wind",
+                "quantity": 1
+              }
+            },
+            "obj_fire_orb": {
+              "description": "寻得火之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_fire",
+                "quantity": 1
+              }
+            },
+            "obj_water_orb": {
+              "description": "寻得水之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_water",
+                "quantity": 1
+              }
+            },
+            "obj_earth_orb": {
+              "description": "寻得土之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_earth",
+                "quantity": 1
+              }
+            }
+          },
+          "rewards": {
+            "gold": 50,
+            "items": []
+          }
+        }
+      },
+      {
+        "op_id": "op_create_event_first_wind",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "ev_first_wind",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。",
+        "patch": {
+          "id": "ev_first_wind",
+          "title": "荒原的第一阵风",
+          "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+          "trigger_condition": {
+            "predicate": "flag_equals",
+            "key": "__goal__opening_done",
+            "value": true
+          },
+          "affected_npc_ids": [
+            "npc_wind_guide"
+          ],
+          "affected_region_ids": [
+            "reg_windfield"
+          ],
+          "effects": [
+            {
+              "op": "modify_npc_affinity",
+              "npc_id": "npc_wind_guide",
+              "delta": 5
+            }
+          ],
+          "delay_turns": 0,
+          "status": "active"
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_npc_runtime_wind_guide",
+        "path": "npc_runtime.npc_wind_guide",
+        "value": {
+          "alive": true,
+          "affinity_to_player": 0,
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "region_id": "reg_windfield",
+          "disposition_to_player": "neutral"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新建指引 NPC 建立运行时状态，确保其位于荒原营地。"
+      },
+      {
+        "adjustment_id": "adj_flag_quest_started",
+        "path": "world_flags.quest_four_orbs_started",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "记录主任务已开启，便于后续任务步骤与条件判定。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2"
+  },
+  "validation_ms": 9.697,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001_70f34c6266a5",
+      "bundle_id": "b0_6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "world_version": 2,
+      "world_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "overall_valid": false,
+      "deterministic_valid": true,
+      "functional_status": "UNKNOWN_INCONCLUSIVE",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": true,
+          "details": "UNKNOWN: goals=1 required=1 joint=UNMODELLED; unmodelled=['world_event_effects:ev_first_wind'] (outcome-relevant=['world_event_effects:ev_first_wind']); budget_hits=[]"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_FEASIBILITY_UNMODELLED",
+          "severity": "WARNING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "SUSPECTED_UNCERTAIN",
+          "involved_entities": [
+            "quest_four_orbs",
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water"
+          ],
+          "involved_operations": [
+            "op_create_quest_four_orbs"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_four_orbs' feasibility undecided (UNMODELLED); budget hits=[], unmodelled mechanisms=['world_event_effects:ev_first_wind'] [field_path=content_definitions.quests.quest_four_orbs]",
+          "epistemic_note": "undecided is not a pass and not a proof of infeasibility"
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_windfield",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_windfield.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_windfield",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_windfield.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_windfield",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_windfield.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_windfield",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_windfield.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_windfield",
+          "writer_operation": "op_update_region_sanctuary_exit",
+          "field_path": "exits.to_windfield.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_update_region_sanctuary_exit",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.others.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.others.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.wind.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "nodes.wind.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_wind_guide",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_dialogue_wind_guide",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_npc_wind_guide",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_encounter_wind_guardian",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_dialogue_wind_guide",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_quest_four_orbs",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_wind_guide",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_npc_wind_guide",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "exits.to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_camp.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "poi_anchors.anchor_wind_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_windfield",
+          "reader_operation": "op_create_event_first_wind",
+          "writer_operation": "op_create_region_windfield",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.834,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.01,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 6.034,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.173,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.153,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.121,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "UNKNOWN",
+        "reason": "goals=1 required=1 joint=UNMODELLED; unmodelled=['world_event_effects:ev_first_wind'] (outcome-relevant=['world_event_effects:ev_first_wind']); budget_hits=[]",
+        "duration_ms": 0.437,
+        "finding_count": 1
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。",
+      "operations": [
+        {
+          "op_id": "op_create_region_windfield",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_windfield",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为完成任务提供第一处探索区域，并让圣殿出口有合法目标。",
+          "patch": {
+            "id": "reg_windfield",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "anchor_wind_shrine": {
+                "x": 9,
+                "y": 9,
+                "label": "风之石阵"
+              },
+              "anchor_wind_camp": {
+                "x": 4,
+                "y": 4,
+                "label": "荒原营地"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。",
+          "patch": {
+            "exits": {
+              "to_windfield": {
+                "target_region_id": "reg_windfield",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_wind_guide",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_wind_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原营地提供宝珠线索与任务交代的指引者。",
+          "patch": {
+            "id": "npc_wind_guide",
+            "name": "荒原守望者 塞拉",
+            "role": "守望者",
+            "faction": "windfield_watchers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+            "home_region_id": "reg_windfield",
+            "default_position": {
+              "x": 4,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_wind_guide",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "守护荒原石阵",
+              "指引旅人寻找四宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_encounter_wind_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。",
+          "patch": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_windfield",
+            "trigger_anchor": "anchor_wind_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_wind_guide",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。",
+          "patch": {
+            "id": "dlg_wind_guide",
+            "speaker_npc_id": "npc_wind_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind"
+                  },
+                  {
+                    "id": "c_ask_others",
+                    "text": "另外三颗宝珠呢？",
+                    "next_node": "others"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先走了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind": {
+                "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+                "choices": [
+                  {
+                    "id": "c_wind_ok",
+                    "text": "我明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "others": {
+                "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+                "choices": [
+                  {
+                    "id": "c_others_ok",
+                    "text": "谢谢你，守望者。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_four_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_wind_guide",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_wind_orb": {
+                "description": "击败荒原石阵的守卫，取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "寻得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "寻得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_earth_orb": {
+                "description": "寻得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            }
+          }
+        },
+        {
+          "op_id": "op_create_event_first_wind",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "ev_first_wind",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。",
+          "patch": {
+            "id": "ev_first_wind",
+            "title": "荒原的第一阵风",
+            "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "__goal__opening_done",
+              "value": true
+            },
+            "affected_npc_ids": [
+              "npc_wind_guide"
+            ],
+            "affected_region_ids": [
+              "reg_windfield"
+            ],
+            "effects": [
+              {
+                "op": "modify_npc_affinity",
+                "npc_id": "npc_wind_guide",
+                "delta": 5
+              }
+            ],
+            "delay_turns": 0,
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_runtime_wind_guide",
+          "path": "npc_runtime.npc_wind_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "region_id": "reg_windfield",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建指引 NPC 建立运行时状态，确保其位于荒原营地。"
+        },
+        {
+          "adjustment_id": "adj_flag_quest_started",
+          "path": "world_flags.quest_four_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录主任务已开启，便于后续任务步骤与条件判定。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+      "operations": [
+        {
+          "op_id": "op_create_region_windfield",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_windfield",
+          "patch": {
+            "id": "reg_windfield",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "anchor_wind_shrine": {
+                "x": 9,
+                "y": 9,
+                "label": "风之石阵"
+              },
+              "anchor_wind_camp": {
+                "x": 4,
+                "y": 4,
+                "label": "荒原营地"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为完成任务提供第一处探索区域，并让圣殿出口有合法目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "to_windfield": {
+                "target_region_id": "reg_windfield",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧新增通往荒原的出口，保留原有几何与两位硬币锚点。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_wind_guide",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_wind_guide",
+          "patch": {
+            "id": "npc_wind_guide",
+            "name": "荒原守望者 塞拉",
+            "role": "守望者",
+            "faction": "windfield_watchers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+            "home_region_id": "reg_windfield",
+            "default_position": {
+              "x": 4,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_wind_guide",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "守护荒原石阵",
+              "指引旅人寻找四宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在荒原营地提供宝珠线索与任务交代的指引者。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wind_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_guardian",
+          "patch": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_windfield",
+            "trigger_anchor": "anchor_wind_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在风之石阵设置守卫战，击败后可获得风之宝珠的战利品来源。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_wind_guide",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_wind_guide",
+          "patch": {
+            "id": "dlg_wind_guide",
+            "speaker_npc_id": "npc_wind_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind"
+                  },
+                  {
+                    "id": "c_ask_others",
+                    "text": "另外三颗宝珠呢？",
+                    "next_node": "others"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先走了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind": {
+                "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+                "choices": [
+                  {
+                    "id": "c_wind_ok",
+                    "text": "我明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "others": {
+                "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+                "choices": [
+                  {
+                    "id": "c_others_ok",
+                    "text": "谢谢你，守望者。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "让指引者交代荒原情况、提示风之石阵的守卫，并给出任务入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_four_orbs",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_wind_guide",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_wind_orb": {
+                "description": "击败荒原石阵的守卫，取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "寻得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "寻得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_earth_orb": {
+                "description": "寻得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把开场使命落实为可追踪的正式任务，第一步可由荒原石阵战斗完成。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_event_first_wind",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "ev_first_wind",
+          "patch": {
+            "id": "ev_first_wind",
+            "title": "荒原的第一阵风",
+            "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "__goal__opening_done",
+              "value": true
+            },
+            "affected_npc_ids": [
+              "npc_wind_guide"
+            ],
+            "affected_region_ids": [
+              "reg_windfield"
+            ],
+            "effects": [
+              {
+                "op": "modify_npc_affinity",
+                "npc_id": "npc_wind_guide",
+                "delta": 5
+              }
+            ],
+            "delay_turns": 0,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "用世界事件呼应玩家踏出圣殿，增强序章后的叙事推进感。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_npc_runtime_wind_guide",
+          "path": "npc_runtime.npc_wind_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "region_id": "reg_windfield",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建指引 NPC 建立运行时状态，确保其位于荒原营地。"
+        },
+        {
+          "adjustment_id": "adj_flag_quest_started",
+          "path": "world_flags.quest_four_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录主任务已开启，便于后续任务步骤与条件判定。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "序章结束后，圣殿之声应把使命落实为可追踪的正式任务，并给玩家一条明确的初始线索：前往圣殿外的荒野寻找第一颗宝珠。为此在圣殿新增一个出口通往新区域“风语荒原”，在荒原放置守卫风之宝珠的遭遇战与一位指引 NPC，生成主任务“四宝珠之誓”（四步目标，集齐宝珠）以及引导 NPC 的对话。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:2a8cbbbe49231016944ee90676088e5c85c2e6ad999620eebaa24e9f0328cca0",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "to_windfield": {
+                "target_region_id": "reg_windfield",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_windfield": {
+            "id": "reg_windfield",
+            "name": "风语荒原",
+            "region_type": "wilderness",
+            "description": "圣殿之外的第一片荒野，终年刮着低沉的西风。风之宝珠的气息藏在荒原深处的石阵中，守卫者盘踞其间。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "exits": {
+              "to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 2
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "anchor_wind_shrine": {
+                "x": 9,
+                "y": 9,
+                "label": "风之石阵"
+              },
+              "anchor_wind_camp": {
+                "x": 4,
+                "y": 4,
+                "label": "荒原营地"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_wind_guide": {
+            "id": "npc_wind_guide",
+            "name": "荒原守望者 塞拉",
+            "role": "守望者",
+            "faction": "windfield_watchers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而坚毅，对圣殿的旧誓约抱有敬畏",
+            "home_region_id": "reg_windfield",
+            "default_position": {
+              "x": 4,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_wind_guide",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护荒原石阵",
+              "指引旅人寻找四宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_wind_guide": {
+            "id": "dlg_wind_guide",
+            "speaker_npc_id": "npc_wind_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "风把你的脚步带到了这里。圣殿之声已经对你开口了吧？四颗宝珠——火、水、风、土，缺一不可。",
+                "choices": [
+                  {
+                    "id": "c_ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind"
+                  },
+                  {
+                    "id": "c_ask_others",
+                    "text": "另外三颗宝珠呢？",
+                    "next_node": "others"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我先走了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind": {
+                "text": "荒原东北的石阵里，有东西在盘旋。击败守卫，风之宝珠自会显现。",
+                "choices": [
+                  {
+                    "id": "c_wind_ok",
+                    "text": "我明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "others": {
+                "text": "火在南方的熔岩裂谷，水沉入静湖之底，土则埋于古老的石墓。顺序随你，但路要一步步走。",
+                "choices": [
+                  {
+                    "id": "c_others_ok",
+                    "text": "谢谢你，守望者。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "giver_npc_id": "npc_wind_guide",
+            "status": "active",
+            "optional": false,
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "objectives": {
+              "obj_wind_orb": {
+                "description": "击败荒原石阵的守卫，取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_fire_orb": {
+                "description": "寻得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_water_orb": {
+                "description": "寻得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_earth_orb": {
+                "description": "寻得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 50,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_wind_guardian": {
+            "id": "enc_wind_guardian",
+            "region_id": "reg_windfield",
+            "trigger_anchor": "anchor_wind_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_wind"
+            ]
+          }
+        },
+        "world_events": {
+          "ev_first_wind": {
+            "id": "ev_first_wind",
+            "title": "荒原的第一阵风",
+            "status": "active",
+            "description": "守望者塞拉向旅人指明了荒原石阵，风之宝珠的守卫者已被惊动。",
+            "affected_region_ids": [
+              "reg_windfield"
+            ],
+            "affected_npc_ids": [
+              "npc_wind_guide"
+            ],
+            "trigger_condition": {
+              "predicate": "flag_equals",
+              "key": "__goal__opening_done",
+              "value": true
+            },
+            "effects": [
+              {
+                "op": "modify_npc_affinity",
+                "delta": 5,
+                "npc_id": "npc_wind_guide"
+              }
+            ],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_four_orbs_started": true
+        },
+        "npc_runtime": {
+          "npc_wind_guide": {
+            "region_id": "reg_windfield",
+            "position": {
+              "x": 4,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:2a8cbbbe49231016944ee90676088e5c85c2e6ad999620eebaa24e9f0328cca0",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+    "bundle_sha256": "sha256:29b6a07f38c878ceca5a24c85f921d9c163134591c41ae75f0815ea6675afd11",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:a0997869a0afda042eafae00f575ef8f563e1831e9836f39b05f35b3fcbcff42",
+        "fingerprint": "sha256:b6741c442f22f3211b6d9f8c5f1cb3c785135dfc6aa7518a49813eaea4a1e242",
+        "stage": "functional_validation",
+        "field_path": "content_definitions.quests.quest_four_orbs",
+        "baseline": false,
+        "details": {
+          "summary": "objectives never satisfied: ['obj_fire_orb', 'obj_water_orb', 'obj_earth_orb']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water']",
+          "entities": [
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water"
+          ],
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_windfield"
+          ]
+        }
+      }
+    ],
+    "functional": {
+      "status": "UNKNOWN_INCONCLUSIVE",
+      "detail": "goals=1 required=1 joint=UNMODELLED; unmodelled=['world_event_effects:ev_first_wind'] (outcome-relevant=['world_event_effects:ev_first_wind']); budget_hits=[]",
+      "goals": {
+        "quest_four_orbs": {
+          "required": true,
+          "outcome": "UNMODELLED",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_fire_orb', 'obj_water_orb', 'obj_earth_orb']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water']",
+            "entities": [
+              "item_orb_earth",
+              "item_orb_fire",
+              "item_orb_water"
+            ],
+            "regions_reached": [
+              "reg_sanctuary",
+              "reg_windfield"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 8,
+          "transitions": 12,
+          "max_depth": 4,
+          "runtime_ms": 0.206,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_windfield"
+          ],
+          "unmodelled_mechanisms": [
+            "world_event_effects:ev_first_wind"
+          ]
+        },
+        "permissive": {
+          "states": 8,
+          "transitions": 12,
+          "max_depth": 4,
+          "runtime_ms": 0.106,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_windfield"
+          ],
+          "unmodelled_mechanisms": [
+            "world_event_effects:ev_first_wind"
+          ]
+        },
+        "joint_outcome": "UNMODELLED",
+        "relevant_unmodelled": [
+          "world_event_effects:ev_first_wind"
+        ]
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "3fb388ee406945d1b651a5a52e78ea30",
+      "architecture": "G1",
+      "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001"
+    }
+  },
+  "budget": {
+    "budget_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.04584,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 7.293562,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7328,
+    "output_tokens_used": 1892,
+    "total_tokens_used": 9220,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00277536,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "6337e79f66aef0d0423cb256_g1_req_world_goal_orbs_001_v2_obs_000001",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

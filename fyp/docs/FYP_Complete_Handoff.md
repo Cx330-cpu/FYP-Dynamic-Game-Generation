@@ -19205,3 +19205,406 @@ python3 scripts/estimate_experiment_budget.py --input-price-per-1m 0.50 --output
 ## D. 完整性限制
 
 本文件包含当前可访问的研究/实施资料正文与可恢复对话决策，不是所有原始会话逐字记录。未上传的正式 Proposal 原稿、最新实际 repository、IMP-401/602/501 完整报告源码及原始日志、人工试玩记录需在真实仓库或原聊天中查找。ZIP 中未嵌入的 Python/GDScript、全部 fixture/schema 等仍需原归档或生产仓库。不得将本文替代源码或直接用于实验输入。
+
+
+## 2026-12-04｜IMP-701 最终交接｜PARTIAL（mock 闭环通过，真实模型未执行）
+
+**交付状态。** G1、异步 HTTP、真实玩家检查点、共享验证、引擎提交、可人工试玩入口和证据归档已交付。Godot 4.3 自动驱动的 mock 玩法通过。真实模式在向供应商发送前因后端缺少环境凭证而阻断，真实模型闭环尚未通过，研究者人工试玩待验收。
+
+**Git 与历史校正。** 开工和交接均为 development @ 795204c，与本地 origin/development 一致。5279ad9 已提交 IMP-602，795204c 已提交 IMP-501。第 1–7 节所载“尚未提交”由这些提交事实更新。此前人工试玩仍缺确认。开工仅有未跟踪的 fyp/docs/phase7/IMP-701_Coding_Agent_Prompt.md。结束时跟踪改动为 Scripts/Runtime/content_runtime.gd、Scripts/World/checkpoint_client.gd、backend/app/api/validate.py、backend/app/main.py、backend/tests/test_api.py、开发问题表 JSON/Markdown 及本交接；新增场景、异步客户端、后端 G1 契约/生成/路由/信封、Python 与 Godot 探针、Phase 7 报告和独立证据。没有暂存、提交或推送。冻结 Task 3.10、fixture 17 和历史测试产物未变更。
+
+**实现与关键决定。** 单智能体读取完整 WorldContext、真实能力、七域实体 schema、操作与历史规则，自选变更范围。模型编写意图、操作、调整及理由；程序绑定 request_id、bundle_id、版本标签和 S1 CAS。保存原文、实际 B0、临时 ID 映射、验证诊断及计量。生产契约读 1.2.0/1.2.1，写 1.2.1，沿用 1.2.0 哈希。默认 mock，真实模式须显式选择开发 profile。本次 RQ2 关闭，Layer B 未启用，调用和费用均为 0。有效更新、合法 no-op、非法输出、预算拒绝、共享验证拒绝和上游故障分别记录。后端运行记录按 request_id 与游戏侧提交和交互证据关联。
+
+**生成与提交链。** 玩家拾币 → 权威 S1/observation → 通常的物品检查点 → POST /v1/world/update → G1 / Shared Validator → 带输入收据的 GET → Godot 验证请求和基状态、候选投影与资源 → live CAS 与 staging 原子提交 → 导出 S2 → 使用新内容。轮询期间玩家可移动。请求绑定运行、重置代次、版本、哈希及能力；重复提交去重，输入冲突返回 409。取消、reset、新进展和超时均保留当前权威状态。服务为单 worker，跨进程重启不提供持久幂等。
+
+**研究者复现。** 在仓库根开两个终端。第一个进入 backend，运行 `FYP_G1_MODE=mock FYP_LLM_REAL_CALLS=0 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8765`。第二个从根运行 `/Applications/Godot.app/Contents/MacOS/Godot --path . res://Scenes/Debug/imp701_demo.tscn`。开始游戏，到序章出生点右上方按空格扳开关，约十秒后拾取一枚金币。等提示成功后，在网格 (2,3) 与巡游书记交谈、选择「签下记录」，再交谈可见卷号变化。501 人工包演示仍由其独立场景启动。
+
+**实测。** 正常 mock 轮次在真实引擎中拾币使 gold 0→1，得到 S1 v2；创建 NPC/对话并提交 v3；签名提交对话动作 v4；下一次更新形成 v5，玩家再次看到修改后的台词。八组专项共 72 个断言通过。真实成功 GET 在途时拾取第二枚金币，旧响应未覆盖新进展；连续三次 GET 断开则停止；总超时实际 65,051 ms；注入节点挂接失败后恢复原哈希。最终试玩入口又独立通过 14 项常规断言。以上均为自动驱动。两个 Python 环境开工各 663 PASS，结束各 680 PASS。Schema、hash、boundary、integration 15/15、问题表检查均通过。501 六组 132 PASS、能力 33/33。
+
+**回归与失败尝试。** 原游戏开工与最终同为 56 PASS、4 FAIL、0 ERROR、5 未实现、4 人工、1 未核验，四个旧失败 ID 相同。401 runner 虽退出 0，但 capabilities_truthful、registry_mirrors_reloaded_scene 两个旧断言失败；已在只读 795204c 游戏树用相同探针复现。导出、生产 Reader、跨进程确定性通过。首轮 701 mock 探针固定帧步进导致网络过早超时，第二轮等待帧数早于金币出现。改用墙钟与实际节点条件后通过。失败与后续结果分别归档。
+
+**真实授权、用量和缺口。** 用户明确授权 deepseek_flash_dev / deepseek-flash，在相同拾币 S1 上最多 1 个上游请求，含重试及语义检查；两者均为 0。输入估算上限 40,000、输出 2,048 tokens，后端 60 秒、客户端 65 秒，按开发价表估算费用上限 US$0.01446。真实模式启动、拾币和 HTTP 已执行，ModelClient 记录 REAL_MODEL_CALL_BLOCKED / CONFIGURATION_ERROR，后端未继承 FYP_LLM_API_KEY。上游实际 0 次、费用 US$0、无供应商用量与真实 B0；真实验证、S2 和真实生成内容交互均 NOT_EXECUTED。本次没有自动重跑。真实探针目前自动识别可达的新增/改变 NPC 对话；其他生成结果须按实际内容取证。DEC-U10 正式模型仍未冻结。
+
+**问题与后续。** U-16 保持 Open，三类无变化各自记录，正式计分留给指标阶段。U-19 保持 Open，合成拒绝明确定位 content_definitions.regions.reg_prologue.name；当前样本不足以衡量误拒或公平性。U-15 保留完整上下文受预算限制时的显式失败证据。进入 IMP-801 前需补真实 G1 生成与交互样本，审核历史保护诊断，由研究者明确接受工程基线及后续比较条件。人工试玩、正式 Runner、Oracle、Pilot 尚未执行。
+
+**产物。** 中文实施报告与验收矩阵见 `fyp/docs/phase7/IMP-701_Implementation_Report.md`。原始证据见 `fyp/results/phase7/imp701/dev-20261204/` 下 engine-final、engine-timing、play-entry-final、authorized-real、u19_synthetic.json、两套 Python 日志与 Godot 回归目录。测试入口为 `backend/tests/test_imp701.py` 和 `fyp/tests/imp701/run_imp701.py`。开工原文前 1,504,363 字节的 SHA-256 为 `8e5a8f7e9f9a8f410ff625a6bced2fe0456fd5d2225a23c5968db213372e194c`。
+
+## 2026-12-04｜IMP-701 人工试玩补充验收
+
+研究者完成 mock 入口试玩，观察到可以连续选择巡游书记的「签下记录」，随后确认“已经实现了既定功能”。前章的“研究者人工试玩待验收”更新为 **PASS**。同次本机 mock 记录中可见拾币及多次签名动作，实施报告已同步更新。真实模型生成与游戏内交互仍为 NOT_EXECUTED，IMP-701 整体验收为 PARTIAL。
+
+## 2026-12-04｜IMP-701 真实 G1 补充验收（凭证预检）
+
+**整体 PARTIAL。** 研究者 mock 人工试玩已通过。仓库里唯一一条真实模式请求来自此前的序章扳开关、拾取第一枚金币，gold 0→1，S1 v2。该请求以 `REAL_MODEL_CALL_BLOCKED / CONFIGURATION_ERROR` 结束，发送尝试为空。本轮仅执行离线预检。累计实际发送 0 次、费用 US$0，无供应商 usage；模型未生成内容，真实 B0、共享验证、live CAS、staging、S2 与后续玩家交互均为 NOT_EXECUTED。
+
+**授权与阻断。** `deepseek_flash_dev / deepseek-flash` 仍余 1 次，输入估算上限 40,000 tokens、输出上限 2,048 tokens、后端 60 秒、客户端 65 秒，费用估算上限 US$0.01446。重试 0，Layer B 和 RQ2 关闭。沿用 runner 的子进程环境做无网络布尔预检，本机与沙箱均缺少非空 `FYP_LLM_API_KEY`，两者均正确继承虚拟占位值。离线单 worker 复测时，重复请求复用结果，已提交的对话动作形成的新检查点返回 429，模拟 provider 合计收到 1 次，真实发送 0 次。17 项专项回归通过。
+
+**复核与续接。** 历史 Godot 和请求原件在 `fyp/results/phase7/imp701/dev-20261204/authorized-real/`。本轮预检和计数在 `fyp/results/phase7/imp701/real-preflight-20261204/`。实施报告的“真实 G1 补充验收”列出 Mac 终端同一 zsh 窗口隐藏输入密钥并启动现有 runner 的命令，预定独立输出目录为 `real-live-20261204/`。真实发送后按实际候选取证，失败、拒绝和无变化均保留原样。U-16、U-19 保持 Open；IMP-801 与 Pilot 未启动。
+
+**Git 与追加基准。** 开工与收尾为 `development @ 795204c`。本轮更新实施报告、追加本节并新增离线证据，原有未提交及未跟踪工作保留；无暂存、提交或推送。追加前 1,510,950 字节的 SHA-256 为 `b4b3d5117a2014e8b674b6c4220a0c6e2b2b36aa211d0c84d4704291ec1f06c3`，含上次人工试玩验收。
+
+## 2026-12-04｜IMP-701 真实 G1 实机运行补充验收（单次调用已执行，`NO_UPDATE_DECLARED`）
+
+**整体结论：PARTIAL（研究者 mock 人工试玩保持 PASS，真实模型通信与共享验证走通，因显式 `no_update` 未产生 S2 提交与生成内容交互）。**
+
+**调用次数、模型与预算。** 全仓核对确认此前唯一授权的 1 次真实上游调用已于 `real-live-20261204` 执行完毕：本次实际发送 `1` 次、重试 `0` 次，`unknown_usage_calls=0`（历史 `authorized-real/` 发送 `0` 次；IMP-701 累计真实发送 `1/1` 次，原授权剩余额度 `0` 次，按规程未再次付费生成替换结果）。配置为 `deepseek_flash_dev` / 请求与返回模型均为 `deepseek-flash`（`system_fingerprint=bc19ba97cbe016479903222bb1578db6`，`response_id=b8924610-191f-4d8c-9fe8-f880026b911f`，`finish_reason=stop`），`response_format=json_object`、`thinking=disabled`、`max_tokens=2048`，Layer B 关闭（`0` 次 / `US$0`），RQ2 关闭；预算限制为输入估算上限 `40,000` tokens、输出上限 `2,048` tokens、后端 `60` 秒、客户端 `65` 秒、费用估算上限 `US$0.01446`。
+
+**玩家触发与 S1。** Godot `4.3.stable.official.77dcf97d8` 从 `Scenes/Debug/imp701_demo.tscn` 经主菜单进入 `prologue_start.tscn`，完成开场对话，扳动 `SwitchSecret` 并在 10 秒延迟后物理碰撞拾取 `obj_prologue_secretcoins_coinmarker1_coin`，提交 `obs_000001`（`action_type="coin_pickup"`，`gold` `0→1`，`obj_prologue_secretcoins_coinmarker1_coin__collected` `false→true`，`world_history.recent_events` 写入 `event_seq=1`），形成权威 `S1_POST_PLAYER_ACTION` `v2`（`sha256:cb60a8d159784e5cf05da4f471d810bb1847d3a1155ffeb4258480a9d884888e`，Python `validate_world_context` 复验 `PASS`）。检查点自动向本机 Uvicorn（`127.0.0.1:51394`）发起 `POST /v1/world/update`（`202 Accepted`），绑定 `request_id=6f44963998b5fe9744f1821f_g0_req_world_arcane_quest_001_v2_obs_000001` 与收据 `a3dd04c2bc4cff4af5b34a103dc3ce8c625678825436e108c269044f792e06bb`，并发重入返回 `CHECKPOINT_BUSY`，等待期 S1 稳定（客户端耗时 `1,149` ms）。
+
+**生成内容、验证、提交与交互结果。** 模型读取完整 `WorldContext`、真实 `EngineCapabilities` 与生产 Schema 后返回合法严格 JSON `BaselineProposal`：`decision="no_update"`，`operations=[]`，`runtime_adjustments=[]`，`generation_intent="玩家在序章圣殿拾取了一枚秘密金币，仅改变了金币数量与一个收集标记；这是预设的拾取行为，无需生成新内容或调整既有实体。保留历史与不可变路径，不做任何补丁。"`。程序绑定 `B0`（`bundle_sha256=sha256:408ec2b17feb49da7214a42f21a47df7b3cd17c782c09792ff26d51512ed14a9`）送入公共 `SharedValidator` Layer A（耗时 `9.977` ms）：`input_contract`、`base_snapshot`、`bundle_engine_compatibility`、`patch_processing` 均 `PASSED`，候选级阶段记 `NOT_APPLICABLE`，`overall_valid=true`、状态 `NO_UPDATE_DECLARED`、`candidate_world=null`、`candidate_state_hash=null`。服务区分合法 no-op 与有效更新，记录 `validation_accepted=true`、`generation_success=false`、`termination_status="NO_UPDATE_DECLARED"` 并返回 `envelope=null`。链路在此按设计停止：Godot 收到 `NO_UPDATE_DECLARED` 后未调用 `AtomicPatchApplier`（live CAS / staging / S2 发布均未执行，探针 `s2` 断言记 `FAIL`，runner 退出码 `1`），权威世界完整保持在 `S1 v2`（`gold=1`，零节点与历史污染）；因新增或修改实体为 `0`，后续玩家对生成内容的交互为 `NOT_EXECUTED`，亦无有效候选可供离线重放。
+
+**实测用量与估算费用。** 输入预估 `31,903` tokens（`31,879` 字符 / `32,617` 字节）；供应商实测返回（`REPORTED`）`input_tokens=9,727`（缓存命中 `0`）、`output_tokens=73`、`total_tokens=9,800`；模型请求耗时 `928.069` ms；按仓库开发峰时单价上限估算费用 **`US$0.0030057`**（账单实扣金额未另查，与 usage 分开记录）。
+
+**证据路径与遗留事项。** 实施报告已更新于 `fyp/docs/phase7/IMP-701_Implementation_Report.md`；本次原始证据完整保留在 `fyp/results/phase7/imp701/real-live-20261204/`（`summary.json`、`real_raw.json`、`logs/{uvicorn,real,cold_import,warm_import}.log`、`requests/real/a3dd04c2bc4cff4af5b34a103dc3ce8c625678825436e108c269044f792e06bb.json`），历史缺凭证记录 `authorized-real/` 与预检记录 `real-preflight-20261204/` 原样保留。单次样本不支持评估 G1 稳定性或 `U-19` 公平性；`U-16`、`U-19`、`U-15`、`DEC-U10` 均维持既有 `Open` 状态，本次未进入 `IMP-801` 或 Pilot。
+
+**Git 状态与追加校验。** 分支与 HEAD 仍为 `development @ 795204c`，原有未提交改动与未跟踪文件全部保留，双 Python 环境各 `680 passed` 且问题表同步校验通过；未经授权未执行暂存、提交或推送。本节仅在文件末尾追加，追加前原有 `1,512,958` 字节（含上次人工试玩验收与凭证预检）的 SHA-256 核验为 `a041ce3c9e14f31d0c28f2848a49ab1ea02893010a44a802ac65936ae24c1b97`，逐字节完全一致。
+
+## 2026-12-04｜IMP-701 下一轮真实测试离线准备（任务里程碑场景 `quest_milestone`，零新增真实调用）
+
+**审核与本轮状态。** 研究人员已审核首轮 `real-live-20261204` 的 `NO_UPDATE_DECLARED` 结果并接受 **PARTIAL** 结论（普通秘密金币拾取返回 `no_update` 属于合理候选判断，原始证据完整保留，不视为集成失败）。本轮不重新实施 IMP-701、不启动 IMP-801/RQ1/RQ2/Pilot，仅复用既有基础设施完成具有明确内容演化机会的真实场景与离线预检，**实际发送真实 API 请求 `0` 次、费用 `US$0`**，等待研究人员明确授权后再发起下一轮真实调用。
+
+**演化场景与入口准备。** 复用 IMP-501 已验证的 `slice_v1.json`，新增独立试玩场景 `Scenes/Debug/imp701_quest_demo.{tscn,gd}` 与自适应七域探针 `fyp/tests/imp701/quest_milestone_probe.gd`（`run_imp701.py --scenario quest_milestone`，原 `coin_pickup` 默认流程保持不变）。流程为：主菜单进入 `prologue_start.tscn` 并完成开场引导后，经确定性 `POST /v1/validate`（`MANUAL_TEST_BUNDLE`，`0` 次 LLM 调用）挂载 `slice_v1.json` 形成 `S2 v3`；玩家真实执行「向守林人艾琳 `(4,2)` 接受药草委托（`S1 v4`）→ 向药师米拉 `(2,2)` 对话取得月光草并涨好感（`S1 v5`）→ 向艾琳提交药草委托领取 3 金币与林地护符（`quest_completed`，`checkpoint_type="quest_milestone"`，`S1 v6`）」。在 `quest_completed` 检查点自动发起 `POST /v1/world/update`，单次真实模式下完成后锁定后续自动生成，保障玩家与新内容交互正常写入 `WorldRegistry` 而不触发第二次付费请求。
+
+**Prompt 审查与离线预检。** `backend/app/services/single_agent.py:18-36` 的原始 `PROMPT` v1（持续演化目标与合法 `no_update` 说明）平衡合理，保持原文未改；同时定位并记录 `{entities}` Schema 与 Godot 运行时的 3 处隐含能力边界（`content_runtime.gd:507` 禁非空 `items.*.effects`、`content_runtime.gd:471` 禁非空 `leader_npc_id`、`region_builder.gd:16,33` 仅支持 `open_chamber` `4..64` 及静态区可行走格约束），提供可选最小澄清建议供授权时决策。离线预检（`fyp/results/phase7/imp701/quest-preflight-20261204/`）16/16 引擎检查项 `PASS`；`S0 v5`（`sha256:b46c642d…5bf6ed9e`）、`obs_000004`、`S1 v6`（`sha256:05703f0b…5bc523a9`）跨语言哈希与契约校验 `PASS`，基线阻塞冲突 `0`；8 类跨七域合法演化候选（含完整 `slice_v2_seven_domains`）在 `U-19` 与 `REAL_RUNTIME_CAPABILITIES` 下 8/8 `PASS`；当前输入 `35,922` 字符、保守预估 `35,946` tokens（低于 `40,000` 上限，折算 DeepSeek 约 `10,960` tokens），单次峰时估算约 `US$0.00389–0.00575`（保守预算上限维持 `US$0.01446`）。Python 3.13 / 3.14 测试增至各 `681 passed`。`U-16`、`U-19`、`U-15`、`DEC-U10` 保持 `Open`。
+
+**Git 与追加校验。** 分支仍为 `development @ 795204c`，无暂存、提交或推送。本节仅在文件末尾追加，追加前原有 `1,518,177` 字节的 SHA-256 核验为 `480c7df60204418a95b5cc3a71bca6ccfd0d46da2fde2c4f956a931f8606ce0c`，逐字节完全一致。
+
+## 2026-12-04｜IMP-701 第二轮真实人工试玩归档（Natural Conflict Candidate）与 Prompt v1.1 离线预检
+
+**第二轮真实人工试玩归档（`real-quest-manual-20261204`，`PARTIAL`）。** 研究者使用 `PROMPT_V1` 与 `deepseek_flash_dev` 在本机执行了 `imp701_quest_demo.tscn` 人工试玩：挂载 `slice_v1`（`S2 v3`）后，玩家真实执行「先向药师米拉取月光草（`v4`）→ 向守林人艾琳接任务并自动完成目标（`v5`）→ 在 `(3,2)` 提交药草委托领取 `3` 金币与林地护符（`quest_completed`，`checkpoint_type="quest_milestone"`，`S1 v6`，`sha256:e118e71d5193446455b1e125115bd5076ae27fec53b9993489b18e86cfbf12e6`）」。唯一真实请求 `e90ac1c10d55f88fcb39a3a3_g0_req_world_arcane_quest_001_v6_obs_000005`（审计文件 `fyp/results/phase7/imp701/real-quest-manual-20261204/requests/real/1523882aa317294e41f474207d692882ab5db5c03d14ffd0f1374f742614ed3e.json`，`127,365` 字节，SHA-256 `976d5e91a4b0f8e63de769e778bdf21f79f38841ebc15fd2e4d5fdb929038463`；Godot 日志只读副本 `fyp/results/phase7/imp701/prompt-v1_1-preflight-20261204/round2_godot_journal_e90ac1c10d55f88fcb39a3a3.jsonl`，SHA-256 `dc1bb671de14bc1a01608e6133428312903deda1c76d2aeb116f9deb467a01eb`）实际发送 `1` 次、重试 `0` 次、Layer B `0` 次、RQ2 关闭；供应商实测 `input_tokens=11,122`（缓存命中 `4,608` / 未命中 `6,514`）、`output_tokens=929`、`total_tokens=12,051`，模型耗时 `5,240.831` ms、验证 `12.438` ms、客户端 `5,561` ms，峰时上限估算 **`US$0.003096648`**。模型自主返回 `decision="update"`，`B0`（`sha256:9592efb0adad2a13bdd61272ce59e283c02bea2406dda189b24413c396064094`）含 4 条 `operations`（新建任务后对话 `dialogue_gen_warden_post_quest`、更新 `npc_gen_warden` 与 `npc_gen_herbalist`、新建 `event_gen_warden_blessing`）及 2 条 `runtime_adjustments`，通过严格 JSON、候选投影与 U-19 `world_state_integrity`，仅因 `PROMPT_V1` 未澄清 `npcs.*.relationships` 仅限 NPC 实体域而写入 `relationships.player`，被 `SharedValidator` 在 `referential_integrity` 正确检出 `CONF-001` / `CONF-002`（`DANGLING_REFERENCE`）并按 `REJECTED_KEEP_S1` 拒收；Godot 未执行 `AtomicPatchApplier`，`S1 v6` 任务完成态、金币、护符、月光草与历史 100% 保留。该样本已原样归档为 **Natural Conflict Candidate**（供后续 IMP-901/902 与 Pilot 自然冲突研究，**暂未标记为已审核 Gold Standard**）。此前分析中曾中断的临时脚本记为 `INTERRUPTED_NOT_COUNTED_AS_PASS`；本轮仅重跑 Python 内存诊断对照（剥离 `relationships.player` 后 `validate_update` 通过，未执行 Godot `AtomicPatchApplier` 提交对照 `NOT_EXECUTED`），且明确不作为正式 RQ2 修复证据。
+
+**Prompt v1.1 与离线预检（`prompt-v1_1-preflight-20261204`，本轮代理发送真实请求 `0` 次）。** 在保留 `PROMPT_V1`（`version="1"`，前两轮真实上下文渲染 `sha256` 逐位不变）及全部契约/哈希/Validator/U-19 规则不变的前提下，于 `backend/app/llm/prompts.py` 抽取最小公共语义块 `SHARED_CONTRACT_AND_RUNTIME_SEMANTICS`（NPC 关系外键域 vs `npc_runtime` 与父字典规则、`world_flags` 未设置 `null` vs `false` 及保留旗标规则、`items.effects=[]` / `leader_npc_id=null` / `open_chamber` `4..64` / 可行走格 / 任务金币 `0..99` 等源码实证限制），并在 `backend/app/services/single_agent.py` 启用 `PROMPT_V1_1`（`version="1.1"`）。离线验证（`verification.json`）确认：仅增加通用契约与引擎语义、25 词零泄题且保留 `no_update` 自主权、原始非法 `B0` 仍报同一 `CONF-001`/`CONF-002`、合法 NPC-to-NPC（含 `$tmp_*` 双向引用）与合法 NPC-to-player 状态通过且 U-19 历史好感直写仍被拦截、`null` vs `false` 在 Python 与 Godot `ConditionExecutor` 双端验证通过、第二轮 `S1 v6` 输入预估 `38,494 / 40,000` tokens（峰时上限 `US$0.0140058 / US$0.01446`）。Python 3.13 / 3.14 各 `683 passed`，Schema / Hash / 15 步集成与问题表同步检查均通过；激活 `PROMPT_V1_1` 后 Mock Godot 任务里程碑端到端 `17/17 PASS`（`prompt.version="1.1"`，`s2_derivation` 通过）。已向研究者提供独立目录 `fyp/results/phase7/imp701/real-quest-v1_1-manual-20261204/requests` 的本机终端启动命令，待完成新授权的最多 1 次真实人工试玩后执行最终验收。`U-16`、`U-19`、`U-15`、`DEC-U10` 保持 `Open`。
+
+**Git 与追加校验。** 分支仍为 `development @ 795204c`，无暂存、提交或推送，前两次真实证据目录未作任何修改。本节仅在文件末尾追加，追加前原有 `1,521,420` 字节的 SHA-256 核验为 `38c8ef1bb62e9e0f243d317e081f95725f8bceef1c3b42a7acfa3a72910061e5`，逐字节完全一致。
+
+## 2026-12-04｜IMP-701 第三轮审核、G1 冻结与 Pro 集成诊断准备
+
+研究者已接受 IMP-701 **PARTIAL**。G1 工程基线冻结为 PROMPT v1.1，v1 与合法 no_update 保留。v1.2.1 契约、共享 Validator 与 AtomicPatchApplier 继续沿用。第三轮的确定性阻断属于模型违反已有规则。工程基线未加入针对该样本的提示、字段删除、自动修复或重生成。
+
+**第三轮真实运行。** 玩家先向艾琳接取「药草委托」，再向米拉取草，回到艾琳提交，获得 3 金币及护符，触发 S1 v6。第二轮是先取草后接任务。第三轮实际调用 deepseek-flash 一次，零重试。实报输入 11,746、输出 623 tokens，上游 4,044.518 ms，费用估算 US$0.004233768。模型改写艾琳对话，初始化主线旗标，并试图将历史 NPC 艾琳的好感预写为 10。唯一确定性冲突为 CONF-001 / IMMUTABLE_ENTITY_RUNTIME_MODIFIED，涉及 adj_g1_warden_affinity。Godot 收到 REJECTED_KEEP_S1，维持 v6。该 G1 候选的原子提交、S2 与后续交互均未执行。日志中的成功提交属于预置世界 v3，拒绝后无独立 S1 重导。
+
+**证据。** fyp/results/phase7/imp701/real-quest-v1_1-manual-20261204/requests/real/ 保留完整原始请求；同轮 reviewed/ 存有复核索引、哈希已核验的渲染消息、本机 JSONL 原件副本、与第二轮的完整上下文差异。第二、三轮分别列为 Natural Conflict Candidate。意图与任务操作不一致、感谢选项可能重复加好感、旗标没有对话门控三项待独立审核。保留全部历史 U/MI 及已关闭记录，U-15、U-16、U-18、U-19、DEC-U10 继续 Open。
+
+**Pro 诊断待授权。** 新增独立 development profile deepseek_pro_integration_diagnostic，官方 ID deepseek-v4-pro，公布版本 DeepSeek-V4-Pro-0813，复用现有 OpenAI-compatible adapter、JSON object、关闭 thinking。Flash 原配置保持可用。药草委托的真实玩家提交触发一次 G1；最多一发，包含失败发送。输入估算 ≤40,000、输出 ≤2,048、后端 60 秒、客户端 65 秒，峰时估算上限 US$0.06091008。第三轮完整上下文估算 38,517，峰时全未命中上限 US$0.05895252。重试 0、Layer B 与 RQ2 关闭。本轮 Pro 实际发送 0 次，费用 US$0。官方价格、能力、版本、参数、公平性边界及授权后的两个终端命令见 fyp/docs/phase7/IMP-701_Implementation_Report.md。启动器为 fyp/tests/imp701/start_pro_diagnostic.zsh，预检数据在 fyp/results/phase7/imp701/pro-integration-20261204/preflight/；live/ 由获批后的单次启动独占创建。正式实验模型未选定。
+
+**验证与收尾。** 两套 Python 各 685 PASS；SDK MockTransport 使用假凭证检查真实序列化、预算、完整上下文、no_update、幂等和一次调用限制。Godot 药草委托 mock 17/17 PASS。实测峰时预算边界及启动器子进程继承与重复启动保护。真实 Pro 输出、实时版本、S2 与生成后交互均待授权诊断。若获批后失败，保留原件、停止追加调用；进入 IMP-801 前须由研究者明确接受真实生成可玩性、实验故障归因与 U-19 公平性缺口。本轮未开始 IMP-801 或 Pilot。Git 为 development @ 795204c，原有脏工作树保留；本轮增加诊断配置、选择与保护、离线测试和证据，更新实施报告和问题表，未暂存、提交或推送。追加前交接全文 1,526,265 字节，SHA-256 e80d39d9a3682385c201af6a54120d8f603cd17409541e8256323f0ce2f32518。
+
+## 2026-12-04｜IMP-701 第四轮 Pro 诊断失败分析、四轮对照、工程审计与人工修正反事实（零新增真实调用）
+
+**第四轮实测。** 研究者用 `deepseek_pro_integration_diagnostic` 人工完成药草委托，HUD 显示 `REJECTED_KEEP_S1`、权威世界保持 v6。之后按停止条件没有任何真实 API 调用。唯一请求 `67427bc550f498b2a620e217_g0_req_world_arcane_quest_001_v6_obs_000004` 实际调用 `deepseek-v4-pro` 一次（供应商返回同名，fingerprint `d400d062347a13495558bb956f2a0a0c`，快照未确认），重试 0、Layer B 0、RQ2 关闭。Prompt v1.1，渲染哈希 `sha256:041a17c1…07bc9`。S1 v6 `sha256:c372a0f0…b730` 与第三轮完全相同。实报输入 11,740、输出 978 tokens，请求 10,261.48 ms，峰时估算 US$0.01936968。模型返回 3 条 Operations 与 1 条 Adjustment；B0 `sha256:1a1f4202…e96a`。Shared Validator 在 `patch_processing` 给出唯一冲突 `CONF-001 CANDIDATE_SCHEMA_INVALID`，路径 `content_definitions.dialogues.dialogue_gen_warden_talk.nodes.__DELETE__`。原因是模型把删除哨兵写成键 `"__DELETE__": null`，而 `patch_semantics.py:25-36` 与 `patch_semantics.gd:37` 只在值等于 `"__DELETE__"` 时删除。`generated_checkpoint.gd:110-112` 对非 `VALIDATED_UPDATE` 不返回 envelope，AtomicPatchApplier 未执行，S1 未受影响；拒绝后未独立重导 S1。原始审计 `pro-integration-20261204/live/requests/real/f8146c09….json`（SHA-256 `1738a00d…6c363`）保持原样。
+
+**离线回放与审计。** 新增 `fyp/tests/imp701/replay_round4_offline.py`（无模型访问）。原始 B0 重放结果与存档逐项一致；键形式保留 `__DELETE__` 节点，值形式才删除；只删除这一成员后所有确定性阶段通过。结论：未发现必须修复的工程缺陷、Validator 误拒、Schema 与 EngineCapabilities 的实质不一致或本轮过度保护。发现一项未向模型表达的通用契约语义：Prompt v1.1 只写「deletes a key with __DELETE__」，没有说明哨兵必须作为值使用，已登记为 **U-20（Open）**。生产 Prompt 未改动。四轮对照（不同 Prompt、S1 历史、模型与默认采样，不作模型比较）：Flash v1 合法 no_update；Flash v1 `relationships.player` 悬空引用（v1 表达缺口，v1.1 已补）；Flash v1.1 历史 NPC 好感预写（违反已明示规则）；Pro v1.1 补丁结构错误叠加 U-20 表达缺口。三个非空候选都只有一个局部根因，均被正确拦截，Godot 均保持 S1。
+
+**人工修正反事实。** `run_round4_counterfactual.py` 仅删除 `operations[1].patch.nodes.__DELETE__`，标记为 `HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE`，不计为 LLM 生成成功或 RQ2。在真实 Godot 4.3 中复现与原始逐字节一致的 WorldContext 后，AtomicPatchApplier 提交 S2 v7 `sha256:1255c7a7…26c0`，Python 重算一致。随后对话按新节点显示；世界事件在下一次玩家动作时触发一次（v7→v8）；无二次奖励。3 条操作与 1 条调整全部保留。run1（探针未执行检查）与 run2（`gameplay` 断言错误地要求无状态变化也递增版本，见 `world_registry.gd:249`）不计通过。run3 与本次独立重跑 `run4-independent` 均 10/10 通过且 S2 哈希相同，后端日志无生成请求。第四轮独立归档为 Natural Conflict Candidate `NCC-IMP701-R4`（`round4-review/natural_conflict_candidate_r4.json`），未标记 Gold Standard。待审核观察：guide 称门在东边而 S1 出口在北缘 (3,0)；greet 文本交付后仍在请求取草；thanks_done 暗示奖励但无效果；事件无条件、无效果；新旗标无人读取。
+
+**阶段建议。** IMP-701 维持 **PARTIAL**：工程链路两端已贯通（真实生成到确定性拒绝并保持 S1；人工修正候选到真实提交与交互），但尚无真实 LLM 原始候选形成有效 S2 并完成交互。无阻塞工程缺陷。建议停止单智能体专项优化。研究者显式接受以下风险后，可有条件进入 IMP-801：G1 有效提交率可能接近零；契约表达缺口必须进入所有架构共用的语义块，否则会混淆架构效果；历史保护规则需跨架构一致；模型未冻结。U-15、U-16、U-18、U-19、U-20 与 DEC-U10 保持 Open；PROMPT v1.1、Flash 与 Pro 的全部真实记录原样保留。完整验收矩阵见 `fyp/docs/phase7/IMP-701_Implementation_Report.md`，问题表见 `fyp/docs/development_issue_register.{json,md}`。
+
+**验证与收尾。** Python 3.13 / 3.14 各 685 passed（`round4-review/pytest-31{3,4}-final.log`），问题表渲染同步检查通过。本轮没有真实 API 调用，没有修改生产 Prompt、Validator 或生成流程，也没有开始 IMP-801。Git 为 `development @ 795204c`，原有脏工作树保留，未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,529,818 字节，SHA-256 `5c285fa8e0eb5908fdd2e7f9b095e67f5ce655314c1207a5972fe8608fcf5ee1`。
+
+**附注（同日）。** 新增 U-20 后，`backend/tests/test_issue_register.py::test_register_is_the_single_authoritative_list` 中硬编码的编号范围 U-01..U-19 同步扩展到 U-20，此后两套 Python 各 685 passed。运行反事实脚本时改动的受跟踪文件 `fyp/tests/imp501/__pycache__/run_imp501.cpython-313.pyc` 已用 `git restore` 还原。追加本附注前交接全文 1,534,816 字节，SHA-256 `05b494b6118b2f0cf0d240b34d7a4179d3247ebfc50d9bf33a28f5874a0f3e9d`。
+
+## 2026-12-04｜IMP-701 最终验收决定、U-20 公共删除语义澄清（PROMPT v1.2）与离线回归（零新增真实调用）
+
+**研究者决定。** IMP-701 最终状态为 **PARTIAL — Accepted for progression to IMP-801**，不改写为完整 PASS。研究者接受的证据包括：真实模型调用；真实非空内容生成；公共 Validator 正确拦截非法候选；S1 得到保护；mock 完整闭环；`HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE` 在真实 Godot 形成 S2 并可交互；离线独立复现 10/10 通过且 S2 哈希一致。仍缺少的证据是：未经人工修正的真实 LLM 原始候选通过验证、形成 S2 并完成玩家交互。研究者明确接受以下风险，并据此授权有条件进入 IMP-801：G1 有效提交率不确定；公共契约说明须所有架构共享；历史保护须一致；DEC-U10 未定；原始端到端成功证据缺失。本轮没有实施 IMP-801。单智能体专项优化停止，不再进行真实 API 调用、个案规则、自动重试、隐式修复、放宽 Validator 或换模型，也不删除或覆盖历史证据。
+
+**U-20 澄清。** 先核对两端实际语义：Python 与 Godot 的 `recursive_merge` 只在值等于 `"__DELETE__"` 时删除，仅作用于 `update`/`deactivate`；`create` 原样复制 patch；Runtime Adjustment 中值为删除标记时移除叶子，不能删除根字段；`null` 写入显式 null；省略字段保持不变；标记在数组内或位于此前不存在的对象内时按字面保留。`backend/app/llm/prompts.py` 中原 `SHARED_CONTRACT_AND_RUNTIME_SEMANTICS` 未改动，并以 `_V1_1` 别名保留；新增通用规则 `SHARED_PATCH_DELETE_SEMANTICS`（示例 `{"existing_key": "__DELETE__"}`、错误示例 `{"__DELETE__": null}`），`SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_2` = v1.1 语义块加该规则。`backend/app/services/single_agent.py` 注册 `PROMPT_V1_2`，G1 默认仍为冻结的 `PROMPT_V1_1`。契约 v1.2.1、Schema、Validator、PatchProcessor、AtomicPatchApplier 未改动，没有自动修复。
+
+**离线验证（`fyp/results/phase7/imp701/prompt-v1_2-preflight-20261204/verification.json`，模型调用 0）。** R1–R4 用 v1 / v1.1 重渲染的哈希与原始审计一致。v1.2 仅比 v1.1 多出该规则（551 字符），不含场景词。10 个删除用例在 Python 与 Godot 4.3 headless 中结果一致。R4 原始 B0 仍为 `CONF-001`。在 R4 S1 上用值形式删除历史 NPC 的一项关系，验证通过且该项被删除。估算输入 39,060 / 40,000 tokens（Flash 上限 US$0.0141756，Pro 上限 US$0.05966928，均在限额内）。Python 3.13 / 3.14 各 686 passed，问题表同步检查通过。U-20 状态改为 Unit-tested（未关闭），真实模型遵守情况未验证。
+
+**样本与问题表。** R2、R3、R4 登记为独立 Natural Conflict Candidates（`fyp/results/phase7/imp701/natural_conflict_candidates_index.json`），定位为 development/diagnostic，不是 held-out 样本，未标 Gold Standard，原始证据永久保留，人工修正候选不计入 RQ2。问题表新增 U-20 的 IMP-701 进展、研究者决定和 DEC-U10 证据；`backend/scripts/render_issue_register.py` 增加 `imp701_progress` 列映射。U-15、U-16、U-18、U-19、U-20、DEC-U10 等未关闭问题全部保留。
+
+**收尾。** 新增 `fyp/tests/imp701/verify_prompt_v1_2.py`、`fyp/tests/imp701/delete_semantics_parity.gd`；`backend/tests/test_imp701.py` 新增 v1.2 测试，原有版本断言改为只检查 v1/v1.1 子集；回放脚本 `replay_round4_offline.py` 保留为离线复核工具。历史测试结果与诊断证据均未删除。Git 为 `development @ 795204c`，未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,535,312 字节，SHA-256 `2c45c3291d4e680d940191fb70ca6d8737eda579722b2f45245d8361f5afd661`。
+
+## 2026-12-05｜IMP-701 第五轮 Pro + PROMPT v1.2 真实人工试玩准备（离线预检通过，待授权；零新增真实调用）
+
+**目的。** 正式进入 IMP-801 前的额外工程诊断：在显式选择 PROMPT v1.2 的前提下验证完整生成闭环。不属于正式实验，不改变 DEC-U10，不永久修改 G1 默认 Prompt（仍为 v1.1），不实施 IMP-801。
+
+**会话配置。** Profile `deepseek_pro_integration_diagnostic` / `deepseek-v4-pro`；环境变量 `FYP_G1_PROMPT_VERSION=1.2` 选择 `PROMPT_V1_2`（`select_prompt`）；`llm_profiles.json` 中该 profile 的 `prompt_version` 字段仍为 `1.1`。Thinking disabled，`max_tokens=2048`，上游最多 1 次、重试 0，Layer B 与 RQ2 关闭，费用上限 US$0.06091008。场景 `imp701_quest_demo.tscn`。证据目录 `fyp/results/phase7/imp701/pro-v1_2-round5-20261204/live/`（`mkdir` 单次锁，不覆盖前四轮）；后端端口 `8785`。
+
+**离线预检。** `fyp/tests/imp701/preflight_round5.py` → `pro-v1_2-round5-20261204/preflight/preflight.json`：出站消息含删除语义规则；审计 `prompt.version=1.2`，R4 上下文哈希 `sha256:71761f9f…0016`（同上下文 v1.1 哈希不变）；估算输入 39,060 / 40,000（余量 940，未截断）；二次检查点 429；启动器无授权参数退出 2；`live/` 尚不存在。Godot mock 17/17 PASS。Python 3.13 / 3.14 各 687 passed。Coding Agent 未发送真实 API 请求。
+
+**授权后启动（研究者本机）。** 终端一：`zsh fyp/tests/imp701/start_pro_v1_2_round5.zsh --authorized-once`。确认监听 `127.0.0.1:8785` 后，终端二：`env -u FYP_LLM_API_KEY FYP_G1_SINGLE_CHECKPOINT=1 /Applications/Godot.app/Contents/MacOS/Godot --path . res://Scenes/Debug/imp701_quest_demo.tscn -- --backend=http://127.0.0.1:8785`。完成药草委托并等待 G1；按结果归档或停止。未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,539,169 字节，SHA-256 `f92b585bab41e4f3f70e0ecd54e8367932f74a57496d747e89ddb8de0ec42a76`。
+
+## 2026-12-05｜IMP-701 第五轮 Pro + PROMPT v1.2 关闭：功能 UNKNOWN 核查、NCC-R5 归档（零新增真实调用）
+
+**决定。** 接受 Round-5 `REJECTED_KEEP_S1`；停止进一步真实 API；IMP-701 保持 PARTIAL — Accepted for progression to IMP-801；不再进行新的单智能体真实测试；不实施 RQ1/RQ2；`unknown_policy=reject` 不变；PROMPT v1.2 保持已注册公共基线，G1 默认仍为 v1.1；DEC-U10 仍 Open。
+
+**真实轮次。** `deepseek-v4-pro` + 显式 PROMPT v1.2；审计 `pro-v1_2-round5-20261204/live/requests/real/64d81ac7….json`（sha256 `92a1a6d5…4512`）。结构层 PASSED；功能层 `QUEST_FEASIBILITY_UNMODELLED` → UNKNOWN_INCONCLUSIVE → 拒绝；S1 保持 v6。
+
+**功能核查。** 无 BFS 初始化缺陷：药草任务已在 `_initial.completed`。诊断文案“前置未见完成”来自 `_diagnose` 误用 `completed_found`（U-21，不改搜索逻辑）。`npc_inventory_stock:npc_gen_herbalist` 仅含 `item_gen_herb`，与 `item_key` 无关，却因已完成任务条件仍进入 `_items_that_matter` 被标 relevant（U-22）。原始候选无钥匙获取源。
+
+**反事实。** `HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE`：补 `give_item item_key`，并去除重复非堆叠护符奖励 → Validator FOUND；Godot `counterfactual-run2` 全 PASS（S2 v7、可完成新任务、药草完成与奖励保留）。不计 LLM/RQ2 成功。
+
+**样本。** NCC-IMP701-R5：功能可达性不确定候选；development/diagnostic；非 held-out；非 Gold Standard。正式实验须分列 FOUND / PROVEN_INFEASIBLE / UNKNOWN。
+
+未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,541,215 字节，SHA-256 `64993de7ee151e004841d06205e930986cd5f5dc9c61a20ac02e58e923fc7314`。
+
+## 2026-12-05｜IMP-702 Gate A：目标导向动态游戏环境——审计、决策同步与架构增量（零真实调用）
+
+**IMP-701 收尾（不改写）。** 五轮真实单智能体测试：R1 `NO_UPDATE_DECLARED`；R2 `DANGLING_REFERENCE`（NCC）；R3 已审核 NCC；R4 `CANDIDATE_SCHEMA_INVALID`（`nodes.__DELETE__`，U-20 → PROMPT v1.2 公共删除语义）；R5 Pro + v1.2 `REJECTED_KEEP_S1`（功能 UNKNOWN_INCONCLUSIVE，U-21 诊断归因、U-22 未建模相关性过宽）。R4/R5 人工反事实通过同一 applier 形成 S2，不计 LLM/RQ2 成功。IMP-701 保持 PARTIAL — Accepted for progression；停止进一步单智能体真实测试；DEC-U10 仍 Open。
+
+**新登记问题。** U-23：R5 重复发放已持有的非堆叠 `item_gen_charm`，功能模型不建模非堆叠重复奖励（此前未登记）。U-24 原关卡急加载链；U-25 Shared Validator 无宝珠定义保护（审计：deactivate/stackable/改名/remove/冒充物均 overall_valid=true；写背包与保留 flag 已阻断）；U-26 终点目标非引擎事实；U-27 全流程上下文增长（R5 legacy 39,060/40,000）；U-28 生成内容无独立拾取物/宝箱；U-29 实模式单次调用守卫与多轮冒险冲突；U-30 单局时长与伦理范围。U-15..U-22 不变。
+
+**新研究决策（`fyp/docs/research_decision_register.json` RD-001..RD-018，权威 JSON + 生成 Markdown）。** A 固定初始世界＝序章圣殿；B 原后续关卡移出正式运行时（`legacy_arcane_v1` profile 保留历史复现）；C 四宝珠统一终点；D 中间冒险全部动态生成；E 非线性获取与顺序；F 引擎确定性胜利；G Human Output Control 在模型响应边界注入；H Human Control/G1/G4 共同环境；I 新增完整冒险评价层（不替代冻结 S1 比较）；J IMP-701 状态不变；K 新增 IMP-702；L 问卷对未通关者开放、20–30 分钟为 pilot 目标；M 研究范围不变；N 历史证据保护。另：RD-015 宝珠完整性（无封闭渠道清单，受保护身份，任何 Validator 变更先提交最小规则设计）、RD-016 统一检查点（何时由规则决定，生成什么由架构决定）、RD-017 起始仅基础剑、RD-018 圣殿复活。
+
+**文档。** `fyp/docs/phase7/IMP-702_Gate_A_Audit.md`（仓库状态、文档清单、关卡/宝珠/动态能力/预算审计、复用矩阵、注入与验证方案）；`IMP-702_Game_Environment_Specification.md`；`IMP-702_Architecture_Delta.md`（相对 Task 3.10 v1.2.0，五层架构不变，契约不升版本）；`addenda/Task_3.2-3.6_Game_Design_Addendum.md`（含 Task 3.5 触发增量）、`Task_3.7_…`、`Task_3.8_…`、`Task_3.9_…`；`IMP-702_Research_Design_Change_Summary.md`（含 Supervisor 审核要点与伦理影响评估）；`IMP-702_Objective_Integrity_Rule_Proposal.md`（待审核，未实施）；当前路线图 `fyp/docs/implementation_roadmap_current.md`（IMP-400/601/401/602/501 历史状态不变，IMP-701 PARTIAL — Accepted，IMP-702 当前，IMP-801 待 IMP-702 完成后实施，随后 IMP-802、901、902、1001、1002）。冻结 Task 3.x 文件未修改。
+
+**代码与测试状态（Gate A 时）。** 无运行时代码修改。新增 `backend/scripts/render_decision_register.py`、`backend/tests/test_decision_register.py`、`fyp/tests/imp702/audit_orb_integrity.py`；`render_issue_register.py` 增加 IMP-702 进展列。Python 3.13 / 3.14 各 692 passed。Gates B–G（profile 隔离、目标与胜利、检查点、回放注入与 A1/A2/B1、回归、验收）随后实施，结果在 Gate G 追加记录。
+
+**需研究人员审核。** 宝珠定义完整性规则（U-25）；逐会话真实预算（U-29）；单局时长与伦理范围（U-30）；检查点参数 pilot 校准。**IMP-801 约束：** G4 只替换生成器，共享检查点、WorldContext（含 `meta.macro_goal`）、Validator、Applier、胜利规则；不把人工路线写入 Prompt；不注入 NCC 答案。
+
+未调用真实 API；未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,542,994 字节，SHA-256 `69e8f08feacf505be03cd78e638b0b3cb1936649896aa9af614ef94f0056eaf6`。
+
+## 2026-12-05｜IMP-702 Gate B–G：目标导向动态游戏环境实施、人工输出对照与最终验收（零真实调用）
+
+**状态。** IMP-702 = PARTIAL — 自动化验收完成，待研究者审核与人工试玩。AC-01..AC-42：PASS 37、PARTIAL 5（AC-04 美术与手感未经人工观察；AC-06 宝珠定义保护依赖引用状态；AC-25 完整冒险未经人工试玩；AC-27 G4 尚不存在；AC-34 零 API 试玩未由研究者执行）、FAIL 0；人工试玩 MP-01..MP-12 NOT EXECUTED。报告：`fyp/docs/phase7/IMP-702_{Implementation_Report,Human_Output_Control_Report,Acceptance_Matrix,Supervisor_Demonstration,Documentation_Synchronisation_Report}.md`。
+
+**1–5 IMP-701 收尾（不改写）。** 五轮真实单智能体结果、R4/R5 人工反事实、U-20（Unit-tested，PROMPT v1.2 公共删除语义）、U-21、U-22（Open）、U-23 非堆叠重复奖励（Open；本轮在正式环境确认运行时拒绝重复宝珠，功能模型仍未建模）均按 Gate A 记录保持；停止进一步单智能体真实测试；IMP-701 仍为 PARTIAL — Accepted for progression；DEC-U10 Open。
+
+**6 人工输出对照。** 为区分“候选内容问题”与“运行时无法执行”，在模型响应边界注入回放原文（`backend/app/services/g1_replay.py`，`ReplayModelClient` + `MockProvider`，记账 `MOCK_MODEL_CALL`），经不变的严格 JSON → BaselineProposal → B0 → Shared Validator → HTTP → CAS → staging → 原子提交。A1（R5 原文，legacy）：重建 S1 与 R5 记录一致（`sha256:c372a0f0…b730`），得到 REJECTED_KEEP_S1 / QUEST_FEASIBILITY_UNMODELLED，与原审计相同。A2（R5 + 两处已记录人工修改）：形成 S2，内容等于 IMP-701 离线反事实 S2，新任务可接受并完成，原任务与奖励保留。B1（正式环境，编码代理编写的 HUMAN_AUTHORED_CONTROL）：10 个检查点中 4 次有效更新、6 次合法 no_update；3 个生成区域、6 个可返回出口；火（遭遇掉落拾取）、水（任务奖励）、风（条件对话选择）、土（遭遇击败触发的世界事件）；3/4 无胜利，4/4 一次 `goal_completed`（v28，`sha256:6cb94fc7…ed95`）。第一次 B1 编写因跨响应引用临时 ID 被同一链路以 UNRESOLVED_TEMP_ID 拒绝，原样保留于 `fyp/results/phase7/imp702/full-adventure-authoring-attempts/attempt-01/`。A1/A2/B1 均不计入 G1 或 RQ2 成功。
+
+**7–11 新游戏设计（已实现）。** 正式 profile `goal_world_v1`（默认）只有序章圣殿（`sanctuary_start.tscn`，无出口；开场只说明四宝珠目标）；起始剑、0 金币；死亡圣殿复活并保留宝珠与世界。原后续关卡（火焰之境、水流之境、终焉之地、尾声）文件保留，正式环境不引用、不加载、不注册、不导出；`legacy_arcane_v1` 复现原世界，历史 runner 自动固定。四颗固定宝珠，进度由已提交背包派生，每次获得写引擎保留因果记录；收集顺序、位置、方式均不编码（探针以火风水土、B1 以火水风土两种顺序验证）。引擎在 4/4 时写一次 `goal_completed` 与 `__goal__victory` 并显示胜利界面；文字宣告、写背包、写保留 flag、事件效果写胜利 flag 均无效或被拒。
+
+**12 公平对照环境。** Human Control、G1（mock/replay/real）与未来 G4 共用 profile、CheckpointPolicy（何时生成由规则决定，生成什么由架构决定，不路由；按版本去重、并发 1、合并、对话/切换延后、过期重排、失败不重试；F9 仅开发用且默认关闭）、WorldContext（`meta.macro_goal` 相同）、Shared Validator、Applier 与胜利规则。
+
+**13 评价扩展。** 会话遥测（宝珠、生成、延后、推进状态、胜利、游戏时间）已实现；完整冒险评价层仍是冻结 S1 比较的补充（Task 3.9 增补），问卷与参与者研究未开展。
+
+**14–15 路线。** IMP-400/601/401/602/501 历史状态不变；IMP-701 PARTIAL — Accepted；IMP-702 PARTIAL（本段）；IMP-801 未开始，待研究者审核 IMP-702；随后 IMP-802、IMP-901、IMP-902、IMP-1001、IMP-1002（`fyp/docs/implementation_roadmap_current.md`）。
+
+**16 代码状态。** 新增 `Scripts/World/{world_profiles,goal_objective,checkpoint_policy,session_telemetry}.gd`、`Scenes/Levels/sanctuary_start.tscn`、`Scripts/sanctuary_opening.gd`、`Dialogues/sanctuary_opening.dialogue`、`Scenes/UI/victory_screen.tscn`、`Scripts/UI/victory_screen.gd`、`backend/app/services/g1_replay.py`、`fyp/tests/imp702/**`、`backend/tests/test_imp702_replay.py`；修改 WorldCatalog/WorldRegistry（profile）、ContentRuntime、RegionBuilder（地块参考场景）、DynamicPickup（宝珠贴图）、HUD、Player（复活）、主菜单、GeneratedCheckpoint 与 `/v1/world/update`（描述性 `generation_source`）、`single_agent.py`（replay 模式）、IMP-501/701 演示与 IMP-401/原游戏 runner（固定 legacy）。未修改：契约 v1.2.1、Shared Validator 与规则、`unknown_policy=reject`、Applier/Executors、Prompt 定义（默认 v1.1）、实模式守卫、原关卡文件、冻结 Task 3.x、历史证据。宝珠定义规则 `OBJECTIVE_ITEM_DEFINITION_IMMUTABLE` 仍只是提案。
+
+**17 测试状态。** IMP-702 Godot 探针 7 个，检查 90/90，Python 复验 22/22，上游调用 0（`fyp/results/phase7/imp702/runtime-tests/summary.json`）。pytest：3.13.18 与 3.14.9 各 703 passed。原游戏 57 PASS / 3 FAIL（与基线逐项比较仅 `shutdown_leak` FAIL→PASS）；IMP-401 两项既有失败不变；IMP-501 132/132、能力准入 33/33；IMP-701 coin 8/8、quest_milestone PASS（`regression/regression_summary.json`）。495 个受保护历史文件哈希不变。冲突搜索：当前文档 0 处冲突。过程中的失败（GDScript 类型推断、键名、等待条件、静态对象 flag 双下划线、相同格移动无提交、`test_cancel_before_completion` 一次回归、回归 runner 默认 Godot 路径不存在）均已修正并记录于实施报告 §11 与回归日志。
+
+**18 未关闭风险。** U-25 宝珠定义保护依赖引用状态；U-27 B1 四次更新后估算输入 36,573 / 40,000（0.914），每次有效更新约 +3,528，`recent_events` 无上限；U-28 无独立拾取物/宝箱；U-29 实模式单次守卫；U-30 时长与伦理范围；U-31 B1 内容由编码代理编写；U-32 完整冒险未经人工试玩；U-15..U-22、DEC-U10 不变。U-24、U-26 为 Integration-tested（未关闭）。
+
+**19 需研究人员审核。** 验收矩阵；人工试玩（`fyp/tests/imp702/start_playtest.zsh {b1|r5-archived|r5-corrected}`，指南 `IMP-702_Manual_Playtest_Guide.md`）或明确接受自动化证据；B1 内容（U-31）；宝珠完整性规则提案（U-25）；完整冒险的上下文管理与逐会话真实预算（U-27、U-29）；时长与伦理范围（U-30）；检查点参数 pilot 校准（RD-016）。
+
+**20 IMP-801 约束。** G4 只替换 `jobs_for` 的生成器工厂，共享 CheckpointPolicy、WorldContext（含相同 `meta.macro_goal`）、Validator、Applier、胜利规则与遥测；不得给 G4 额外目标说明；不把 B1 路线或 NCC 答案写入任何 Prompt；G4 内部调用计入同一检查点预算；DEC-U10 仍 Open。
+
+未调用真实 API；未暂存、提交或推送。本节仅在文件末尾追加；追加前交接全文 1,547,165 字节，SHA-256 `0423535b22932aff817c03fce3d3db3d57cf71eaf88cc634f61300253afb2305`。
+
+## 2026-12-05｜IMP-702 研究人员人工试玩反馈轮：B1 人工通关核实、R5-corrected 诊断、规则集 IMP-702.1、Adventure Session 与 Single-Agent 测试准备（零真实调用）
+
+**状态。** IMP-702 = PARTIAL — 自动化验收完成，待研究者审核与其余人工检查。AC-01..AC-42：PASS 40、PARTIAL 2（AC-04 美术与手感仅有“体验粗糙”的总体反馈；AC-27 G4 尚不存在）、FAIL 0。AC-06（规则集 IMP-702.1）、AC-25（B1 人工通关）、AC-34（零 API 人工试玩）改为 PASS。人工试玩 MP-01..MP-12 逐项记录：PARTIAL 8（MP-03..MP-10）、NOT EXECUTED 4（MP-01、MP-02、MP-11、MP-12），没有因为通关而整体标为 PASS。IMP-701 仍为 PARTIAL — Accepted for progression to IMP-801；DEC-U10 仍 Open。真实 API 调用 0；IMP-801 未开始；未 commit、push 或暂存。
+
+**B1 研究人员人工试玩（`fyp/results/phase7/imp702/manual-playtest/b1-20261205T063251Z/`；分析 `manual-playtest/analysis/manual_playtest_analysis.json`）。** 研究人员以键盘人工通关，确认存在真实生成的后续剧情，并反馈体验粗糙但动态冒险可运行。日志核实：
+- profile 为 goal_world_v1，未进入任何原关卡；
+- 11 次检查点符合条件，其中 7 次排队延后，共发起 9 次生成；
+- 有效更新 4 次（v2、v7、v16、v21），另有 5 次合法 no_update；
+- 生成区域三个（灰烬、潮汐、风语），玩家全部进入；
+- 宝珠获取方式：火之宝珠为掉落拾取（v7），水之宝珠为任务奖励（v16），风之宝珠为对话选择（v21），土之宝珠为击败敌人触发的世界事件（v24）；
+- goal_completed 4/4 记录于 v25，新游戏后 90.941 s；
+- 胜利画面未单独记录，以研究人员的通关反馈为依据；
+- 后端审计均为 MOCK_MODEL_CALL / HUMAN_AUTHORED_CONTROL，真实调用 0；
+- 窗口时长上界约 2 分 42 秒，期间没有死亡或重置。
+
+这一结果单列为研究人员人工试玩，不与自动探针混同。B1 内容由编码代理编写（U-31），仍需研究人员审核。
+
+**R5-corrected 诊断（只读；`IMP-702_Implementation_Report.md` §13.2）。**
+- 运行在 legacy_arcane_v1，这是 A1/A2 单检查点诊断的预期安排，原关卡在该 profile 中保留。
+- S2 v6→v7 确为 COMMITTED（s2_hash_verified），更新 npc_gen_warden 与 dialogue_gen_warden_talk，并创建 quest_gen_fire_key_quest。
+- 会话 1：接受火焰之匙任务后取得钥匙，目标 retrieve_key 完成，但未提交。
+- 会话 2：选择了「以后再说。」。
+- 钥匙来自艾琳的对话（「还有其他需要帮忙的事吗？」→「我去取钥匙。」），用键盘可以到达，任务可以完成。
+- 未发现运行时缺陷；问题是引导缺口（U-33）：任务文字称钥匙在火焰之境，原序章东出口为单向，旧演示更新后也没有提示。
+- 自动探针直接选择对话项，因此掩盖了这一人工可玩性问题。
+
+人工步骤已写入 Manual Playtest Guide §4.1。最小修正范围（未实施）是在 `Scenes/Debug/imp701_quest_demo.gd` 中增加可选的通用 S2 后 HUD 提示。原始 R5 候选与历史证据未修改。
+
+**解释（RD-020）。** B1 是新四宝珠正式环境的完整工程可行性验证，R5-corrected 是旧环境中对真实模型输出的人工修正对照，两者不是严格控制的同环境实验。B1 有真实的人工通关反馈；R5-corrected 已观察到 S2 提交，后续交互待完成。
+
+**本轮实施（研究人员指示“完成之前已经要求的 Adventure Session、Objective Integrity Rule 及必要预算保护”）。**
+- 规则集 IMP-702.1（RD-015 Automated-verified；U-25 Integration-tested）：BLOCKING `OBJECTIVE_ITEM_DEFINITION_IMMUTABLE`，作用于 S1 中 relic + orb 的物品，适用于所有生成来源。
+  - 冒充物仍可创建。
+  - `objective_item_integrity=False` 可复现 R5 指纹 `sha256:f01d75ad…`。
+  - 67 份存档审计以新旧规则集各重放一次，判定变化 0。
+  - 契约 v1.2.1 与 `unknown_policy=reject` 不变。
+- Adventure Session（RD-019；U-29 Integration-tested）：`FYP_G1_SESSION_MODE=adventure` 显式开启，单次诊断模式保留。
+  - 会话调用数与成本上限必须设置，无默认值；会话数默认为 1。
+  - 每次准入预留 0.01446 USD；超出时返回 429 `SESSION_BUDGET_EXHAUSTED`，本会话停止生成，游戏继续。
+  - 单次限额不变：1 次调用、0 重试、估算输入 40,000、输出 2,048、60 s。
+  - Prompt 只由世界状态渲染，不含 B1 剧情（已测试）。
+- 测试工具：
+  - 无头 HTTP 超时按游戏时间计算，导致 B1 偶发失败（U-34），已在探针中加入请求进行时的帧节流；
+  - runner 的 `--output` 改为解析为绝对路径。
+
+**正式四宝珠 Single-Agent 测试：已准备，待授权（报告 §13.6；`single-agent-adventure/budget_plan.json`）。**
+- 建议配置：Prompt v1.2、`deepseek_flash_dev`（开发试点 profile，不等于正式模型）、会话数 1、单次限额不变。
+- 预算：单次最坏 0.0144576 USD；存档 flash 调用单次 ≤ 0.0042 USD，期望单次约 0.0046 USD。
+- 会话选项（调用数 / 最坏 / 期望上界，USD）：8 / 0.11568 / 0.0366；12 / 0.17352 / 0.0548；16 / 0.23136 / 0.0731；20 / 0.28920 / 0.0914。
+- 40k 输入上限在约 4 次大型更新后接近耗尽（U-27）。可选保持 40k、提高到 60k（单次 0.0204576 USD）或按校准估算预留，需研究人员决定，本轮未改。
+- 启动器 `fyp/tests/imp702/start_single_agent_adventure.zsh`：`--check` 只做自检；不带 `--authorize` 时为干跑窗口；真实运行需同时提供 `--authorize`、`FYP_LLM_API_KEY`、显式 `--profile` 与 `--prompt`。本轮只执行了 `--check`、干跑与拒绝路径。
+
+**验证。**
+- pytest 3.13 / 3.14 各 740 passed；IMP-702 Godot 探针 8 个，检查 96/96。
+- 历史回归与基线一致（`fyp/results/phase7/imp702/rerun-20261205-feedback-2/regression/regression_summary.json`）。原游戏 `shutdown_leak` 已在全新副本中复现为非确定性，基线亦为 FAIL。
+- 受保护的历史证据 495 个文件未变。
+- conflict search needs_review 为空；两份登记 render `--check` 通过。
+
+**登记与文档。**
+- 决策：RD-015 Automated-verified；RD-016、RD-003 增加备注；新增 RD-019、RD-020。
+- 问题：U-25、U-29 为 Integration-tested；U-27、U-31、U-32 仍 Open 并追加进展；新增 U-33（Open，P2）与 U-34（Integration-tested，P3）。
+- 已更新：Implementation Report §13、Acceptance Matrix、Human Output Control Report §7、Manual Playtest Guide、Supervisor Demonstration §7、Objective Integrity Rule Proposal §7、当前路线图。
+
+**下一步（需研究人员）。**
+1. 审核 B1 内容与验收矩阵。
+2. 补完 MP-01、MP-02、MP-11、MP-12 及 PARTIAL 项。
+3. 决定 U-33 引导提示是否实施。
+4. 决定 Single-Agent 冒险的调用数与成本上限、profile 及 40k 输入上限，并书面授权后才运行真实调用。
+5. 审核后再开始 IMP-801。
+
+**本节追加校验。** 追加前 Handoff 为 1,554,669 字节，SHA-256 `50476d5f3268badf3dcd831371050729b800d510b83011528f083e808d40bfe5`，等于 Gate G 追加记录的 after_sha256。Gate A 与 Gate G 的前缀均已逐字节复核。追加记录：`fyp/results/phase7/imp702/documentation-sync/handoff_append_feedback_round.json`。
+
+## 2026-12-05｜IMP-702 实流程轮：真实 Single-Agent 冒险试运行、出口到达缺陷修复（U-35）与单次上限覆盖（RD-021）
+
+**授权与范围。** 研究人员指示“暂时不限制调用成本，线下首要的任务是跑通流程”，据此第一次在 goal_world_v1 中运行真实多轮 Single-Agent 冒险（deepseek_flash_dev、Prompt v1.2、Adventure Session）。这些运行是跑通流程的试运行，不是正式比较。RD-019 的正式方案仍待审核，DEC-U10 仍 Open。IMP-801 未开始；未 commit、push 或暂存。IMP-702 状态不变：PARTIAL。
+
+**结论。** 真实链路已端到端跑通：真实调用、严格解析、契约、Shared Validator、CAS 原子提交，新区域出现在游戏中并可进入。尚未证明真实模型能生成一局可通关的四宝珠冒险（U-36，Open）。
+
+**真实试运行（`fyp/results/phase7/imp702/single-agent-adventure/real-smoke-*`）。**
+- 三次运行共 23 次真实调用，估算成本约 0.032 USD。
+- 结果分布：2 次 VALIDATED_UPDATE，17 次 NO_UPDATE，2 次 REJECTED_KEEP_S1（PATCH_ID_MISMATCH、QUEST_COMPLETION_INFEASIBLE），1 次 INVALID_JSON，1 次 OUTPUT_TRUNCATED（输出达到 2,048）。
+- 第一次运行的开场更新生成了区域「低语回廊」（reg_whisper_paths），含 NPC、对话、遭遇与任务。
+- 开场失败后，模型在后续人工检查点都声明不更新。没有获得任何宝珠。
+- 所有失败均保持 S1，没有重试、修补或兜底。
+
+**修复与新增。**
+- U-35（P1，Integration-tested）：真实模型生成了对称出口，出生点就是返回出口的格子，契约允许这种写法。修复前，玩家进入区域会立即被弹回。
+  - 修复：`Scripts/Runtime/dynamic_exit.gd` 改为玩家不站在出口上时才启用该出口；到达出口格不触发，离开后再走回才会使用。内容与校验不变。
+  - 确定性探针 `exit_arrival` 回放第一次试运行的真实开场输出（ARCHIVED_MODEL_OUTPUT，零调用），结果 4/4；负对照（修复前代码）EA01–EA03 FAIL。
+- RD-021：冒险会话可覆盖单次输入、输出与时长上限（`FYP_G1_SESSION_MAX_{INPUT_TOKENS,OUTPUT_TOKENS,WALL_CLOCK_S}`），单次成本上限按 profile 价格重算，调用 1 次、重试 0 不变。
+  - 试运行设置：120,000 / 8,192 / 150 s，单次 0.04584 USD。
+  - one_shot、REAL_LIMITS、IMP-701 均不变。
+- 启动器：授权运行时从 gitignored `.env` 读取 Key，只传后端；新增三个上限参数。
+- 新增 `run_real_adventure.py` 与 `adventure_real_probe.gd`，用于授权的自动试运行。
+
+**验证。**
+- pytest 3.13 / 3.14 各 743 passed。
+- IMP-702 探针 9 个，100/100。
+- 历史回归与反馈轮一致：IMP-501 132/132、能力准入 33/33；IMP-701 coin 8/8、quest_milestone PASS；IMP-401 一致；原游戏 56 PASS / 4 FAIL，为同样四项（`fyp/results/phase7/imp702/rerun-20261205-real-flow/regression/regression_summary.json`）。
+- 两份登记已更新（RD-019 备注、RD-021；U-27、U-29 进展；U-35、U-36）。实施报告新增 §14，Manual Playtest Guide §8 给出真实人工试玩命令。
+
+**下一步（研究人员）。**
+1. 在窗口中试玩真实冒险：`zsh fyp/tests/imp702/start_single_agent_adventure.zsh --max-calls 40 --max-cost-usd 1.84 --max-input-tokens 120000 --max-output-tokens 8192 --max-wall-clock-s 150 --profile deepseek_flash_dev --prompt 1.2 --authorize "<姓名> 2026-12-05"`
+2. 记录区域、宝珠、通关与卡住的位置（U-36）。
+3. 决定正式比较的 profile、上限与协议。
+
+**本节追加校验。** 追加前 Handoff 为 1,562,169 字节，SHA-256 `53ad36b532370a32f078f5ca0ed8385f1d0ff05f962dcf82b98ebe89b8a77909`，等于反馈轮追加记录的 after_sha256。Gate A、Gate G 与反馈轮的前缀均已逐字节复核。追加记录：`fyp/results/phase7/imp702/documentation-sync/handoff_append_real_flow_round.json`。
+
+## 2026-12-05｜IMP-702 首次真实 Single-Agent 通关：证据审查、研究分析与文档同步（RD-022）
+
+**范围。** 研究人员确认并接受真实会话 `real-20261205T120925Z` 为项目首次对未经人工修正的真实 LLM 内容完成的通关。本轮只做离线审查：
+- 未调用真实 API，未重跑；
+- 未修改原始模型输出或游戏证据；
+- 未修改 Prompt、Validator、CAS 或游戏逻辑；
+- 未开始 IMP-801，未开展 RQ2，未选择正式模型；
+- 未 commit、push 或暂存。
+
+IMP-701 保持 PARTIAL — Accepted for progression to IMP-801；DEC-U10 Open。完整报告：`fyp/docs/phase7/IMP-702_First_Real_Single_Agent_Victory_Report.md`。
+
+**结论。** 研究人员亲自游玩：
+- 进入全部五个生成区域；
+- 四颗宝珠都在击败守护者后拾取（风 → 水 → 火 → 土）；
+- v34 由确定性目标检查记录 `goal_completed`（4/4），用时 179.7 s。
+
+五个区域都来自开场请求的同一真实响应（provider response ID `e11e0355-f92c-4cac-8c5c-7ed9ee7044f9`）。它们不在请求输入、初始世界、代码、fixture 或回放脚本中，只有序章圣殿是固定区域。外部对账状态为 EXTERNAL_VERIFICATION_PENDING。
+
+这次通关主要来自开场的一次性世界生成。开场之后的 6 次提交新增 1 个 NPC 与对话、3 个无效果事件，并修改了对话和描述，没有改变通关条件。
+
+**数字。**
+- 检查点 18 次：7 提交、3 无更新、2 Validator 拒绝、1 无效 JSON、3 取消（正确保护）、2 次 HTTP 422（未发送上游）。
+- 上游发送 16 次，13 次有 response ID。
+- 已计量 146,862 输入 / 12,266 输出 tokens，0.03699 USD（峰值单价估算）。3 次取消调用的费用 UNKNOWN（账本上界 0.06344 USD），不是最终账单。
+
+**失败候选。**
+- v5：多一个 `}` 的无效 JSON。
+- v18：功能搜索达到状态上限，判为 UNKNOWN 后拒绝，属于 Validator 已知限制（U-38），不是 NCC。
+- v19：运行时调整修改历史 NPC，BLOCKING 拒绝。离线反事实中其余内容有效，适合作为 NCC 开发候选。
+- 两个样本都记录为开发诊断样本，不是 Gold Standard，不计入 RQ2（`ncc_dev_samples.json`）。
+
+**登记。**
+- RD-022（Approved）：接受成功案例；停止以通关为目标的 Single-Agent 试错；不强制多样机制；不禁止一次生成多个区域；保留动态生成研究目标；DEC-U10 Open；完成本审查后才开始 IMP-801。
+- U-36 Closed，仅限其登记问题，不推断成功率。
+- U-27、U-30、U-32 记录进展。
+- 新增 U-37（P1）：失败交互后检查点导出不匹配的观察，后端 422，原因被丢弃；两次对话驱动的检查点未到达模型；IMP-801 正式运行前修复，不放宽后端检查。
+- 新增 U-38（P2）：功能模型不表示“已掉落未拾取”的 loot。
+- 新增 U-39（P2）：通关后遥测关闭、无最终快照等证据缺口。
+
+**新增与修改（只读工具与文档）。**
+- `fyp/tests/imp702/trace_region_provenance.py`（重写，逐区域来源）。
+- `fyp/tests/imp702/analyse_real_victory.py`（新：归档清单与 `--verify`、更新 A–F 分类、失败、并发、计量、多样性、B1 对照）。
+- `fyp/tests/imp702/register_first_victory_round.py`（新）。
+- `fyp/tests/imp702/conflict_search.py`：当前文档范围加入新报告。
+- `backend/tests/test_issue_register.py`：范围扩至 U-39，新增 1 个测试。
+- 产物在 `fyp/results/phase7/imp702/first-real-victory-review/`。
+- 文档更新：实施报告 §15、验收矩阵（状态数不变：PASS 40、PARTIAL 2）、Human Output Control §8、Supervisor Demonstration §8（英文）、Manual Playtest Guide §8、路线图、Architecture Delta §7、Task 3.9 增补 §5、文档同步报告 §5、两份登记。
+
+**验证。**
+- pytest 3.13 / 3.14 各 744 passed。
+- 原始运行目录 23 个文件哈希 PASS。
+- 历史证据 495 个文件 PASS（变化 0、缺失 0）。
+- 两份登记 `--check` 一致。
+- 冲突搜索 `needs_review` 为空。
+
+**IMP-801 readiness。** Single-Agent 侧链路与证据工具已就绪。开始前需要：
+1. 研究人员完成本审查的最终审核；
+2. 决定 U-37 修复时机（建议在 IMP-801 正式运行前）；
+3. DEC-U10 / Pilot 方案仍待决定。
+
+**本节追加校验。** 追加前 Handoff 为 1,566,141 字节，SHA-256 `adb09c2a655ef3231b7bbdd842de9c1c1a0ad15b3d87cfb66debddbb6dff3455`，等于实流程轮追加记录的 after_sha256。Gate A、Gate G、反馈轮与实流程轮的前缀均已逐字节复核。追加记录：`fyp/results/phase7/imp702/documentation-sync/handoff_append_first_victory.json`。
+
+## 2026-12-05｜IMP-702 开场失败诊断与 Prompt 1.3 草案（U-40、RD-023，未实施）
+
+**范围。** 研究人员在窗口中又运行了 4 局真实冒险，每局只看到空圣殿。本轮只做离线诊断：
+- 未调用真实 API，未重跑；
+- 未修改原始模型输出或游戏证据；
+- 未修改 Prompt、Validator、CAS 或游戏逻辑；
+- 未开始 IMP-801，未选择正式模型；
+- 未 commit、push 或暂存。
+
+前缀：1,570,873 字节，SHA-256 `f42b4328b7126811486481d4a7254a65ae340eac8328a928835dda372db241f1`。
+
+**诊断。** 只读工具 `fyp/tests/imp702/analyse_opening_failures.py` 覆盖全部 10 次真实开场：
+- 开场世界、引擎能力、Prompt 1.2、模型、Validator 指纹都相同，不是回归。
+- 提交 3 次，其余 7 次中：契约违规 3 次（NpcRuntimeState 多出字段；同一对话路径被两个操作写入；出口对象以 `__DELETE__` 为键），宝珠无可达来源 4 次（其中 1 次为 UNKNOWN），早期 2,048 输出上限下截断 1 次。
+- 复核后没有发现错误拒绝。
+
+报告：`fyp/results/phase7/imp702/opening-failure-diagnosis/opening_failure_diagnosis.md`。
+
+**为什么没有内容。** 起始圣殿没有出口，检查点只在玩家动作提交后开启。开场被拒后没有可提交的动作，窗口中失败的 5 局在开场结果之后都没有再开启检查点。
+
+**登记。**
+- U-40（P1，Open）：开场失败即无可玩内容。可选处理：把失败开场记为停滞结果；或允许玩家在圣殿内触发新的开场检查点（不是自动重试，不用固定剧情兜底，三种架构相同）。尚未修复。
+- RD-023（Proposed - Requires Review，Not Started）：`fyp/docs/phase7/IMP-702_Prompt_1.3_Proposal.md` 列出 P1–P7 七条契约与引擎事实补充，放入共享语义段，不指定剧情、宝珠位置或机制。Prompt 1.1/1.2 保持可复现；是否采用、采用哪些、如何在 Pilot（DEC-U10）中评估，由研究人员决定。
+
+**验证。** pytest 两版本各 744 passed；证据哈希 PASS（495 个文件）；首次通关原始存档 PASS（23 个文件）；冲突搜索 needs_review 为空；暂存区为空。
+
+## 2026-12-06｜IMP-702 研究者状态面板；开场失败第二轮分析（U-40、U-41、RD-023 P8，未实施）
+
+**范围。** 零真实 API：
+- 未修改原始模型输出、游戏证据、Prompt 或 Validator；
+- 未开始 IMP-801，未选择正式模型；
+- 未 commit、push 或暂存。
+
+前缀：1,573,070 字节，SHA-256 `5306f994967068f54100020576cea7c5d3fabedc3c14c622331fe31ac6b321d3`。
+
+**研究者状态面板。**
+- 左上角面板 `Scripts/UI/agent_status_hud.gd` 显示：生成状态、模型意图、提议或提交的操作、通过或拒绝及原因、历史。
+- 后端任务响应新增仅用于显示的 `proposal_summary`；接受逻辑不变。
+- 启动脚本默认开启，`--no-agent-hud` 可关闭。
+- 探针 `agent_status_hud` 4/4 PASS。
+
+**第二轮分析。** 研究人员又运行了 5 局，开场全部被拒。15 次开场的输入完全相同，研究者窗口 12 局中只有 1 局可玩。
+- 主因：11 个失败提案中有 9 个在开场创建“集齐四宝珠”的必做任务，却没有在同一提案中放齐可达来源。模型打算以后的检查点再放宝珠，而 Validator 只按本次候选检查。
+- 次要缺陷：`npc_id` 4 个，出口 2 个，写冲突 1 个，事件 UNKNOWN 3 个，旗标条件 1 个；11 个中有 7 个带两种以上缺陷。
+- 反事实（只删除 `npc_id`）：4 个中有 3 个仍被拒。没有发现错误拒绝。
+
+报告：`fyp/docs/phase7/IMP-702_Opening_Failure_Analysis_and_Improvement_Report.md`。
+
+**登记。**
+- U-40 追加证据：提交但没有开出口的开场同样停滞。
+- 新增 U-41（P2，Open）：功能模型不模拟世界事件效果。
+- RD-023 追加 P8：可完成性只按本次候选判断；引擎自行追踪四宝珠；已提交任务不可修改。
+- 待研究人员决定：1.3 条目、U-41 时机、U-40 采用方案 A/B/C、Pilot 中的评估。
+
+**验证。** pytest 两版本各 745 passed；证据哈希 PASS（495 个文件）；冲突搜索 needs_review 为空；暂存区为空。

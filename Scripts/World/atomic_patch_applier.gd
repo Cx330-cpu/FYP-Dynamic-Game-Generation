@@ -49,7 +49,7 @@ func active_ticket() -> Dictionary:
 
 ## Preflight + staging + reference resolution + runtime compatibility.
 ## Returns {"ok", "ticket", "status", "code", "stage", "errors"}.
-func begin(envelope: Dictionary) -> Dictionary:
+func begin(envelope: Dictionary, purpose: String = "") -> Dictionary:
 	var t0 := Time.get_ticks_usec()
 	if not _active.is_empty():
 		return _reject({}, "preflight", "APPLIER_BUSY", ["another update is staged (ticket %d)" % _active.id])
@@ -107,6 +107,13 @@ func begin(envelope: Dictionary) -> Dictionary:
 			_runtime.discard_staged(compat.get("staged", {}))
 		return _reject(ticket, "runtime_compatibility", "RUNTIME_INCOMPATIBLE", compat.errors)
 	ticket.staged = compat.staged
+	ticket.purpose = purpose
+	if purpose == "opening":
+		var path := OpeningPath.verify(envelope.get("opening_paths", []), cand, ticket.staged, _runtime)
+		if path.is_empty():
+			return _reject(ticket, "runtime_compatibility", "OPENING_PATH_NOT_EXECUTABLE",
+				["No validated opening path is executable from the actual spawn"])
+		ticket.opening_path = path
 	_active = ticket
 	ticket.stage_log.append("staged")
 	return {"ok": true, "ticket": ticket.id, "status": "STAGED", "code": "", "stage": "runtime_compatibility", "errors": [],
@@ -130,7 +137,8 @@ func commit(ticket_id: int) -> Dictionary:
 	var record := {"bundle_id": ticket.bundle_id, "report_id": ticket.envelope.validation_report.get("report_id", ""),
 		"base_world_version": ticket.s1.world_version, "base_state_hash": ticket.s1.state_hash,
 		"candidate_state_hash": ticket.candidate.state_hash, "temp_id_map": ticket.temp_id_map,
-		"provenance": ticket.envelope.get("provenance", {}), "changes": ticket.changes}
+		"provenance": ticket.envelope.get("provenance", {}), "changes": ticket.changes,
+		"opening_path": ticket.get("opening_path", {})}
 	var pub: Dictionary = _registry.publish_candidate(ticket.candidate, summary, record)
 	var fault := ""
 	if not pub.ok:
@@ -165,14 +173,16 @@ func commit(ticket_id: int) -> Dictionary:
 	ticket.stage_log.append("committed")
 	var out := {"ok": true, "status": "COMMITTED", "code": "", "stage": "commit", "errors": [],
 		"world_version": pub.world_version, "state_hash": pub.state_hash, "timings_ms": ticket.timings_ms,
-		"bundle_id": ticket.bundle_id, "temp_id_map": ticket.temp_id_map, "changes": ticket.changes}
+		"bundle_id": ticket.bundle_id, "temp_id_map": ticket.temp_id_map, "changes": ticket.changes,
+		"opening_path": ticket.get("opening_path", {})}
 	log.append(out.duplicate(true))
+	_registry.content_published.emit(pub.world_version)
 	return out
 
 
 ## begin + commit in one call (no await between them).
-func apply(envelope: Dictionary) -> Dictionary:
-	var b := begin(envelope)
+func apply(envelope: Dictionary, purpose: String = "") -> Dictionary:
+	var b := begin(envelope, purpose)
 	if not b.ok:
 		return b
 	return commit(b.ticket)
@@ -334,7 +344,7 @@ func _final_cas(ticket: Dictionary) -> String:
 		return "STALE_WORLD_REJECTED|world moved to v%d %s after staging" % [_registry.world_version, snap.get("state_hash", "")]
 	if snap.get("state_stage", "") != _registry.STAGE_S1:
 		return "BASE_NOT_S1|committed stage is %s" % snap.get("state_stage", "")
-	if not _registry.live_matches_committed():
+	if not _registry.live_matches_committed(ticket.purpose == "followup"):
 		return "LIVE_STATE_DIVERGED|the live runtime differs from the committed S1 (uncommitted gameplay change)"
 	return ""
 

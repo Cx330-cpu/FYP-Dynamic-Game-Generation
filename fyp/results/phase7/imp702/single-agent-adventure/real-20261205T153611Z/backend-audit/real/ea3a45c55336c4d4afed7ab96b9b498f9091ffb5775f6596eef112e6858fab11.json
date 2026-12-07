@@ -1,0 +1,2950 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "79b19861cd6d4943aec75ae9f198a6c9",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_region_plains_01",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_green_plains",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。",
+          "patch": {
+            "id": "reg_green_plains",
+            "name": "翠野平原",
+            "region_type": "wilderness",
+            "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_plains_guide": {
+                "x": 5,
+                "y": 5,
+                "label": "草原向导"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_guide_01",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_plains_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。",
+          "patch": {
+            "id": "npc_plains_guide",
+            "name": "向导 艾琳",
+            "role": "宝珠传说的讲述者",
+            "faction": "keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "温和、博学、乐于助人",
+            "home_region_id": "reg_green_plains",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "帮助旅人理解四宝珠的使命"
+            ],
+            "inventory_stock": [],
+            "active_dialogue_id": "dlg_plains_guide_intro"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_guide_01",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_plains_guide_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导与玩家的首次对话，交代主线任务与世界观。",
+          "patch": {
+            "id": "dlg_plains_guide_intro",
+            "speaker_npc_id": "npc_plains_guide",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上寻珠之旅。",
+                    "next_node": "accepted"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "我该从哪里开始？",
+                    "next_node": "hint"
+                  }
+                ]
+              },
+              "hint": {
+                "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+                "choices": [
+                  {
+                    "id": "c_hint_accept",
+                    "text": "明白了，我这就出发。",
+                    "next_node": "accepted"
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs_01",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_collect_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。",
+          "patch": {
+            "id": "quest_collect_orbs",
+            "title": "四宝珠的召唤",
+            "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_plains_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_get_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_get_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_get_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_get_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_01",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。",
+          "patch": {
+            "exits": {
+              "exit_to_plains": {
+                "target_region_id": "reg_green_plains",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 4,
+                "label": "通往翠野的殿门"
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_orbs_started",
+          "path": "world_flags.quest_collect_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_region_plains_01\",\n      \"op\": \"create\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_green_plains\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。\",\n      \"patch\": {\n        \"id\": \"reg_green_plains\",\n        \"name\": \"翠野平原\",\n        \"region_type\": \"wilderness\",\n        \"description\": \"圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。\",\n        \"grid_size\": {\"width\": 9, \"height\": 9},\n        \"tile_theme\": \"ground_tileset\",\n        \"managed_by\": \"llm_generated\",\n        \"spatial_layout\": {\"layout_template\": \"open_chamber\"},\n        \"spawn_point\": {\"x\": 4, \"y\": 7},\n        \"exits\": {\n          \"exit_back_sanctuary\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": {\"x\": 4, \"y\": 6},\n            \"target_spawn\": {\"x\": 4, \"y\": 5},\n            \"locked\": false\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_plains_guide\": {\"x\": 5, \"y\": 5, \"label\": \"草原向导\"}\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_guide_01\",\n      \"op\": \"create\",\n      \"domain\": \"npcs\",\n      \"target_id\": \"npc_plains_guide\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。\",\n      \"patch\": {\n        \"id\": \"npc_plains_guide\",\n        \"name\": \"向导 艾琳\",\n        \"role\": \"宝珠传说的讲述者\",\n        \"faction\": \"keepers\",\n        \"archetype_prefab\": \"npc_villager\",\n        \"personality\": \"温和、博学、乐于助人\",\n        \"home_region_id\": \"reg_green_plains\",\n        \"default_position\": {\"x\": 5, \"y\": 5},\n        \"allowed_behaviors\": [\"talk\", \"idle\"],\n        \"goals\": [\"帮助旅人理解四宝珠的使命\"],\n        \"inventory_stock\": [],\n        \"active_dialogue_id\": \"dlg_plains_guide_intro\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_guide_01\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_plains_guide_intro\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"提供向导与玩家的首次对话，交代主线任务与世界观。\",\n      \"patch\": {\n        \"id\": \"dlg_plains_guide_intro\",\n        \"speaker_npc_id\": \"npc_plains_guide\",\n        \"entry_node\": \"start\",\n        \"nodes\": {\n          \"start\": {\n            \"text\": \"你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。\",\n            \"choices\": [\n              {\n                \"id\": \"c_accept\",\n                \"text\": \"我愿踏上寻珠之旅。\",\n                \"next_node\": \"accepted\"\n              },\n              {\n                \"id\": \"c_ask\",\n                \"text\": \"我该从哪里开始？\",\n                \"next_node\": \"hint\"\n              }\n            ]\n          },\n          \"hint\": {\n            \"text\": \"先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。\",\n            \"choices\": [\n              {\"id\": \"c_hint_accept\", \"text\": \"明白了，我这就出发。\", \"next_node\": \"accepted\"}\n            ]\n          },\n          \"accepted\": {\n            \"text\": \"愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。\",\n            \"choices\": []\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_orbs_01\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_collect_orbs\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。\",\n      \"patch\": {\n        \"id\": \"quest_collect_orbs\",\n        \"title\": \"四宝珠的召唤\",\n        \"description\": \"圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。\",\n        \"giver_npc_id\": \"npc_plains_guide\",\n        \"optional\": false,\n        \"prerequisite_quest_ids\": [],\n        \"objectives\": {\n          \"obj_get_fire\": {\n            \"description\": \"取得火之宝珠\",\n            \"completion_condition\": {\"predicate\": \"has_item\", \"item_id\": \"item_orb_fire\", \"quantity\": 1}\n          },\n          \"obj_get_water\": {\n            \"description\": \"取得水之宝珠\",\n            \"completion_condition\": {\"predicate\": \"has_item\", \"item_id\": \"item_orb_water\", \"quantity\": 1}\n          },\n          \"obj_get_wind\": {\n            \"description\": \"取得风之宝珠\",\n            \"completion_condition\": {\"predicate\": \"has_item\", \"item_id\": \"item_orb_wind\", \"quantity\": 1}\n          },\n          \"obj_get_earth\": {\n            \"description\": \"取得土之宝珠\",\n            \"completion_condition\": {\"predicate\": \"has_item\", \"item_id\": \"item_orb_earth\", \"quantity\": 1}\n          }\n        },\n        \"rewards\": {\"gold\": 0, \"items\": []}\n      }\n    },\n    {\n      \"op_id\": \"op_update_region_sanctuary_01\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_sanctuary\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。\",\n      \"patch\": {\n        \"exits\": {\n          \"exit_to_plains\": {\n            \"target_region_id\": \"reg_green_plains\",\n            \"entry_coords\": {\"x\": 5, \"y\": 5},\n            \"target_spawn\": {\"x\": 4, \"y\": 7},\n            \"locked\": false\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_sanctuary_gate\": {\"x\": 5, \"y\": 4, \"label\": \"通往翠野的殿门\"}\n        }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_quest_orbs_started\",\n      \"path\": \"world_flags.quest_collect_orbs_started\",\n      \"value\": true,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "9388467c-885c-4a85-b7ff-1ae66b185fb1",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796484988,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "79b19861cd6d4943aec75ae9f198a6c9",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7330,
+          "output_tokens": 1821,
+          "total_tokens": 9151,
+          "cached_input_tokens": 5760,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1821,
+          "prompt_tokens": 7330,
+          "total_tokens": 9151,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5760,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5760,
+          "prompt_cache_miss_tokens": 1570
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.00269076,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 7110.921,
+          "extraction_ms": null,
+          "validation_ms": 1.253
+        },
+        "started_at_utc": "2026-12-05T15:36:27.938+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:d84baad6c7f8696fba3595b1846bea8ff4963c3045a90a6ac6fd55e36ce2653d"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25930,
+      "utf8_bytes": 26620,
+      "estimated_tokens": 25954
+    },
+    "timings_ms": {
+      "total": 7112.863
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_region_plains_01",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_green_plains",
+          "patch": {
+            "id": "reg_green_plains",
+            "name": "翠野平原",
+            "region_type": "wilderness",
+            "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_plains_guide": {
+                "x": 5,
+                "y": 5,
+                "label": "草原向导"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_guide_01",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_plains_guide",
+          "patch": {
+            "id": "npc_plains_guide",
+            "name": "向导 艾琳",
+            "role": "宝珠传说的讲述者",
+            "faction": "keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "温和、博学、乐于助人",
+            "home_region_id": "reg_green_plains",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "帮助旅人理解四宝珠的使命"
+            ],
+            "inventory_stock": [],
+            "active_dialogue_id": "dlg_plains_guide_intro"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_guide_01",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_plains_guide_intro",
+          "patch": {
+            "id": "dlg_plains_guide_intro",
+            "speaker_npc_id": "npc_plains_guide",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上寻珠之旅。",
+                    "next_node": "accepted"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "我该从哪里开始？",
+                    "next_node": "hint"
+                  }
+                ]
+              },
+              "hint": {
+                "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+                "choices": [
+                  {
+                    "id": "c_hint_accept",
+                    "text": "明白了，我这就出发。",
+                    "next_node": "accepted"
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导与玩家的首次对话，交代主线任务与世界观。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_orbs_01",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_collect_orbs",
+          "patch": {
+            "id": "quest_collect_orbs",
+            "title": "四宝珠的召唤",
+            "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_plains_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_get_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_get_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_get_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_get_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_01",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_plains": {
+                "target_region_id": "reg_green_plains",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 4,
+                "label": "通往翠野的殿门"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_orbs_started",
+          "path": "world_flags.quest_collect_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。",
+    "operations": [
+      {
+        "op_id": "op_create_region_plains_01",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_green_plains",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。",
+        "patch": {
+          "id": "reg_green_plains",
+          "name": "翠野平原",
+          "region_type": "wilderness",
+          "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "managed_by": "llm_generated",
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "spawn_point": {
+            "x": 4,
+            "y": 7
+          },
+          "exits": {
+            "exit_back_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 4,
+                "y": 6
+              },
+              "target_spawn": {
+                "x": 4,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_plains_guide": {
+              "x": 5,
+              "y": 5,
+              "label": "草原向导"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_guide_01",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_plains_guide",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。",
+        "patch": {
+          "id": "npc_plains_guide",
+          "name": "向导 艾琳",
+          "role": "宝珠传说的讲述者",
+          "faction": "keepers",
+          "archetype_prefab": "npc_villager",
+          "personality": "温和、博学、乐于助人",
+          "home_region_id": "reg_green_plains",
+          "default_position": {
+            "x": 5,
+            "y": 5
+          },
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ],
+          "goals": [
+            "帮助旅人理解四宝珠的使命"
+          ],
+          "inventory_stock": [],
+          "active_dialogue_id": "dlg_plains_guide_intro"
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_guide_01",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_plains_guide_intro",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "提供向导与玩家的首次对话，交代主线任务与世界观。",
+        "patch": {
+          "id": "dlg_plains_guide_intro",
+          "speaker_npc_id": "npc_plains_guide",
+          "entry_node": "start",
+          "nodes": {
+            "start": {
+              "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+              "choices": [
+                {
+                  "id": "c_accept",
+                  "text": "我愿踏上寻珠之旅。",
+                  "next_node": "accepted"
+                },
+                {
+                  "id": "c_ask",
+                  "text": "我该从哪里开始？",
+                  "next_node": "hint"
+                }
+              ]
+            },
+            "hint": {
+              "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+              "choices": [
+                {
+                  "id": "c_hint_accept",
+                  "text": "明白了，我这就出发。",
+                  "next_node": "accepted"
+                }
+              ]
+            },
+            "accepted": {
+              "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+              "choices": []
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_quest_orbs_01",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_collect_orbs",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。",
+        "patch": {
+          "id": "quest_collect_orbs",
+          "title": "四宝珠的召唤",
+          "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+          "giver_npc_id": "npc_plains_guide",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "objectives": {
+            "obj_get_fire": {
+              "description": "取得火之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_fire",
+                "quantity": 1
+              }
+            },
+            "obj_get_water": {
+              "description": "取得水之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_water",
+                "quantity": 1
+              }
+            },
+            "obj_get_wind": {
+              "description": "取得风之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_wind",
+                "quantity": 1
+              }
+            },
+            "obj_get_earth": {
+              "description": "取得土之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_earth",
+                "quantity": 1
+              }
+            }
+          },
+          "rewards": {
+            "gold": 0,
+            "items": []
+          }
+        }
+      },
+      {
+        "op_id": "op_update_region_sanctuary_01",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。",
+        "patch": {
+          "exits": {
+            "exit_to_plains": {
+              "target_region_id": "reg_green_plains",
+              "entry_coords": {
+                "x": 5,
+                "y": 5
+              },
+              "target_spawn": {
+                "x": 4,
+                "y": 7
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_sanctuary_gate": {
+              "x": 5,
+              "y": 4,
+              "label": "通往翠野的殿门"
+            }
+          }
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_quest_orbs_started",
+        "path": "world_flags.quest_collect_orbs_started",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25"
+  },
+  "validation_ms": 8.366,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001_d66f5c3d79a6",
+      "bundle_id": "b0_b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "world_version": 2,
+      "world_state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "FAILED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_COMPLETION_INFEASIBLE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "quest_collect_orbs",
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water",
+            "item_orb_wind"
+          ],
+          "involved_operations": [
+            "op_create_quest_orbs_01"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_collect_orbs' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_get_fire', 'obj_get_water', 'obj_get_wind', 'obj_get_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind'] [field_path=content_definitions.quests.quest_collect_orbs]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "exits.exit_to_plains.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "poi_anchors.poi_sanctuary_gate.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "poi_anchors.poi_sanctuary_gate.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_plains_01",
+          "writer_operation": "op_update_region_sanctuary_01",
+          "field_path": "poi_anchors.poi_sanctuary_gate.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.accepted.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.accepted.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.start.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "nodes.start.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_plains_guide_intro",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_dialogue_guide_01",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_create_npc_guide_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_dialogue_guide_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_plains_guide",
+          "reader_operation": "op_create_quest_orbs_01",
+          "writer_operation": "op_create_npc_guide_01",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "poi_anchors.poi_plains_guide.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_green_plains",
+          "reader_operation": "op_update_region_sanctuary_01",
+          "writer_operation": "op_create_region_plains_01",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.574,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.009,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 5.396,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.15,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.105,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.122,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "FAILED",
+        "reason": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.279,
+        "finding_count": 1
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。",
+      "operations": [
+        {
+          "op_id": "op_create_region_plains_01",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_green_plains",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。",
+          "patch": {
+            "id": "reg_green_plains",
+            "name": "翠野平原",
+            "region_type": "wilderness",
+            "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_plains_guide": {
+                "x": 5,
+                "y": 5,
+                "label": "草原向导"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_guide_01",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_plains_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。",
+          "patch": {
+            "id": "npc_plains_guide",
+            "name": "向导 艾琳",
+            "role": "宝珠传说的讲述者",
+            "faction": "keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "温和、博学、乐于助人",
+            "home_region_id": "reg_green_plains",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "帮助旅人理解四宝珠的使命"
+            ],
+            "inventory_stock": [],
+            "active_dialogue_id": "dlg_plains_guide_intro"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_guide_01",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_plains_guide_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导与玩家的首次对话，交代主线任务与世界观。",
+          "patch": {
+            "id": "dlg_plains_guide_intro",
+            "speaker_npc_id": "npc_plains_guide",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上寻珠之旅。",
+                    "next_node": "accepted"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "我该从哪里开始？",
+                    "next_node": "hint"
+                  }
+                ]
+              },
+              "hint": {
+                "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+                "choices": [
+                  {
+                    "id": "c_hint_accept",
+                    "text": "明白了，我这就出发。",
+                    "next_node": "accepted"
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_orbs_01",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_collect_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。",
+          "patch": {
+            "id": "quest_collect_orbs",
+            "title": "四宝珠的召唤",
+            "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_plains_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_get_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_get_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_get_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_get_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_01",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。",
+          "patch": {
+            "exits": {
+              "exit_to_plains": {
+                "target_region_id": "reg_green_plains",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 4,
+                "label": "通往翠野的殿门"
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_orbs_started",
+          "path": "world_flags.quest_collect_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25",
+      "operations": [
+        {
+          "op_id": "op_create_region_plains_01",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_green_plains",
+          "patch": {
+            "id": "reg_green_plains",
+            "name": "翠野平原",
+            "region_type": "wilderness",
+            "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_plains_guide": {
+                "x": 5,
+                "y": 5,
+                "label": "草原向导"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "需要一个紧邻圣殿的探索区域作为四宝珠旅程的第一站。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_guide_01",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_plains_guide",
+          "patch": {
+            "id": "npc_plains_guide",
+            "name": "向导 艾琳",
+            "role": "宝珠传说的讲述者",
+            "faction": "keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "温和、博学、乐于助人",
+            "home_region_id": "reg_green_plains",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "goals": [
+              "帮助旅人理解四宝珠的使命"
+            ],
+            "inventory_stock": [],
+            "active_dialogue_id": "dlg_plains_guide_intro"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在翠野平原安排一位知晓宝珠传说的向导，为玩家指引收集顺序。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_guide_01",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_plains_guide_intro",
+          "patch": {
+            "id": "dlg_plains_guide_intro",
+            "speaker_npc_id": "npc_plains_guide",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上寻珠之旅。",
+                    "next_node": "accepted"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "我该从哪里开始？",
+                    "next_node": "hint"
+                  }
+                ]
+              },
+              "hint": {
+                "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+                "choices": [
+                  {
+                    "id": "c_hint_accept",
+                    "text": "明白了，我这就出发。",
+                    "next_node": "accepted"
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导与玩家的首次对话，交代主线任务与世界观。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_orbs_01",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_collect_orbs",
+          "patch": {
+            "id": "quest_collect_orbs",
+            "title": "四宝珠的召唤",
+            "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "giver_npc_id": "npc_plains_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_get_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_get_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_get_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_get_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "把宏观目标转化为可追踪的主线任务，四个目标分别对应四颗宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_01",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_plains": {
+                "target_region_id": "reg_green_plains",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 4,
+                "label": "通往翠野的殿门"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿东侧开辟通往翠野平原的出口，让玩家可以离开圣殿开始主线。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_quest_orbs_started",
+          "path": "world_flags.quest_collect_orbs_started",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "开场使命已完成，主线任务默认处于已开始状态，供任务系统与条件判断使用。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "开场使命已确立，为圣殿补充一条通往新探索区域的出口、一位指引型NPC及其对话，并发布‘四宝珠’主线任务，使玩家能立刻开始追寻四颗宝珠。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:f2a728112ecba0ab34a4e7cf1ba3d56e1c6b31b5de60cab81d10b6fa1267b92f",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_plains": {
+                "target_region_id": "reg_green_plains",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "poi_sanctuary_gate": {
+                "x": 5,
+                "y": 4,
+                "label": "通往翠野的殿门"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_green_plains": {
+            "id": "reg_green_plains",
+            "name": "翠野平原",
+            "region_type": "wilderness",
+            "description": "圣殿外的开阔草原，风吹草浪间散落着远古遗痕，是追寻宝珠的第一段路。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_plains_guide": {
+                "x": 5,
+                "y": 5,
+                "label": "草原向导"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_plains_guide": {
+            "id": "npc_plains_guide",
+            "name": "向导 艾琳",
+            "role": "宝珠传说的讲述者",
+            "faction": "keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "温和、博学、乐于助人",
+            "home_region_id": "reg_green_plains",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_plains_guide_intro",
+            "inventory_stock": [],
+            "goals": [
+              "帮助旅人理解四宝珠的使命"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_plains_guide_intro": {
+            "id": "dlg_plains_guide_intro",
+            "speaker_npc_id": "npc_plains_guide",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "你从圣殿走来，空气里还残留着钟声。四颗宝珠失落已久，火在水底、水在风中、风在石下、土在火旁——顺序由你决定。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上寻珠之旅。",
+                    "next_node": "accepted"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "我该从哪里开始？",
+                    "next_node": "hint"
+                  }
+                ]
+              },
+              "hint": {
+                "text": "先去平原深处看看吧，那里可以练兵，也常有遗迹的消息。顺着草浪走，别被风迷了眼。",
+                "choices": [
+                  {
+                    "id": "c_hint_accept",
+                    "text": "明白了，我这就出发。",
+                    "next_node": "accepted"
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "愿四颗宝珠在你手中重聚。若你需要休息，随时回来找我。",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_collect_orbs": {
+            "id": "quest_collect_orbs",
+            "title": "四宝珠的召唤",
+            "giver_npc_id": "npc_plains_guide",
+            "optional": false,
+            "description": "圣殿之声托付使命：集齐火、水、风、土四颗宝珠，拯救世界。",
+            "objectives": {
+              "obj_get_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_get_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_get_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_get_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {},
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_collect_orbs_started": true
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:f2a728112ecba0ab34a4e7cf1ba3d56e1c6b31b5de60cab81d10b6fa1267b92f",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:38d6b7fa90f1cc89d0ca8e7677d86e87dd1affcaee82499fffcb86dc8e1c9b25",
+    "bundle_sha256": "sha256:8efb60fcfd0f23ca74d92e7e94a121e1da558349b672b3fcdd170f9d77c8e1a3",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:a72a898f0db3ed2d13abe21c20cc1b7293c52c4666711515560ddf34df974888",
+        "fingerprint": "sha256:66d277c37f4feea5b559e432c365bb5322112e87c4fd45a425230fa0455ea330",
+        "stage": "functional_validation",
+        "field_path": "content_definitions.quests.quest_collect_orbs",
+        "baseline": false,
+        "details": {
+          "summary": "objectives never satisfied: ['obj_get_fire', 'obj_get_water', 'obj_get_wind', 'obj_get_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind']",
+          "entities": [
+            "item_orb_earth",
+            "item_orb_fire",
+            "item_orb_water",
+            "item_orb_wind"
+          ],
+          "regions_reached": [
+            "reg_green_plains",
+            "reg_sanctuary"
+          ]
+        }
+      }
+    ],
+    "functional": {
+      "status": "FAILED",
+      "detail": "goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_collect_orbs": {
+          "required": true,
+          "outcome": "PROVEN_INFEASIBLE",
+          "diagnosis": {
+            "summary": "objectives never satisfied: ['obj_get_fire', 'obj_get_water', 'obj_get_wind', 'obj_get_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind']",
+            "entities": [
+              "item_orb_earth",
+              "item_orb_fire",
+              "item_orb_water",
+              "item_orb_wind"
+            ],
+            "regions_reached": [
+              "reg_green_plains",
+              "reg_sanctuary"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 4,
+          "transitions": 5,
+          "max_depth": 3,
+          "runtime_ms": 0.102,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_green_plains",
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "permissive": {
+          "states": 4,
+          "transitions": 5,
+          "max_depth": 3,
+          "runtime_ms": 0.052,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_green_plains",
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "PROVEN_INFEASIBLE",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "79b19861cd6d4943aec75ae9f198a6c9",
+      "architecture": "G1",
+      "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001"
+    }
+  },
+  "budget": {
+    "budget_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.04584,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 7.13936,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7330,
+    "output_tokens_used": 1821,
+    "total_tokens_used": 9151,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.00269076,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "b90da70f7cf3278edd814d3f_g1_req_world_goal_orbs_001_v2_obs_000001",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

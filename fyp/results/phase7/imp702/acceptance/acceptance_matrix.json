@@ -1,0 +1,512 @@
+{
+ "task": "IMP-702",
+ "date": "2026-12-05",
+ "source": "fyp/docs/phase7/IMP-702_Acceptance_Matrix.md",
+ "upstream_llm_calls": 0,
+ "counts": {
+  "FAIL": 0,
+  "NOT APPLICABLE": 0,
+  "NOT EXECUTED": 0,
+  "PARTIAL": 2,
+  "PASS": 40
+ },
+ "manual_playtest": {
+  "kind": "researcher manual playtest 2026-12-05 (keyboard, zero real API)",
+  "counts": {
+   "NOT EXECUTED": 4,
+   "PARTIAL": 8
+  },
+  "items": [
+   {
+    "id": "MP-01",
+    "status": "NOT EXECUTED",
+    "basis": "未试玩 r5-archived"
+   },
+   {
+    "id": "MP-02",
+    "status": "NOT EXECUTED",
+    "basis": "未试玩 r5-archived"
+   },
+   {
+    "id": "MP-03",
+    "status": "PARTIAL",
+    "basis": "两次 r5-corrected 会话均提交 S2 v7；第一次会话键盘接受「火焰之匙」并经对话「我去取钥匙。」获得钥匙（目标完成），未提交任务；第二次会话在新任务节点选「以后再说。」。研究人员报告找不到后续入口（U-33，引导缺口，非运行时缺陷）"
+   },
+   {
+    "id": "MP-04",
+    "status": "PARTIAL",
+    "basis": "会话记录中护符与药草仍在背包、药草委托已完成；研究人员未就此反馈，金币未核对"
+   },
+   {
+    "id": "MP-05",
+    "status": "PARTIAL",
+    "basis": "会话 profile `goal_world_v1`，仅访问圣殿与三个生成区域，无旧关卡访问；研究人员未逐项报告初始物品与 HUD"
+   },
+   {
+    "id": "MP-06",
+    "status": "PARTIAL",
+    "basis": "开场完成为第一个检查点（v2 S2_COMMITTED，加入东门与守望者）；开场可读性未报告"
+   },
+   {
+    "id": "MP-07",
+    "status": "PARTIAL",
+    "basis": "四种获取机制由会话记录确认（拾取 v7、任务 v16、对话 v21、战斗后事件 v24）；HUD 计数未报告"
+   },
+   {
+    "id": "MP-08",
+    "status": "PARTIAL",
+    "basis": "圣殿↔灰烬荒原、圣殿↔潮汐洞窟双向往返均有记录；潮汐洞窟→风语高地有记录，风语高地→潮汐洞窟未发生；回访持久性未报告"
+   },
+   {
+    "id": "MP-09",
+    "status": "PARTIAL",
+    "basis": "goal_completed 只在 4/4 记录；研究人员确认通关（胜利界面出现），界面信息是否正确未报告"
+   },
+   {
+    "id": "MP-10",
+    "status": "PARTIAL",
+    "basis": "研究人员评价“粗糙”，无具体卡顿或错位记录"
+   },
+   {
+    "id": "MP-11",
+    "status": "NOT EXECUTED",
+    "basis": "B1 会话无死亡"
+   },
+   {
+    "id": "MP-12",
+    "status": "NOT EXECUTED",
+    "basis": "未在同一启动中开始新游戏重置"
+   }
+  ]
+ },
+ "missing_evidence_paths": [],
+ "criteria": [
+  {
+   "id": "AC-01",
+   "item": "正式游戏仅保留当前初始关卡",
+   "status": "PASS",
+   "basis": "默认 profile `goal_world_v1`；Play 进入 `sanctuary_start.tscn`；S0 只有 `reg_sanctuary`（IW00、IW02、IW04）",
+   "evidence": [
+    "fyp/results/phase7/imp702/initial-world/initial_world_results.json"
+   ]
+  },
+  {
+   "id": "AC-02",
+   "item": "原始后续固定关卡不再属于正式可玩世界",
+   "status": "PASS",
+   "basis": "主菜单不引用原关卡；圣殿无 LevelExit；整个探针期间四个原关卡均未被缓存；WorldContext 不含原区域（IW01、IW03、IW05、IW12、IW17）",
+   "evidence": [
+    "fyp/results/phase7/imp702/initial-world/initial_world_results.json"
+   ]
+  },
+  {
+   "id": "AC-03",
+   "item": "历史游戏环境和原始研究证据得到保留",
+   "status": "PASS",
+   "basis": "`legacy_arcane_v1` 复现原五区域、原配置、原死亡行为（LI00–LI11）；IMP-401/501/701 回归与基线一致；495 个受保护历史文件未变",
+   "evidence": [
+    "fyp/results/phase7/imp702/legacy-isolation/",
+    "fyp/results/phase7/imp702/regression/regression_summary.json",
+    "fyp/results/phase7/imp702/audit/historical_evidence_hashes_verify.json"
+   ]
+  },
+  {
+   "id": "AC-04",
+   "item": "通用美术资源和基础游戏机制继续正常使用",
+   "status": "PARTIAL",
+   "basis": "原游戏测试 57 PASS / 3 FAIL（3 项为既有失败，`shutdown_leak` 由 FAIL 变 PASS）；正式环境中剑、战斗、对话、拾取、出口、HUD、复活由探针触发通过。画面、手感、动画与音效未经人工观察",
+   "evidence": [
+    "fyp/results/phase7/imp702/regression/original_game/test_results.json",
+    "fyp/results/phase7/imp702/orb-objective/",
+    "fyp/results/phase7/imp702/human-control-full-adventure/"
+   ]
+  },
+  {
+   "id": "AC-05",
+   "item": "初始世界能够稳定复现",
+   "status": "PASS",
+   "basis": "第二次新游戏的 S0 与第一次逐字节一致；开场每局重放（IW15、IW16）",
+   "evidence": [
+    "fyp/results/phase7/imp702/initial-world/initial_world_results.json"
+   ]
+  },
+  {
+   "id": "AC-06",
+   "item": "四颗宝珠具有固定唯一身份",
+   "status": "PASS",
+   "basis": "固定 ID、胜利只按固定 ID 计数、重复不计（OC05）。规则集 IMP-702.1（研究人员指示实施，RD-015）：任何 S1 宝珠的改名、描述、价值、stackable、停用或删除均为 BLOCKING `OBJECTIVE_ITEM_DEFINITION_IMMUTABLE`，与引用状态无关，legacy R5 与目标世界上下文均已单元测试；冒充的新物品可创建但不计入胜利。Godot 重跑中改 stackable 与停用由该规则拒绝（OC07、OC09）。旧规则集指纹与 67 份历史审计判定可复现",
+   "evidence": [
+    "backend/tests/test_imp702_objective_rule.py",
+    "fyp/results/phase7/imp702/objective-rule/historical_replay.json",
+    "fyp/results/phase7/imp702/objective-rule/orb_integrity_audit_rule_imp702_1.json",
+    "fyp/results/phase7/imp702/rerun-20261205-feedback-2/orb-objective/orb_objective_results.json"
+   ]
+  },
+  {
+   "id": "AC-07",
+   "item": "宝珠进度来自权威状态",
+   "status": "PASS",
+   "basis": "进度由已提交背包派生；每次获得在同一事务中写入引擎保留的因果记录；HUD 宝珠 n/4（OC01、OC03、OC08）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/orb_objective_results.json"
+   ]
+  },
+  {
+   "id": "AC-08",
+   "item": "生成架构不能直接伪造宝珠收集结果",
+   "status": "PASS",
+   "basis": "写背包（PROTECTED_PATH_WRITE）、写胜利 flag（ENGINE_RESERVED_FLAG_WRITE）、世界事件效果写胜利 flag（ENGINE_RESERVED_FLAG_EFFECT）均 REJECTED_KEEP_S1；对话宣告胜利只是普通 flag（OC02、OC04、OC06）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/orb_objective_results.json",
+    "fyp/results/phase7/imp702/orb-objective/backend-audit/"
+   ]
+  },
+  {
+   "id": "AC-09",
+   "item": "收集顺序不被硬编码",
+   "status": "PASS",
+   "basis": "宝珠探针顺序为火、风、水、土；B1 为火、水、风、土；两者都由引擎判胜（OC13、B12）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/orb_objective_results.json",
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json"
+   ]
+  },
+  {
+   "id": "AC-10",
+   "item": "宝珠获取位置和获取方式不被提前写死",
+   "status": "PASS",
+   "basis": "S0 中无宝珠放置（IW04、IW08）；B1 四颗宝珠分别来自遭遇掉落拾取、任务奖励、对话选择、遭遇击败触发的世界事件，位置由人工响应决定（B02、B05、B07、B11、B13）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json"
+   ]
+  },
+  {
+   "id": "AC-11",
+   "item": "后续地区通过正式动态更新机制创建",
+   "status": "PASS",
+   "basis": "三个生成区域均由检查点响应经 Validator 与原子提交创建（B00、B03、B06；后端审计 VALIDATED_UPDATE）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/backend-audit/",
+    "fyp/results/phase7/imp702/runtime-tests/summary.json"
+   ]
+  },
+  {
+   "id": "AC-12",
+   "item": "玩家能够实际进入动态生成地区",
+   "status": "PASS",
+   "basis": "通过生成出口节点完成真实场景切换并在生成区域中战斗、对话（B02、B05、B07）。研究人员 B1 键盘试玩中三个生成区域均被步行进入（region_visit：灰烬荒原、潮汐洞窟、风语高地）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json",
+    "fyp/results/phase7/imp702/manual-playtest/analysis/manual_playtest_analysis.json"
+   ]
+  },
+  {
+   "id": "AC-13",
+   "item": "区域连接及返回正常",
+   "status": "PASS",
+   "basis": "圣殿↔灰烬荒原、圣殿↔潮汐洞窟、潮汐洞窟↔风语高地；从生成区域返回圣殿时两个生成出口与 NPC 仍在（B04、B15）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json",
+    "fyp/results/phase7/imp702/dynamic-regions/region_topology.json"
+   ]
+  },
+  {
+   "id": "AC-14",
+   "item": "世界历史具有持久性",
+   "status": "PASS",
+   "basis": "回访潮汐洞窟：敌人保持击败、任务保持完成、NPC 保留（B09）；死亡后世界与宝珠保留（OC10）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/",
+    "fyp/results/phase7/imp702/orb-objective/"
+   ]
+  },
+  {
+   "id": "AC-15",
+   "item": "动态 NPC、对话、任务、物品、事件可以实际运行",
+   "status": "PASS",
+   "basis": "生成 NPC 对话（B01）、必做任务接受与提交（B05）、条件对话选择（B07）、遭遇掉落（B02）、世界事件（B11）；能力使用统计见 `capability_usage`",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json"
+   ]
+  },
+  {
+   "id": "AC-16",
+   "item": "连续多轮内容生成和提交正常",
+   "status": "PASS",
+   "basis": "B1 自动化一局 10 个检查点：4 次 VALIDATED_UPDATE、6 次合法 no_update；研究人员手动一局 9 个检查点：4 次 VALIDATED_UPDATE（v2、v7、v16、v21）、5 次合法 no_update；检查点合并、延后、过期重排（CP04–CP07）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/",
+    "fyp/results/phase7/imp702/continuous-generation/checkpoint_policy_results.json",
+    "fyp/results/phase7/imp702/manual-playtest/analysis/manual_playtest_analysis.json"
+   ]
+  },
+  {
+   "id": "AC-17",
+   "item": "非法候选不会污染世界",
+   "status": "PASS",
+   "basis": "五类伪造候选均保持 S1（OC02、OC04、OC06、OC07、OC09）；A1 拒绝后 S1 版本与哈希不变（A1-2）；失败检查点无重试、无隐藏内容（CP08）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/",
+    "fyp/results/phase7/imp702/human-control-legacy/a1-archived/",
+    "fyp/results/phase7/imp702/continuous-generation/"
+   ]
+  },
+  {
+   "id": "AC-18",
+   "item": "重复宝珠不会增加唯一收集数量",
+   "status": "PASS",
+   "basis": "重复火之宝珠被 EffectExecutor 拒绝，计数与因果记录不变（OC05）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/orb_objective_results.json"
+   ]
+  },
+  {
+   "id": "AC-19",
+   "item": "未集齐四颗宝珠不能通关",
+   "status": "PASS",
+   "basis": "3/4 无胜利、无 goal_completed（OC08、B10）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/",
+    "fyp/results/phase7/imp702/human-control-full-adventure/"
+   ]
+  },
+  {
+   "id": "AC-20",
+   "item": "实际集齐四颗宝珠后由引擎触发胜利",
+   "status": "PASS",
+   "basis": "4/4 时恰好一次 goal_completed 提交与胜利 flag；胜利界面显示收集顺序与最终状态哈希；胜利后不再生成（OC12–OC15、B12）",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/",
+    "fyp/results/phase7/imp702/human-control-full-adventure/"
+   ]
+  },
+  {
+   "id": "AC-21",
+   "item": "Human Control 使用正式生成响应处理链路",
+   "status": "PASS",
+   "basis": "注入点为模型响应边界（`ReplayModelClient` + `MockProvider`）；原文经严格 JSON、BaselineProposal、B0、Shared Validator、HTTP、CAS、staging、原子提交；审计记录 `generation_source`",
+   "evidence": [
+    "backend/app/services/g1_replay.py",
+    "backend/tests/test_imp702_replay.py",
+    "fyp/results/phase7/imp702/human-control-legacy/a1-archived/backend-audit/",
+    "fyp/results/phase7/imp702/human-control-full-adventure/backend-audit/"
+   ]
+  },
+  {
+   "id": "AC-22",
+   "item": "Human Control 不绕过 Validator",
+   "status": "PASS",
+   "basis": "人工对照的伪造候选被 Shared Validator 拒绝（OC02–OC09）；作者第一次 B1 尝试因 UNRESOLVED_TEMP_ID 被同一链路拒绝并原样保留",
+   "evidence": [
+    "fyp/results/phase7/imp702/orb-objective/backend-audit/",
+    "fyp/results/phase7/imp702/full-adventure-authoring-attempts/attempt-01/"
+   ]
+  },
+  {
+   "id": "AC-23",
+   "item": "旧 R5 原始输出失败可以复现",
+   "status": "PASS",
+   "basis": "重建的 S1 上下文与 R5 记录一致（哈希 `sha256:c372a0f0…b730`）；原文回放得到 REJECTED_KEEP_S1、QUEST_FEASIBILITY_UNMODELLED，与 R5 原审计相同（R02、A1-1–A1-3）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-legacy/a1-archived/"
+   ]
+  },
+  {
+   "id": "AC-24",
+   "item": "人工修正的 R5 能够形成实际 S2 及玩家交互",
+   "status": "PASS",
+   "basis": "同一 S1 上 HUMAN_CORRECTED_MODEL_OUTPUT 形成 S2，内容与 IMP-701 离线反事实 S2 一致；钥匙经真实对话获得，火钥任务完成，药草任务与奖励保留（A2-1–A2-6）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-legacy/a2-corrected/"
+   ]
+  },
+  {
+   "id": "AC-25",
+   "item": "新环境人工完整冒险能够实际通关",
+   "status": "PASS",
+   "basis": "自动化探针在真实引擎中完成四宝珠冒险并由引擎判胜（B00–B15）；研究人员 2026-12-05 以键盘正常游玩通关 B1（零真实 API）：四颗宝珠经拾取、任务、对话、战斗后事件获得，goal_completed 于 4/4（v25）记录，距会话开始 90.9 s。胜利界面内容未报告、MP 项目部分覆盖（见文末）；B1 内容由编码代理编写（U-31），本项只证明可通关",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/",
+    "fyp/results/phase7/imp702/manual-playtest/b1-20261205T063251Z/",
+    "fyp/results/phase7/imp702/manual-playtest/analysis/manual_playtest_analysis.json"
+   ]
+  },
+  {
+   "id": "AC-26",
+   "item": "人工完整冒险未使用预加载固定剧情",
+   "status": "PASS",
+   "basis": "S0 只有圣殿（IW04）；每段内容在对应检查点经验证提交；脚本步骤按 `when`/`require` 匹配实际状态，不匹配时只回 no_update、不前进（B14）",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-full-adventure/b1_full_adventure_results.json",
+    "backend/app/services/g1_replay.py"
+   ]
+  },
+  {
+   "id": "AC-27",
+   "item": "所有生成架构共享统一游戏规则",
+   "status": "PARTIAL",
+   "basis": "Human Control 与 G1（mock 与真实模型）共用 profile、CheckpointPolicy、WorldContext、Validator（IMP-702.1）、Applier、胜利规则；G1 已在正式环境中以真实模型运行，研究人员亲自游玩并通关（`real-20261205T120925Z`，RD-021、RD-022）；G4 尚不存在（IMP-801），因此仍为 PARTIAL",
+   "evidence": [
+    "fyp/docs/phase7/IMP-702_Architecture_Delta.md",
+    "fyp/results/phase7/imp702/continuous-generation/",
+    "fyp/results/phase7/imp702/first-real-victory-review/archive_manifest.json"
+   ]
+  },
+  {
+   "id": "AC-28",
+   "item": "历史 Prompt 保持可复现",
+   "status": "PASS",
+   "basis": "`backend/app/llm/prompts.py` 与 G1 Prompt 定义未修改；默认仍为 PROMPT v1.1，v1.1/v1.2 渲染与哈希测试在全量 pytest 中通过；A1 重建的 R5 上下文与记录一致",
+   "evidence": [
+    "backend/tests/test_imp701.py",
+    "fyp/results/phase7/imp702/regression/pytest_venv.txt",
+    "fyp/results/phase7/imp702/human-control-legacy/a1-archived/"
+   ]
+  },
+  {
+   "id": "AC-29",
+   "item": "R1–R5 原始证据完整保留",
+   "status": "PASS",
+   "basis": "受保护集合（含 `fyp/results/phase7/imp701/**`）495 个文件哈希不变",
+   "evidence": [
+    "fyp/results/phase7/imp702/audit/historical_evidence_hashes_verify.json"
+   ]
+  },
+  {
+   "id": "AC-30",
+   "item": "NCC 样本分类正确保留",
+   "status": "PASS",
+   "basis": "NCC 索引文件未变；未新增 Gold Standard 标记；A1/A2 标记 `counts_as_llm_success=false`、`counts_as_rq2=false`",
+   "evidence": [
+    "fyp/results/phase7/imp701/natural_conflict_candidates_index.json",
+    "fyp/results/phase7/imp702/human-control-legacy/"
+   ]
+  },
+  {
+   "id": "AC-31",
+   "item": "全部未关闭 U/MI 问题保留",
+   "status": "PASS",
+   "basis": "U-01..U-39 连续保留（反馈轮新增 U-33、U-34；实流程轮新增 U-35、U-36；首次真实通关审查新增 U-37–U-39，U-36 仅按其登记问题关闭并附证据；U-25、U-29 Integration-tested 未关闭）；U-15、U-16、U-18、U-19、U-21、U-22 Open，U-20 Unit-tested，DEC-U10 Open；冻结 MI 登记未修改",
+   "evidence": [
+    "fyp/docs/development_issue_register.json",
+    "backend/tests/test_issue_register.py"
+   ]
+  },
+  {
+   "id": "AC-32",
+   "item": "Python 和 Godot 回归测试完成",
+   "status": "PASS",
+   "basis": "Python 3.13 / 3.14 全量通过；原游戏、IMP-401、IMP-501、IMP-701（coin、quest_milestone）、IMP-702 全部运行；失败项均为已记录的既有失败。反馈轮重跑：pytest 740/740（两版本）、IMP-702 八个探针 96/96、IMP-401 与 Gate F 一致、IMP-501 132/132、IMP-701 全部通过；原游戏 `shutdown_leak` 再次 FAIL，经复现为非确定性退出泄漏（基线亦为 FAIL）",
+   "evidence": [
+    "fyp/results/phase7/imp702/regression/regression_summary.json",
+    "fyp/results/phase7/imp702/rerun-20261205-feedback-2/regression/regression_summary.json"
+   ]
+  },
+  {
+   "id": "AC-33",
+   "item": "实际人工试玩入口已经提供",
+   "status": "PASS",
+   "basis": "`fyp/tests/imp702/start_playtest.zsh` 三种模式（r5-archived、r5-corrected、b1）；`--check` 均通过（后端健康检查、导入、无头冒烟）",
+   "evidence": [
+    "fyp/tests/imp702/start_playtest.zsh",
+    "fyp/docs/phase7/IMP-702_Manual_Playtest_Guide.md"
+   ]
+  },
+  {
+   "id": "AC-34",
+   "item": "研究人员可以在零真实 API 条件下试玩",
+   "status": "PASS",
+   "basis": "入口清除 `FYP_LLM_API_KEY`、设置 `FYP_LLM_REAL_CALLS=0` 与 replay 模式；研究人员 2026-12-05 实际窗口试玩 b1 一次、r5-corrected 两次，全部后端审计为 `MOCK_MODEL_CALL`，REAL_MODEL_CALL 0",
+   "evidence": [
+    "fyp/results/phase7/imp702/manual-playtest/README.md",
+    "fyp/results/phase7/imp702/manual-playtest/analysis/manual_playtest_analysis.json"
+   ]
+  },
+  {
+   "id": "AC-35",
+   "item": "研究文档全面同步最新决策",
+   "status": "PASS",
+   "basis": "文档同步矩阵与冲突搜索",
+   "evidence": [
+    "fyp/docs/phase7/IMP-702_Documentation_Synchronisation_Report.md",
+    "fyp/results/phase7/imp702/documentation-sync/conflict_search.json"
+   ]
+  },
+  {
+   "id": "AC-36",
+   "item": "历史文档未被无记录覆盖",
+   "status": "PASS",
+   "basis": "冻结 `docs/Task_3.*` 无改动；阶段报告与历史证据哈希不变；交接文档 EOF 追加并逐次校验前缀（Gate A、Gate G；之后反馈轮、实流程轮、首次真实通关审查各一次，五条记录逐字节连续）",
+   "evidence": [
+    "fyp/results/phase7/imp702/audit/historical_evidence_hashes_verify.json",
+    "fyp/results/phase7/imp702/documentation-sync/handoff_append_gate_a.json",
+    "fyp/results/phase7/imp702/documentation-sync/handoff_append_gate_g.json",
+    "fyp/results/phase7/imp702/documentation-sync/handoff_append_first_victory.json"
+   ]
+  },
+  {
+   "id": "AC-37",
+   "item": "实验设计明确区分冻结 S1 比较与完整冒险评价",
+   "status": "PASS",
+   "basis": "Task 3.9 增补与 RD-009",
+   "evidence": [
+    "fyp/docs/phase7/addenda/Task_3.9_Experiment_Addendum.md",
+    "fyp/docs/research_decision_register.md"
+   ]
+  },
+  {
+   "id": "AC-38",
+   "item": "Human Control 未被错误视为正式架构性能基线",
+   "status": "PASS",
+   "basis": "来源标签与审计分离；报告与 Supervisor 材料明确其工程对照定位；冲突搜索无当前文档误述",
+   "evidence": [
+    "fyp/docs/phase7/IMP-702_Human_Output_Control_Report.md",
+    "fyp/results/phase7/imp702/documentation-sync/conflict_search.json"
+   ]
+  },
+  {
+   "id": "AC-39",
+   "item": "未进行未经批准的契约或验证政策变更",
+   "status": "PASS",
+   "basis": "契约 v1.2.1、Prompt 文件未修改；`unknown_policy=reject`。唯一的 Validator 变更是研究人员指示实施的规则集 IMP-702.1（RD-015）：对所有生成来源相同，只增加阻断不放宽，`objective_item_integrity=False` 复现旧规则集与 R5 配置指纹",
+   "evidence": [
+    "backend/app/core/version.py",
+    "backend/app/services/validator.py",
+    "fyp/results/phase7/imp702/objective-rule/historical_replay.json",
+    "fyp/docs/phase7/IMP-702_Implementation_Report.md"
+   ]
+  },
+  {
+   "id": "AC-40",
+   "item": "IMP-701 的历史 PARTIAL 结论未被错误改写",
+   "status": "PASS",
+   "basis": "RD-010、路线图、问题登记均保持 PARTIAL — Accepted for progression；IMP-701 报告未修改",
+   "evidence": [
+    "fyp/docs/implementation_roadmap_current.md",
+    "backend/tests/test_decision_register.py"
+   ]
+  },
+  {
+   "id": "AC-41",
+   "item": "当前真实模型成功证据和人工成功证据得到明确区分",
+   "status": "PASS",
+   "basis": "`generation_source` 标签（ARCHIVED_MODEL_OUTPUT、HUMAN_CORRECTED_MODEL_OUTPUT、HUMAN_AUTHORED_CONTROL、MOCK_PLAYTEST_OUTPUT、REAL_MODEL_OUTPUT）。未经人工修正的真实成功提交已出现：`real-20261205T120925Z` 有 7 次 REAL_MODEL_OUTPUT 提交，五个区域可追溯到 provider response ID（外部对账 EXTERNAL_VERIFICATION_PENDING），与 B1（HUMAN_AUTHORED_CONTROL）分开记录",
+   "evidence": [
+    "fyp/results/phase7/imp702/human-control-legacy/a2-corrected/backend-audit/",
+    "fyp/results/phase7/imp702/orb-objective/backend-audit/",
+    "fyp/results/phase7/imp702/first-real-victory-review/region_provenance.json",
+    "fyp/docs/phase7/IMP-702_Human_Output_Control_Report.md"
+   ]
+  },
+  {
+   "id": "AC-42",
+   "item": "IMP-801 准备状态得到实际评估",
+   "status": "PASS",
+   "basis": "就绪评估与前置条件；首次真实通关后的研究启示与 readiness（U-37 修复时机、DEC-U10 / Pilot 待决定）",
+   "evidence": [
+    "fyp/docs/phase7/IMP-702_Implementation_Report.md",
+    "fyp/docs/phase7/IMP-702_First_Real_Single_Agent_Victory_Report.md"
+   ]
+  }
+ ]
+}

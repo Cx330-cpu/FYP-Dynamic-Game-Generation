@@ -86,6 +86,9 @@ def run_godot(binary, project, args, log, env, timeout, kill_on_parse_error=True
     Imports are never killed early: a cold import reports resource parse errors for
     assets that it is about to import.
     """
+    # Historical runners reproduce the legacy environment unless a caller chooses a profile (IMP-702).
+    env = dict(os.environ if env is None else env)
+    env.setdefault("FYP_WORLD_PROFILE", "legacy_arcane_v1")
     start = dt.datetime.now(dt.timezone.utc)
     capture = log.with_suffix(".capture")
     killed = None

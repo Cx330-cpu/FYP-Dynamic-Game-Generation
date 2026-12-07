@@ -1,0 +1,1451 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "dialogue_choice",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.plain_guard_alerted": {
+          "from": false,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000011",
+      "region_id": "reg_orbs_plain",
+      "summary": "玩家与荒原旅人·卡娅对话，选择「我已经准备好了。」",
+      "target_ids": [
+        "npc_wanderer_scout",
+        "dlg_plain_wanderer"
+      ],
+      "world_version_after": 16,
+      "world_version_before": 15
+    },
+    "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v16_obs_000011_a3_r18",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_plain_wanderer": {
+            "entry_node": "root",
+            "id": "dlg_plain_wanderer",
+            "nodes": {
+              "grotto_done": {
+                "choices": [
+                  {
+                    "id": "grotto_done_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻宝珠。"
+                  }
+                ],
+                "text": "地窟的风声停了……你击败了祭坛旁的守卫，还从暗格里摸出了风之宝珠。真是好本事！剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。"
+              },
+              "grotto_hint": {
+                "choices": [
+                  {
+                    "id": "grotto_go",
+                    "next_node": "root",
+                    "text": "我去地窟看看。"
+                  }
+                ],
+                "text": "你身上的火光……果然石柱下藏着宝珠！东边残碑废墟的石缝裂开了，下面有座地窟，风里带着和宝珠一样的回声，还有守卫守着。想去的话，从废墟东南角下去，别硬拼，撑不住就退回圣殿养伤。"
+              },
+              "guard": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  },
+                  {
+                    "id": "ask_well_route",
+                    "next_node": "well_route",
+                    "text": "古井怎么走？"
+                  }
+                ],
+                "text": "就在西边那根古老石柱（石柱锚点）附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。你若已清理了石柱旁的守卫，回圣殿找守护者复命能领到报酬。"
+              },
+              "ready_reply": {
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": null,
+                    "text": "这就去。"
+                  }
+                ],
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ask_well",
+                    "next_node": "well_hint",
+                    "text": "荒原上还有别的古老遗迹吗？"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "ask_grotto",
+                    "next_node": "grotto_hint",
+                    "text": "残碑废墟下面有什么？"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_grotto",
+                    "next_node": "grotto_done",
+                    "text": "我已击败地窟祭坛旁的守卫。"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ],
+                "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。"
+              },
+              "trial_hint": {
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。"
+              },
+              "well_hint": {
+                "choices": [
+                  {
+                    "id": "well_go",
+                    "next_node": "root",
+                    "text": "我去看看那口井。"
+                  }
+                ],
+                "text": "东北方向有口被风沙半埋的古井，井台刻着和石柱一样的纹路。那里有守卫守着，不过守着的东西多半不差——你若胆子够，就去掀开它。"
+              },
+              "well_route": {
+                "choices": [
+                  {
+                    "id": "well_route_back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "从这处营地往东北走，就是荒原东北角那口半埋的古井祭坛；入口在古井祭坛西侧。井口守着石柱守卫，井底暗格里藏着补给。记住，撑不住就退回圣殿，伤会慢慢好转。"
+              }
+            },
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active"
+          },
+          "dlg_sanctuary_keeper": {
+            "entry_node": "root",
+            "id": "dlg_sanctuary_keeper",
+            "nodes": {
+              "bless": {
+                "choices": [
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "愿圣殿之光与你同行。去荒原上寻找第一颗宝珠的痕迹吧。"
+              },
+              "fire_seen": {
+                "choices": [
+                  {
+                    "id": "fire_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻。"
+                  }
+                ],
+                "text": "火之宝珠已经在你手中，圣殿之光也因此明亮了几分。余下三颗仍散落世间——荒原的风里还有回声，东侧残碑下的地窟值得一探。"
+              },
+              "hint": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "出圣殿向北就是宝珠荒原。石柱与残碑下藏着线索，但也有守卫游荡，务必小心。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "next_node": "hint",
+                    "text": "荒原上有哪些线索？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "next_node": "bless",
+                    "text": "我愿意去寻找宝珠。"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "effects": [
+                      {
+                        "key": "plain_trial_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_sanctuary_keeper",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "report_trial",
+                    "next_node": "trial_rewarded",
+                    "text": "我已击败石柱旁的守卫。"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_fire",
+                    "next_node": "fire_seen",
+                    "text": "我已取得火之宝珠。"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_wind",
+                    "next_node": "wind_seen",
+                    "text": "我已取得风之宝珠。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "我这就出发。"
+                  }
+                ],
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？"
+              },
+              "trial_rewarded": {
+                "choices": [
+                  {
+                    "id": "trial_reward_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻宝珠。"
+                  }
+                ],
+                "text": "石柱守卫的残骸已被风沙掩埋——你果然没有辜负圣殿之声的期望。这是试炼的报酬，收下吧。四宝珠的回响仍在荒原深处回荡：东北的古井与东侧的残碑废墟都还有守卫徘徊，去那里继续追索吧。"
+              },
+              "wind_seen": {
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻。"
+                  }
+                ],
+                "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_plain_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_plain_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "reg_orbs_plain",
+            "status": "active",
+            "trigger_anchor": "poi_plain_stone_01"
+          },
+          "enc_plain_ruins_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_plain_ruins_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_wind_stone"
+          },
+          "enc_well_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_well_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_orbs_well",
+            "status": "active",
+            "trigger_anchor": "poi_well_rim"
+          },
+          "enc_wind_grotto_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_wind_grotto_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_wind",
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_wind_grotto",
+            "status": "active",
+            "trigger_anchor": "poi_grotto_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper": {
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "引导获选者踏上收集四宝珠的旅途"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctuary_keeper",
+            "inventory_stock": [],
+            "name": "圣殿守护者·伊莱",
+            "personality": "沉稳而警醒，对四宝珠的传说知之甚多",
+            "relationships": {},
+            "role": "圣殿守护者"
+          },
+          "npc_wanderer_scout": {
+            "active_dialogue_id": "dlg_plain_wanderer",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 8,
+              "y": 10
+            },
+            "faction": "wanderers",
+            "goals": [
+              "在荒原中生存并记录古老传说",
+              "向获选者指点荒原上的古老遗迹"
+            ],
+            "home_region_id": "reg_orbs_plain",
+            "id": "npc_wanderer_scout",
+            "inventory_stock": [],
+            "name": "荒原旅人·卡娅",
+            "personality": "爽朗健谈，熟悉荒原上的每一处险地",
+            "relationships": {},
+            "role": "旅人斥候"
+          }
+        },
+        "quests": {
+          "quest_orbs_plain_hunt": {
+            "description": "荒原上的石柱守卫挡住了追寻宝珠的路，清理它们并向守护者回报。",
+            "giver_npc_id": "npc_sanctuary_keeper",
+            "id": "quest_orbs_plain_hunt",
+            "objectives": {
+              "defeat_guard": {
+                "completion_condition": {
+                  "encounter_id": "enc_plain_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败宝珠荒原上的石柱守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active",
+            "title": "荒原的第一道试炼"
+          },
+          "quest_well_echo": {
+            "description": "旅人卡娅提到荒原东北的古井与石柱同纹，井口有守卫徘徊。清理守卫，取回井中藏物。",
+            "giver_npc_id": "npc_wanderer_scout",
+            "id": "quest_well_echo",
+            "objectives": {
+              "clear_well": {
+                "completion_condition": {
+                  "encounter_id": "enc_well_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败古井祭坛的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 8,
+              "items": []
+            },
+            "status": "active",
+            "title": "石柱下的回响"
+          },
+          "quest_wind_grotto": {
+            "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。清理祭坛旁的守卫，探明地窟中的暗格。",
+            "giver_npc_id": "npc_wanderer_scout",
+            "id": "quest_wind_grotto",
+            "objectives": {
+              "clear_grotto": {
+                "completion_condition": {
+                  "encounter_id": "enc_wind_grotto_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀地窟祭坛旁的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 9,
+              "items": [
+                "item_bomb"
+              ]
+            },
+            "status": "active",
+            "title": "地窟中的风之回响"
+          }
+        },
+        "regions": {
+          "reg_orbs_plain": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。",
+            "exits": {
+              "exit_to_orbs_well": {
+                "entry_coords": {
+                  "x": 11,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_well",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              },
+              "exit_to_plain_east_ruins": {
+                "entry_coords": {
+                  "x": 13,
+                  "y": 8
+                },
+                "target_region_id": "reg_plain_east_ruins",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              },
+              "exit_to_sanctuary": {
+                "entry_coords": {
+                  "x": 8,
+                  "y": 12
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 16,
+              "width": 16
+            },
+            "id": "reg_orbs_plain",
+            "managed_by": "llm_generated",
+            "name": "宝珠荒原",
+            "poi_anchors": {
+              "poi_plain_camp": {
+                "label": "旅人营地",
+                "x": 8,
+                "y": 10
+              },
+              "poi_plain_stone_01": {
+                "label": "古老石柱",
+                "x": 4,
+                "y": 8
+              },
+              "poi_plain_stone_02": {
+                "label": "风蚀残碑",
+                "x": 12,
+                "y": 8
+              }
+            },
+            "region_type": "wilderness",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 8,
+              "y": 5
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_orbs_well": {
+            "description": "荒原东北角被风沙半埋的古井，井台环绕着与石柱同纹的刻痕。守卫在井口游荡，井底的暗格里据说藏着旅人急需的补给。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 11,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_orbs_well",
+            "managed_by": "llm_generated",
+            "name": "古井祭坛",
+            "poi_anchors": {
+              "poi_well_cache": {
+                "label": "井底暗格",
+                "x": 9,
+                "y": 8
+              },
+              "poi_well_rim": {
+                "label": "古井井口",
+                "x": 6,
+                "y": 4
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_plain_east_ruins": {
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 12,
+                  "y": 9
+                }
+              },
+              "exit_to_wind_grotto": {
+                "entry_coords": {
+                  "x": 11,
+                  "y": 10
+                },
+                "target_region_id": "reg_wind_grotto",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_plain_east_ruins",
+            "managed_by": "llm_generated",
+            "name": "风蚀残碑废墟",
+            "poi_anchors": {
+              "poi_ruins_old_camp": {
+                "label": "废弃营地",
+                "x": 3,
+                "y": 9
+              },
+              "poi_ruins_wind_stone": {
+                "label": "风蚀残碑",
+                "x": 9,
+                "y": 3
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 8,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_wind_grotto": {
+            "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。地窟深处有守卫徘徊，还有被风沙封住的暗格。",
+            "exits": {
+              "exit_to_ruins": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_region_id": "reg_plain_east_ruins",
+                "target_spawn": {
+                  "x": 9,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 14,
+              "width": 14
+            },
+            "id": "reg_wind_grotto",
+            "managed_by": "llm_generated",
+            "name": "风蚀地窟",
+            "poi_anchors": {
+              "poi_grotto_altar": {
+                "label": "地窟祭坛",
+                "x": 10,
+                "y": 4
+              },
+              "poi_grotto_cache": {
+                "label": "风沙暗格",
+                "x": 11,
+                "y": 9
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {
+          "we_plain_trial_echo": {
+            "affected_npc_ids": [
+              "npc_wanderer_scout",
+              "npc_sanctuary_keeper"
+            ],
+            "affected_region_ids": [
+              "reg_orbs_plain",
+              "reg_orbs_well",
+              "reg_plain_east_ruins"
+            ],
+            "delay_turns": 0,
+            "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。",
+            "effects": [
+              {
+                "key": "plain_well_known",
+                "op": "set_flag",
+                "value": true
+              },
+              {
+                "key": "plain_ruins_visited",
+                "op": "set_flag",
+                "value": false
+              }
+            ],
+            "id": "we_plain_trial_echo",
+            "status": "active",
+            "title": "荒原试炼的回响",
+            "trigger_condition": {
+              "encounter_id": "enc_plain_guard",
+              "predicate": "encounter_defeated"
+            }
+          }
+        }
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "enc_plain_guard": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_sanctuary_keeper": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary"
+          },
+          "npc_wanderer_scout": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 8,
+              "y": 10
+            },
+            "region_id": "reg_orbs_plain"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_orbs_plain",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_orb_fire": 1,
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 7,
+            "y": 10
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_plain_hunt": {
+            "completed_objectives": [
+              "defeat_guard"
+            ],
+            "state": "in_progress"
+          },
+          "quest_well_echo": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          },
+          "quest_wind_grotto": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__evt__we_plain_trial_echo": "fired",
+          "__goal__opening_done": true,
+          "__goal__orb__item_orb_fire": "v11:obs_000008:item_pickup:item_orb_fire,enc_plain_guard",
+          "__loot__enc_plain_guard__item_orb_fire": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "plain_guard_alerted": true,
+          "plain_ruins_visited": false,
+          "plain_trial_reported": false,
+          "plain_well_known": true,
+          "quest_orbs_started": false,
+          "quest_wind_grotto_known": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:94ce3bcc8a618351b7d2cd2a40a1b178728e98cf1e85f281d498b82f9d77826e",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（8 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [
+              "npc_sanctuary_keeper",
+              "quest_orbs_plain_hunt"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「荒原的第一道试炼」",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "quest_accepted",
+            "world_version": 4
+          },
+          {
+            "actor": "system",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家从序章圣殿前往宝珠荒原",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "region_transition",
+            "world_version": 6
+          },
+          {
+            "actor": "system",
+            "event_seq": 6,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v6_obs_000005_a2_r5 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "content_update",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [
+              "enc_plain_guard"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_engaged",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [
+              "enc_plain_guard",
+              "quest_orbs_plain_hunt"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家击败了敌人；任务「荒原的第一道试炼」目标完成：击败宝珠荒原上的石柱守卫",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "enemy_defeated",
+            "world_version": 9
+          },
+          {
+            "actor": "system",
+            "event_seq": 9,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v9_obs_000007_a3_r8 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "world_version": 10
+          },
+          {
+            "actor": "player",
+            "event_seq": 10,
+            "immutable_entity_refs": [
+              "item_orb_fire",
+              "we_plain_trial_echo"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家拾取了火之宝珠；世界事件「荒原试炼的回响」发生；获得火之宝珠（宝珠 1/4）",
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "item_pickup",
+            "world_version": 11
+          },
+          {
+            "actor": "system",
+            "event_seq": 11,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v11_obs_000008_a2_r10 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "content_update",
+            "world_version": 12
+          },
+          {
+            "actor": "player",
+            "event_seq": 12,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout",
+              "quest_well_echo"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家接受了任务「石柱下的回响」",
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "quest_accepted",
+            "world_version": 13
+          },
+          {
+            "actor": "player",
+            "event_seq": 13,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout",
+              "quest_wind_grotto"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家接受了任务「地窟中的风之回响」",
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "quest_accepted",
+            "world_version": 14
+          },
+          {
+            "actor": "system",
+            "event_seq": 14,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v14_obs_000010_a4_r15 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "content_update",
+            "world_version": 15
+          },
+          {
+            "actor": "player",
+            "event_seq": 15,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家与荒原旅人·卡娅对话，选择「我已经准备好了。」",
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "dialogue_choice",
+            "world_version": 16
+          }
+        ]
+      },
+      "world_version": 16
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": null,
+  "structured_proposal_received": false,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:d7f1c442f114e9a516c10050af167468d9388717e35714970370e1d19d96c0a3",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "639102e56008475498b31e3cfb05f5c4",
+    "status": "FAILED",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": "SCHEMA_VIOLATION",
+    "error_message": "1 contract error(s): model_output.operations.1.create_region.op_id_alias: Extra inputs are not permitted",
+    "termination_reason": "output rejected: SCHEMA_VIOLATION",
+    "parsed_json": null,
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"卡娅的「准备好了」选择已把 plain_guard_alerted 置为 true，玩家已握有火之宝珠并接受了两项荒原支线。为让该对话选择产生可持续的可玩后果，让卡娅在荒原上主动为获选者标记古井与残碑废墟的路线，并新增一条通往荒原最深处「风语石环」的小型探索支线，由卡娅的对话选择开启；同时提供土之宝珠线索的可达区域与守卫战，确保四宝珠主线在已建模出口与遭遇下继续推进。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_g1_r18_upd_dlg_wanderer\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_plain_wanderer\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"凭「准备好了」后的旗标新增可复用对话节点：卡娅在玩家已握火珠/已传闻古井时给出更明确的路线与风语石环线索，让该选择有后续玩家可见反馈。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"nodes\": {\n          \"ready_reply\": {\n            \"text\": \"好气魄！石柱边的守卫我倒不担心你。既然准备好了，我再多告诉你一句——东北那口古井、东边残碑下的地窟都只是前菜。若你真要追齐四颗宝珠，风语石环才是荒原真正的心脏。\",\n            \"choices\": [\n              { \"id\": \"go\", \"next_node\": null, \"text\": \"这就去。\" },\n              { \"id\": \"ask_ring\", \"next_node\": \"ring_hint\", \"text\": \"风语石环是什么地方？\" }\n            ]\n          },\n          \"ring_hint\": {\n            \"text\": \"从这处营地一直往东南走，荒原尽头有一圈立于风中的古老石环，石缝里刻着与宝珠同源的纹路。那里守着更硬的石柱守卫，石环中心的暗格里据说压着一颗宝珠。若你去了，记得先在外围回气，别被围住。\",\n            \"choices\": [\n              {\n                \"id\": \"ring_go\",\n                \"next_node\": \"ring_route\",\n                \"text\": \"我现在就去。\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"plain_ring_known\", \"value\": true }\n                ]\n              },\n              { \"id\": \"ring_back\", \"next_node\": \"root\", \"text\": \"我再准备一下。\" }\n            ]\n          },\n          \"ring_route\": {\n            \"text\": \"从营地往东南，越过几块风蚀巨石就是石环的入口。守卫会从石缝里扑出来，先把它们分开再砍。撑不住就退回圣殿，伤会慢慢好转。\",\n            \"choices\": [\n              { \"id\": \"ring_route_back\", \"next_node\": \"root\", \"text\": \"明白了。\" }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_create_ring_region\",\n      \"reason\": \"在荒原东南尽头新增可步行进入的「风语石环」探索区，作为卡娅线索的实体落点与土之宝珠的收集地，接续已建模的荒原出口与可达路径。\",\n      \"kind\": \"create_region\",\n      \"op_id_alias\": \"op_g1_r18_create_ring_region\",\n      \"region\": {\n        \"id\": \"reg_plain_wind_ring\",\n        \"name\": \"风语石环\",\n        \"region_type\": \"exploration\",\n        \"description\": \"荒原东南尽头的一圈古老石环，石柱在风中发出低鸣，石缝间残留着与宝珠同源的纹路。环心的暗格被风沙半掩，据说压着一颗宝珠；更硬的守卫在石环间游荡。\",\n        \"grid_size\": { \"width\": 12, \"height\": 12 },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": { \"x\": 2, \"y\": 6 },\n        \"managed_by\": \"llm_generated\",\n        \"spatial_layout\": { \"layout_template\": \"open_chamber\" },\n        \"exits\": {\n          \"exit_to_plain\": {\n            \"target_region_id\": \"reg_orbs_plain\",\n            \"entry_coords\": { \"x\": 2, \"y\": 6 },\n            \"target_spawn\": { \"x\": 12, \"y\": 12 }\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_ring_altar\": { \"x\": 9, \"y\": 4, \"label\": \"风语石环祭坛\" },\n          \"poi_ring_cache\": { \"x\": 9, \"y\": 9, \"label\": \"石环暗格\" }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_connect_ring\",\n      \"reason\": \"从宝珠荒原东南角打开一条通往风语石环的出口，使卡娅指出的路线在引擎中真实可走（入口格在荒原可达区）。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_orbs_plain\",\n      \"exit_id\": \"exit_to_plain_wind_ring\",\n      \"exit\": {\n        \"target_region_id\": \"reg_plain_wind_ring\",\n        \"entry_coords\": { \"x\": 12, \"y\": 12 },\n        \"target_spawn\": { \"x\": 2, \"y\": 6 }\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_create_ring_guard\",\n      \"reason\": \"为风语石环提供一场可击败的守卫遭遇，使其暗格与土之宝珠可在既有战斗动作下取得，主线继续推进。\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_wind_ring_guard\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"enc_wind_ring_guard\",\n        \"region_id\": \"reg_plain_wind_ring\",\n        \"trigger_anchor\": \"poi_ring_altar\",\n        \"leader_npc_id\": null,\n        \"enemies\": [\n          { \"archetype_prefab\": \"spike_spin\", \"count\": 2, \"hp\": 7, \"damage\": 3 }\n        ],\n        \"loot_table\": [\"item_orb_earth\", \"item_key\", \"item_bomb\"],\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_create_ring_quest\",\n      \"reason\": \"把卡娅的风语石环线索落为一条可选支线，完成后给少量金币，与荒原现有支线风格一致，不阻塞主线。\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_wind_ring\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"quest_wind_ring\",\n        \"title\": \"风语石环的回响\",\n        \"description\": \"卡娅说荒原东南尽头的石环才是荒原真正的心脏。清理石环祭坛旁更硬的守卫，探明环心暗格。\",\n        \"giver_npc_id\": \"npc_wanderer_scout\",\n        \"objectives\": {\n          \"clear_ring\": {\n            \"description\": \"击败风语石环祭坛旁的守卫\",\n            \"completion_condition\": { \"predicate\": \"encounter_defeated\", \"encounter_id\": \"enc_wind_ring_guard\" }\n          }\n        },\n        \"optional\": true,\n        \"prerequisite_quest_ids\": [],\n        \"rewards\": { \"gold\": 12, \"items\": [] },\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_create_ring_event\",\n      \"reason\": \"在石环守卫被击败后留下世界回响，标记荒原最深处的线索已解开，并提示土之宝珠的取得，强化「准备好了」选择的后果。\",\n      \"op\": \"create\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"we_wind_ring_echo\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"we_wind_ring_echo\",\n        \"title\": \"风语石环的低鸣\",\n        \"description\": \"石环守卫倒下后，环心的风忽然静止，暗格中透出与宝珠同源的微光——荒原最深处的回声已被解开。\",\n        \"trigger_condition\": { \"predicate\": \"encounter_defeated\", \"encounter_id\": \"enc_wind_ring_guard\" },\n        \"effects\": [\n          { \"op\": \"set_flag\", \"key\": \"plain_ring_cleared\", \"value\": true },\n          { \"op\": \"modify_npc_affinity\", \"npc_id\": \"npc_wanderer_scout\", \"delta\": 5 }\n        ],\n        \"affected_npc_ids\": [\"npc_wanderer_scout\"],\n        \"affected_region_ids\": [\"reg_plain_wind_ring\", \"reg_orbs_plain\"],\n        \"delay_turns\": 0,\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_g1_r18_update_ring_region_exit\",\n      \"reason\": \"修正新建石环回程出口的入口格，使其位于石环内可达区并与荒原出口对应，保持双向可走。\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_plain_wind_ring\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"exits\": {\n          \"exit_to_plain\": {\n            \"target_region_id\": \"reg_orbs_plain\",\n            \"entry_coords\": { \"x\": 2, \"y\": 6 },\n            \"target_spawn\": { \"x\": 12, \"y\": 12 }\n          }\n        }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_g1_r18_flag_ring_known\",\n      \"path\": \"world_flags.plain_ring_known\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化风语石环线索旗标，使卡娅对话中的条件与后续世界事件可达性判定有明确初始值（未获知）。\"\n    },\n    {\n      \"adjustment_id\": \"adj_g1_r18_flag_ring_cleared\",\n      \"path\": \"world_flags.plain_ring_cleared\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化石环清理旗标，供世界事件与后续对话条件使用，避免未设置时按 null 读取导致语义歧义。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.1.create_region.op_id_alias: Extra inputs are not permitted",
+        "path": "operations.1.create_region.op_id_alias",
+        "details": {
+          "type": "extra_forbidden",
+          "input": "op_g1_r18_create_ring_region"
+        }
+      }
+    ],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "a3c095c9-39ba-4377-98ca-dfd776e63fbd",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796543094,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "639102e56008475498b31e3cfb05f5c4",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "FAILED",
+        "error_class": "SCHEMA_VIOLATION",
+        "error_message": "1 contract error(s): model_output.operations.1.create_region.op_id_alias: Extra inputs are not permitted",
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 13945,
+          "output_tokens": 2607,
+          "total_tokens": 16552,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2607,
+          "prompt_tokens": 13945,
+          "total_tokens": 16552,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 7161
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.005317404,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 9650.619,
+          "extraction_ms": null,
+          "validation_ms": 0.887
+        },
+        "started_at_utc": "2026-12-06T07:44:54.813+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:d7f1c442f114e9a516c10050af167468d9388717e35714970370e1d19d96c0a3"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 44262,
+      "utf8_bytes": 48628,
+      "estimated_tokens": 44286
+    },
+    "timings_ms": {
+      "total": 9654.956
+    },
+    "parsed": null
+  },
+  "budget": {
+    "budget_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v16_obs_000011_a3_r18",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 9.668615,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 13945,
+    "output_tokens_used": 2607,
+    "total_tokens_used": 16552,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.005317404,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "INVALID_MODEL_OUTPUT",
+  "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v16_obs_000011_a3_r18",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

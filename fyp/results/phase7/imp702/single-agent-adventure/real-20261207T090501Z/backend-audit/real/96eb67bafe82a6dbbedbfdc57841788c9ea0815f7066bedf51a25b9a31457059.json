@@ -1,0 +1,2333 @@
+{
+  "opening_attempt": 12,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.2",
+  "prompt_sha256": "sha256:d23cc0682dbe047fb1111c8992bcfabb1d93a959454ca53368424733007f7ced",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "53e8eaf35bce43c292b41216bd3a6481",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场对话完成后，玩家已获知集齐四宝珠的使命，但圣殿空无一人、无路可走。为让主线可玩，扩展圣殿：加入通往四片区域的出口与向导NPC，发布主线任务「四宝珠之誓」，并添加首个火之宝珠区域的探索内容与守卫遭遇，形成渐进的可收集路径。",
+      "operations": [
+        {
+          "op_id": "op_g1_reg_sanctuary_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿补充四个方向的出口，使玩家可以从圣殿前往火、水、风、土四处区域，保持原有几何与坐标不变（spawn(3,5)与已占用POI不冲突，出口落在可达空格）。",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。大厅四壁各有一道古老的门，分别通往火、水、风、土四种试炼之地。",
+            "exits": {
+              "exit_sanctuary_to_fire": {
+                "target_region_id": "reg_fire_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_water": {
+                "target_region_id": "reg_water_trial",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_wind": {
+                "target_region_id": "reg_wind_trial",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_earth": {
+                "target_region_id": "reg_earth_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_voice": {
+                "label": "圣殿之声回响",
+                "x": 3,
+                "y": 2
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_npc_sanctuary_guide_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿中加入向导NPC，说明四宝珠试炼并发布主线任务，避免开场后无引导。",
+          "patch": {
+            "id": "npc_sanctuary_guide",
+            "name": "圣殿守望者",
+            "role": "向导",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉稳而虔诚，耐心为旅人解释远古传说。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "inventory_stock": [],
+            "goals": [
+              "指引旅人踏上收集四宝珠的旅程"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "active_dialogue_id": "dlg_sanctuary_guide",
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_dlg_sanctuary_guide_create",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导对话，交代四宝珠试炼及各区域方向，并作为主线任务的对话入口。",
+          "patch": {
+            "id": "dlg_sanctuary_guide",
+            "speaker_npc_id": "npc_sanctuary_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经对你说话了。四颗宝珠散落在世界的四方试炼之中，火在南、水在西、风在东、土在北。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上收集宝珠的旅程。",
+                    "next_node": "blessing"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "这些试炼危险吗？",
+                    "next_node": "warn"
+                  }
+                ]
+              },
+              "warn": {
+                "text": "试炼之地各有守卫，带上你的剑与智慧。宝珠不会自己走到你手中。",
+                "choices": [
+                  {
+                    "id": "c_warn_go",
+                    "text": "我明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿四种元素祝福你。大厅四方的门已经为你开启——先从哪一处开始，由你决定。",
+                "choices": [
+                  {
+                    "id": "c_end",
+                    "text": "我出发了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_quest_four_orbs_create",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "发布主线任务，以四颗宝珠的收集为可选对象，并奖励少量金币促使玩家继续探索。",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付你集齐火、水、风、土四颗宝珠，以拯救世界。",
+            "giver_npc_id": "npc_sanctuary_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_reg_fire_trial_create",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_fire_trial",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增火之试炼区域，作为玩家第一个可探索的宝珠区域，包含返回圣殿的出口、宝珠POI与守卫遭遇锚点。",
+          "patch": {
+            "id": "reg_fire_trial",
+            "name": "火之试炼庭",
+            "region_type": "dungeon",
+            "description": "熔岩环绕的试炼庭，炙热之气灼人。火之宝珠就悬在庭心的高台上，由火焰守卫看守。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "developer_base",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_fire_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_fire_orb": {
+                "label": "火之宝珠台",
+                "x": 4,
+                "y": 3
+              },
+              "poi_fire_guard": {
+                "label": "守卫之地",
+                "x": 4,
+                "y": 4
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_enc_fire_guardian_create",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_fire_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之试炼庭的守卫生成遭遇，击败后掉落火之宝珠。",
+          "patch": {
+            "id": "enc_fire_guardian",
+            "region_id": "reg_fire_trial",
+            "trigger_anchor": "poi_fire_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_npc_fire_guardian_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为火之试炼庭添加一名烈焰守卫NPC，作为区域叙事与遭遇的背景人物。",
+          "patch": {
+            "id": "npc_fire_guardian",
+            "name": "烈焰守卫",
+            "role": "守卫",
+            "faction": "fire_trial",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉默而固执，只忠于火之试炼。",
+            "home_region_id": "reg_fire_trial",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "inventory_stock": [],
+            "goals": [
+              "看守火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "warn"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_we_fire_orb_awakening_create",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_fire_orb_awakening",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家首次抵达火之试炼庭时触发叙事事件，提示宝珠所在与守卫存在。",
+          "patch": {
+            "id": "we_fire_orb_awakening",
+            "title": "火之试炼开启",
+            "description": "炙热的庭心传来低鸣，火之宝珠在守卫背后微微发亮。",
+            "affected_region_ids": [
+              "reg_fire_trial"
+            ],
+            "affected_npc_ids": [
+              "npc_fire_guardian"
+            ],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_fire_trial"
+            },
+            "delay_turns": 0,
+            "effects": [],
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_quest_four_orbs_active",
+          "path": "world_flags.quest_four_orbs_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务已发布的标记，便于后续对话与条件判定（避免读为 null）。"
+        },
+        {
+          "adjustment_id": "adj_g1_guide_runtime",
+          "path": "npc_runtime.npc_sanctuary_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建向导NPC建立运行时状态。"
+        },
+        {
+          "adjustment_id": "adj_g1_fire_guardian_runtime",
+          "path": "npc_runtime.npc_fire_guardian",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 5,
+              "y": 4
+            },
+            "region_id": "reg_fire_trial",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建烈焰守卫NPC建立运行时状态。"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"开场对话完成后，玩家已获知集齐四宝珠的使命，但圣殿空无一人、无路可走。为让主线可玩，扩展圣殿：加入通往四片区域的出口与向导NPC，发布主线任务「四宝珠之誓」，并添加首个火之宝珠区域的探索内容与守卫遭遇，形成渐进的可收集路径。\",\"operations\":[{\"op_id\":\"op_g1_reg_sanctuary_update\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为圣殿补充四个方向的出口，使玩家可以从圣殿前往火、水、风、土四处区域，保持原有几何与坐标不变（spawn(3,5)与已占用POI不冲突，出口落在可达空格）。\",\"patch\":{\"description\":\"旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。大厅四壁各有一道古老的门，分别通往火、水、风、土四种试炼之地。\",\"exits\":{\"exit_sanctuary_to_fire\":{\"target_region_id\":\"reg_fire_trial\",\"entry_coords\":{\"x\":3,\"y\":4},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false},\"exit_sanctuary_to_water\":{\"target_region_id\":\"reg_water_trial\",\"entry_coords\":{\"x\":1,\"y\":3},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false},\"exit_sanctuary_to_wind\":{\"target_region_id\":\"reg_wind_trial\",\"entry_coords\":{\"x\":5,\"y\":3},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false},\"exit_sanctuary_to_earth\":{\"target_region_id\":\"reg_earth_trial\",\"entry_coords\":{\"x\":3,\"y\":1},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false}},\"poi_anchors\":{\"poi_sanctuary_voice\":{\"label\":\"圣殿之声回响\",\"x\":3,\"y\":2}}}},{\"op_id\":\"op_g1_npc_sanctuary_guide_create\",\"op\":\"create\",\"domain\":\"npcs\",\"target_id\":\"$tmp_guide\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在圣殿中加入向导NPC，说明四宝珠试炼并发布主线任务，避免开场后无引导。\",\"patch\":{\"id\":\"npc_sanctuary_guide\",\"name\":\"圣殿守望者\",\"role\":\"向导\",\"faction\":\"sanctuary\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"沉稳而虔诚，耐心为旅人解释远古传说。\",\"home_region_id\":\"reg_sanctuary\",\"default_position\":{\"x\":4,\"y\":2},\"inventory_stock\":[],\"goals\":[\"指引旅人踏上收集四宝珠的旅程\"],\"allowed_behaviors\":[\"talk\",\"idle\"],\"active_dialogue_id\":\"dlg_sanctuary_guide\",\"status\":\"active\"}},{\"op_id\":\"op_g1_dlg_sanctuary_guide_create\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_sanctuary_guide\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"提供向导对话，交代四宝珠试炼及各区域方向，并作为主线任务的对话入口。\",\"patch\":{\"id\":\"dlg_sanctuary_guide\",\"speaker_npc_id\":\"npc_sanctuary_guide\",\"entry_node\":\"root\",\"nodes\":{\"root\":{\"text\":\"圣殿之声已经对你说话了。四颗宝珠散落在世界的四方试炼之中，火在南、水在西、风在东、土在北。\",\"choices\":[{\"id\":\"c_accept\",\"text\":\"我愿踏上收集宝珠的旅程。\",\"next_node\":\"blessing\"},{\"id\":\"c_ask\",\"text\":\"这些试炼危险吗？\",\"next_node\":\"warn\"}]},\"warn\":{\"text\":\"试炼之地各有守卫，带上你的剑与智慧。宝珠不会自己走到你手中。\",\"choices\":[{\"id\":\"c_warn_go\",\"text\":\"我明白了。\",\"next_node\":\"blessing\"}]},\"blessing\":{\"text\":\"愿四种元素祝福你。大厅四方的门已经为你开启——先从哪一处开始，由你决定。\",\"choices\":[{\"id\":\"c_end\",\"text\":\"我出发了。\",\"next_node\":null}]}}}},{\"op_id\":\"op_g1_quest_four_orbs_create\",\"op\":\"create\",\"domain\":\"quests\",\"target_id\":\"quest_four_orbs\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"发布主线任务，以四颗宝珠的收集为可选对象，并奖励少量金币促使玩家继续探索。\",\"patch\":{\"id\":\"quest_four_orbs\",\"title\":\"四宝珠之誓\",\"description\":\"圣殿之声托付你集齐火、水、风、土四颗宝珠，以拯救世界。\",\"giver_npc_id\":\"npc_sanctuary_guide\",\"optional\":false,\"prerequisite_quest_ids\":[],\"objectives\":{\"obj_orb_fire\":{\"description\":\"取得火之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_fire\",\"quantity\":1}},\"obj_orb_water\":{\"description\":\"取得水之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_water\",\"quantity\":1}},\"obj_orb_wind\":{\"description\":\"取得风之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_wind\",\"quantity\":1}},\"obj_orb_earth\":{\"description\":\"取得土之宝珠\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_orb_earth\",\"quantity\":1}}},\"rewards\":{\"gold\":10,\"items\":[]},\"status\":\"active\"}},{\"op_id\":\"op_g1_reg_fire_trial_create\",\"op\":\"create\",\"domain\":\"regions\",\"target_id\":\"reg_fire_trial\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"新增火之试炼区域，作为玩家第一个可探索的宝珠区域，包含返回圣殿的出口、宝珠POI与守卫遭遇锚点。\",\"patch\":{\"id\":\"reg_fire_trial\",\"name\":\"火之试炼庭\",\"region_type\":\"dungeon\",\"description\":\"熔岩环绕的试炼庭，炙热之气灼人。火之宝珠就悬在庭心的高台上，由火焰守卫看守。\",\"grid_size\":{\"width\":9,\"height\":9},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":4,\"y\":7},\"managed_by\":\"developer_base\",\"spatial_layout\":{\"layout_template\":\"open_chamber\",\"corridors\":[],\"blocked_zones\":[]},\"exits\":{\"exit_fire_to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":3,\"y\":4},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false}},\"poi_anchors\":{\"poi_fire_orb\":{\"label\":\"火之宝珠台\",\"x\":4,\"y\":3},\"poi_fire_guard\":{\"label\":\"守卫之地\",\"x\":4,\"y\":4}}}},{\"op_id\":\"op_g1_enc_fire_guardian_create\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_fire_guardian\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"火之试炼庭的守卫生成遭遇，击败后掉落火之宝珠。\",\"patch\":{\"id\":\"enc_fire_guardian\",\"region_id\":\"reg_fire_trial\",\"trigger_anchor\":\"poi_fire_guard\",\"leader_npc_id\":null,\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":8,\"damage\":2}],\"loot_table\":[\"item_orb_fire\"],\"status\":\"active\"}},{\"op_id\":\"op_g1_npc_fire_guardian_create\",\"op\":\"create\",\"domain\":\"npcs\",\"target_id\":\"$tmp_guardian\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为火之试炼庭添加一名烈焰守卫NPC，作为区域叙事与遭遇的背景人物。\",\"patch\":{\"id\":\"npc_fire_guardian\",\"name\":\"烈焰守卫\",\"role\":\"守卫\",\"faction\":\"fire_trial\",\"archetype_prefab\":\"npc_guard\",\"personality\":\"沉默而固执，只忠于火之试炼。\",\"home_region_id\":\"reg_fire_trial\",\"default_position\":{\"x\":5,\"y\":4},\"inventory_stock\":[],\"goals\":[\"看守火之宝珠\"],\"allowed_behaviors\":[\"idle\",\"warn\"],\"status\":\"active\"}},{\"op_id\":\"op_g1_we_fire_orb_awakening_create\",\"op\":\"create\",\"domain\":\"world_events\",\"target_id\":\"we_fire_orb_awakening\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"玩家首次抵达火之试炼庭时触发叙事事件，提示宝珠所在与守卫存在。\",\"patch\":{\"id\":\"we_fire_orb_awakening\",\"title\":\"火之试炼开启\",\"description\":\"炙热的庭心传来低鸣，火之宝珠在守卫背后微微发亮。\",\"affected_region_ids\":[\"reg_fire_trial\"],\"affected_npc_ids\":[\"npc_fire_guardian\"],\"trigger_condition\":{\"predicate\":\"in_region\",\"region_id\":\"reg_fire_trial\"},\"delay_turns\":0,\"effects\":[],\"status\":\"active\"}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_g1_quest_four_orbs_active\",\"path\":\"world_flags.quest_four_orbs_offered\",\"value\":true,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化主线任务已发布的标记，便于后续对话与条件判定（避免读为 null）。\"},{\"adjustment_id\":\"adj_g1_guide_runtime\",\"path\":\"npc_runtime.npc_sanctuary_guide\",\"value\":{\"alive\":true,\"affinity_to_player\":0,\"position\":{\"x\":4,\"y\":2},\"region_id\":\"reg_sanctuary\",\"disposition_to_player\":\"friendly\"},\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为新建向导NPC建立运行时状态。\"},{\"adjustment_id\":\"adj_g1_fire_guardian_runtime\",\"path\":\"npc_runtime.npc_fire_guardian\",\"value\":{\"alive\":true,\"affinity_to_player\":0,\"position\":{\"x\":5,\"y\":4},\"region_id\":\"reg_fire_trial\",\"disposition_to_player\":\"neutral\"},\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为新建烈焰守卫NPC建立运行时状态。\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "7985c82b-2a92-44cf-84e8-a96bce978b58",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796634441,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "53e8eaf35bce43c292b41216bd3a6481",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 7334,
+          "output_tokens": 2447,
+          "total_tokens": 9781,
+          "cached_input_tokens": 5888,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2447,
+          "prompt_tokens": 7334,
+          "total_tokens": 9781,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 5888,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 5888,
+          "prompt_cache_miss_tokens": 1446
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003405528,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.008,
+          "retry_wait_ms": 0.0,
+          "request_ms": 9353.994,
+          "extraction_ms": null,
+          "validation_ms": 1.46
+        },
+        "started_at_utc": "2026-12-07T09:07:21.089+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.2",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:d23cc0682dbe047fb1111c8992bcfabb1d93a959454ca53368424733007f7ced"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25938,
+      "utf8_bytes": 26628,
+      "estimated_tokens": 25962
+    },
+    "timings_ms": {
+      "total": 9356.351
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场对话完成后，玩家已获知集齐四宝珠的使命，但圣殿空无一人、无路可走。为让主线可玩，扩展圣殿：加入通往四片区域的出口与向导NPC，发布主线任务「四宝珠之誓」，并添加首个火之宝珠区域的探索内容与守卫遭遇，形成渐进的可收集路径。",
+      "operations": [
+        {
+          "op_id": "op_g1_reg_sanctuary_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。大厅四壁各有一道古老的门，分别通往火、水、风、土四种试炼之地。",
+            "exits": {
+              "exit_sanctuary_to_fire": {
+                "target_region_id": "reg_fire_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_water": {
+                "target_region_id": "reg_water_trial",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_wind": {
+                "target_region_id": "reg_wind_trial",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_earth": {
+                "target_region_id": "reg_earth_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_voice": {
+                "label": "圣殿之声回响",
+                "x": 3,
+                "y": 2
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿补充四个方向的出口，使玩家可以从圣殿前往火、水、风、土四处区域，保持原有几何与坐标不变（spawn(3,5)与已占用POI不冲突，出口落在可达空格）。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_npc_sanctuary_guide_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guide",
+          "patch": {
+            "id": "npc_sanctuary_guide",
+            "name": "圣殿守望者",
+            "role": "向导",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉稳而虔诚，耐心为旅人解释远古传说。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "inventory_stock": [],
+            "goals": [
+              "指引旅人踏上收集四宝珠的旅程"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "active_dialogue_id": "dlg_sanctuary_guide",
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿中加入向导NPC，说明四宝珠试炼并发布主线任务，避免开场后无引导。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_dlg_sanctuary_guide_create",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guide",
+          "patch": {
+            "id": "dlg_sanctuary_guide",
+            "speaker_npc_id": "npc_sanctuary_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经对你说话了。四颗宝珠散落在世界的四方试炼之中，火在南、水在西、风在东、土在北。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上收集宝珠的旅程。",
+                    "next_node": "blessing"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "这些试炼危险吗？",
+                    "next_node": "warn"
+                  }
+                ]
+              },
+              "warn": {
+                "text": "试炼之地各有守卫，带上你的剑与智慧。宝珠不会自己走到你手中。",
+                "choices": [
+                  {
+                    "id": "c_warn_go",
+                    "text": "我明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿四种元素祝福你。大厅四方的门已经为你开启——先从哪一处开始，由你决定。",
+                "choices": [
+                  {
+                    "id": "c_end",
+                    "text": "我出发了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导对话，交代四宝珠试炼及各区域方向，并作为主线任务的对话入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_quest_four_orbs_create",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付你集齐火、水、风、土四颗宝珠，以拯救世界。",
+            "giver_npc_id": "npc_sanctuary_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "发布主线任务，以四颗宝珠的收集为可选对象，并奖励少量金币促使玩家继续探索。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_reg_fire_trial_create",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_fire_trial",
+          "patch": {
+            "id": "reg_fire_trial",
+            "name": "火之试炼庭",
+            "region_type": "dungeon",
+            "description": "熔岩环绕的试炼庭，炙热之气灼人。火之宝珠就悬在庭心的高台上，由火焰守卫看守。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "developer_base",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_fire_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_fire_orb": {
+                "label": "火之宝珠台",
+                "x": 4,
+                "y": 3
+              },
+              "poi_fire_guard": {
+                "label": "守卫之地",
+                "x": 4,
+                "y": 4
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增火之试炼区域，作为玩家第一个可探索的宝珠区域，包含返回圣殿的出口、宝珠POI与守卫遭遇锚点。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_enc_fire_guardian_create",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_fire_guardian",
+          "patch": {
+            "id": "enc_fire_guardian",
+            "region_id": "reg_fire_trial",
+            "trigger_anchor": "poi_fire_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之试炼庭的守卫生成遭遇，击败后掉落火之宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_npc_fire_guardian_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guardian",
+          "patch": {
+            "id": "npc_fire_guardian",
+            "name": "烈焰守卫",
+            "role": "守卫",
+            "faction": "fire_trial",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉默而固执，只忠于火之试炼。",
+            "home_region_id": "reg_fire_trial",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "inventory_stock": [],
+            "goals": [
+              "看守火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "warn"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为火之试炼庭添加一名烈焰守卫NPC，作为区域叙事与遭遇的背景人物。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_we_fire_orb_awakening_create",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_fire_orb_awakening",
+          "patch": {
+            "id": "we_fire_orb_awakening",
+            "title": "火之试炼开启",
+            "description": "炙热的庭心传来低鸣，火之宝珠在守卫背后微微发亮。",
+            "affected_region_ids": [
+              "reg_fire_trial"
+            ],
+            "affected_npc_ids": [
+              "npc_fire_guardian"
+            ],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_fire_trial"
+            },
+            "delay_turns": 0,
+            "effects": [],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家首次抵达火之试炼庭时触发叙事事件，提示宝珠所在与守卫存在。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_quest_four_orbs_active",
+          "path": "world_flags.quest_four_orbs_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务已发布的标记，便于后续对话与条件判定（避免读为 null）。"
+        },
+        {
+          "adjustment_id": "adj_g1_guide_runtime",
+          "path": "npc_runtime.npc_sanctuary_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建向导NPC建立运行时状态。"
+        },
+        {
+          "adjustment_id": "adj_g1_fire_guardian_runtime",
+          "path": "npc_runtime.npc_fire_guardian",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 5,
+              "y": 4
+            },
+            "region_id": "reg_fire_trial",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建烈焰守卫NPC建立运行时状态。"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "开场对话完成后，玩家已获知集齐四宝珠的使命，但圣殿空无一人、无路可走。为让主线可玩，扩展圣殿：加入通往四片区域的出口与向导NPC，发布主线任务「四宝珠之誓」，并添加首个火之宝珠区域的探索内容与守卫遭遇，形成渐进的可收集路径。",
+    "operations": [
+      {
+        "op_id": "op_g1_reg_sanctuary_update",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为圣殿补充四个方向的出口，使玩家可以从圣殿前往火、水、风、土四处区域，保持原有几何与坐标不变（spawn(3,5)与已占用POI不冲突，出口落在可达空格）。",
+        "patch": {
+          "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。大厅四壁各有一道古老的门，分别通往火、水、风、土四种试炼之地。",
+          "exits": {
+            "exit_sanctuary_to_fire": {
+              "target_region_id": "reg_fire_trial",
+              "entry_coords": {
+                "x": 3,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            },
+            "exit_sanctuary_to_water": {
+              "target_region_id": "reg_water_trial",
+              "entry_coords": {
+                "x": 1,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            },
+            "exit_sanctuary_to_wind": {
+              "target_region_id": "reg_wind_trial",
+              "entry_coords": {
+                "x": 5,
+                "y": 3
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            },
+            "exit_sanctuary_to_earth": {
+              "target_region_id": "reg_earth_trial",
+              "entry_coords": {
+                "x": 3,
+                "y": 1
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_sanctuary_voice": {
+              "label": "圣殿之声回响",
+              "x": 3,
+              "y": 2
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_npc_sanctuary_guide_create",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "$tmp_guide",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿中加入向导NPC，说明四宝珠试炼并发布主线任务，避免开场后无引导。",
+        "patch": {
+          "id": "npc_sanctuary_guide",
+          "name": "圣殿守望者",
+          "role": "向导",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_villager",
+          "personality": "沉稳而虔诚，耐心为旅人解释远古传说。",
+          "home_region_id": "reg_sanctuary",
+          "default_position": {
+            "x": 4,
+            "y": 2
+          },
+          "inventory_stock": [],
+          "goals": [
+            "指引旅人踏上收集四宝珠的旅程"
+          ],
+          "allowed_behaviors": [
+            "talk",
+            "idle"
+          ],
+          "active_dialogue_id": "dlg_sanctuary_guide",
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_g1_dlg_sanctuary_guide_create",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctuary_guide",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "提供向导对话，交代四宝珠试炼及各区域方向，并作为主线任务的对话入口。",
+        "patch": {
+          "id": "dlg_sanctuary_guide",
+          "speaker_npc_id": "npc_sanctuary_guide",
+          "entry_node": "root",
+          "nodes": {
+            "root": {
+              "text": "圣殿之声已经对你说话了。四颗宝珠散落在世界的四方试炼之中，火在南、水在西、风在东、土在北。",
+              "choices": [
+                {
+                  "id": "c_accept",
+                  "text": "我愿踏上收集宝珠的旅程。",
+                  "next_node": "blessing"
+                },
+                {
+                  "id": "c_ask",
+                  "text": "这些试炼危险吗？",
+                  "next_node": "warn"
+                }
+              ]
+            },
+            "warn": {
+              "text": "试炼之地各有守卫，带上你的剑与智慧。宝珠不会自己走到你手中。",
+              "choices": [
+                {
+                  "id": "c_warn_go",
+                  "text": "我明白了。",
+                  "next_node": "blessing"
+                }
+              ]
+            },
+            "blessing": {
+              "text": "愿四种元素祝福你。大厅四方的门已经为你开启——先从哪一处开始，由你决定。",
+              "choices": [
+                {
+                  "id": "c_end",
+                  "text": "我出发了。",
+                  "next_node": null
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_quest_four_orbs_create",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_four_orbs",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "发布主线任务，以四颗宝珠的收集为可选对象，并奖励少量金币促使玩家继续探索。",
+        "patch": {
+          "id": "quest_four_orbs",
+          "title": "四宝珠之誓",
+          "description": "圣殿之声托付你集齐火、水、风、土四颗宝珠，以拯救世界。",
+          "giver_npc_id": "npc_sanctuary_guide",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "objectives": {
+            "obj_orb_fire": {
+              "description": "取得火之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_fire",
+                "quantity": 1
+              }
+            },
+            "obj_orb_water": {
+              "description": "取得水之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_water",
+                "quantity": 1
+              }
+            },
+            "obj_orb_wind": {
+              "description": "取得风之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_wind",
+                "quantity": 1
+              }
+            },
+            "obj_orb_earth": {
+              "description": "取得土之宝珠",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_earth",
+                "quantity": 1
+              }
+            }
+          },
+          "rewards": {
+            "gold": 10,
+            "items": []
+          },
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_g1_reg_fire_trial_create",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_fire_trial",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "新增火之试炼区域，作为玩家第一个可探索的宝珠区域，包含返回圣殿的出口、宝珠POI与守卫遭遇锚点。",
+        "patch": {
+          "id": "reg_fire_trial",
+          "name": "火之试炼庭",
+          "region_type": "dungeon",
+          "description": "熔岩环绕的试炼庭，炙热之气灼人。火之宝珠就悬在庭心的高台上，由火焰守卫看守。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 4,
+            "y": 7
+          },
+          "managed_by": "developer_base",
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "corridors": [],
+            "blocked_zones": []
+          },
+          "exits": {
+            "exit_fire_to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 3,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_fire_orb": {
+              "label": "火之宝珠台",
+              "x": 4,
+              "y": 3
+            },
+            "poi_fire_guard": {
+              "label": "守卫之地",
+              "x": 4,
+              "y": 4
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_enc_fire_guardian_create",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_fire_guardian",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "火之试炼庭的守卫生成遭遇，击败后掉落火之宝珠。",
+        "patch": {
+          "id": "enc_fire_guardian",
+          "region_id": "reg_fire_trial",
+          "trigger_anchor": "poi_fire_guard",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 8,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_orb_fire"
+          ],
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_g1_npc_fire_guardian_create",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "$tmp_guardian",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为火之试炼庭添加一名烈焰守卫NPC，作为区域叙事与遭遇的背景人物。",
+        "patch": {
+          "id": "npc_fire_guardian",
+          "name": "烈焰守卫",
+          "role": "守卫",
+          "faction": "fire_trial",
+          "archetype_prefab": "npc_guard",
+          "personality": "沉默而固执，只忠于火之试炼。",
+          "home_region_id": "reg_fire_trial",
+          "default_position": {
+            "x": 5,
+            "y": 4
+          },
+          "inventory_stock": [],
+          "goals": [
+            "看守火之宝珠"
+          ],
+          "allowed_behaviors": [
+            "idle",
+            "warn"
+          ],
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_g1_we_fire_orb_awakening_create",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "we_fire_orb_awakening",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "玩家首次抵达火之试炼庭时触发叙事事件，提示宝珠所在与守卫存在。",
+        "patch": {
+          "id": "we_fire_orb_awakening",
+          "title": "火之试炼开启",
+          "description": "炙热的庭心传来低鸣，火之宝珠在守卫背后微微发亮。",
+          "affected_region_ids": [
+            "reg_fire_trial"
+          ],
+          "affected_npc_ids": [
+            "npc_fire_guardian"
+          ],
+          "trigger_condition": {
+            "predicate": "in_region",
+            "region_id": "reg_fire_trial"
+          },
+          "delay_turns": 0,
+          "effects": [],
+          "status": "active"
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_g1_quest_four_orbs_active",
+        "path": "world_flags.quest_four_orbs_offered",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化主线任务已发布的标记，便于后续对话与条件判定（避免读为 null）。"
+      },
+      {
+        "adjustment_id": "adj_g1_guide_runtime",
+        "path": "npc_runtime.npc_sanctuary_guide",
+        "value": {
+          "alive": true,
+          "affinity_to_player": 0,
+          "position": {
+            "x": 4,
+            "y": 2
+          },
+          "region_id": "reg_sanctuary",
+          "disposition_to_player": "friendly"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新建向导NPC建立运行时状态。"
+      },
+      {
+        "adjustment_id": "adj_g1_fire_guardian_runtime",
+        "path": "npc_runtime.npc_fire_guardian",
+        "value": {
+          "alive": true,
+          "affinity_to_player": 0,
+          "position": {
+            "x": 5,
+            "y": 4
+          },
+          "region_id": "reg_fire_trial",
+          "disposition_to_player": "neutral"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新建烈焰守卫NPC建立运行时状态。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+    "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 4.16,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "REJECTED_PATCH_ERROR",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12_b48a87357eb1",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: REJECTED_PATCH_ERROR"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "STRUCTURAL",
+          "subtype": "PATCH_ID_MISMATCH",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [],
+          "involved_operations": [
+            "op_g1_npc_sanctuary_guide_create"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [],
+          "violated_constraint": "patch_applicable_to_s1",
+          "evidence": "patch.id='npc_sanctuary_guide' differs from target_id='$tmp_guide' [field_path=patch.id]",
+          "epistemic_note": null
+        },
+        {
+          "conflict_id": "CONF-002",
+          "category": "STRUCTURAL",
+          "subtype": "PATCH_ID_MISMATCH",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [],
+          "involved_operations": [
+            "op_g1_npc_fire_guardian_create"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [],
+          "violated_constraint": "patch_applicable_to_s1",
+          "evidence": "patch.id='npc_fire_guardian' differs from target_id='$tmp_guardian' [field_path=patch.id]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.333,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "FAILED",
+        "reason": "REJECTED_PATCH_ERROR",
+        "duration_ms": 1.227,
+        "finding_count": 2
+      },
+      {
+        "name": "referential_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场对话完成后，玩家已获知集齐四宝珠的使命，但圣殿空无一人、无路可走。为让主线可玩，扩展圣殿：加入通往四片区域的出口与向导NPC，发布主线任务「四宝珠之誓」，并添加首个火之宝珠区域的探索内容与守卫遭遇，形成渐进的可收集路径。",
+      "operations": [
+        {
+          "op_id": "op_g1_reg_sanctuary_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为圣殿补充四个方向的出口，使玩家可以从圣殿前往火、水、风、土四处区域，保持原有几何与坐标不变（spawn(3,5)与已占用POI不冲突，出口落在可达空格）。",
+          "patch": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。大厅四壁各有一道古老的门，分别通往火、水、风、土四种试炼之地。",
+            "exits": {
+              "exit_sanctuary_to_fire": {
+                "target_region_id": "reg_fire_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_water": {
+                "target_region_id": "reg_water_trial",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_wind": {
+                "target_region_id": "reg_wind_trial",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 3
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_earth": {
+                "target_region_id": "reg_earth_trial",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_sanctuary_voice": {
+                "label": "圣殿之声回响",
+                "x": 3,
+                "y": 2
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_npc_sanctuary_guide_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿中加入向导NPC，说明四宝珠试炼并发布主线任务，避免开场后无引导。",
+          "patch": {
+            "id": "npc_sanctuary_guide",
+            "name": "圣殿守望者",
+            "role": "向导",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉稳而虔诚，耐心为旅人解释远古传说。",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "inventory_stock": [],
+            "goals": [
+              "指引旅人踏上收集四宝珠的旅程"
+            ],
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "active_dialogue_id": "dlg_sanctuary_guide",
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_dlg_sanctuary_guide_create",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guide",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供向导对话，交代四宝珠试炼及各区域方向，并作为主线任务的对话入口。",
+          "patch": {
+            "id": "dlg_sanctuary_guide",
+            "speaker_npc_id": "npc_sanctuary_guide",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经对你说话了。四颗宝珠散落在世界的四方试炼之中，火在南、水在西、风在东、土在北。",
+                "choices": [
+                  {
+                    "id": "c_accept",
+                    "text": "我愿踏上收集宝珠的旅程。",
+                    "next_node": "blessing"
+                  },
+                  {
+                    "id": "c_ask",
+                    "text": "这些试炼危险吗？",
+                    "next_node": "warn"
+                  }
+                ]
+              },
+              "warn": {
+                "text": "试炼之地各有守卫，带上你的剑与智慧。宝珠不会自己走到你手中。",
+                "choices": [
+                  {
+                    "id": "c_warn_go",
+                    "text": "我明白了。",
+                    "next_node": "blessing"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "愿四种元素祝福你。大厅四方的门已经为你开启——先从哪一处开始，由你决定。",
+                "choices": [
+                  {
+                    "id": "c_end",
+                    "text": "我出发了。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_quest_four_orbs_create",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_four_orbs",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "发布主线任务，以四颗宝珠的收集为可选对象，并奖励少量金币促使玩家继续探索。",
+          "patch": {
+            "id": "quest_four_orbs",
+            "title": "四宝珠之誓",
+            "description": "圣殿之声托付你集齐火、水、风、土四颗宝珠，以拯救世界。",
+            "giver_npc_id": "npc_sanctuary_guide",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_orb_fire": {
+                "description": "取得火之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_water": {
+                "description": "取得水之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_water",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_wind": {
+                "description": "取得风之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_wind",
+                  "quantity": 1
+                }
+              },
+              "obj_orb_earth": {
+                "description": "取得土之宝珠",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_earth",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_reg_fire_trial_create",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_fire_trial",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增火之试炼区域，作为玩家第一个可探索的宝珠区域，包含返回圣殿的出口、宝珠POI与守卫遭遇锚点。",
+          "patch": {
+            "id": "reg_fire_trial",
+            "name": "火之试炼庭",
+            "region_type": "dungeon",
+            "description": "熔岩环绕的试炼庭，炙热之气灼人。火之宝珠就悬在庭心的高台上，由火焰守卫看守。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "developer_base",
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            },
+            "exits": {
+              "exit_fire_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_fire_orb": {
+                "label": "火之宝珠台",
+                "x": 4,
+                "y": 3
+              },
+              "poi_fire_guard": {
+                "label": "守卫之地",
+                "x": 4,
+                "y": 4
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_enc_fire_guardian_create",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_fire_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之试炼庭的守卫生成遭遇，击败后掉落火之宝珠。",
+          "patch": {
+            "id": "enc_fire_guardian",
+            "region_id": "reg_fire_trial",
+            "trigger_anchor": "poi_fire_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 8,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_npc_fire_guardian_create",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为火之试炼庭添加一名烈焰守卫NPC，作为区域叙事与遭遇的背景人物。",
+          "patch": {
+            "id": "npc_fire_guardian",
+            "name": "烈焰守卫",
+            "role": "守卫",
+            "faction": "fire_trial",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉默而固执，只忠于火之试炼。",
+            "home_region_id": "reg_fire_trial",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "inventory_stock": [],
+            "goals": [
+              "看守火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "warn"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_g1_we_fire_orb_awakening_create",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_fire_orb_awakening",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家首次抵达火之试炼庭时触发叙事事件，提示宝珠所在与守卫存在。",
+          "patch": {
+            "id": "we_fire_orb_awakening",
+            "title": "火之试炼开启",
+            "description": "炙热的庭心传来低鸣，火之宝珠在守卫背后微微发亮。",
+            "affected_region_ids": [
+              "reg_fire_trial"
+            ],
+            "affected_npc_ids": [
+              "npc_fire_guardian"
+            ],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_fire_trial"
+            },
+            "delay_turns": 0,
+            "effects": [],
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_quest_four_orbs_active",
+          "path": "world_flags.quest_four_orbs_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化主线任务已发布的标记，便于后续对话与条件判定（避免读为 null）。"
+        },
+        {
+          "adjustment_id": "adj_g1_guide_runtime",
+          "path": "npc_runtime.npc_sanctuary_guide",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary",
+            "disposition_to_player": "friendly"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建向导NPC建立运行时状态。"
+        },
+        {
+          "adjustment_id": "adj_g1_fire_guardian_runtime",
+          "path": "npc_runtime.npc_fire_guardian",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "position": {
+              "x": 5,
+              "y": 4
+            },
+            "region_id": "reg_fire_trial",
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新建烈焰守卫NPC建立运行时状态。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": null,
+    "temp_id_map": {},
+    "candidate_world": null,
+    "candidate_state_hash": null,
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:b4c5e439b00da38f110167cbd769977adc92a66e54358e9831df86133d592e26",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:8ffa2ce8fef7d779fba5accbe27c335330c05f49e66bb056e032c405fd224263",
+        "fingerprint": "sha256:37ef6eb81ed2f049009f2daad1dbec73a1ab027eb623da3a77ccb5a1458410b8",
+        "stage": "patch_processing",
+        "field_path": "patch.id",
+        "baseline": false,
+        "details": {}
+      },
+      {
+        "conflict_id": "CONF-002",
+        "location_key": "sha256:8ffa2ce8fef7d779fba5accbe27c335330c05f49e66bb056e032c405fd224263",
+        "fingerprint": "sha256:587cacf8cf643b04f73c49dbafb3027ced52fce94dcfbefce454033695ad5ca9",
+        "stage": "patch_processing",
+        "field_path": "patch.id",
+        "baseline": false,
+        "details": {}
+      }
+    ],
+    "functional": null,
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "53e8eaf35bce43c292b41216bd3a6481",
+      "architecture": "G1",
+      "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12"
+    }
+  },
+  "budget": {
+    "budget_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 9.393749,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 7334,
+    "output_tokens_used": 2447,
+    "total_tokens_used": 9781,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003405528,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "cc5d23868767377c8f3b06c8_g1_req_world_goal_orbs_001_v2_obs_000001_a12_r12",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

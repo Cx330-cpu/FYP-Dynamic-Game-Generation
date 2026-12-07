@@ -1,0 +1,1794 @@
+{
+  "applier_log": [
+    {
+      "bundle_id": "b0_46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+      "changes": {
+        "dialogues": {
+          "created": [
+            "dlg_sanctum_keeper_intro"
+          ],
+          "removed": [],
+          "updated": []
+        },
+        "encounters": {
+          "created": [
+            "enc_wind_altar_guard"
+          ],
+          "removed": [],
+          "updated": []
+        },
+        "items": {
+          "created": [],
+          "removed": [],
+          "updated": []
+        },
+        "npcs": {
+          "created": [
+            "npc_sanctum_keeper"
+          ],
+          "removed": [],
+          "updated": []
+        },
+        "quests": {
+          "created": [
+            "quest_four_orbs"
+          ],
+          "removed": [],
+          "updated": []
+        },
+        "regions": {
+          "created": [
+            "reg_whisper_paths"
+          ],
+          "removed": [],
+          "updated": [
+            "reg_sanctuary"
+          ]
+        },
+        "runtime": [
+          "world_flags"
+        ],
+        "world_events": {
+          "created": [],
+          "removed": [],
+          "updated": []
+        }
+      },
+      "code": "",
+      "errors": [],
+      "ok": true,
+      "opening_path": {},
+      "stage": "commit",
+      "state_hash": "sha256:42f40829f8a5d413fc1d127df2200f072c9e4f05ee5cfec82a55850fc6dea1de",
+      "status": "COMMITTED",
+      "temp_id_map": {},
+      "timings_ms": {
+        "commit": 4.132,
+        "preflight": 0.947,
+        "reference_resolution": 0.268,
+        "runtime_compatibility": 6.209,
+        "staging": 4.749
+      },
+      "world_version": 3
+    }
+  ],
+  "artefacts": {
+    "final_context": {
+      "checkpoint_type": "region_transition",
+      "contract_version": "1.2.1",
+      "engine_capabilities": {
+        "allowed_condition_predicates": [
+          "has_item",
+          "in_region",
+          "flag_equals",
+          "encounter_defeated",
+          "player_gold_gte",
+          "npc_affinity_gte",
+          "npc_alive",
+          "all_of",
+          "any_of"
+        ],
+        "allowed_effect_ops": [
+          "set_flag",
+          "give_item",
+          "remove_item",
+          "modify_gold",
+          "modify_npc_affinity",
+          "trigger_encounter",
+          "unlock_exit",
+          "heal_player"
+        ],
+        "allowed_patch_ops": [
+          "create",
+          "update",
+          "deactivate",
+          "remove",
+          "noop"
+        ],
+        "immutable_paths": [
+          "world_history.recent_events",
+          "runtime_state.player_state.gold",
+          "runtime_state.player_state.inventory",
+          "runtime_state.player_state.hp"
+        ],
+        "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+        "valid_enemy_prefabs": [
+          "spike_spin"
+        ],
+        "valid_item_prefabs": [
+          "bomb",
+          "coin",
+          "key",
+          "orb",
+          "treasure_chest",
+          "weapon_basic_sword",
+          "weapon_bow"
+        ],
+        "valid_npc_prefabs": [
+          "npc_guard",
+          "npc_villager"
+        ],
+        "valid_tile_themes": [
+          "ground_tileset"
+        ]
+      },
+      "player_observation": {
+        "action_type": "region_transition",
+        "actor": "player",
+        "committed_state_deltas": {
+          "runtime_state.player_state.current_region_id": {
+            "from": "reg_sanctuary",
+            "to": "reg_whisper_paths"
+          },
+          "runtime_state.player_state.position": {
+            "from": {
+              "x": 4,
+              "y": 5
+            },
+            "to": {
+              "x": 1,
+              "y": 10
+            }
+          }
+        },
+        "observation_id": "obs_000004",
+        "region_id": "reg_whisper_paths",
+        "summary": "玩家从序章圣殿前往低语回廊",
+        "target_ids": [
+          "exit_to_whisper_paths",
+          "reg_whisper_paths"
+        ],
+        "world_version_after": 6,
+        "world_version_before": 5
+      },
+      "request_id": "req_world_goal_orbs_001_v6_obs_000004",
+      "world_snapshot": {
+        "content_definitions": {
+          "dialogues": {
+            "dlg_sanctum_keeper_intro": {
+              "entry_node": "start",
+              "id": "dlg_sanctum_keeper_intro",
+              "nodes": {
+                "blessing": {
+                  "choices": [],
+                  "text": "去吧。愿四方的风为你引路，愿你归来时世界仍有晨光。"
+                },
+                "start": {
+                  "choices": [
+                    {
+                      "id": "ask_wind",
+                      "next_node": "wind_detail",
+                      "text": "回廊里有什么？"
+                    },
+                    {
+                      "id": "farewell",
+                      "next_node": "blessing",
+                      "text": "我这就上路。"
+                    }
+                  ],
+                  "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。"
+                },
+                "wind_detail": {
+                  "choices": [
+                    {
+                      "id": "to_blessing",
+                      "next_node": "blessing",
+                      "text": "明白了。"
+                    }
+                  ],
+                  "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。"
+                }
+              },
+              "speaker_npc_id": "npc_sanctum_keeper"
+            }
+          },
+          "encounters": {
+            "enc_wind_altar_guard": {
+              "enemies": [
+                {
+                  "archetype_prefab": "spike_spin",
+                  "count": 2,
+                  "damage": 2,
+                  "hp": 6
+                }
+              ],
+              "id": "enc_wind_altar_guard",
+              "leader_npc_id": null,
+              "loot_table": [
+                "item_orb_wind"
+              ],
+              "region_id": "reg_whisper_paths",
+              "trigger_anchor": "poi_wind_altar"
+            }
+          },
+          "items": {
+            "item_bomb": {
+              "archetype_prefab": "bomb",
+              "description": "可放置的炸弹，能炸开可破坏墙。",
+              "effects": [],
+              "id": "item_bomb",
+              "item_type": "weapon",
+              "name": "炸弹",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_boss_key": {
+              "archetype_prefab": "treasure_chest",
+              "description": "首领钥匙。",
+              "effects": [],
+              "id": "item_boss_key",
+              "item_type": "key",
+              "name": "首领钥匙",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_bow": {
+              "archetype_prefab": "weapon_bow",
+              "description": "远程武器。",
+              "effects": [],
+              "id": "item_bow",
+              "item_type": "weapon",
+              "name": "弓",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_key": {
+              "archetype_prefab": "key",
+              "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+              "effects": [],
+              "id": "item_key",
+              "item_type": "key",
+              "name": "钥匙",
+              "stackable": true,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_earth": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_earth",
+              "item_type": "relic",
+              "name": "土之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_fire": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_fire",
+              "item_type": "relic",
+              "name": "火之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_water": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_water",
+              "item_type": "relic",
+              "name": "水之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_wind": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_wind",
+              "item_type": "relic",
+              "name": "风之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_sword": {
+              "archetype_prefab": "weapon_basic_sword",
+              "description": "近战武器，旅程开始时随身携带。",
+              "effects": [],
+              "id": "item_sword",
+              "item_type": "weapon",
+              "name": "基础剑",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            }
+          },
+          "npcs": {
+            "npc_sanctum_keeper": {
+              "active_dialogue_id": "dlg_sanctum_keeper_intro",
+              "allowed_behaviors": [
+                "idle",
+                "talk"
+              ],
+              "archetype_prefab": "npc_guard",
+              "default_position": {
+                "x": 5,
+                "y": 4
+              },
+              "faction": "sanctum",
+              "goals": [
+                "指引旅人寻找四颗宝珠",
+                "守住圣殿的秘密"
+              ],
+              "home_region_id": "reg_sanctuary",
+              "id": "npc_sanctum_keeper",
+              "inventory_stock": [],
+              "name": "守殿者伊莱",
+              "personality": "沉稳而多忧，说话像在读古老的铭文",
+              "relationships": {},
+              "role": "圣殿引导者"
+            }
+          },
+          "quests": {
+            "quest_four_orbs": {
+              "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠以拯救世界。守殿者伊莱指引你先往低语回廊取回风之宝珠。",
+              "giver_npc_id": "npc_sanctum_keeper",
+              "id": "quest_four_orbs",
+              "objectives": {
+                "all_orbs": {
+                  "completion_condition": {
+                    "conditions": [
+                      {
+                        "item_id": "item_orb_fire",
+                        "predicate": "has_item",
+                        "quantity": 1
+                      },
+                      {
+                        "item_id": "item_orb_water",
+                        "predicate": "has_item",
+                        "quantity": 1
+                      },
+                      {
+                        "item_id": "item_orb_wind",
+                        "predicate": "has_item",
+                        "quantity": 1
+                      },
+                      {
+                        "item_id": "item_orb_earth",
+                        "predicate": "has_item",
+                        "quantity": 1
+                      }
+                    ],
+                    "predicate": "all_of"
+                  },
+                  "description": "集齐四颗宝珠",
+                  "optional": true
+                },
+                "get_wind_orb": {
+                  "completion_condition": {
+                    "item_id": "item_orb_wind",
+                    "predicate": "has_item",
+                    "quantity": 1
+                  },
+                  "description": "取得风之宝珠"
+                }
+              },
+              "optional": false,
+              "prerequisite_quest_ids": [],
+              "rewards": {
+                "gold": 20,
+                "items": [
+                  "item_key"
+                ]
+              },
+              "title": "四宝珠之誓"
+            }
+          },
+          "regions": {
+            "reg_sanctuary": {
+              "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+              "exits": {
+                "exit_to_whisper_paths": {
+                  "entry_coords": {
+                    "x": 4,
+                    "y": 5
+                  },
+                  "locked": false,
+                  "target_region_id": "reg_whisper_paths",
+                  "target_spawn": {
+                    "x": 1,
+                    "y": 10
+                  }
+                }
+              },
+              "grid_size": {
+                "height": 7,
+                "width": 7
+              },
+              "id": "reg_sanctuary",
+              "managed_by": "developer_base",
+              "name": "序章圣殿",
+              "poi_anchors": {
+                "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                  "label": "secret_coin:Coin",
+                  "x": 2,
+                  "y": 5
+                },
+                "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                  "label": "secret_coin:Coin",
+                  "x": 4,
+                  "y": 5
+                }
+              },
+              "region_type": "hub",
+              "spawn_point": {
+                "x": 3,
+                "y": 5
+              },
+              "status": "active",
+              "tile_theme": "ground_tileset"
+            },
+            "reg_whisper_paths": {
+              "description": "圣殿延伸出的古老回廊，石壁上流转着风纹。回廊深处有座风之祭坛，据说风之宝珠被供奉其上，却由一具旋转的石刺守卫看守。",
+              "exits": {
+                "exit_back_sanctuary": {
+                  "entry_coords": {
+                    "x": 1,
+                    "y": 10
+                  },
+                  "locked": false,
+                  "target_region_id": "reg_sanctuary",
+                  "target_spawn": {
+                    "x": 4,
+                    "y": 5
+                  }
+                }
+              },
+              "grid_size": {
+                "height": 12,
+                "width": 12
+              },
+              "id": "reg_whisper_paths",
+              "managed_by": "llm_generated",
+              "name": "低语回廊",
+              "poi_anchors": {
+                "poi_whisper_cache": {
+                  "label": "回声石堆",
+                  "x": 3,
+                  "y": 6
+                },
+                "poi_wind_altar": {
+                  "label": "风之祭坛",
+                  "x": 9,
+                  "y": 2
+                }
+              },
+              "region_type": "exploration",
+              "spatial_layout": {
+                "corridors": [],
+                "layout_template": "open_chamber"
+              },
+              "spawn_point": {
+                "x": 1,
+                "y": 10
+              },
+              "tile_theme": "ground_tileset"
+            }
+          },
+          "world_events": {}
+        },
+        "contract_version": "1.2.1",
+        "meta": {
+          "created_at": "2026-01-01T00:00:00Z",
+          "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+          "seed_snapshot": false,
+          "title": "奥术征途：四宝珠",
+          "world_family_id": "wf_arcane_quest",
+          "world_id": "world_goal_orbs_001"
+        },
+        "runtime_state": {
+          "encounter_runtime": {},
+          "faction_affinity": {},
+          "npc_runtime": {},
+          "player_state": {
+            "current_region_id": "reg_whisper_paths",
+            "equipped_weapon_id": "item_sword",
+            "gold": 0,
+            "hp": 20,
+            "inventory": {
+              "item_sword": 1
+            },
+            "max_hp": 20,
+            "position": {
+              "x": 1,
+              "y": 10
+            }
+          },
+          "quest_runtime": {},
+          "world_flags": {
+            "__goal__opening_done": true,
+            "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+            "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+            "quest_four_orbs_offered": true
+          }
+        },
+        "schema_version": "1.2.1",
+        "state_hash": "sha256:b974038f9ec88ccd27024947a523248ac5b3071183d62d1c1f4498a69667699c",
+        "state_stage": "S1_POST_PLAYER_ACTION",
+        "world_history": {
+          "compressed_summary": "",
+          "immutable_history_ids": [],
+          "recent_events": [
+            {
+              "actor": "player",
+              "event_seq": 1,
+              "immutable_entity_refs": [],
+              "region_id": "reg_sanctuary",
+              "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+              "timestamp": "2026-01-01T00:00:01Z",
+              "type": "opening_completed",
+              "world_version": 2
+            },
+            {
+              "actor": "system",
+              "event_seq": 2,
+              "immutable_entity_refs": [],
+              "region_id": "reg_sanctuary",
+              "summary": "内容更新 b0_46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（6 项操作）",
+              "timestamp": "2026-01-01T00:00:02Z",
+              "type": "content_update",
+              "world_version": 3
+            },
+            {
+              "actor": "player",
+              "event_seq": 3,
+              "immutable_entity_refs": [],
+              "region_id": "reg_whisper_paths",
+              "summary": "玩家从序章圣殿前往低语回廊",
+              "timestamp": "2026-01-01T00:00:03Z",
+              "type": "region_transition",
+              "world_version": 4
+            },
+            {
+              "actor": "player",
+              "event_seq": 4,
+              "immutable_entity_refs": [],
+              "region_id": "reg_sanctuary",
+              "summary": "玩家从低语回廊前往序章圣殿",
+              "timestamp": "2026-01-01T00:00:04Z",
+              "type": "region_transition",
+              "world_version": 5
+            },
+            {
+              "actor": "player",
+              "event_seq": 5,
+              "immutable_entity_refs": [],
+              "region_id": "reg_whisper_paths",
+              "summary": "玩家从序章圣殿前往低语回廊",
+              "timestamp": "2026-01-01T00:00:05Z",
+              "type": "region_transition",
+              "world_version": 6
+            }
+          ]
+        },
+        "world_version": 6
+      }
+    },
+    "final_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_sanctum_keeper_intro": {
+            "entry_node": "start",
+            "id": "dlg_sanctum_keeper_intro",
+            "nodes": {
+              "blessing": {
+                "choices": [],
+                "text": "去吧。愿四方的风为你引路，愿你归来时世界仍有晨光。"
+              },
+              "start": {
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "next_node": "wind_detail",
+                    "text": "回廊里有什么？"
+                  },
+                  {
+                    "id": "farewell",
+                    "next_node": "blessing",
+                    "text": "我这就上路。"
+                  }
+                ],
+                "text": "你听见了圣殿的声音吧？四颗宝珠——火、水、风、土——散落在世界各处。我能确定的第一条线索在东侧的低语回廊。"
+              },
+              "wind_detail": {
+                "choices": [
+                  {
+                    "id": "to_blessing",
+                    "next_node": "blessing",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "风之祭坛上供着风之宝珠，但有石刺守卫日夜旋转。别硬碰硬，先看清它的节奏。圣殿东侧的出口通向那里。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctum_keeper"
+          }
+        },
+        "encounters": {
+          "enc_wind_altar_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_wind_altar_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_wind"
+            ],
+            "region_id": "reg_whisper_paths",
+            "trigger_anchor": "poi_wind_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctum_keeper": {
+            "active_dialogue_id": "dlg_sanctum_keeper_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 5,
+              "y": 4
+            },
+            "faction": "sanctum",
+            "goals": [
+              "指引旅人寻找四颗宝珠",
+              "守住圣殿的秘密"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctum_keeper",
+            "inventory_stock": [],
+            "name": "守殿者伊莱",
+            "personality": "沉稳而多忧，说话像在读古老的铭文",
+            "relationships": {},
+            "role": "圣殿引导者"
+          }
+        },
+        "quests": {
+          "quest_four_orbs": {
+            "description": "圣殿之声托付的使命：集齐火、水、风、土四颗宝珠以拯救世界。守殿者伊莱指引你先往低语回廊取回风之宝珠。",
+            "giver_npc_id": "npc_sanctum_keeper",
+            "id": "quest_four_orbs",
+            "objectives": {
+              "all_orbs": {
+                "completion_condition": {
+                  "conditions": [
+                    {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_water",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    },
+                    {
+                      "item_id": "item_orb_earth",
+                      "predicate": "has_item",
+                      "quantity": 1
+                    }
+                  ],
+                  "predicate": "all_of"
+                },
+                "description": "集齐四颗宝珠",
+                "optional": true
+              },
+              "get_wind_orb": {
+                "completion_condition": {
+                  "item_id": "item_orb_wind",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "取得风之宝珠"
+              }
+            },
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 20,
+              "items": [
+                "item_key"
+              ]
+            },
+            "title": "四宝珠之誓"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_whisper_paths": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "locked": false,
+                "target_region_id": "reg_whisper_paths",
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_whisper_paths": {
+            "description": "圣殿延伸出的古老回廊，石壁上流转着风纹。回廊深处有座风之祭坛，据说风之宝珠被供奉其上，却由一具旋转的石刺守卫看守。",
+            "exits": {
+              "exit_back_sanctuary": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_whisper_paths",
+            "managed_by": "llm_generated",
+            "name": "低语回廊",
+            "poi_anchors": {
+              "poi_whisper_cache": {
+                "label": "回声石堆",
+                "x": 3,
+                "y": 6
+              },
+              "poi_wind_altar": {
+                "label": "风之祭坛",
+                "x": 9,
+                "y": 2
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "corridors": [],
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_whisper_paths",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 1,
+            "y": 10
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "quest_four_orbs_offered": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:b974038f9ec88ccd27024947a523248ac5b3071183d62d1c1f4498a69667699c",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从低语回廊前往序章圣殿",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "region_transition",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_paths",
+            "summary": "玩家从序章圣殿前往低语回廊",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "region_transition",
+            "world_version": 6
+          }
+        ]
+      },
+      "world_version": 6
+    },
+    "policy_results": [
+      {
+        "base_world_version": 2,
+        "bundle_id": "b0_46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+        "changes": {
+          "dialogues": {
+            "created": [
+              "dlg_sanctum_keeper_intro"
+            ],
+            "removed": [],
+            "updated": []
+          },
+          "encounters": {
+            "created": [
+              "enc_wind_altar_guard"
+            ],
+            "removed": [],
+            "updated": []
+          },
+          "items": {
+            "created": [],
+            "removed": [],
+            "updated": []
+          },
+          "npcs": {
+            "created": [
+              "npc_sanctum_keeper"
+            ],
+            "removed": [],
+            "updated": []
+          },
+          "quests": {
+            "created": [
+              "quest_four_orbs"
+            ],
+            "removed": [],
+            "updated": []
+          },
+          "regions": {
+            "created": [
+              "reg_whisper_paths"
+            ],
+            "removed": [],
+            "updated": [
+              "reg_sanctuary"
+            ]
+          },
+          "runtime": [
+            "world_flags"
+          ],
+          "world_events": {
+            "created": [],
+            "removed": [],
+            "updated": []
+          }
+        },
+        "client_ms": 127,
+        "code": "S2_COMMITTED",
+        "generation_source": {
+          "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+          "base_world_version": 2,
+          "cursor": 0,
+          "decision": "STEP",
+          "label": "ARCHIVED_MODEL_OUTPUT",
+          "observation_action": "opening_completed",
+          "origin": {
+            "file": "fyp/results/phase7/imp702/single-agent-adventure/real-smoke-20261205T094829Z/backend-audit/real/2a6905f7f1c33c8c7ced87959b57fbb6c8d98f9cdf61b1aef1dc4eabe7844dec.json",
+            "file_sha256": "sha256:85718275a79e632e7a56bf071b1e124eef370fe17b145faf99dee8940aa91df2",
+            "json_pointer": "/model_call/raw_text"
+          },
+          "raw_chars": 4164,
+          "raw_sha256": "sha256:d7e6ef36d59c80a54632764c5fa1e29a72723d944bba3bfd86159e18b544d800",
+          "script_id": "imp702_real_exit_arrival",
+          "script_restarted": false,
+          "script_sha256": "sha256:78d439c9e3027748e00e970773af853857cdc2a912335e9b4c2e6b629e21cddd",
+          "session": "46bf2033022819c6ec40b25c_g1",
+          "step_id": "real_opening_whisper_paths"
+        },
+        "locked_ms": 128,
+        "model_usage": {
+          "active": 0,
+          "budget_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+          "calls_reserved": 1,
+          "calls_sent": 1,
+          "cost_used": 0.0,
+          "elapsed_s": 0.018071,
+          "input_tokens_reserved": 0,
+          "input_tokens_used": 10,
+          "limits": {
+            "cost_currency": null,
+            "max_api_retries": 0,
+            "max_calls": 1,
+            "max_concurrent_calls": null,
+            "max_cost": null,
+            "max_input_tokens": 120000,
+            "max_output_tokens": 2048,
+            "max_rq1_replans": null,
+            "max_rq2_repair_iterations": 0,
+            "max_rq2_scope_expansions": null,
+            "max_total_tokens": null,
+            "max_wall_clock_s": 60.0,
+            "stage_call_limits": {}
+          },
+          "output_tokens_reserved": 0,
+          "output_tokens_used": 1041,
+          "overruns": [],
+          "refusals": {},
+          "retries": 0,
+          "special_counters": {},
+          "stage_calls": {
+            "G1": 1
+          },
+          "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+          "total_tokens_used": 1051,
+          "unknown_usage_calls": 0
+        },
+        "observation_id": "obs_000001",
+        "ok": true,
+        "reasons": [
+          "opening_completed"
+        ],
+        "request_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+        "source": "MOCK_MODEL_CALL",
+        "state_hash": "sha256:42f40829f8a5d413fc1d127df2200f072c9e4f05ee5cfec82a55850fc6dea1de",
+        "world_version": 3
+      },
+      {
+        "base_world_version": 4,
+        "bundle_id": "",
+        "changes": {},
+        "client_ms": 50,
+        "code": "NO_UPDATE_DECLARED",
+        "generation_source": {
+          "base_state_hash": "sha256:30556ffbca50cbc092b520c15ed7f30059b64f51ee6528297df88db8cafe0308",
+          "base_world_version": 4,
+          "cursor": 1,
+          "decision": "IDLE_NO_UPDATE",
+          "label": "ARCHIVED_MODEL_OUTPUT",
+          "next_step": null,
+          "observation_action": "region_transition",
+          "origin": {
+            "builtin": "no_update"
+          },
+          "raw_chars": 110,
+          "raw_sha256": "sha256:302b36a89f2d327bc2ff7f74f060125c243473f639329dcb3fea072564b4a8ea",
+          "script_id": "imp702_real_exit_arrival",
+          "script_restarted": false,
+          "script_sha256": "sha256:78d439c9e3027748e00e970773af853857cdc2a912335e9b4c2e6b629e21cddd",
+          "session": "46bf2033022819c6ec40b25c_g1",
+          "when_not_matched": [
+            "script_exhausted"
+          ]
+        },
+        "locked_ms": 52,
+        "model_usage": {
+          "active": 0,
+          "budget_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v4_obs_000002",
+          "calls_reserved": 1,
+          "calls_sent": 1,
+          "cost_used": 0.0,
+          "elapsed_s": 0.007183,
+          "input_tokens_reserved": 0,
+          "input_tokens_used": 10,
+          "limits": {
+            "cost_currency": null,
+            "max_api_retries": 0,
+            "max_calls": 1,
+            "max_concurrent_calls": null,
+            "max_cost": null,
+            "max_input_tokens": 120000,
+            "max_output_tokens": 2048,
+            "max_rq1_replans": null,
+            "max_rq2_repair_iterations": 0,
+            "max_rq2_scope_expansions": null,
+            "max_total_tokens": null,
+            "max_wall_clock_s": 60.0,
+            "stage_call_limits": {}
+          },
+          "output_tokens_reserved": 0,
+          "output_tokens_used": 27,
+          "overruns": [],
+          "refusals": {},
+          "retries": 0,
+          "special_counters": {},
+          "stage_calls": {
+            "G1": 1
+          },
+          "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+          "total_tokens_used": 37,
+          "unknown_usage_calls": 0
+        },
+        "observation_id": "obs_000002",
+        "ok": false,
+        "reasons": [
+          "first_region_visit"
+        ],
+        "request_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v4_obs_000002",
+        "source": "",
+        "state_hash": "sha256:30556ffbca50cbc092b520c15ed7f30059b64f51ee6528297df88db8cafe0308",
+        "world_version": 4
+      }
+    ],
+    "telemetry": [
+      {
+        "data": {
+          "backend": "http://127.0.0.1:49841",
+          "concurrency": 1,
+          "cooldown": "none",
+          "dedup": "one generation per committed world_version",
+          "g1_mode": "",
+          "manual_hotkey": false,
+          "non_trigger_actions": [
+            "checkpoint_sync",
+            "goal_completed",
+            "player_respawned",
+            "player_damaged",
+            "enemy_engaged",
+            "manual_debug"
+          ],
+          "profile": "goal_world_v1",
+          "queue": "coalesce into one slot",
+          "replay_script": "",
+          "session_mode": "",
+          "stop_on": "HTTP 429 *BUDGET_EXHAUSTED"
+        },
+        "event": "session_start",
+        "generation": 1,
+        "t_ms": 0,
+        "world_version": 0
+      },
+      {
+        "data": {
+          "action_type": "opening_completed",
+          "observation_id": "obs_000001",
+          "reasons": [
+            "opening_completed"
+          ],
+          "target_ids": [
+            "reg_sanctuary"
+          ]
+        },
+        "event": "checkpoint_eligible",
+        "generation": 1,
+        "t_ms": 52,
+        "world_version": 2
+      },
+      {
+        "data": {
+          "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+          "base_world_version": 2,
+          "reasons": [
+            "opening_completed"
+          ],
+          "triggers": [
+            {
+              "action_type": "opening_completed",
+              "observation_id": "obs_000001",
+              "reason": "opening_completed",
+              "world_version": 2
+            }
+          ]
+        },
+        "event": "generation_started",
+        "generation": 1,
+        "t_ms": 52,
+        "world_version": 2
+      },
+      {
+        "data": {
+          "base_world_version": 2,
+          "bundle_id": "b0_46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+          "changes": {
+            "dialogues": {
+              "created": [
+                "dlg_sanctum_keeper_intro"
+              ],
+              "removed": [],
+              "updated": []
+            },
+            "encounters": {
+              "created": [
+                "enc_wind_altar_guard"
+              ],
+              "removed": [],
+              "updated": []
+            },
+            "items": {
+              "created": [],
+              "removed": [],
+              "updated": []
+            },
+            "npcs": {
+              "created": [
+                "npc_sanctum_keeper"
+              ],
+              "removed": [],
+              "updated": []
+            },
+            "quests": {
+              "created": [
+                "quest_four_orbs"
+              ],
+              "removed": [],
+              "updated": []
+            },
+            "regions": {
+              "created": [
+                "reg_whisper_paths"
+              ],
+              "removed": [],
+              "updated": [
+                "reg_sanctuary"
+              ]
+            },
+            "runtime": [
+              "world_flags"
+            ],
+            "world_events": {
+              "created": [],
+              "removed": [],
+              "updated": []
+            }
+          },
+          "client_ms": 127,
+          "code": "S2_COMMITTED",
+          "generation_source": {
+            "base_state_hash": "sha256:7f694d8b4b6d236db0243a7d008c18d4d96469575f72b20fcab2157b36373dc2",
+            "base_world_version": 2,
+            "cursor": 0,
+            "decision": "STEP",
+            "label": "ARCHIVED_MODEL_OUTPUT",
+            "observation_action": "opening_completed",
+            "origin": {
+              "file": "fyp/results/phase7/imp702/single-agent-adventure/real-smoke-20261205T094829Z/backend-audit/real/2a6905f7f1c33c8c7ced87959b57fbb6c8d98f9cdf61b1aef1dc4eabe7844dec.json",
+              "file_sha256": "sha256:85718275a79e632e7a56bf071b1e124eef370fe17b145faf99dee8940aa91df2",
+              "json_pointer": "/model_call/raw_text"
+            },
+            "raw_chars": 4164,
+            "raw_sha256": "sha256:d7e6ef36d59c80a54632764c5fa1e29a72723d944bba3bfd86159e18b544d800",
+            "script_id": "imp702_real_exit_arrival",
+            "script_restarted": false,
+            "script_sha256": "sha256:78d439c9e3027748e00e970773af853857cdc2a912335e9b4c2e6b629e21cddd",
+            "session": "46bf2033022819c6ec40b25c_g1",
+            "step_id": "real_opening_whisper_paths"
+          },
+          "locked_ms": 128,
+          "model_usage": {
+            "active": 0,
+            "budget_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+            "calls_reserved": 1,
+            "calls_sent": 1,
+            "cost_used": 0.0,
+            "elapsed_s": 0.018071,
+            "input_tokens_reserved": 0,
+            "input_tokens_used": 10,
+            "limits": {
+              "cost_currency": null,
+              "max_api_retries": 0,
+              "max_calls": 1,
+              "max_concurrent_calls": null,
+              "max_cost": null,
+              "max_input_tokens": 120000,
+              "max_output_tokens": 2048,
+              "max_rq1_replans": null,
+              "max_rq2_repair_iterations": 0,
+              "max_rq2_scope_expansions": null,
+              "max_total_tokens": null,
+              "max_wall_clock_s": 60.0,
+              "stage_call_limits": {}
+            },
+            "output_tokens_reserved": 0,
+            "output_tokens_used": 1041,
+            "overruns": [],
+            "refusals": {},
+            "retries": 0,
+            "special_counters": {},
+            "stage_calls": {
+              "G1": 1
+            },
+            "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+            "total_tokens_used": 1051,
+            "unknown_usage_calls": 0
+          },
+          "observation_id": "obs_000001",
+          "ok": true,
+          "reasons": [
+            "opening_completed"
+          ],
+          "request_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v2_obs_000001",
+          "source": "MOCK_MODEL_CALL",
+          "state_hash": "sha256:42f40829f8a5d413fc1d127df2200f072c9e4f05ee5cfec82a55850fc6dea1de",
+          "world_version": 3
+        },
+        "event": "generation_finished",
+        "generation": 1,
+        "t_ms": 180,
+        "world_version": 3
+      },
+      {
+        "data": {
+          "open": [
+            "quest_four_orbs",
+            "exit_to_whisper_paths"
+          ],
+          "orbs": 0,
+          "status": "PROGRESSION_AVAILABLE"
+        },
+        "event": "progression_status",
+        "generation": 1,
+        "t_ms": 181,
+        "world_version": 3
+      },
+      {
+        "data": {
+          "action_type": "region_transition",
+          "first_visit": true,
+          "region_id": "reg_whisper_paths"
+        },
+        "event": "region_visit",
+        "generation": 1,
+        "t_ms": 207,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "action_type": "region_transition",
+          "observation_id": "obs_000002",
+          "reasons": [
+            "first_region_visit"
+          ],
+          "target_ids": [
+            "exit_to_whisper_paths",
+            "reg_whisper_paths"
+          ]
+        },
+        "event": "checkpoint_eligible",
+        "generation": 1,
+        "t_ms": 207,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "code": "DEFERRED_TRANSITION",
+          "pending": 1
+        },
+        "event": "checkpoint_deferred",
+        "generation": 1,
+        "t_ms": 208,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "base_state_hash": "sha256:30556ffbca50cbc092b520c15ed7f30059b64f51ee6528297df88db8cafe0308",
+          "base_world_version": 4,
+          "reasons": [
+            "first_region_visit"
+          ],
+          "triggers": [
+            {
+              "action_type": "region_transition",
+              "observation_id": "obs_000002",
+              "reason": "first_region_visit",
+              "world_version": 4
+            }
+          ]
+        },
+        "event": "generation_started",
+        "generation": 1,
+        "t_ms": 217,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "base_world_version": 4,
+          "bundle_id": "",
+          "changes": {},
+          "client_ms": 50,
+          "code": "NO_UPDATE_DECLARED",
+          "generation_source": {
+            "base_state_hash": "sha256:30556ffbca50cbc092b520c15ed7f30059b64f51ee6528297df88db8cafe0308",
+            "base_world_version": 4,
+            "cursor": 1,
+            "decision": "IDLE_NO_UPDATE",
+            "label": "ARCHIVED_MODEL_OUTPUT",
+            "next_step": null,
+            "observation_action": "region_transition",
+            "origin": {
+              "builtin": "no_update"
+            },
+            "raw_chars": 110,
+            "raw_sha256": "sha256:302b36a89f2d327bc2ff7f74f060125c243473f639329dcb3fea072564b4a8ea",
+            "script_id": "imp702_real_exit_arrival",
+            "script_restarted": false,
+            "script_sha256": "sha256:78d439c9e3027748e00e970773af853857cdc2a912335e9b4c2e6b629e21cddd",
+            "session": "46bf2033022819c6ec40b25c_g1",
+            "when_not_matched": [
+              "script_exhausted"
+            ]
+          },
+          "locked_ms": 52,
+          "model_usage": {
+            "active": 0,
+            "budget_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v4_obs_000002",
+            "calls_reserved": 1,
+            "calls_sent": 1,
+            "cost_used": 0.0,
+            "elapsed_s": 0.007183,
+            "input_tokens_reserved": 0,
+            "input_tokens_used": 10,
+            "limits": {
+              "cost_currency": null,
+              "max_api_retries": 0,
+              "max_calls": 1,
+              "max_concurrent_calls": null,
+              "max_cost": null,
+              "max_input_tokens": 120000,
+              "max_output_tokens": 2048,
+              "max_rq1_replans": null,
+              "max_rq2_repair_iterations": 0,
+              "max_rq2_scope_expansions": null,
+              "max_total_tokens": null,
+              "max_wall_clock_s": 60.0,
+              "stage_call_limits": {}
+            },
+            "output_tokens_reserved": 0,
+            "output_tokens_used": 27,
+            "overruns": [],
+            "refusals": {},
+            "retries": 0,
+            "special_counters": {},
+            "stage_calls": {
+              "G1": 1
+            },
+            "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+            "total_tokens_used": 37,
+            "unknown_usage_calls": 0
+          },
+          "observation_id": "obs_000002",
+          "ok": false,
+          "reasons": [
+            "first_region_visit"
+          ],
+          "request_id": "46bf2033022819c6ec40b25c_g1_req_world_goal_orbs_001_v4_obs_000002",
+          "source": "",
+          "state_hash": "sha256:30556ffbca50cbc092b520c15ed7f30059b64f51ee6528297df88db8cafe0308",
+          "world_version": 4
+        },
+        "event": "generation_finished",
+        "generation": 1,
+        "t_ms": 269,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "open": [
+            "quest_four_orbs"
+          ],
+          "orbs": 0,
+          "status": "PROGRESSION_AVAILABLE"
+        },
+        "event": "progression_status",
+        "generation": 1,
+        "t_ms": 269,
+        "world_version": 4
+      },
+      {
+        "data": {
+          "action_type": "region_transition",
+          "first_visit": false,
+          "region_id": "reg_sanctuary"
+        },
+        "event": "region_visit",
+        "generation": 1,
+        "t_ms": 295,
+        "world_version": 5
+      },
+      {
+        "data": {
+          "action_type": "region_transition",
+          "first_visit": false,
+          "region_id": "reg_whisper_paths"
+        },
+        "event": "region_visit",
+        "generation": 1,
+        "t_ms": 325,
+        "world_version": 6
+      }
+    ]
+  },
+  "capability_usage": {
+    "allowed_condition_predicates": {
+      "npc_alive": 2
+    },
+    "allowed_patch_ops": {
+      "create": 5,
+      "update": 1
+    },
+    "valid_enemy_prefabs": {
+      "spike_spin": 4
+    },
+    "valid_npc_prefabs": {
+      "npc_guard": 2
+    },
+    "valid_tile_themes": {
+      "ground_tileset": 2
+    }
+  },
+  "checks": [
+    {
+      "actual": {
+        "back": {
+          "entry_coords": {
+            "x": 1,
+            "y": 10
+          },
+          "locked": false,
+          "target_region_id": "reg_sanctuary",
+          "target_spawn": {
+            "x": 4,
+            "y": 5
+          }
+        },
+        "code": "S2_COMMITTED",
+        "label": "ARCHIVED_MODEL_OUTPUT",
+        "to": {
+          "entry_coords": {
+            "x": 4,
+            "y": 5
+          },
+          "locked": false,
+          "target_region_id": "reg_whisper_paths",
+          "target_spawn": {
+            "x": 1,
+            "y": 10
+          }
+        }
+      },
+      "description": "the archived real opening commits reg_whisper_paths; spawn cells coincide with the paired exits",
+      "id": "EA00",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "entered": true,
+        "region": "reg_whisper_paths"
+      },
+      "description": "entering the generated region: the player arrives on the return exit and stays in the region",
+      "id": "EA01",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "after_step_off": "reg_whisper_paths",
+        "home": true,
+        "region": "reg_sanctuary"
+      },
+      "description": "stepping off and walking back onto the return exit uses it; arrival on the sanctuary exit does not bounce",
+      "id": "EA02",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "again": true,
+        "region": "reg_whisper_paths",
+        "visits": [
+          "reg_whisper_paths",
+          "reg_sanctuary",
+          "reg_whisper_paths"
+        ]
+      },
+      "description": "the round trip repeats; every transition was a deliberate one (no bounce in the visit log)",
+      "id": "EA03",
+      "status": "PASS"
+    }
+  ],
+  "diagnostics": [],
+  "engine_capabilities": {
+    "allowed_condition_predicates": [
+      "has_item",
+      "in_region",
+      "flag_equals",
+      "encounter_defeated",
+      "player_gold_gte",
+      "npc_affinity_gte",
+      "npc_alive",
+      "all_of",
+      "any_of"
+    ],
+    "allowed_effect_ops": [
+      "set_flag",
+      "give_item",
+      "remove_item",
+      "modify_gold",
+      "modify_npc_affinity",
+      "trigger_encounter",
+      "unlock_exit",
+      "heal_player"
+    ],
+    "allowed_patch_ops": [
+      "create",
+      "update",
+      "deactivate",
+      "remove",
+      "noop"
+    ],
+    "immutable_paths": [
+      "world_history.recent_events",
+      "runtime_state.player_state.gold",
+      "runtime_state.player_state.inventory",
+      "runtime_state.player_state.hp"
+    ],
+    "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+    "valid_enemy_prefabs": [
+      "spike_spin"
+    ],
+    "valid_item_prefabs": [
+      "bomb",
+      "coin",
+      "key",
+      "orb",
+      "treasure_chest",
+      "weapon_basic_sword",
+      "weapon_bow"
+    ],
+    "valid_npc_prefabs": [
+      "npc_guard",
+      "npc_villager"
+    ],
+    "valid_tile_themes": [
+      "ground_tileset"
+    ]
+  },
+  "godot_version": "4.3-stable (official)",
+  "notes": [],
+  "probe": "exit_arrival",
+  "s2_pairs": [],
+  "visits": [
+    "reg_whisper_paths",
+    "reg_sanctuary",
+    "reg_whisper_paths"
+  ],
+  "python_revalidation": {
+    "final_context": {
+      "kind": "WorldContext",
+      "status": "PASS",
+      "capability_gap_errors": [],
+      "other_errors": []
+    },
+    "final_snapshot": {
+      "kind": "WorldSnapshot",
+      "stage": "S1_POST_PLAYER_ACTION",
+      "status": "PASS",
+      "errors": [],
+      "hash_recomputes": true,
+      "model_valid": true
+    }
+  },
+  "probe_run": {
+    "exit": 0,
+    "killed": null,
+    "seconds": 1.528,
+    "timeout": 420,
+    "log": "logs/engine.log",
+    "script_errors": [],
+    "completed": true,
+    "status": "COMPLETED"
+  },
+  "provenance": "GODOT_RUNTIME_EXPORTED"
+}

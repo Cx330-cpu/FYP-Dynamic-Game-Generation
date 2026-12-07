@@ -1,0 +1,2838 @@
+{
+  "world_context": {
+    "checkpoint_type": "region_transition",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "region_transition",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.current_region_id": {
+          "from": "reg_sanctuary",
+          "to": "reg_whisper_ruins"
+        },
+        "runtime_state.player_state.position": {
+          "from": {
+            "x": 3,
+            "y": 3
+          },
+          "to": {
+            "x": 6,
+            "y": 7
+          }
+        }
+      },
+      "observation_id": "obs_000002",
+      "region_id": "reg_whisper_ruins",
+      "summary": "玩家从序章圣殿前往低语遗迹",
+      "target_ids": [
+        "exit_sanctuary_north",
+        "reg_whisper_ruins"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_scavenger_lin_intro": {
+            "entry_node": "start",
+            "id": "dlg_scavenger_lin_intro",
+            "nodes": {
+              "rumor": {
+                "choices": [
+                  {
+                    "id": "c_rumor_back",
+                    "next_node": "start",
+                    "text": "我明白了。"
+                  }
+                ],
+                "text": "有人说祭坛上供着一颗土色宝珠，可没人拿得走——石门后头的守卫太凶了。你要真想去，先弄把钥匙。"
+              },
+              "start": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "item_id": "item_key",
+                        "op": "give_item",
+                        "quantity": 1
+                      },
+                      {
+                        "key": "scavenger_met",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_scavenger_lin",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "c_take_key",
+                    "next_node": "thanks",
+                    "text": "接过钥匙（获得钥匙）"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "scavenger_rumor_heard",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "c_ask_rumor",
+                    "next_node": "rumor",
+                    "text": "遗迹里到底有什么？"
+                  }
+                ],
+                "text": "哟，从圣殿出来的？这年头肯往遗迹里钻的人不多了。北边那道石门锁得死死的，我这有把旧钥匙，换你一句忠告：门后那东西会发烫。"
+              },
+              "thanks": {
+                "choices": [
+                  {
+                    "id": "c_thanks_end",
+                    "next_node": null,
+                    "text": "一定。"
+                  }
+                ],
+                "text": "拿好，别弄丢了。要是你从遗迹活着回来，记得跟我说说里面的样子。"
+              }
+            },
+            "speaker_npc_id": "npc_scavenger_lin",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_ruins_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 3,
+                "hp": 6
+              }
+            ],
+            "id": "enc_ruins_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_earth"
+            ],
+            "region_id": "reg_whisper_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_scavenger_lin": {
+            "active_dialogue_id": "dlg_scavenger_lin_intro",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 6,
+              "y": 4
+            },
+            "faction": "wanderers",
+            "goals": [
+              "弄清楚遗迹石门的来历"
+            ],
+            "home_region_id": "reg_scavenger_gallery",
+            "id": "npc_scavenger_lin",
+            "inventory_stock": [],
+            "name": "拾荒者琳",
+            "personality": "谨慎但热心，喜欢用情报换故事",
+            "relationships": {},
+            "role": "拾荒者"
+          }
+        },
+        "quests": {
+          "quest_ruins_hint": {
+            "description": "拾荒者琳提到遗迹石门后藏有土色宝珠。前往低语遗迹一探究竟。",
+            "giver_npc_id": "npc_scavenger_lin",
+            "id": "quest_ruins_hint",
+            "objectives": {
+              "obj_enter_ruins": {
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_whisper_ruins"
+                },
+                "description": "抵达低语遗迹"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active",
+            "title": "石门后的低语"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声交代了四颗宝珠的使命。如今东侧回廊与北面遗迹的道路已经显现。",
+            "exits": {
+              "exit_sanctuary_east": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_region_id": "reg_scavenger_gallery",
+                "target_spawn": {
+                  "x": 6,
+                  "y": 8
+                }
+              },
+              "exit_sanctuary_north": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_whisper_ruins",
+                "target_spawn": {
+                  "x": 6,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_scavenger_gallery": {
+            "description": "圣殿东侧一条被废弃的石廊，散落着旧箱子与苔藓。有人在此扎营。",
+            "exits": {
+              "exit_gallery_to_sanctuary": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 8
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 10,
+              "width": 12
+            },
+            "id": "reg_scavenger_gallery",
+            "managed_by": "llm_generated",
+            "name": "拾荒者回廊",
+            "poi_anchors": {
+              "poi_gallery_camp": {
+                "label": "拾荒者营地",
+                "x": 6,
+                "y": 4
+              },
+              "poi_gallery_rubble": {
+                "label": "碎石堆",
+                "x": 9,
+                "y": 6
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 6,
+              "y": 8
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_whisper_ruins": {
+            "description": "圣殿北面的残破遗迹，风中似有低语。断墙之间藏着上锁的石门，门后隐约透出大地的气息。",
+            "exits": {
+              "exit_ruins_to_sanctuary": {
+                "entry_coords": {
+                  "x": 6,
+                  "y": 1
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 10,
+              "width": 12
+            },
+            "id": "reg_whisper_ruins",
+            "managed_by": "llm_generated",
+            "name": "低语遗迹",
+            "poi_anchors": {
+              "poi_ruins_altar": {
+                "label": "土之祭坛",
+                "x": 8,
+                "y": 3
+              },
+              "poi_ruins_door": {
+                "label": "上锁的石门",
+                "x": 4,
+                "y": 3
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 6,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_scavenger_lin": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 6,
+              "y": 4
+            },
+            "region_id": "reg_scavenger_gallery"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_whisper_ruins",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 6,
+            "y": 7
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "scavenger_met": false,
+          "scavenger_rumor_heard": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v2_obs_000001_a3_r3 已提交（9 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家从序章圣殿前往低语遗迹",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:359fbfde6c49f7be5a5e445a4c1d9999c71de952703fa31d82d0942bd9f5c2aa",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "3174cba1ed3c40e98e16ba2a0b610b62",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ruins_warden",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_ruins_warden",
+            "name": "遗迹守墓人·柯尔",
+            "role": "守墓人",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "home_region_id": "reg_whisper_ruins",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "runtime": {
+            "region_id": "reg_whisper_ruins",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0,
+            "alive": true
+          }
+        },
+        {
+          "op_id": "op_create_dlg_ruins_warden",
+          "reason": "为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_warden_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_ruins_warden_intro",
+            "speaker_npc_id": "npc_ruins_warden",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "text": "祭坛上有什么？",
+                    "next_node": "altar"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "text": "那道石门怎么开？",
+                    "next_node": "door"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我只是路过。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "altar": {
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "text": "我会小心的。",
+                    "next_node": "start"
+                  },
+                  {
+                    "id": "c_altar_mark",
+                    "text": "记下祭坛的位置。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_altar_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "door": {
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+                "choices": [
+                  {
+                    "id": "c_door_mark",
+                    "text": "我去找琳。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_door_hint_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_quest_ruins_altar",
+          "reason": "补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_ruins_altar",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "quest_ruins_altar",
+            "title": "祭坛的守卫",
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "giver_npc_id": "npc_ruins_warden",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "description": "击败祭坛的守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ruins_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 15,
+              "items": []
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_ruins_flags",
+          "path": "world_flags.ruins_altar_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。"
+        },
+        {
+          "adjustment_id": "adj_init_ruins_door_flag",
+          "path": "world_flags.ruins_door_hint_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化石门线索 flag，保证对话效果写入前后状态一致。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_npc_ruins_warden\",\n      \"reason\": \"在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"npc_ruins_warden\",\n        \"name\": \"遗迹守墓人·柯尔\",\n        \"role\": \"守墓人\",\n        \"faction\": \"wanderers\",\n        \"archetype_prefab\": \"npc_villager\",\n        \"personality\": \"寡言、警惕，对遗迹心存敬畏\",\n        \"home_region_id\": \"reg_whisper_ruins\",\n        \"default_position\": { \"x\": 5, \"y\": 6 },\n        \"active_dialogue_id\": \"dlg_ruins_warden_intro\",\n        \"allowed_behaviors\": [\"talk\"],\n        \"goals\": [\"守住土之祭坛不被外人惊扰\"],\n        \"inventory_stock\": [],\n        \"relationships\": {}\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_whisper_ruins\",\n        \"position\": { \"x\": 5, \"y\": 6 },\n        \"disposition_to_player\": \"neutral\",\n        \"affinity_to_player\": 0,\n        \"alive\": true\n      }\n    },\n    {\n      \"op_id\": \"op_create_dlg_ruins_warden\",\n      \"reason\": \"为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_ruins_warden_intro\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"dlg_ruins_warden_intro\",\n        \"speaker_npc_id\": \"npc_ruins_warden\",\n        \"entry_node\": \"start\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"start\": {\n            \"text\": \"又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？\",\n            \"choices\": [\n              {\n                \"id\": \"c_ask_altar\",\n                \"text\": \"祭坛上有什么？\",\n                \"next_node\": \"altar\"\n              },\n              {\n                \"id\": \"c_ask_door\",\n                \"text\": \"那道石门怎么开？\",\n                \"next_node\": \"door\"\n              },\n              {\n                \"id\": \"c_leave\",\n                \"text\": \"我只是路过。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"altar\": {\n            \"text\": \"土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。\",\n            \"choices\": [\n              {\n                \"id\": \"c_altar_ok\",\n                \"text\": \"我会小心的。\",\n                \"next_node\": \"start\"\n              },\n              {\n                \"id\": \"c_altar_mark\",\n                \"text\": \"记下祭坛的位置。\",\n                \"next_node\": \"start\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"ruins_altar_known\", \"value\": true }\n                ]\n              }\n            ]\n          },\n          \"door\": {\n            \"text\": \"石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。\",\n            \"choices\": [\n              {\n                \"id\": \"c_door_mark\",\n                \"text\": \"我去找琳。\",\n                \"next_node\": \"start\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"ruins_door_hint_known\", \"value\": true }\n                ]\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_ruins_altar\",\n      \"reason\": \"补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_ruins_altar\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"quest_ruins_altar\",\n        \"title\": \"祭坛的守卫\",\n        \"description\": \"守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。\",\n        \"giver_npc_id\": \"npc_ruins_warden\",\n        \"optional\": true,\n        \"prerequisite_quest_ids\": [],\n        \"status\": \"active\",\n        \"objectives\": {\n          \"obj_clear_altar_guard\": {\n            \"description\": \"击败祭坛的守卫\",\n            \"completion_condition\": {\n              \"predicate\": \"encounter_defeated\",\n              \"encounter_id\": \"enc_ruins_guard\"\n            }\n          }\n        },\n        \"rewards\": { \"gold\": 15, \"items\": [] }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_ruins_flags\",\n      \"path\": \"world_flags.ruins_altar_known\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。\"\n    },\n    {\n      \"adjustment_id\": \"adj_init_ruins_door_flag\",\n      \"path\": \"world_flags.ruins_door_hint_known\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化石门线索 flag，保证对话效果写入前后状态一致。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "b87985c6-fdae-4c37-9ae1-12aa73964cf4",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796494276,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "3174cba1ed3c40e98e16ba2a0b610b62",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9812,
+          "output_tokens": 1493,
+          "total_tokens": 11305,
+          "cached_input_tokens": 6272,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1493,
+          "prompt_tokens": 9812,
+          "total_tokens": 11305,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6272,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6272,
+          "prompt_cache_miss_tokens": 3540
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002891232,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.004,
+          "retry_wait_ms": 0.0,
+          "request_ms": 4735.078,
+          "extraction_ms": null,
+          "validation_ms": 0.818
+        },
+        "started_at_utc": "2026-12-05T18:11:16.454+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:359fbfde6c49f7be5a5e445a4c1d9999c71de952703fa31d82d0942bd9f5c2aa"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33688,
+      "utf8_bytes": 35080,
+      "estimated_tokens": 33712
+    },
+    "timings_ms": {
+      "total": 4738.011
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ruins_warden",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_ruins_warden",
+            "name": "遗迹守墓人·柯尔",
+            "role": "守墓人",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "home_region_id": "reg_whisper_ruins",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_whisper_ruins",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dlg_ruins_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_warden_intro",
+          "patch": {
+            "id": "dlg_ruins_warden_intro",
+            "speaker_npc_id": "npc_ruins_warden",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "text": "祭坛上有什么？",
+                    "next_node": "altar"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "text": "那道石门怎么开？",
+                    "next_node": "door"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我只是路过。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "altar": {
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "text": "我会小心的。",
+                    "next_node": "start"
+                  },
+                  {
+                    "id": "c_altar_mark",
+                    "text": "记下祭坛的位置。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_altar_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "door": {
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+                "choices": [
+                  {
+                    "id": "c_door_mark",
+                    "text": "我去找琳。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_door_hint_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_quest_ruins_altar",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_ruins_altar",
+          "patch": {
+            "id": "quest_ruins_altar",
+            "title": "祭坛的守卫",
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "giver_npc_id": "npc_ruins_warden",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "description": "击败祭坛的守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ruins_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 15,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_ruins_flags",
+          "path": "world_flags.ruins_altar_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。"
+        },
+        {
+          "adjustment_id": "adj_init_ruins_door_flag",
+          "path": "world_flags.ruins_door_hint_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化石门线索 flag，保证对话效果写入前后状态一致。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_npc_ruins_warden",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_ruins_warden"
+          },
+          {
+            "adjustment_id": "op_create_npc_ruins_warden__runtime",
+            "path": "npc_runtime.npc_ruins_warden"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_create_dlg_ruins_warden",
+        "outputs": [
+          {
+            "operation_id": "op_create_dlg_ruins_warden"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_create_quest_ruins_altar",
+        "outputs": [
+          {
+            "operation_id": "op_create_quest_ruins_altar"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_ruins_flags",
+        "path": "world_flags.ruins_altar_known"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_init_ruins_door_flag",
+        "path": "world_flags.ruins_door_hint_known"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。",
+    "operations": [
+      {
+        "op_id": "op_create_npc_ruins_warden",
+        "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_ruins_warden",
+        "patch": {
+          "id": "npc_ruins_warden",
+          "name": "遗迹守墓人·柯尔",
+          "role": "守墓人",
+          "faction": "wanderers",
+          "archetype_prefab": "npc_villager",
+          "personality": "寡言、警惕，对遗迹心存敬畏",
+          "home_region_id": "reg_whisper_ruins",
+          "default_position": {
+            "x": 5,
+            "y": 6
+          },
+          "active_dialogue_id": "dlg_ruins_warden_intro",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "守住土之祭坛不被外人惊扰"
+          ],
+          "allowed_behaviors": [
+            "talk"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dlg_ruins_warden",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_ruins_warden_intro",
+        "patch": {
+          "id": "dlg_ruins_warden_intro",
+          "speaker_npc_id": "npc_ruins_warden",
+          "entry_node": "start",
+          "status": "active",
+          "nodes": {
+            "start": {
+              "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+              "choices": [
+                {
+                  "id": "c_ask_altar",
+                  "text": "祭坛上有什么？",
+                  "next_node": "altar"
+                },
+                {
+                  "id": "c_ask_door",
+                  "text": "那道石门怎么开？",
+                  "next_node": "door"
+                },
+                {
+                  "id": "c_leave",
+                  "text": "我只是路过。",
+                  "next_node": null
+                }
+              ]
+            },
+            "altar": {
+              "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+              "choices": [
+                {
+                  "id": "c_altar_ok",
+                  "text": "我会小心的。",
+                  "next_node": "start"
+                },
+                {
+                  "id": "c_altar_mark",
+                  "text": "记下祭坛的位置。",
+                  "next_node": "start",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "ruins_altar_known",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "door": {
+              "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+              "choices": [
+                {
+                  "id": "c_door_mark",
+                  "text": "我去找琳。",
+                  "next_node": "start",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "ruins_door_hint_known",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_quest_ruins_altar",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_ruins_altar",
+        "patch": {
+          "id": "quest_ruins_altar",
+          "title": "祭坛的守卫",
+          "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+          "giver_npc_id": "npc_ruins_warden",
+          "optional": true,
+          "prerequisite_quest_ids": [],
+          "status": "active",
+          "objectives": {
+            "obj_clear_altar_guard": {
+              "description": "击败祭坛的守卫",
+              "completion_condition": {
+                "predicate": "encounter_defeated",
+                "encounter_id": "enc_ruins_guard"
+              }
+            }
+          },
+          "rewards": {
+            "gold": 15,
+            "items": []
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_ruins_flags",
+        "path": "world_flags.ruins_altar_known",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。"
+      },
+      {
+        "adjustment_id": "adj_init_ruins_door_flag",
+        "path": "world_flags.ruins_door_hint_known",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化石门线索 flag，保证对话效果写入前后状态一致。"
+      },
+      {
+        "adjustment_id": "op_create_npc_ruins_warden__runtime",
+        "path": "npc_runtime.npc_ruins_warden",
+        "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+        "value": {
+          "region_id": "reg_whisper_ruins",
+          "position": {
+            "x": 5,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+    "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062"
+  },
+  "validation_ms": 9.187,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4_8a3782a1af2d",
+      "bundle_id": "b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+      "world_version": 4,
+      "world_state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.altar.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.altar.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.door.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.door.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.start.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "nodes.start.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ruins_warden_intro",
+          "reader_operation": "op_create_npc_ruins_warden",
+          "writer_operation": "op_create_dlg_ruins_warden",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_dlg_ruins_warden",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ruins_warden",
+          "reader_operation": "op_create_quest_ruins_altar",
+          "writer_operation": "op_create_npc_ruins_warden",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.381,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.003,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.148,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.2,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.358,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.153,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 1.386,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ruins_warden",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ruins_warden",
+          "patch": {
+            "id": "npc_ruins_warden",
+            "name": "遗迹守墓人·柯尔",
+            "role": "守墓人",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "home_region_id": "reg_whisper_ruins",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dlg_ruins_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_warden_intro",
+          "patch": {
+            "id": "dlg_ruins_warden_intro",
+            "speaker_npc_id": "npc_ruins_warden",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "text": "祭坛上有什么？",
+                    "next_node": "altar"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "text": "那道石门怎么开？",
+                    "next_node": "door"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我只是路过。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "altar": {
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "text": "我会小心的。",
+                    "next_node": "start"
+                  },
+                  {
+                    "id": "c_altar_mark",
+                    "text": "记下祭坛的位置。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_altar_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "door": {
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+                "choices": [
+                  {
+                    "id": "c_door_mark",
+                    "text": "我去找琳。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_door_hint_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_ruins_altar",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_ruins_altar",
+          "patch": {
+            "id": "quest_ruins_altar",
+            "title": "祭坛的守卫",
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "giver_npc_id": "npc_ruins_warden",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "description": "击败祭坛的守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ruins_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 15,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_ruins_flags",
+          "path": "world_flags.ruins_altar_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。"
+        },
+        {
+          "adjustment_id": "adj_init_ruins_door_flag",
+          "path": "world_flags.ruins_door_hint_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化石门线索 flag，保证对话效果写入前后状态一致。"
+        },
+        {
+          "adjustment_id": "op_create_npc_ruins_warden__runtime",
+          "path": "npc_runtime.npc_ruins_warden",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+          "value": {
+            "region_id": "reg_whisper_ruins",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+      "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+      "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ruins_warden",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ruins_warden",
+          "patch": {
+            "id": "npc_ruins_warden",
+            "name": "遗迹守墓人·柯尔",
+            "role": "守墓人",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "home_region_id": "reg_whisper_ruins",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dlg_ruins_warden",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_warden_intro",
+          "patch": {
+            "id": "dlg_ruins_warden_intro",
+            "speaker_npc_id": "npc_ruins_warden",
+            "entry_node": "start",
+            "status": "active",
+            "nodes": {
+              "start": {
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "text": "祭坛上有什么？",
+                    "next_node": "altar"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "text": "那道石门怎么开？",
+                    "next_node": "door"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我只是路过。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "altar": {
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "text": "我会小心的。",
+                    "next_node": "start"
+                  },
+                  {
+                    "id": "c_altar_mark",
+                    "text": "记下祭坛的位置。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_altar_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "door": {
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+                "choices": [
+                  {
+                    "id": "c_door_mark",
+                    "text": "我去找琳。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_door_hint_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守墓人提供对话：说明石门需钥匙、祭坛有守卫，并给出可获得的提示，导向已有 encounter 与道具。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_ruins_altar",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_ruins_altar",
+          "patch": {
+            "id": "quest_ruins_altar",
+            "title": "祭坛的守卫",
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "giver_npc_id": "npc_ruins_warden",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "status": "active",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "description": "击败祭坛的守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ruins_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 15,
+              "items": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "补充可选任务，把玩家已有的 encounter（土之祭坛守卫）与土之宝珠线索串成可完成的目标，奖励小额金币。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_ruins_flags",
+          "path": "world_flags.ruins_altar_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化对话中用于记录祭坛线索的 flag，保证条件判定在未设置时按显式 false 读取。"
+        },
+        {
+          "adjustment_id": "adj_init_ruins_door_flag",
+          "path": "world_flags.ruins_door_hint_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化石门线索 flag，保证对话效果写入前后状态一致。"
+        },
+        {
+          "adjustment_id": "op_create_npc_ruins_warden__runtime",
+          "path": "npc_runtime.npc_ruins_warden",
+          "value": {
+            "region_id": "reg_whisper_ruins",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在低语遗迹入口附近安置一名守墓人，为玩家提供遗迹地貌与石门线索，构成可对话的探索引导。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家首次踏入低语遗迹。在遗迹入口附近安置一名徘徊的遗迹守墓人 NPC，通过对话给出石门与祭坛的线索（钥匙/守卫），并新增可选任务引导玩家利用已有 encounter 与钥匙道具，形成可玩的下一步路径；不改变玩家实际状态。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:d0090a93f3979ebc277155474876cae0c339b4ed45d8002dd6f0106c87aa5c32",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声交代了四颗宝珠的使命。如今东侧回廊与北面遗迹的道路已经显现。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_east": {
+                "target_region_id": "reg_scavenger_gallery",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 8
+                }
+              },
+              "exit_sanctuary_north": {
+                "target_region_id": "reg_whisper_ruins",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 6,
+                  "y": 7
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_scavenger_gallery": {
+            "id": "reg_scavenger_gallery",
+            "name": "拾荒者回廊",
+            "region_type": "exploration",
+            "description": "圣殿东侧一条被废弃的石廊，散落着旧箱子与苔藓。有人在此扎营。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 6,
+              "y": 8
+            },
+            "exits": {
+              "exit_gallery_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 5
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_gallery_camp": {
+                "x": 6,
+                "y": 4,
+                "label": "拾荒者营地"
+              },
+              "poi_gallery_rubble": {
+                "x": 9,
+                "y": 6,
+                "label": "碎石堆"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          },
+          "reg_whisper_ruins": {
+            "id": "reg_whisper_ruins",
+            "name": "低语遗迹",
+            "region_type": "dungeon",
+            "description": "圣殿北面的残破遗迹，风中似有低语。断墙之间藏着上锁的石门，门后隐约透出大地的气息。",
+            "grid_size": {
+              "width": 12,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 6,
+              "y": 7
+            },
+            "exits": {
+              "exit_ruins_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 6,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ruins_altar": {
+                "x": 8,
+                "y": 3,
+                "label": "土之祭坛"
+              },
+              "poi_ruins_door": {
+                "x": 4,
+                "y": 3,
+                "label": "上锁的石门"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_scavenger_lin": {
+            "id": "npc_scavenger_lin",
+            "name": "拾荒者琳",
+            "role": "拾荒者",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎但热心，喜欢用情报换故事",
+            "home_region_id": "reg_scavenger_gallery",
+            "default_position": {
+              "x": 6,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_scavenger_lin_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "弄清楚遗迹石门的来历"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "npc_ruins_warden": {
+            "id": "npc_ruins_warden",
+            "name": "遗迹守墓人·柯尔",
+            "role": "守墓人",
+            "faction": "wanderers",
+            "archetype_prefab": "npc_villager",
+            "personality": "寡言、警惕，对遗迹心存敬畏",
+            "home_region_id": "reg_whisper_ruins",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_ruins_warden_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守住土之祭坛不被外人惊扰"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_scavenger_lin_intro": {
+            "id": "dlg_scavenger_lin_intro",
+            "speaker_npc_id": "npc_scavenger_lin",
+            "status": "active",
+            "entry_node": "start",
+            "nodes": {
+              "rumor": {
+                "text": "有人说祭坛上供着一颗土色宝珠，可没人拿得走——石门后头的守卫太凶了。你要真想去，先弄把钥匙。",
+                "choices": [
+                  {
+                    "id": "c_rumor_back",
+                    "text": "我明白了。",
+                    "next_node": "start"
+                  }
+                ]
+              },
+              "start": {
+                "text": "哟，从圣殿出来的？这年头肯往遗迹里钻的人不多了。北边那道石门锁得死死的，我这有把旧钥匙，换你一句忠告：门后那东西会发烫。",
+                "choices": [
+                  {
+                    "id": "c_take_key",
+                    "text": "接过钥匙（获得钥匙）",
+                    "next_node": "thanks",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "scavenger_met",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 10,
+                        "npc_id": "npc_scavenger_lin"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "c_ask_rumor",
+                    "text": "遗迹里到底有什么？",
+                    "next_node": "rumor",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scavenger_rumor_heard",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "thanks": {
+                "text": "拿好，别弄丢了。要是你从遗迹活着回来，记得跟我说说里面的样子。",
+                "choices": [
+                  {
+                    "id": "c_thanks_end",
+                    "text": "一定。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "dlg_ruins_warden_intro": {
+            "id": "dlg_ruins_warden_intro",
+            "speaker_npc_id": "npc_ruins_warden",
+            "status": "active",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "又一个从圣殿来的脚步声。这里的风会说话，可从不劝人回头。你想找什么？",
+                "choices": [
+                  {
+                    "id": "c_ask_altar",
+                    "text": "祭坛上有什么？",
+                    "next_node": "altar"
+                  },
+                  {
+                    "id": "c_ask_door",
+                    "text": "那道石门怎么开？",
+                    "next_node": "door"
+                  },
+                  {
+                    "id": "c_leave",
+                    "text": "我只是路过。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "altar": {
+                "text": "土色的宝珠就供在祭坛上。可它身边有东西守着，会转、会撞人。没有趁手的家伙，别去招惹。",
+                "choices": [
+                  {
+                    "id": "c_altar_ok",
+                    "text": "我会小心的。",
+                    "next_node": "start"
+                  },
+                  {
+                    "id": "c_altar_mark",
+                    "text": "记下祭坛的位置。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_altar_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "door": {
+                "text": "石门认钥匙。拾荒者琳手里有旧钥匙——她就在圣殿东边的回廊扎营。拿到钥匙，再回来推门。",
+                "choices": [
+                  {
+                    "id": "c_door_mark",
+                    "text": "我去找琳。",
+                    "next_node": "start",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "ruins_door_hint_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_ruins_hint": {
+            "id": "quest_ruins_hint",
+            "title": "石门后的低语",
+            "giver_npc_id": "npc_scavenger_lin",
+            "status": "active",
+            "optional": true,
+            "description": "拾荒者琳提到遗迹石门后藏有土色宝珠。前往低语遗迹一探究竟。",
+            "objectives": {
+              "obj_enter_ruins": {
+                "description": "抵达低语遗迹",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_whisper_ruins"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          },
+          "quest_ruins_altar": {
+            "id": "quest_ruins_altar",
+            "title": "祭坛的守卫",
+            "giver_npc_id": "npc_ruins_warden",
+            "status": "active",
+            "optional": true,
+            "description": "守墓人柯尔说土之宝珠就在祭坛上，但被守卫围着。击败祭坛的守卫，取回土之宝珠。",
+            "objectives": {
+              "obj_clear_altar_guard": {
+                "description": "击败祭坛的守卫",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ruins_guard"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 15,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_ruins_guard": {
+            "id": "enc_ruins_guard",
+            "region_id": "reg_whisper_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_altar",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_whisper_ruins",
+          "position": {
+            "x": 6,
+            "y": 7
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "scavenger_met": false,
+          "scavenger_rumor_heard": false,
+          "ruins_altar_known": false,
+          "ruins_door_hint_known": false
+        },
+        "npc_runtime": {
+          "npc_scavenger_lin": {
+            "region_id": "reg_scavenger_gallery",
+            "position": {
+              "x": 6,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "npc_ruins_warden": {
+            "region_id": "reg_whisper_ruins",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v2_obs_000001_a3_r3 已提交（9 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_whisper_ruins",
+            "summary": "玩家从序章圣殿前往低语遗迹",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:d0090a93f3979ebc277155474876cae0c339b4ed45d8002dd6f0106c87aa5c32",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:8ce155a6d1d50ece73f170705fb07482da30fc684e1ddecb1af6e7ac9e475062",
+    "bundle_sha256": "sha256:e4abc28032bfa0eeef2f7986d87c18a1212a21efd7e98a29c03cee8b9d7708db",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_ruins_altar": {
+          "required": false,
+          "outcome": "FOUND"
+        },
+        "quest_ruins_hint": {
+          "required": false,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 64,
+          "transitions": 179,
+          "max_depth": 5,
+          "runtime_ms": 1.318,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary",
+            "reg_scavenger_gallery",
+            "reg_whisper_ruins"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "3174cba1ed3c40e98e16ba2a0b610b62",
+      "architecture": "G1",
+      "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4"
+    }
+  },
+  "budget": {
+    "budget_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.04584,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 4.769407,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9812,
+    "output_tokens_used": 1493,
+    "total_tokens_used": 11305,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002891232,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "bf267d4e4970cc2c94a3bde3_g1_req_world_goal_orbs_001_v4_obs_000002_a0_r4",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

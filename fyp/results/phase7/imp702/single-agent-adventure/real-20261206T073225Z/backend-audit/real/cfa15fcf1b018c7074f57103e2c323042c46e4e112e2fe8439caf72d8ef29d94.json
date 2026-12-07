@@ -1,0 +1,4099 @@
+{
+  "world_context": {
+    "checkpoint_type": "combat_resolved",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "enemy_defeated",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.encounter_runtime.enc_wind_grotto_guard.defeated": {
+          "from": false,
+          "to": true
+        },
+        "runtime_state.quest_runtime.quest_wind_grotto.completed_objectives": {
+          "from": [],
+          "to": [
+            "clear_grotto"
+          ]
+        }
+      },
+      "observation_id": "obs_000023",
+      "region_id": "reg_wind_grotto",
+      "summary": "玩家击败了敌人；任务「地窟中的风之回响」目标完成：击败风蚀地窟祭坛旁的守卫",
+      "target_ids": [
+        "enc_wind_grotto_guard"
+      ],
+      "world_version_after": 32,
+      "world_version_before": 31
+    },
+    "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_grotto_echo": {
+            "entry_node": "root",
+            "id": "dlg_grotto_echo",
+            "nodes": {
+              "altar": {
+                "choices": [
+                  {
+                    "id": "altar_back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "祭坛周围两只守卫会同时扑上来。它们转向慢，先引开一只，砍完立刻退到石壁后回气；若血不够，退回残碑废墟会慢慢恢复，再下来。"
+              },
+              "cache": {
+                "choices": [
+                  {
+                    "id": "cache_back",
+                    "next_node": "root",
+                    "text": "记下了。"
+                  }
+                ],
+                "text": "祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫倒下后风会停一瞬，那才是摸暗格的时机——里头有能撑你走下一段路的东西。"
+              },
+              "cleared": {
+                "choices": [
+                  {
+                    "id": "cleared_back",
+                    "next_node": "root",
+                    "text": "我会继续往下追索。"
+                  }
+                ],
+                "text": "风声静了……你替这座地窟守完了最后一班。暗格那边此刻能开了，去拿你应得的东西。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "echo_altar",
+                    "next_node": "altar",
+                    "text": "祭坛旁的守卫怎么打？"
+                  },
+                  {
+                    "id": "echo_cache",
+                    "next_node": "cache",
+                    "text": "风沙暗格里有什么？"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "echo_report",
+                    "next_node": "cleared",
+                    "text": "祭坛旁的守卫已被我放倒。"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "echo_wind",
+                    "next_node": "wind_taken",
+                    "text": "风之宝珠已在我手中。"
+                  },
+                  {
+                    "id": "echo_bye",
+                    "next_node": null,
+                    "text": "我先去探路。"
+                  }
+                ],
+                "text": "……火的光。你带着火之宝珠踏进风里？千年了，终于有人下来。祭坛还在转，守卫还在咬；先别直冲，绕着石壁走，砍倒一只就退开回气。"
+              },
+              "wind_taken": {
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻。"
+                  }
+                ],
+                "text": "风之宝珠在你手上——地窟的回声终于有了归处。剩下的两颗还沉在更远的地方，圣殿守护者会为你指路。"
+              }
+            },
+            "speaker_npc_id": "npc_grotto_echo",
+            "status": "active"
+          },
+          "dlg_plain_wanderer": {
+            "entry_node": "root",
+            "id": "dlg_plain_wanderer",
+            "nodes": {
+              "grotto_done": {
+                "choices": [
+                  {
+                    "id": "grotto_done_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻宝珠。"
+                  }
+                ],
+                "text": "地窟的风声停了……你击败了祭坛旁的守卫，还从暗格里摸出了风之宝珠。真是好本事！剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。"
+              },
+              "grotto_hint": {
+                "choices": [
+                  {
+                    "id": "grotto_go",
+                    "next_node": "root",
+                    "text": "我去地窟看看。"
+                  }
+                ],
+                "text": "你身上的火光……果然石柱下藏着宝珠！东边残碑废墟的石缝裂开了，下面有座地窟，风里带着和宝珠一样的回声，还有守卫守着。地窟入口附近有个被困住的老残影，它会告诉你祭坛守卫的破绽。想去的话，从废墟东南角下去，别硬拼，撑不住就退回圣殿养伤。"
+              },
+              "guard": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "我去看看。"
+                  },
+                  {
+                    "id": "ask_well_route",
+                    "next_node": "well_route",
+                    "text": "古井怎么走？"
+                  }
+                ],
+                "text": "就在西边那根古老石柱（石柱锚点）附近，还有东边风蚀残碑的废墟里也躲着几只。它们怕锋利的剑，别被围住。你若已清理了石柱旁的守卫，回圣殿找守护者复命能领到报酬。"
+              },
+              "ready_committed": {
+                "choices": [
+                  {
+                    "id": "ready_committed_oh",
+                    "next_node": "well_route",
+                    "text": "再说一次古井的路。"
+                  },
+                  {
+                    "id": "ready_committed_grotto",
+                    "next_node": "grotto_hint",
+                    "text": "再说一次地窟的路。"
+                  },
+                  {
+                    "id": "ready_committed_bye",
+                    "next_node": null,
+                    "text": "我出发了。"
+                  }
+                ],
+                "text": "你眼里的光比风沙更亮。石柱那边的守卫已经被你放倒了吧？回圣殿找守护者复命，试炼的报酬他不会赖账；东北古井与东侧残碑地窟的守卫还在，路线我都给你指过了。"
+              },
+              "ready_reply": {
+                "choices": [
+                  {
+                    "id": "go",
+                    "next_node": "ready_committed",
+                    "text": "这就去。"
+                  }
+                ],
+                "text": "好气魄！记住——石柱边的守卫倒下后，回去找圣殿守护者复命，他会给你应得的报酬。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "next_node": "guard",
+                    "text": "守卫在哪里？"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "next_node": "trial_hint",
+                    "text": "我已经接下试炼，该怎么打？"
+                  },
+                  {
+                    "id": "ask_well",
+                    "next_node": "well_hint",
+                    "text": "荒原上还有别的古老遗迹吗？"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "ask_grotto",
+                    "next_node": "grotto_hint",
+                    "text": "残碑废墟下面有什么？"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_grotto",
+                    "next_node": "grotto_done",
+                    "text": "我已击败地窟祭坛旁的守卫。"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "next_node": "ready_reply",
+                    "text": "我已经准备好了。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "先这样吧。"
+                  }
+                ],
+                "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。"
+              },
+              "trial_hint": {
+                "choices": [
+                  {
+                    "id": "ask_guard2",
+                    "next_node": "guard",
+                    "text": "废墟怎么走？"
+                  },
+                  {
+                    "id": "back2",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "两只一起上很危险。先把它们分开，砍倒一只就退开回气；撑不住就退回圣殿，伤会慢慢好转。"
+              },
+              "well_hint": {
+                "choices": [
+                  {
+                    "id": "well_go",
+                    "next_node": "root",
+                    "text": "我去看看那口井。"
+                  }
+                ],
+                "text": "东北方向有口被风沙半埋的古井，井台刻着和石柱一样的纹路。那里有守卫守着，不过守着的东西多半不差——你若胆子够，就去掀开它。"
+              },
+              "well_route": {
+                "choices": [
+                  {
+                    "id": "well_route_back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "从这处营地往东北走，就是荒原东北角那口半埋的古井祭坛；入口在古井祭坛西侧。井口守着石柱守卫，井底暗格里藏着补给。记住，撑不住就退回圣殿，伤会慢慢好转。"
+              }
+            },
+            "speaker_npc_id": "npc_wanderer_scout",
+            "status": "active"
+          },
+          "dlg_ruins_scavenger": {
+            "entry_node": "root",
+            "id": "dlg_ruins_scavenger",
+            "nodes": {
+              "contract_hint": {
+                "choices": [
+                  {
+                    "id": "contract_go",
+                    "next_node": "root",
+                    "text": "我这就去。"
+                  }
+                ],
+                "text": "你已经答应替我清路了？好。残碑右侧的守卫转向慢，先引开一只再砍，别被两只夹住。清完回来找我，我把地窟的路线和一枚钥匙一并给你。"
+              },
+              "deal": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_ruins_scavenger",
+                        "op": "modify_npc_affinity"
+                      },
+                      {
+                        "key": "plain_ruins_deal",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "deal_accept",
+                    "next_node": "root",
+                    "text": "成交。"
+                  }
+                ],
+                "text": "你肯动手？那我就不藏着了——残碑旁那只守卫的动静我都摸清了。你把它放倒，我把剩下的路线都告诉你。"
+              },
+              "grotto": {
+                "choices": [
+                  {
+                    "id": "grotto_back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "废墟东南角那道裂开的石缝，进去就是地窟。祭坛旁有两只守卫守着，它们怕快剑——别被夹在中间。清掉它们，暗格里多半有你要的东西。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_visited",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ask_grotto",
+                    "next_node": "grotto",
+                    "text": "地窟入口在哪？"
+                  },
+                  {
+                    "id": "ask_well",
+                    "next_node": "well",
+                    "text": "古井那边有什么值得跑一趟？"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": false
+                    },
+                    "id": "deal_once",
+                    "next_node": "deal",
+                    "text": "我替你清掉残碑旁的守卫。"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": true
+                    },
+                    "id": "ask_contract",
+                    "next_node": "contract_hint",
+                    "text": "我接了你的委托，残碑守卫该怎么打？"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_ruins_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_sweep",
+                    "next_node": "sweep_done",
+                    "text": "残碑旁的守卫已经清掉了，我来领承诺。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "我再四处看看。"
+                  }
+                ],
+                "text": "嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。"
+              },
+              "sweep_done": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_sweep_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "key": "plain_grotto_route_known",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "sweep_done_route",
+                    "next_node": "grotto",
+                    "text": "地窟怎么走？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_sweep_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "key": "plain_grotto_route_known",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "sweep_done_again",
+                    "next_node": "root",
+                    "text": "我会继续往下追索。"
+                  }
+                ],
+                "text": "风声变了……残碑旁的动静没了。你真把那东西放倒了？我这把老骨头总算能直着腰走路了。喏，说好的报酬——还有地窟的路线我也一并告诉你。"
+              },
+              "well": {
+                "choices": [
+                  {
+                    "id": "well_back",
+                    "next_node": "root",
+                    "text": "记下了。"
+                  }
+                ],
+                "text": "往荒原东北走，有口半埋的古井，井台纹路跟这儿的残碑一模一样。井口的守卫只一只，但井底暗格里的补给够你撑过下一段路。"
+              }
+            },
+            "speaker_npc_id": "npc_ruins_scavenger",
+            "status": "active"
+          },
+          "dlg_sanctuary_keeper": {
+            "entry_node": "root",
+            "id": "dlg_sanctuary_keeper",
+            "nodes": {
+              "bless": {
+                "choices": [
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "愿圣殿之光与你同行。去荒原上寻找第一颗宝珠的痕迹吧。"
+              },
+              "fire_seen": {
+                "choices": [
+                  {
+                    "id": "fire_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻。"
+                  }
+                ],
+                "text": "火之宝珠已经在你手中，圣殿之光也因此明亮了几分。余下三颗仍散落世间——荒原的风里还有回声，东侧残碑下的地窟值得一探。"
+              },
+              "hint": {
+                "choices": [
+                  {
+                    "id": "back",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "出圣殿向北就是宝珠荒原。石柱与残碑下藏着线索，但也有守卫游荡，务必小心。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "next_node": "hint",
+                    "text": "荒原上有哪些线索？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "next_node": "bless",
+                    "text": "我愿意去寻找宝珠。"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "effects": [
+                      {
+                        "key": "plain_trial_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_sanctuary_keeper",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "report_trial",
+                    "next_node": "trial_rewarded",
+                    "text": "我已击败石柱旁的守卫。"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_fire",
+                    "next_node": "fire_seen",
+                    "text": "我已取得火之宝珠。"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_wind",
+                    "next_node": "wind_seen",
+                    "text": "我已取得风之宝珠。"
+                  },
+                  {
+                    "id": "bye",
+                    "next_node": null,
+                    "text": "我这就出发。"
+                  }
+                ],
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？"
+              },
+              "trial_rewarded": {
+                "choices": [
+                  {
+                    "id": "trial_reward_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻宝珠。"
+                  }
+                ],
+                "text": "石柱守卫的残骸已被风沙掩埋——你果然没有辜负圣殿之声的期望。这是试炼的报酬，收下吧。四宝珠的回响仍在荒原深处回荡：东北的古井与东侧的残碑废墟都还有守卫徘徊，去那里继续追索吧。"
+              },
+              "wind_seen": {
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "next_node": "root",
+                    "text": "我会继续追寻。"
+                  }
+                ],
+                "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_plain_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_plain_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "reg_orbs_plain",
+            "status": "active",
+            "trigger_anchor": "poi_plain_stone_01"
+          },
+          "enc_plain_ruins_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 5
+              }
+            ],
+            "id": "enc_plain_ruins_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "status": "active",
+            "trigger_anchor": "poi_ruins_wind_stone"
+          },
+          "enc_well_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_well_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_orbs_well",
+            "status": "active",
+            "trigger_anchor": "poi_well_rim"
+          },
+          "enc_wind_grotto_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_wind_grotto_guard",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_wind",
+              "item_key",
+              "item_bomb"
+            ],
+            "region_id": "reg_wind_grotto",
+            "status": "active",
+            "trigger_anchor": "poi_grotto_altar"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_grotto_echo": {
+            "active_dialogue_id": "dlg_grotto_echo",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 4,
+              "y": 8
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "警告闯入者祭坛旁的守卫",
+              "指向风沙暗格的位置",
+              "见证风之宝珠被取走"
+            ],
+            "home_region_id": "reg_wind_grotto",
+            "id": "npc_grotto_echo",
+            "inventory_stock": [],
+            "name": "地窟残影·赛尔",
+            "personality": "声音像风穿过石缝，谨慎而执着，只对持火者开口",
+            "relationships": {
+              "npc_sanctuary_keeper": {
+                "affinity": 40,
+                "type": "ally"
+              }
+            },
+            "role": "地窟守誓残影"
+          },
+          "npc_ruins_scavenger": {
+            "active_dialogue_id": "dlg_ruins_scavenger",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "faction": "wanderers",
+            "goals": [
+              "在废墟中搜集可卖钱的残片",
+              "向清掉守卫的冒险者兑现承诺",
+              "把地窟入口与路线指给冒险者"
+            ],
+            "home_region_id": "reg_plain_east_ruins",
+            "id": "npc_ruins_scavenger",
+            "inventory_stock": [
+              "item_key",
+              "item_bomb"
+            ],
+            "name": "拾荒者·图恩",
+            "personality": "谨慎寡言，只对能带来好处的人开口",
+            "relationships": {},
+            "role": "残碑拾荒者"
+          },
+          "npc_sanctuary_keeper": {
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "引导获选者踏上收集四宝珠的旅途"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_sanctuary_keeper",
+            "inventory_stock": [],
+            "name": "圣殿守护者·伊莱",
+            "personality": "沉稳而警醒，对四宝珠的传说知之甚多",
+            "relationships": {},
+            "role": "圣殿守护者"
+          },
+          "npc_wanderer_scout": {
+            "active_dialogue_id": "dlg_plain_wanderer",
+            "allowed_behaviors": [
+              "talk",
+              "idle"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 8,
+              "y": 10
+            },
+            "faction": "wanderers",
+            "goals": [
+              "在荒原中生存并记录古老传说",
+              "向获选者指点荒原上的古老遗迹",
+              "为已下定决心的获选者复述古井与地窟的路线"
+            ],
+            "home_region_id": "reg_orbs_plain",
+            "id": "npc_wanderer_scout",
+            "inventory_stock": [],
+            "name": "荒原旅人·卡娅",
+            "personality": "爽朗健谈，熟悉荒原上的每一处险地",
+            "relationships": {},
+            "role": "旅人斥候"
+          }
+        },
+        "quests": {
+          "quest_orbs_plain_hunt": {
+            "description": "荒原上的石柱守卫挡住了追寻宝珠的路，清理它们并向守护者回报。",
+            "giver_npc_id": "npc_sanctuary_keeper",
+            "id": "quest_orbs_plain_hunt",
+            "objectives": {
+              "defeat_guard": {
+                "completion_condition": {
+                  "encounter_id": "enc_plain_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败宝珠荒原上的石柱守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 10,
+              "items": []
+            },
+            "status": "active",
+            "title": "荒原的第一道试炼"
+          },
+          "quest_plain_trial_turnin": {
+            "description": "石柱守卫已被你清理，回序章圣殿向守护者伊莱复命，领取试炼的报酬。",
+            "giver_npc_id": "npc_sanctuary_keeper",
+            "id": "quest_plain_trial_turnin",
+            "objectives": {
+              "report_to_keeper": {
+                "completion_condition": {
+                  "encounter_id": "enc_plain_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "回到圣殿与守护者伊莱交谈复命"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [
+              "quest_orbs_plain_hunt"
+            ],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "status": "active",
+            "title": "向守护者复命"
+          },
+          "quest_ruins_sweep": {
+            "description": "拾荒者图恩被残碑旁的守卫困在废墟里。清理守卫，让这片废墟重新可以通行。",
+            "giver_npc_id": "npc_ruins_scavenger",
+            "id": "quest_ruins_sweep",
+            "objectives": {
+              "clear_ruins": {
+                "completion_condition": {
+                  "encounter_id": "enc_plain_ruins_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀残碑旁的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 6,
+              "items": [
+                "item_key"
+              ]
+            },
+            "status": "active",
+            "title": "残碑下的清路"
+          },
+          "quest_ruins_sweep_turnin": {
+            "description": "残碑旁的守卫已被你清理，回废墟找拾荒者图恩复命，让她兑现承诺。",
+            "giver_npc_id": "npc_ruins_scavenger",
+            "id": "quest_ruins_sweep_turnin",
+            "objectives": {
+              "report_to_scavenger": {
+                "completion_condition": {
+                  "conditions": [
+                    {
+                      "encounter_id": "enc_plain_ruins_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    {
+                      "key": "plain_ruins_sweep_reported",
+                      "predicate": "flag_equals",
+                      "value": true
+                    }
+                  ],
+                  "predicate": "all_of"
+                },
+                "description": "与拾荒者图恩交谈复命"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [
+              "quest_ruins_sweep"
+            ],
+            "rewards": {
+              "gold": 4,
+              "items": [
+                "item_key"
+              ]
+            },
+            "status": "active",
+            "title": "向拾荒者复命"
+          },
+          "quest_well_echo": {
+            "description": "旅人卡娅提到荒原东北的古井与石柱同纹，井口有守卫徘徊。清理守卫，取回井中藏物。",
+            "giver_npc_id": "npc_wanderer_scout",
+            "id": "quest_well_echo",
+            "objectives": {
+              "clear_well": {
+                "completion_condition": {
+                  "encounter_id": "enc_well_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败古井祭坛的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 8,
+              "items": []
+            },
+            "status": "active",
+            "title": "石柱下的回响"
+          },
+          "quest_wind_grotto": {
+            "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。清理祭坛旁的守卫，探明地窟中的暗格。",
+            "giver_npc_id": "npc_wanderer_scout",
+            "id": "quest_wind_grotto",
+            "objectives": {
+              "clear_grotto": {
+                "completion_condition": {
+                  "encounter_id": "enc_wind_grotto_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀地窟祭坛旁的守卫"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 9,
+              "items": [
+                "item_bomb"
+              ]
+            },
+            "status": "active",
+            "title": "地窟中的风之回响"
+          }
+        },
+        "regions": {
+          "reg_orbs_plain": {
+            "description": "圣殿之外的开阔荒原，风沙中散落着古老石柱。据说每根石柱下都藏着一颗远古宝珠的线索；东侧尚有风蚀残碑围出的废墟，守卫在其中游荡。",
+            "exits": {
+              "exit_to_orbs_well": {
+                "entry_coords": {
+                  "x": 11,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_well",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              },
+              "exit_to_plain_east_ruins": {
+                "entry_coords": {
+                  "x": 13,
+                  "y": 8
+                },
+                "target_region_id": "reg_plain_east_ruins",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              },
+              "exit_to_sanctuary": {
+                "entry_coords": {
+                  "x": 8,
+                  "y": 12
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 16,
+              "width": 16
+            },
+            "id": "reg_orbs_plain",
+            "managed_by": "llm_generated",
+            "name": "宝珠荒原",
+            "poi_anchors": {
+              "poi_plain_camp": {
+                "label": "旅人营地",
+                "x": 8,
+                "y": 10
+              },
+              "poi_plain_stone_01": {
+                "label": "古老石柱",
+                "x": 4,
+                "y": 8
+              },
+              "poi_plain_stone_02": {
+                "label": "风蚀残碑",
+                "x": 12,
+                "y": 8
+              }
+            },
+            "region_type": "wilderness",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 8,
+              "y": 5
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_orbs_well": {
+            "description": "荒原东北角被风沙半埋的古井，井台环绕着与石柱同纹的刻痕。守卫在井口游荡，井底的暗格里据说藏着旅人急需的补给。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 11,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_orbs_well",
+            "managed_by": "llm_generated",
+            "name": "古井祭坛",
+            "poi_anchors": {
+              "poi_well_cache": {
+                "label": "井底暗格",
+                "x": 9,
+                "y": 8
+              },
+              "poi_well_rim": {
+                "label": "古井井口",
+                "x": 6,
+                "y": 4
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_plain_east_ruins": {
+            "description": "荒原东侧被风蚀残碑与碎石围出的废墟，残碑缝隙间有守卫游荡，地上还能见到散落的硬币。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 6
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 12,
+                  "y": 9
+                }
+              },
+              "exit_to_wind_grotto": {
+                "entry_coords": {
+                  "x": 11,
+                  "y": 10
+                },
+                "target_region_id": "reg_wind_grotto",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 7
+                }
+              }
+            },
+            "grid_size": {
+              "height": 12,
+              "width": 12
+            },
+            "id": "reg_plain_east_ruins",
+            "managed_by": "llm_generated",
+            "name": "风蚀残碑废墟",
+            "poi_anchors": {
+              "poi_ruins_old_camp": {
+                "label": "废弃营地",
+                "x": 3,
+                "y": 9
+              },
+              "poi_ruins_scavenger_cache": {
+                "label": "拾荒者的藏身处",
+                "x": 4,
+                "y": 3
+              },
+              "poi_ruins_wind_stone": {
+                "label": "风蚀残碑",
+                "x": 9,
+                "y": 3
+              }
+            },
+            "region_type": "exploration",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_to_orbs_plain": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 3
+                },
+                "target_region_id": "reg_orbs_plain",
+                "target_spawn": {
+                  "x": 8,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_wind_grotto": {
+            "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。地窟深处有守卫徘徊，还有被风沙封住的暗格。",
+            "exits": {
+              "exit_to_ruins": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 7
+                },
+                "target_region_id": "reg_plain_east_ruins",
+                "target_spawn": {
+                  "x": 9,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 14,
+              "width": 14
+            },
+            "id": "reg_wind_grotto",
+            "managed_by": "llm_generated",
+            "name": "风蚀地窟",
+            "poi_anchors": {
+              "poi_grotto_altar": {
+                "label": "地窟祭坛",
+                "x": 10,
+                "y": 4
+              },
+              "poi_grotto_cache": {
+                "label": "风沙暗格（守卫倒下后可开启）",
+                "x": 11,
+                "y": 9
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {
+          "we_plain_trial_echo": {
+            "affected_npc_ids": [
+              "npc_wanderer_scout",
+              "npc_sanctuary_keeper"
+            ],
+            "affected_region_ids": [
+              "reg_orbs_plain",
+              "reg_orbs_well",
+              "reg_plain_east_ruins"
+            ],
+            "delay_turns": 0,
+            "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。",
+            "effects": [
+              {
+                "key": "plain_well_known",
+                "op": "set_flag",
+                "value": true
+              },
+              {
+                "key": "plain_ruins_visited",
+                "op": "set_flag",
+                "value": false
+              }
+            ],
+            "id": "we_plain_trial_echo",
+            "status": "active",
+            "title": "荒原试炼的回响",
+            "trigger_condition": {
+              "encounter_id": "enc_plain_guard",
+              "predicate": "encounter_defeated"
+            }
+          },
+          "we_ruins_sweep_pledge": {
+            "affected_npc_ids": [
+              "npc_ruins_scavenger"
+            ],
+            "affected_region_ids": [
+              "reg_plain_east_ruins"
+            ],
+            "delay_turns": 0,
+            "description": "残碑守卫已被清理，废墟间的风变得通畅。拾荒者图恩开始相信这片废墟真能重新通行，并愿意兑现她承诺的钥匙与地窟路线。",
+            "effects": [
+              {
+                "delta": 5,
+                "npc_id": "npc_ruins_scavenger",
+                "op": "modify_npc_affinity"
+              },
+              {
+                "key": "plain_ruins_sweep_pledged",
+                "op": "set_flag",
+                "value": true
+              }
+            ],
+            "id": "we_ruins_sweep_pledge",
+            "status": "active",
+            "title": "残碑下的承诺",
+            "trigger_condition": {
+              "key": "plain_ruins_deal",
+              "predicate": "flag_equals",
+              "value": true
+            }
+          },
+          "we_scavenger_debt_paid": {
+            "affected_npc_ids": [
+              "npc_ruins_scavenger"
+            ],
+            "affected_region_ids": [
+              "reg_plain_east_ruins",
+              "reg_wind_grotto"
+            ],
+            "delay_turns": 0,
+            "description": "残碑旁的守卫被清掉后，拾荒者图恩兑现了她的承诺：残碑废墟重新可以通行，她也愿意把矿道与地窟的路线告诉冒险者。",
+            "effects": [
+              {
+                "delta": 5,
+                "npc_id": "npc_ruins_scavenger",
+                "op": "modify_npc_affinity"
+              }
+            ],
+            "id": "we_scavenger_debt_paid",
+            "status": "active",
+            "title": "图恩的债务已清",
+            "trigger_condition": {
+              "conditions": [
+                {
+                  "encounter_id": "enc_plain_ruins_guard",
+                  "predicate": "encounter_defeated"
+                },
+                {
+                  "key": "plain_ruins_sweep_reported",
+                  "predicate": "flag_equals",
+                  "value": true
+                }
+              ],
+              "predicate": "all_of"
+            }
+          }
+        }
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "enc_plain_guard": {
+            "defeated": true,
+            "engaged": true
+          },
+          "enc_plain_ruins_guard": {
+            "defeated": true,
+            "engaged": true
+          },
+          "enc_wind_grotto_guard": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_grotto_echo": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "wary",
+            "position": {
+              "x": 4,
+              "y": 8
+            },
+            "region_id": "reg_wind_grotto"
+          },
+          "npc_ruins_scavenger": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "region_id": "reg_plain_east_ruins"
+          },
+          "npc_sanctuary_keeper": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 3,
+              "y": 2
+            },
+            "region_id": "reg_sanctuary"
+          },
+          "npc_wanderer_scout": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 8,
+              "y": 10
+            },
+            "region_id": "reg_orbs_plain"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_wind_grotto",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_bomb": 1,
+            "item_key": 1,
+            "item_orb_fire": 1,
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 10,
+            "y": 3
+          }
+        },
+        "quest_runtime": {
+          "quest_orbs_plain_hunt": {
+            "completed_objectives": [
+              "defeat_guard"
+            ],
+            "state": "in_progress"
+          },
+          "quest_ruins_sweep": {
+            "completed_objectives": [
+              "clear_ruins"
+            ],
+            "state": "in_progress"
+          },
+          "quest_well_echo": {
+            "completed_objectives": [],
+            "state": "in_progress"
+          },
+          "quest_wind_grotto": {
+            "completed_objectives": [
+              "clear_grotto"
+            ],
+            "state": "in_progress"
+          }
+        },
+        "world_flags": {
+          "__evt__we_plain_trial_echo": "fired",
+          "__goal__opening_done": true,
+          "__goal__orb__item_orb_fire": "v11:obs_000008:item_pickup:item_orb_fire,enc_plain_guard",
+          "__loot__enc_plain_guard__item_orb_fire": true,
+          "__loot__enc_plain_ruins_guard__item_bomb": true,
+          "__loot__enc_plain_ruins_guard__item_key": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "plain_grotto_echo_met": false,
+          "plain_grotto_entered": true,
+          "plain_grotto_route_known": false,
+          "plain_guard_alerted": true,
+          "plain_ruins_deal": false,
+          "plain_ruins_sweep_done": true,
+          "plain_ruins_sweep_pledged": false,
+          "plain_ruins_sweep_reported": false,
+          "plain_ruins_visited": false,
+          "plain_scout_ready_given": true,
+          "plain_trial_reported": false,
+          "plain_trial_turnin_known": true,
+          "plain_well_known": true,
+          "quest_orbs_started": false,
+          "quest_wind_grotto_known": true
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:4682a3a8a03c9067a5a3c6bf7bdd9a78b7ca99b54e88cbf6eb83dd654bdbc9c7",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（8 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [
+              "npc_sanctuary_keeper",
+              "quest_orbs_plain_hunt"
+            ],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家接受了任务「荒原的第一道试炼」",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "quest_accepted",
+            "world_version": 4
+          },
+          {
+            "actor": "system",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v4_obs_000004_a2_r3 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家从序章圣殿前往宝珠荒原",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "region_transition",
+            "world_version": 6
+          },
+          {
+            "actor": "system",
+            "event_seq": 6,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v6_obs_000005_a2_r5 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "content_update",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [
+              "enc_plain_guard"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_engaged",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [
+              "enc_plain_guard",
+              "quest_orbs_plain_hunt"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家击败了敌人；任务「荒原的第一道试炼」目标完成：击败宝珠荒原上的石柱守卫",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "enemy_defeated",
+            "world_version": 9
+          },
+          {
+            "actor": "system",
+            "event_seq": 9,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v9_obs_000007_a3_r8 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "world_version": 10
+          },
+          {
+            "actor": "player",
+            "event_seq": 10,
+            "immutable_entity_refs": [
+              "item_orb_fire",
+              "we_plain_trial_echo"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家拾取了火之宝珠；世界事件「荒原试炼的回响」发生；获得火之宝珠（宝珠 1/4）",
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "item_pickup",
+            "world_version": 11
+          },
+          {
+            "actor": "system",
+            "event_seq": 11,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v11_obs_000008_a2_r10 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "content_update",
+            "world_version": 12
+          },
+          {
+            "actor": "player",
+            "event_seq": 12,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout",
+              "quest_well_echo"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家接受了任务「石柱下的回响」",
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "quest_accepted",
+            "world_version": 13
+          },
+          {
+            "actor": "player",
+            "event_seq": 13,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout",
+              "quest_wind_grotto"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家接受了任务「地窟中的风之回响」",
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "quest_accepted",
+            "world_version": 14
+          },
+          {
+            "actor": "system",
+            "event_seq": 14,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v14_obs_000010_a4_r15 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "content_update",
+            "world_version": 15
+          },
+          {
+            "actor": "player",
+            "event_seq": 15,
+            "immutable_entity_refs": [
+              "npc_wanderer_scout"
+            ],
+            "region_id": "reg_orbs_plain",
+            "summary": "玩家与荒原旅人·卡娅对话，选择「我已经准备好了。」",
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "dialogue_choice",
+            "world_version": 16
+          },
+          {
+            "actor": "system",
+            "event_seq": 16,
+            "immutable_entity_refs": [],
+            "region_id": "reg_orbs_plain",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v16_obs_000011_a5_r20 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:16Z",
+            "type": "content_update",
+            "world_version": 17
+          },
+          {
+            "actor": "player",
+            "event_seq": 17,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家从宝珠荒原前往风蚀残碑废墟",
+            "timestamp": "2026-01-01T00:00:17Z",
+            "type": "region_transition",
+            "world_version": 18
+          },
+          {
+            "actor": "system",
+            "event_seq": 18,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v18_obs_000013_a2_r22 已提交（4 项操作）",
+            "timestamp": "2026-01-01T00:00:18Z",
+            "type": "content_update",
+            "world_version": 19
+          },
+          {
+            "actor": "player",
+            "event_seq": 19,
+            "immutable_entity_refs": [
+              "enc_plain_ruins_guard"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:19Z",
+            "type": "enemy_engaged",
+            "world_version": 20
+          },
+          {
+            "actor": "player",
+            "event_seq": 20,
+            "immutable_entity_refs": [
+              "npc_ruins_scavenger",
+              "quest_ruins_sweep"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家接受了任务「残碑下的清路」",
+            "timestamp": "2026-01-01T00:00:20Z",
+            "type": "quest_accepted",
+            "world_version": 21
+          },
+          {
+            "actor": "system",
+            "event_seq": 21,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v21_obs_000015_a1_r23 已提交（2 项操作）",
+            "timestamp": "2026-01-01T00:00:21Z",
+            "type": "content_update",
+            "world_version": 22
+          },
+          {
+            "actor": "player",
+            "event_seq": 22,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家受到2点伤害，生命值20→18",
+            "timestamp": "2026-01-01T00:00:22Z",
+            "type": "player_damaged",
+            "world_version": 23
+          },
+          {
+            "actor": "player",
+            "event_seq": 23,
+            "immutable_entity_refs": [
+              "enc_plain_ruins_guard",
+              "quest_ruins_sweep"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家击败了敌人；任务「残碑下的清路」目标完成：击败风蚀残碑旁的守卫",
+            "timestamp": "2026-01-01T00:00:23Z",
+            "type": "enemy_defeated",
+            "world_version": 24
+          },
+          {
+            "actor": "system",
+            "event_seq": 24,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v24_obs_000017_a1_r24 已提交（4 项操作）",
+            "timestamp": "2026-01-01T00:00:24Z",
+            "type": "content_update",
+            "world_version": 25
+          },
+          {
+            "actor": "player",
+            "event_seq": 25,
+            "immutable_entity_refs": [
+              "item_key"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家拾取了钥匙",
+            "timestamp": "2026-01-01T00:00:25Z",
+            "type": "item_pickup",
+            "world_version": 26
+          },
+          {
+            "actor": "system",
+            "event_seq": 26,
+            "immutable_entity_refs": [],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v26_obs_000018_a1_r25 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:26Z",
+            "type": "content_update",
+            "world_version": 27
+          },
+          {
+            "actor": "player",
+            "event_seq": 27,
+            "immutable_entity_refs": [
+              "item_bomb"
+            ],
+            "region_id": "reg_plain_east_ruins",
+            "summary": "玩家拾取了炸弹",
+            "timestamp": "2026-01-01T00:00:27Z",
+            "type": "item_pickup",
+            "world_version": 28
+          },
+          {
+            "actor": "player",
+            "event_seq": 28,
+            "immutable_entity_refs": [],
+            "region_id": "reg_wind_grotto",
+            "summary": "玩家从风蚀残碑废墟前往风蚀地窟",
+            "timestamp": "2026-01-01T00:00:28Z",
+            "type": "region_transition",
+            "world_version": 29
+          },
+          {
+            "actor": "system",
+            "event_seq": 29,
+            "immutable_entity_refs": [],
+            "region_id": "reg_wind_grotto",
+            "summary": "内容更新 b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v29_obs_000020_a3_r31 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:29Z",
+            "type": "content_update",
+            "world_version": 30
+          },
+          {
+            "actor": "player",
+            "event_seq": 30,
+            "immutable_entity_refs": [
+              "enc_wind_grotto_guard"
+            ],
+            "region_id": "reg_wind_grotto",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:30Z",
+            "type": "enemy_engaged",
+            "world_version": 31
+          },
+          {
+            "actor": "player",
+            "event_seq": 31,
+            "immutable_entity_refs": [
+              "enc_wind_grotto_guard",
+              "quest_wind_grotto"
+            ],
+            "region_id": "reg_wind_grotto",
+            "summary": "玩家击败了敌人；任务「地窟中的风之回响」目标完成：击败风蚀地窟祭坛旁的守卫",
+            "timestamp": "2026-01-01T00:00:31Z",
+            "type": "enemy_defeated",
+            "world_version": 32
+          }
+        ]
+      },
+      "world_version": 32
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:3620f75f9afcb59e0092228dfc99e0c915b1a0664c71534b7d2afd909cecba30",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "738c988007af4af091a0a2a7d8f21d3e",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家在风蚀地窟击败祭坛守卫后，让地窟残影赛尔进入“风声已静”状态，指引玩家前往已解锁的风沙暗格取得风之宝珠，并更新世界的可玩路径。",
+      "operations": [
+        {
+          "op_id": "op_update_grotto_echo_dialogues",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_grotto_echo",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫已被击败，残影赛尔应提示暗格已可开启并见证风之宝珠。",
+          "kind": "standard",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "……风声静了半拍。你砍倒了祭坛旁的守卫，地窟的回声第一次这么清楚。祭坛后头的风沙暗格现在能开了——里头就是风之宝珠。去拿吧，那是你挣来的。",
+                "choices": [
+                  {
+                    "id": "echo_cache_after",
+                    "text": "暗格在哪儿？",
+                    "next_node": "cache"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "echo_wind",
+                    "text": "风之宝珠已在我手中。",
+                    "next_node": "wind_taken"
+                  },
+                  {
+                    "id": "echo_bye",
+                    "text": "我先去探路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "cache": {
+                "text": "祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫已经倒下，风也停了——现在过去，暗格一推就开。里头不只是宝珠，还有些能撑你走下一段路的东西。",
+                "choices": [
+                  {
+                    "id": "cache_back",
+                    "text": "记下了。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_plain_wanderer_grotto_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒原旅人卡娅应能根据玩家在地窟的进展给出下一步指引。",
+          "kind": "standard",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "text": "守卫在哪里？",
+                    "next_node": "guard"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "text": "我已经接下试炼，该怎么打？",
+                    "next_node": "trial_hint"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "荒原上还有别的古老遗迹吗？",
+                    "next_node": "well_hint"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "ask_grotto",
+                    "text": "残碑废墟下面有什么？",
+                    "next_node": "grotto_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_grotto",
+                    "text": "我已击败地窟祭坛旁的守卫。",
+                    "next_node": "grotto_done"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "text": "我已经准备好了。",
+                    "next_node": "ready_reply"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "先这样吧。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "grotto_done": {
+                "text": "地窟的风声停了……你击败了祭坛旁的守卫，暗格应该也能开了。去把风之宝珠收好，那是你应得的。剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。",
+                "choices": [
+                  {
+                    "id": "grotto_done_back",
+                    "text": "我会继续追寻宝珠。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_scavenger_sweep_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_scavenger",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "残碑守卫已被清理，拾荒者图恩应兑现承诺并指路。",
+          "kind": "standard",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。",
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_visited",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ask_grotto",
+                    "text": "地窟入口在哪？",
+                    "next_node": "grotto"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "古井那边有什么值得跑一趟？",
+                    "next_node": "well"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": false
+                    },
+                    "id": "deal_once",
+                    "text": "我替你清掉残碑旁的守卫。",
+                    "next_node": "deal"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": true
+                    },
+                    "id": "ask_contract",
+                    "text": "我接了你的委托，残碑守卫该怎么打？",
+                    "next_node": "contract_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_ruins_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_sweep",
+                    "text": "残碑旁的守卫已经清掉了，我来领承诺。",
+                    "next_node": "sweep_done"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我再四处看看。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_sanctuary_keeper_wind_seen",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿守护者应能回应风之宝珠的取得并指引后续。",
+          "kind": "standard",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？",
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "text": "荒原上有哪些线索？",
+                    "next_node": "hint"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "text": "我愿意去寻找宝珠。",
+                    "next_node": "bless"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "effects": [
+                      {
+                        "key": "plain_trial_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_sanctuary_keeper",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "report_trial",
+                    "text": "我已击败石柱旁的守卫。",
+                    "next_node": "trial_rewarded"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_fire",
+                    "text": "我已取得火之宝珠。",
+                    "next_node": "fire_seen"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_wind",
+                    "text": "我已取得风之宝珠。",
+                    "next_node": "wind_seen"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind_seen": {
+                "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。",
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "text": "我会继续追寻。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_grotto_cache_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_wind_grotto",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫倒下后风沙暗格应能被发现，需要更新地窟描述以反映可开启状态。",
+          "kind": "standard",
+          "patch": {
+            "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。祭坛旁的守卫已被击败，风沙暗格此刻可被开启，里面藏着风之宝珠与补给。",
+            "poi_anchors": {
+              "poi_grotto_cache": {
+                "label": "风沙暗格（已可开启）",
+                "x": 11,
+                "y": 9
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_encounter_grotto_guard_inactive",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_wind_grotto_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "该遭遇已被玩家击败，标记为不活跃以免重复触发。",
+          "kind": "standard",
+          "patch": {
+            "status": "inactive"
+          }
+        },
+        {
+          "op_id": "op_update_quest_wind_grotto_completion",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_wind_grotto",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务目标已完成，可将任务状态推进至交付阶段。",
+          "kind": "standard",
+          "patch": {
+            "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。你已清理祭坛旁的守卫，探明地窟中的暗格，取回了风之宝珠。向荒原旅人卡娅回报吧。",
+            "objectives": {
+              "clear_grotto": {
+                "completion_condition": {
+                  "encounter_id": "enc_wind_grotto_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀地窟祭坛旁的守卫"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_world_event_grotto_echo",
+          "op": "update",
+          "domain": "world_events",
+          "target_id": "we_plain_trial_echo",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "地窟守卫倒下后，世界状态可记录风声止息与暗格开启。",
+          "kind": "standard",
+          "patch": {
+            "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。地窟守卫被击败后，风声静了，风沙暗格现已可开启。",
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_world_event_grotto_cleared",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "$tmp_grotto_cleared_event",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增世界事件以记录地窟守卫被击败后暗格开启、风声止息。",
+          "kind": "standard",
+          "patch": {
+            "id": "we_grotto_cleared_echo",
+            "title": "地窟的风声止息",
+            "description": "祭坛旁的守卫倒下后，地窟的风声静了半拍，风沙暗格从石壁后显现，风之宝珠与补给正等待取走。",
+            "affected_region_ids": [
+              "reg_wind_grotto"
+            ],
+            "affected_npc_ids": [
+              "npc_grotto_echo",
+              "npc_wanderer_scout"
+            ],
+            "trigger_condition": {
+              "encounter_id": "enc_wind_grotto_guard",
+              "predicate": "encounter_defeated"
+            },
+            "effects": [
+              {
+                "key": "wind_grotto_dead_guard_cleared",
+                "op": "set_flag",
+                "value": true
+              }
+            ],
+            "status": "active"
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_grotto_echo_disposition_friendly",
+          "path": "npc_runtime.npc_grotto_echo.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家击败了守卫，地窟残影赛尔开始信任玩家。"
+        },
+        {
+          "adjustment_id": "adj_set_flag_grotto_cleared",
+          "path": "world_flags.wind_grotto_dead_guard_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录地窟守卫已被击败，暗格可开启。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家在风蚀地窟击败祭坛守卫后，让地窟残影赛尔进入“风声已静”状态，指引玩家前往已解锁的风沙暗格取得风之宝珠，并更新世界的可玩路径。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_update_grotto_echo_dialogues\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_grotto_echo\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"守卫已被击败，残影赛尔应提示暗格已可开启并见证风之宝珠。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"……风声静了半拍。你砍倒了祭坛旁的守卫，地窟的回声第一次这么清楚。祭坛后头的风沙暗格现在能开了——里头就是风之宝珠。去拿吧，那是你挣来的。\",\n            \"choices\": [\n              {\n                \"id\": \"echo_cache_after\",\n                \"text\": \"暗格在哪儿？\",\n                \"next_node\": \"cache\"\n              },\n              {\n                \"condition\": {\n                  \"item_id\": \"item_orb_wind\",\n                  \"predicate\": \"has_item\"\n                },\n                \"id\": \"echo_wind\",\n                \"text\": \"风之宝珠已在我手中。\",\n                \"next_node\": \"wind_taken\"\n              },\n              {\n                \"id\": \"echo_bye\",\n                \"text\": \"我先去探路。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"cache\": {\n            \"text\": \"祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫已经倒下，风也停了——现在过去，暗格一推就开。里头不只是宝珠，还有些能撑你走下一段路的东西。\",\n            \"choices\": [\n              {\n                \"id\": \"cache_back\",\n                \"text\": \"记下了。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_plain_wanderer_grotto_done\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_plain_wanderer\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"荒原旅人卡娅应能根据玩家在地窟的进展给出下一步指引。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_guard\",\n                \"text\": \"守卫在哪里？\",\n                \"next_node\": \"guard\"\n              },\n              {\n                \"id\": \"ask_trial\",\n                \"text\": \"我已经接下试炼，该怎么打？\",\n                \"next_node\": \"trial_hint\"\n              },\n              {\n                \"id\": \"ask_well\",\n                \"text\": \"荒原上还有别的古老遗迹吗？\",\n                \"next_node\": \"well_hint\"\n              },\n              {\n                \"condition\": {\n                  \"item_id\": \"item_orb_fire\",\n                  \"predicate\": \"has_item\"\n                },\n                \"id\": \"ask_grotto\",\n                \"text\": \"残碑废墟下面有什么？\",\n                \"next_node\": \"grotto_hint\"\n              },\n              {\n                \"condition\": {\n                  \"encounter_id\": \"enc_wind_grotto_guard\",\n                  \"predicate\": \"encounter_defeated\"\n                },\n                \"id\": \"report_grotto\",\n                \"text\": \"我已击败地窟祭坛旁的守卫。\",\n                \"next_node\": \"grotto_done\"\n              },\n              {\n                \"effects\": [\n                  {\n                    \"key\": \"plain_guard_alerted\",\n                    \"op\": \"set_flag\",\n                    \"value\": true\n                  }\n                ],\n                \"id\": \"ready\",\n                \"text\": \"我已经准备好了。\",\n                \"next_node\": \"ready_reply\"\n              },\n              {\n                \"id\": \"bye\",\n                \"text\": \"先这样吧。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"grotto_done\": {\n            \"text\": \"地窟的风声停了……你击败了祭坛旁的守卫，暗格应该也能开了。去把风之宝珠收好，那是你应得的。剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。\",\n            \"choices\": [\n              {\n                \"id\": \"grotto_done_back\",\n                \"text\": \"我会继续追寻宝珠。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_scavenger_sweep_done\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_ruins_scavenger\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"残碑守卫已被清理，拾荒者图恩应兑现承诺并指路。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。\",\n            \"choices\": [\n              {\n                \"effects\": [\n                  {\n                    \"key\": \"plain_ruins_visited\",\n                    \"op\": \"set_flag\",\n                    \"value\": true\n                  }\n                ],\n                \"id\": \"ask_grotto\",\n                \"text\": \"地窟入口在哪？\",\n                \"next_node\": \"grotto\"\n              },\n              {\n                \"id\": \"ask_well\",\n                \"text\": \"古井那边有什么值得跑一趟？\",\n                \"next_node\": \"well\"\n              },\n              {\n                \"condition\": {\n                  \"key\": \"plain_ruins_deal\",\n                  \"predicate\": \"flag_equals\",\n                  \"value\": false\n                },\n                \"id\": \"deal_once\",\n                \"text\": \"我替你清掉残碑旁的守卫。\",\n                \"next_node\": \"deal\"\n              },\n              {\n                \"condition\": {\n                  \"key\": \"plain_ruins_deal\",\n                  \"predicate\": \"flag_equals\",\n                  \"value\": true\n                },\n                \"id\": \"ask_contract\",\n                \"text\": \"我接了你的委托，残碑守卫该怎么打？\",\n                \"next_node\": \"contract_hint\"\n              },\n              {\n                \"condition\": {\n                  \"encounter_id\": \"enc_plain_ruins_guard\",\n                  \"predicate\": \"encounter_defeated\"\n                },\n                \"id\": \"report_sweep\",\n                \"text\": \"残碑旁的守卫已经清掉了，我来领承诺。\",\n                \"next_node\": \"sweep_done\"\n              },\n              {\n                \"id\": \"bye\",\n                \"text\": \"我再四处看看。\",\n                \"next_node\": null\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_sanctuary_keeper_wind_seen\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_sanctuary_keeper\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"圣殿守护者应能回应风之宝珠的取得并指引后续。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？\",\n            \"choices\": [\n              {\n                \"id\": \"ask_plain\",\n                \"text\": \"荒原上有哪些线索？\",\n                \"next_node\": \"hint\"\n              },\n              {\n                \"effects\": [\n                  {\n                    \"key\": \"quest_orbs_started\",\n                    \"op\": \"set_flag\",\n                    \"value\": true\n                  }\n                ],\n                \"id\": \"accept_quest\",\n                \"text\": \"我愿意去寻找宝珠。\",\n                \"next_node\": \"bless\"\n              },\n              {\n                \"condition\": {\n                  \"encounter_id\": \"enc_plain_guard\",\n                  \"predicate\": \"encounter_defeated\"\n                },\n                \"effects\": [\n                  {\n                    \"key\": \"plain_trial_reported\",\n                    \"op\": \"set_flag\",\n                    \"value\": true\n                  },\n                  {\n                    \"delta\": 10,\n                    \"npc_id\": \"npc_sanctuary_keeper\",\n                    \"op\": \"modify_npc_affinity\"\n                  }\n                ],\n                \"id\": \"report_trial\",\n                \"text\": \"我已击败石柱旁的守卫。\",\n                \"next_node\": \"trial_rewarded\"\n              },\n              {\n                \"condition\": {\n                  \"item_id\": \"item_orb_fire\",\n                  \"predicate\": \"has_item\"\n                },\n                \"id\": \"show_fire\",\n                \"text\": \"我已取得火之宝珠。\",\n                \"next_node\": \"fire_seen\"\n              },\n              {\n                \"condition\": {\n                  \"item_id\": \"item_orb_wind\",\n                  \"predicate\": \"has_item\"\n                },\n                \"id\": \"show_wind\",\n                \"text\": \"我已取得风之宝珠。\",\n                \"next_node\": \"wind_seen\"\n              },\n              {\n                \"id\": \"bye\",\n                \"text\": \"我这就出发。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"wind_seen\": {\n            \"text\": \"风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。\",\n            \"choices\": [\n              {\n                \"id\": \"wind_back\",\n                \"text\": \"我会继续追寻。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_region_grotto_cache_desc\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_wind_grotto\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"守卫倒下后风沙暗格应能被发现，需要更新地窟描述以反映可开启状态。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"description\": \"风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。祭坛旁的守卫已被击败，风沙暗格此刻可被开启，里面藏着风之宝珠与补给。\",\n        \"poi_anchors\": {\n          \"poi_grotto_cache\": {\n            \"label\": \"风沙暗格（已可开启）\",\n            \"x\": 11,\n            \"y\": 9\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_encounter_grotto_guard_inactive\",\n      \"op\": \"update\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_wind_grotto_guard\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"该遭遇已被玩家击败，标记为不活跃以免重复触发。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"status\": \"inactive\"\n      }\n    },\n    {\n      \"op_id\": \"op_update_quest_wind_grotto_completion\",\n      \"op\": \"update\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_wind_grotto\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"任务目标已完成，可将任务状态推进至交付阶段。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"description\": \"风蚀残碑下的地窟深处仍回荡着宝珠的余音。你已清理祭坛旁的守卫，探明地窟中的暗格，取回了风之宝珠。向荒原旅人卡娅回报吧。\",\n        \"objectives\": {\n          \"clear_grotto\": {\n            \"completion_condition\": {\n              \"encounter_id\": \"enc_wind_grotto_guard\",\n              \"predicate\": \"encounter_defeated\"\n            },\n            \"description\": \"击败风蚀地窟祭坛旁的守卫\"\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_world_event_grotto_echo\",\n      \"op\": \"update\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"we_plain_trial_echo\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"地窟守卫倒下后，世界状态可记录风声止息与暗格开启。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"description\": \"石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。地窟守卫被击败后，风声静了，风沙暗格现已可开启。\",\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_world_event_grotto_cleared\",\n      \"op\": \"create\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"$tmp_grotto_cleared_event\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"新增世界事件以记录地窟守卫被击败后暗格开启、风声止息。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"we_grotto_cleared_echo\",\n        \"title\": \"地窟的风声止息\",\n        \"description\": \"祭坛旁的守卫倒下后，地窟的风声静了半拍，风沙暗格从石壁后显现，风之宝珠与补给正等待取走。\",\n        \"affected_region_ids\": [\n          \"reg_wind_grotto\"\n        ],\n        \"affected_npc_ids\": [\n          \"npc_grotto_echo\",\n          \"npc_wanderer_scout\"\n        ],\n        \"trigger_condition\": {\n          \"encounter_id\": \"enc_wind_grotto_guard\",\n          \"predicate\": \"encounter_defeated\"\n        },\n        \"effects\": [\n          {\n            \"key\": \"wind_grotto_dead_guard_cleared\",\n            \"op\": \"set_flag\",\n            \"value\": true\n          }\n        ],\n        \"status\": \"active\"\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_grotto_echo_disposition_friendly\",\n      \"path\": \"npc_runtime.npc_grotto_echo.disposition_to_player\",\n      \"value\": \"friendly\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"玩家击败了守卫，地窟残影赛尔开始信任玩家。\"\n    },\n    {\n      \"adjustment_id\": \"adj_set_flag_grotto_cleared\",\n      \"path\": \"world_flags.wind_grotto_dead_guard_cleared\",\n      \"value\": true,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"记录地窟守卫已被击败，暗格可开启。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "41610074-1619-4ba1-ab05-2419a00196a6",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796543229,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "738c988007af4af091a0a2a7d8f21d3e",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 18646,
+          "output_tokens": 3624,
+          "total_tokens": 22270,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 3624,
+          "prompt_tokens": 18646,
+          "total_tokens": 22270,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6656,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6656,
+          "prompt_cache_miss_tokens": 11990
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.007985736,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 11141.787,
+          "extraction_ms": null,
+          "validation_ms": 1.529
+        },
+        "started_at_utc": "2026-12-06T07:47:09.478+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:3620f75f9afcb59e0092228dfc99e0c915b1a0664c71534b7d2afd909cecba30"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 56399,
+      "utf8_bytes": 64000,
+      "estimated_tokens": 56423
+    },
+    "timings_ms": {
+      "total": 11145.672
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家在风蚀地窟击败祭坛守卫后，让地窟残影赛尔进入“风声已静”状态，指引玩家前往已解锁的风沙暗格取得风之宝珠，并更新世界的可玩路径。",
+      "operations": [
+        {
+          "op_id": "op_update_grotto_echo_dialogues",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_grotto_echo",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "……风声静了半拍。你砍倒了祭坛旁的守卫，地窟的回声第一次这么清楚。祭坛后头的风沙暗格现在能开了——里头就是风之宝珠。去拿吧，那是你挣来的。",
+                "choices": [
+                  {
+                    "id": "echo_cache_after",
+                    "text": "暗格在哪儿？",
+                    "next_node": "cache"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "echo_wind",
+                    "text": "风之宝珠已在我手中。",
+                    "next_node": "wind_taken"
+                  },
+                  {
+                    "id": "echo_bye",
+                    "text": "我先去探路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "cache": {
+                "text": "祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫已经倒下，风也停了——现在过去，暗格一推就开。里头不只是宝珠，还有些能撑你走下一段路的东西。",
+                "choices": [
+                  {
+                    "id": "cache_back",
+                    "text": "记下了。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫已被击败，残影赛尔应提示暗格已可开启并见证风之宝珠。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_plain_wanderer_grotto_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "text": "守卫在哪里？",
+                    "next_node": "guard"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "text": "我已经接下试炼，该怎么打？",
+                    "next_node": "trial_hint"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "荒原上还有别的古老遗迹吗？",
+                    "next_node": "well_hint"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "ask_grotto",
+                    "text": "残碑废墟下面有什么？",
+                    "next_node": "grotto_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_grotto",
+                    "text": "我已击败地窟祭坛旁的守卫。",
+                    "next_node": "grotto_done"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "text": "我已经准备好了。",
+                    "next_node": "ready_reply"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "先这样吧。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "grotto_done": {
+                "text": "地窟的风声停了……你击败了祭坛旁的守卫，暗格应该也能开了。去把风之宝珠收好，那是你应得的。剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。",
+                "choices": [
+                  {
+                    "id": "grotto_done_back",
+                    "text": "我会继续追寻宝珠。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒原旅人卡娅应能根据玩家在地窟的进展给出下一步指引。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_scavenger_sweep_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_scavenger",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。",
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_visited",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ask_grotto",
+                    "text": "地窟入口在哪？",
+                    "next_node": "grotto"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "古井那边有什么值得跑一趟？",
+                    "next_node": "well"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": false
+                    },
+                    "id": "deal_once",
+                    "text": "我替你清掉残碑旁的守卫。",
+                    "next_node": "deal"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": true
+                    },
+                    "id": "ask_contract",
+                    "text": "我接了你的委托，残碑守卫该怎么打？",
+                    "next_node": "contract_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_ruins_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_sweep",
+                    "text": "残碑旁的守卫已经清掉了，我来领承诺。",
+                    "next_node": "sweep_done"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我再四处看看。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "残碑守卫已被清理，拾荒者图恩应兑现承诺并指路。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_sanctuary_keeper_wind_seen",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？",
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "text": "荒原上有哪些线索？",
+                    "next_node": "hint"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "text": "我愿意去寻找宝珠。",
+                    "next_node": "bless"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "effects": [
+                      {
+                        "key": "plain_trial_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_sanctuary_keeper",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "report_trial",
+                    "text": "我已击败石柱旁的守卫。",
+                    "next_node": "trial_rewarded"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_fire",
+                    "text": "我已取得火之宝珠。",
+                    "next_node": "fire_seen"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_wind",
+                    "text": "我已取得风之宝珠。",
+                    "next_node": "wind_seen"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind_seen": {
+                "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。",
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "text": "我会继续追寻。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿守护者应能回应风之宝珠的取得并指引后续。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_region_grotto_cache_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_wind_grotto",
+          "patch": {
+            "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。祭坛旁的守卫已被击败，风沙暗格此刻可被开启，里面藏着风之宝珠与补给。",
+            "poi_anchors": {
+              "poi_grotto_cache": {
+                "label": "风沙暗格（已可开启）",
+                "x": 11,
+                "y": 9
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫倒下后风沙暗格应能被发现，需要更新地窟描述以反映可开启状态。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_encounter_grotto_guard_inactive",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_wind_grotto_guard",
+          "patch": {
+            "status": "inactive"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "该遭遇已被玩家击败，标记为不活跃以免重复触发。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_quest_wind_grotto_completion",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_wind_grotto",
+          "patch": {
+            "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。你已清理祭坛旁的守卫，探明地窟中的暗格，取回了风之宝珠。向荒原旅人卡娅回报吧。",
+            "objectives": {
+              "clear_grotto": {
+                "completion_condition": {
+                  "encounter_id": "enc_wind_grotto_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀地窟祭坛旁的守卫"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务目标已完成，可将任务状态推进至交付阶段。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_world_event_grotto_echo",
+          "op": "update",
+          "domain": "world_events",
+          "target_id": "we_plain_trial_echo",
+          "patch": {
+            "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。地窟守卫被击败后，风声静了，风沙暗格现已可开启。",
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "地窟守卫倒下后，世界状态可记录风声止息与暗格开启。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_world_event_grotto_cleared",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "$tmp_grotto_cleared_event",
+          "patch": {
+            "id": "we_grotto_cleared_echo",
+            "title": "地窟的风声止息",
+            "description": "祭坛旁的守卫倒下后，地窟的风声静了半拍，风沙暗格从石壁后显现，风之宝珠与补给正等待取走。",
+            "affected_region_ids": [
+              "reg_wind_grotto"
+            ],
+            "affected_npc_ids": [
+              "npc_grotto_echo",
+              "npc_wanderer_scout"
+            ],
+            "trigger_condition": {
+              "encounter_id": "enc_wind_grotto_guard",
+              "predicate": "encounter_defeated"
+            },
+            "effects": [
+              {
+                "key": "wind_grotto_dead_guard_cleared",
+                "op": "set_flag",
+                "value": true
+              }
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增世界事件以记录地窟守卫被击败后暗格开启、风声止息。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_grotto_echo_disposition_friendly",
+          "path": "npc_runtime.npc_grotto_echo.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家击败了守卫，地窟残影赛尔开始信任玩家。"
+        },
+        {
+          "adjustment_id": "adj_set_flag_grotto_cleared",
+          "path": "world_flags.wind_grotto_dead_guard_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录地窟守卫已被击败，暗格可开启。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_update_grotto_echo_dialogues",
+        "outputs": [
+          {
+            "operation_id": "op_update_grotto_echo_dialogues"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_update_plain_wanderer_grotto_done",
+        "outputs": [
+          {
+            "operation_id": "op_update_plain_wanderer_grotto_done"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_update_scavenger_sweep_done",
+        "outputs": [
+          {
+            "operation_id": "op_update_scavenger_sweep_done"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_update_sanctuary_keeper_wind_seen",
+        "outputs": [
+          {
+            "operation_id": "op_update_sanctuary_keeper_wind_seen"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_update_region_grotto_cache_desc",
+        "outputs": [
+          {
+            "operation_id": "op_update_region_grotto_cache_desc"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_update_encounter_grotto_guard_inactive",
+        "outputs": [
+          {
+            "operation_id": "op_update_encounter_grotto_guard_inactive"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "op_id": "op_update_quest_wind_grotto_completion",
+        "outputs": [
+          {
+            "operation_id": "op_update_quest_wind_grotto_completion"
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "op_id": "op_update_world_event_grotto_echo",
+        "outputs": [
+          {
+            "operation_id": "op_update_world_event_grotto_echo"
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "op_id": "op_create_world_event_grotto_cleared",
+        "outputs": [
+          {
+            "operation_id": "op_create_world_event_grotto_cleared"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_grotto_echo_disposition_friendly",
+        "path": "npc_runtime.npc_grotto_echo.disposition_to_player"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_set_flag_grotto_cleared",
+        "path": "world_flags.wind_grotto_dead_guard_cleared"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家在风蚀地窟击败祭坛守卫后，让地窟残影赛尔进入“风声已静”状态，指引玩家前往已解锁的风沙暗格取得风之宝珠，并更新世界的可玩路径。",
+    "operations": [
+      {
+        "op_id": "op_update_grotto_echo_dialogues",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_grotto_echo",
+        "patch": {
+          "nodes": {
+            "root": {
+              "text": "……风声静了半拍。你砍倒了祭坛旁的守卫，地窟的回声第一次这么清楚。祭坛后头的风沙暗格现在能开了——里头就是风之宝珠。去拿吧，那是你挣来的。",
+              "choices": [
+                {
+                  "id": "echo_cache_after",
+                  "text": "暗格在哪儿？",
+                  "next_node": "cache"
+                },
+                {
+                  "condition": {
+                    "item_id": "item_orb_wind",
+                    "predicate": "has_item"
+                  },
+                  "id": "echo_wind",
+                  "text": "风之宝珠已在我手中。",
+                  "next_node": "wind_taken"
+                },
+                {
+                  "id": "echo_bye",
+                  "text": "我先去探路。",
+                  "next_node": null
+                }
+              ]
+            },
+            "cache": {
+              "text": "祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫已经倒下，风也停了——现在过去，暗格一推就开。里头不只是宝珠，还有些能撑你走下一段路的东西。",
+              "choices": [
+                {
+                  "id": "cache_back",
+                  "text": "记下了。",
+                  "next_node": "root"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守卫已被击败，残影赛尔应提示暗格已可开启并见证风之宝珠。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_plain_wanderer_grotto_done",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_plain_wanderer",
+        "patch": {
+          "nodes": {
+            "root": {
+              "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。",
+              "choices": [
+                {
+                  "id": "ask_guard",
+                  "text": "守卫在哪里？",
+                  "next_node": "guard"
+                },
+                {
+                  "id": "ask_trial",
+                  "text": "我已经接下试炼，该怎么打？",
+                  "next_node": "trial_hint"
+                },
+                {
+                  "id": "ask_well",
+                  "text": "荒原上还有别的古老遗迹吗？",
+                  "next_node": "well_hint"
+                },
+                {
+                  "condition": {
+                    "item_id": "item_orb_fire",
+                    "predicate": "has_item"
+                  },
+                  "id": "ask_grotto",
+                  "text": "残碑废墟下面有什么？",
+                  "next_node": "grotto_hint"
+                },
+                {
+                  "condition": {
+                    "encounter_id": "enc_wind_grotto_guard",
+                    "predicate": "encounter_defeated"
+                  },
+                  "id": "report_grotto",
+                  "text": "我已击败地窟祭坛旁的守卫。",
+                  "next_node": "grotto_done"
+                },
+                {
+                  "effects": [
+                    {
+                      "key": "plain_guard_alerted",
+                      "op": "set_flag",
+                      "value": true
+                    }
+                  ],
+                  "id": "ready",
+                  "text": "我已经准备好了。",
+                  "next_node": "ready_reply"
+                },
+                {
+                  "id": "bye",
+                  "text": "先这样吧。",
+                  "next_node": null
+                }
+              ]
+            },
+            "grotto_done": {
+              "text": "地窟的风声停了……你击败了祭坛旁的守卫，暗格应该也能开了。去把风之宝珠收好，那是你应得的。剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。",
+              "choices": [
+                {
+                  "id": "grotto_done_back",
+                  "text": "我会继续追寻宝珠。",
+                  "next_node": "root"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "荒原旅人卡娅应能根据玩家在地窟的进展给出下一步指引。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_scavenger_sweep_done",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_ruins_scavenger",
+        "patch": {
+          "nodes": {
+            "root": {
+              "text": "嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。",
+              "choices": [
+                {
+                  "effects": [
+                    {
+                      "key": "plain_ruins_visited",
+                      "op": "set_flag",
+                      "value": true
+                    }
+                  ],
+                  "id": "ask_grotto",
+                  "text": "地窟入口在哪？",
+                  "next_node": "grotto"
+                },
+                {
+                  "id": "ask_well",
+                  "text": "古井那边有什么值得跑一趟？",
+                  "next_node": "well"
+                },
+                {
+                  "condition": {
+                    "key": "plain_ruins_deal",
+                    "predicate": "flag_equals",
+                    "value": false
+                  },
+                  "id": "deal_once",
+                  "text": "我替你清掉残碑旁的守卫。",
+                  "next_node": "deal"
+                },
+                {
+                  "condition": {
+                    "key": "plain_ruins_deal",
+                    "predicate": "flag_equals",
+                    "value": true
+                  },
+                  "id": "ask_contract",
+                  "text": "我接了你的委托，残碑守卫该怎么打？",
+                  "next_node": "contract_hint"
+                },
+                {
+                  "condition": {
+                    "encounter_id": "enc_plain_ruins_guard",
+                    "predicate": "encounter_defeated"
+                  },
+                  "id": "report_sweep",
+                  "text": "残碑旁的守卫已经清掉了，我来领承诺。",
+                  "next_node": "sweep_done"
+                },
+                {
+                  "id": "bye",
+                  "text": "我再四处看看。",
+                  "next_node": null
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "残碑守卫已被清理，拾荒者图恩应兑现承诺并指路。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_sanctuary_keeper_wind_seen",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctuary_keeper",
+        "patch": {
+          "nodes": {
+            "root": {
+              "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？",
+              "choices": [
+                {
+                  "id": "ask_plain",
+                  "text": "荒原上有哪些线索？",
+                  "next_node": "hint"
+                },
+                {
+                  "effects": [
+                    {
+                      "key": "quest_orbs_started",
+                      "op": "set_flag",
+                      "value": true
+                    }
+                  ],
+                  "id": "accept_quest",
+                  "text": "我愿意去寻找宝珠。",
+                  "next_node": "bless"
+                },
+                {
+                  "condition": {
+                    "encounter_id": "enc_plain_guard",
+                    "predicate": "encounter_defeated"
+                  },
+                  "effects": [
+                    {
+                      "key": "plain_trial_reported",
+                      "op": "set_flag",
+                      "value": true
+                    },
+                    {
+                      "delta": 10,
+                      "npc_id": "npc_sanctuary_keeper",
+                      "op": "modify_npc_affinity"
+                    }
+                  ],
+                  "id": "report_trial",
+                  "text": "我已击败石柱旁的守卫。",
+                  "next_node": "trial_rewarded"
+                },
+                {
+                  "condition": {
+                    "item_id": "item_orb_fire",
+                    "predicate": "has_item"
+                  },
+                  "id": "show_fire",
+                  "text": "我已取得火之宝珠。",
+                  "next_node": "fire_seen"
+                },
+                {
+                  "condition": {
+                    "item_id": "item_orb_wind",
+                    "predicate": "has_item"
+                  },
+                  "id": "show_wind",
+                  "text": "我已取得风之宝珠。",
+                  "next_node": "wind_seen"
+                },
+                {
+                  "id": "bye",
+                  "text": "我这就出发。",
+                  "next_node": null
+                }
+              ]
+            },
+            "wind_seen": {
+              "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。",
+              "choices": [
+                {
+                  "id": "wind_back",
+                  "text": "我会继续追寻。",
+                  "next_node": "root"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "圣殿守护者应能回应风之宝珠的取得并指引后续。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_region_grotto_cache_desc",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_wind_grotto",
+        "patch": {
+          "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。祭坛旁的守卫已被击败，风沙暗格此刻可被开启，里面藏着风之宝珠与补给。",
+          "poi_anchors": {
+            "poi_grotto_cache": {
+              "label": "风沙暗格（已可开启）",
+              "x": 11,
+              "y": 9
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守卫倒下后风沙暗格应能被发现，需要更新地窟描述以反映可开启状态。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_encounter_grotto_guard_inactive",
+        "op": "update",
+        "domain": "encounters",
+        "target_id": "enc_wind_grotto_guard",
+        "patch": {
+          "status": "inactive"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "该遭遇已被玩家击败，标记为不活跃以免重复触发。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_quest_wind_grotto_completion",
+        "op": "update",
+        "domain": "quests",
+        "target_id": "quest_wind_grotto",
+        "patch": {
+          "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。你已清理祭坛旁的守卫，探明地窟中的暗格，取回了风之宝珠。向荒原旅人卡娅回报吧。",
+          "objectives": {
+            "clear_grotto": {
+              "completion_condition": {
+                "encounter_id": "enc_wind_grotto_guard",
+                "predicate": "encounter_defeated"
+              },
+              "description": "击败风蚀地窟祭坛旁的守卫"
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "任务目标已完成，可将任务状态推进至交付阶段。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_world_event_grotto_echo",
+        "op": "update",
+        "domain": "world_events",
+        "target_id": "we_plain_trial_echo",
+        "patch": {
+          "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。地窟守卫被击败后，风声静了，风沙暗格现已可开启。",
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "地窟守卫倒下后，世界状态可记录风声止息与暗格开启。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_world_event_grotto_cleared",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "$tmp_grotto_cleared_event",
+        "patch": {
+          "id": "we_grotto_cleared_echo",
+          "title": "地窟的风声止息",
+          "description": "祭坛旁的守卫倒下后，地窟的风声静了半拍，风沙暗格从石壁后显现，风之宝珠与补给正等待取走。",
+          "affected_region_ids": [
+            "reg_wind_grotto"
+          ],
+          "affected_npc_ids": [
+            "npc_grotto_echo",
+            "npc_wanderer_scout"
+          ],
+          "trigger_condition": {
+            "encounter_id": "enc_wind_grotto_guard",
+            "predicate": "encounter_defeated"
+          },
+          "effects": [
+            {
+              "key": "wind_grotto_dead_guard_cleared",
+              "op": "set_flag",
+              "value": true
+            }
+          ],
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "新增世界事件以记录地窟守卫被击败后暗格开启、风声止息。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_grotto_echo_disposition_friendly",
+        "path": "npc_runtime.npc_grotto_echo.disposition_to_player",
+        "value": "friendly",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "玩家击败了守卫，地窟残影赛尔开始信任玩家。"
+      },
+      {
+        "adjustment_id": "adj_set_flag_grotto_cleared",
+        "path": "world_flags.wind_grotto_dead_guard_cleared",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "记录地窟守卫已被击败，暗格可开启。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+    "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+    "base_world_version": 32,
+    "base_state_hash": "sha256:4682a3a8a03c9067a5a3c6bf7bdd9a78b7ca99b54e88cbf6eb83dd654bdbc9c7"
+  },
+  "validation_ms": 9.991,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "REJECTED_PATCH_ERROR",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32_0a19a6406668",
+      "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+      "world_version": 32,
+      "world_state_hash": "sha256:4682a3a8a03c9067a5a3c6bf7bdd9a78b7ca99b54e88cbf6eb83dd654bdbc9c7",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED: REJECTED_PATCH_ERROR"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "STRUCTURAL",
+          "subtype": "PATCH_ID_MISMATCH",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [],
+          "involved_operations": [
+            "op_create_world_event_grotto_cleared"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [],
+          "violated_constraint": "patch_applicable_to_s1",
+          "evidence": "patch.id='we_grotto_cleared_echo' differs from target_id='$tmp_grotto_cleared_event' [field_path=patch.id]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 5.101,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "FAILED",
+        "reason": "REJECTED_PATCH_ERROR",
+        "duration_ms": 4.274,
+        "finding_count": 1
+      },
+      {
+        "name": "referential_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:referential_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:engine_compatibility: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:world_state_integrity: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:functional_validation: prerequisite patch_processing failed (REJECTED_PATCH_ERROR); no valid candidate world exists",
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家在风蚀地窟击败祭坛守卫后，让地窟残影赛尔进入“风声已静”状态，指引玩家前往已解锁的风沙暗格取得风之宝珠，并更新世界的可玩路径。",
+      "operations": [
+        {
+          "op_id": "op_update_grotto_echo_dialogues",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_grotto_echo",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "……风声静了半拍。你砍倒了祭坛旁的守卫，地窟的回声第一次这么清楚。祭坛后头的风沙暗格现在能开了——里头就是风之宝珠。去拿吧，那是你挣来的。",
+                "choices": [
+                  {
+                    "id": "echo_cache_after",
+                    "text": "暗格在哪儿？",
+                    "next_node": "cache"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "echo_wind",
+                    "text": "风之宝珠已在我手中。",
+                    "next_node": "wind_taken"
+                  },
+                  {
+                    "id": "echo_bye",
+                    "text": "我先去探路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "cache": {
+                "text": "祭坛后头那道被风沙封住的暗格，就在地窟东侧。守卫已经倒下，风也停了——现在过去，暗格一推就开。里头不只是宝珠，还有些能撑你走下一段路的东西。",
+                "choices": [
+                  {
+                    "id": "cache_back",
+                    "text": "记下了。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫已被击败，残影赛尔应提示暗格已可开启并见证风之宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_plain_wanderer_grotto_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_plain_wanderer",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "哟，从圣殿来的？你身上的光……看来守护者真把宝珠的事交给你了。这片荒原可不太平，石柱旁的守卫会追着人咬。",
+                "choices": [
+                  {
+                    "id": "ask_guard",
+                    "text": "守卫在哪里？",
+                    "next_node": "guard"
+                  },
+                  {
+                    "id": "ask_trial",
+                    "text": "我已经接下试炼，该怎么打？",
+                    "next_node": "trial_hint"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "荒原上还有别的古老遗迹吗？",
+                    "next_node": "well_hint"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "ask_grotto",
+                    "text": "残碑废墟下面有什么？",
+                    "next_node": "grotto_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_wind_grotto_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_grotto",
+                    "text": "我已击败地窟祭坛旁的守卫。",
+                    "next_node": "grotto_done"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_guard_alerted",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ready",
+                    "text": "我已经准备好了。",
+                    "next_node": "ready_reply"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "先这样吧。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "grotto_done": {
+                "text": "地窟的风声停了……你击败了祭坛旁的守卫，暗格应该也能开了。去把风之宝珠收好，那是你应得的。剩下两颗宝珠的线索，我还没摸清，但圣殿守护者一定知道更多。",
+                "choices": [
+                  {
+                    "id": "grotto_done_back",
+                    "text": "我会继续追寻宝珠。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "荒原旅人卡娅应能根据玩家在地窟的进展给出下一步指引。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_scavenger_sweep_done",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_ruins_scavenger",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "嘘——别站在空地当中，残碑后头有东西在爬。你是从荒原来的？这堆破碑下的石缝能钻进地窟，可那边守着的家伙比外头的更凶。你若已清了外头那些，我欠你一份情。",
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "plain_ruins_visited",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "ask_grotto",
+                    "text": "地窟入口在哪？",
+                    "next_node": "grotto"
+                  },
+                  {
+                    "id": "ask_well",
+                    "text": "古井那边有什么值得跑一趟？",
+                    "next_node": "well"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": false
+                    },
+                    "id": "deal_once",
+                    "text": "我替你清掉残碑旁的守卫。",
+                    "next_node": "deal"
+                  },
+                  {
+                    "condition": {
+                      "key": "plain_ruins_deal",
+                      "predicate": "flag_equals",
+                      "value": true
+                    },
+                    "id": "ask_contract",
+                    "text": "我接了你的委托，残碑守卫该怎么打？",
+                    "next_node": "contract_hint"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_ruins_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "id": "report_sweep",
+                    "text": "残碑旁的守卫已经清掉了，我来领承诺。",
+                    "next_node": "sweep_done"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我再四处看看。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "残碑守卫已被清理，拾荒者图恩应兑现承诺并指路。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_sanctuary_keeper_wind_seen",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已经选中了你。四颗宝珠散落于世界各处，荒原上已有它们的回响。你似乎已在荒原上有所斩获？",
+                "choices": [
+                  {
+                    "id": "ask_plain",
+                    "text": "荒原上有哪些线索？",
+                    "next_node": "hint"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "quest_orbs_started",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "accept_quest",
+                    "text": "我愿意去寻找宝珠。",
+                    "next_node": "bless"
+                  },
+                  {
+                    "condition": {
+                      "encounter_id": "enc_plain_guard",
+                      "predicate": "encounter_defeated"
+                    },
+                    "effects": [
+                      {
+                        "key": "plain_trial_reported",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "delta": 10,
+                        "npc_id": "npc_sanctuary_keeper",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "report_trial",
+                    "text": "我已击败石柱旁的守卫。",
+                    "next_node": "trial_rewarded"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_fire",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_fire",
+                    "text": "我已取得火之宝珠。",
+                    "next_node": "fire_seen"
+                  },
+                  {
+                    "condition": {
+                      "item_id": "item_orb_wind",
+                      "predicate": "has_item"
+                    },
+                    "id": "show_wind",
+                    "text": "我已取得风之宝珠。",
+                    "next_node": "wind_seen"
+                  },
+                  {
+                    "id": "bye",
+                    "text": "我这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "wind_seen": {
+                "text": "风之宝珠……地窟的回声已被你收服。圣殿之光又明亮了一分。余下两颗仍沉睡在世界深处，古井与更远的地方还有线索。",
+                "choices": [
+                  {
+                    "id": "wind_back",
+                    "text": "我会继续追寻。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿守护者应能回应风之宝珠的取得并指引后续。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_grotto_cache_desc",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_wind_grotto",
+          "patch": {
+            "description": "风蚀残碑废墟下方裂开的石缝通向一处半塌的地窟，风从深处涌出，石壁上残留着与宝珠同源的古老纹路。祭坛旁的守卫已被击败，风沙暗格此刻可被开启，里面藏着风之宝珠与补给。",
+            "poi_anchors": {
+              "poi_grotto_cache": {
+                "label": "风沙暗格（已可开启）",
+                "x": 11,
+                "y": 9
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守卫倒下后风沙暗格应能被发现，需要更新地窟描述以反映可开启状态。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_encounter_grotto_guard_inactive",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_wind_grotto_guard",
+          "patch": {
+            "status": "inactive"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "该遭遇已被玩家击败，标记为不活跃以免重复触发。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_quest_wind_grotto_completion",
+          "op": "update",
+          "domain": "quests",
+          "target_id": "quest_wind_grotto",
+          "patch": {
+            "description": "风蚀残碑下的地窟深处仍回荡着宝珠的余音。你已清理祭坛旁的守卫，探明地窟中的暗格，取回了风之宝珠。向荒原旅人卡娅回报吧。",
+            "objectives": {
+              "clear_grotto": {
+                "completion_condition": {
+                  "encounter_id": "enc_wind_grotto_guard",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败风蚀地窟祭坛旁的守卫"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "任务目标已完成，可将任务状态推进至交付阶段。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_world_event_grotto_echo",
+          "op": "update",
+          "domain": "world_events",
+          "target_id": "we_plain_trial_echo",
+          "patch": {
+            "description": "石柱守卫倒下后，荒原的风声仿佛引向东北的古井与东侧的残碑废墟；圣殿守护者已可结算试炼报酬。地窟守卫被击败后，风声静了，风沙暗格现已可开启。",
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "地窟守卫倒下后，世界状态可记录风声止息与暗格开启。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_world_event_grotto_cleared",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "$tmp_grotto_cleared_event",
+          "patch": {
+            "id": "we_grotto_cleared_echo",
+            "title": "地窟的风声止息",
+            "description": "祭坛旁的守卫倒下后，地窟的风声静了半拍，风沙暗格从石壁后显现，风之宝珠与补给正等待取走。",
+            "affected_region_ids": [
+              "reg_wind_grotto"
+            ],
+            "affected_npc_ids": [
+              "npc_grotto_echo",
+              "npc_wanderer_scout"
+            ],
+            "trigger_condition": {
+              "encounter_id": "enc_wind_grotto_guard",
+              "predicate": "encounter_defeated"
+            },
+            "effects": [
+              {
+                "key": "wind_grotto_dead_guard_cleared",
+                "op": "set_flag",
+                "value": true
+              }
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "新增世界事件以记录地窟守卫被击败后暗格开启、风声止息。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_grotto_echo_disposition_friendly",
+          "path": "npc_runtime.npc_grotto_echo.disposition_to_player",
+          "value": "friendly",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "玩家击败了守卫，地窟残影赛尔开始信任玩家。"
+        },
+        {
+          "adjustment_id": "adj_set_flag_grotto_cleared",
+          "path": "world_flags.wind_grotto_dead_guard_cleared",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "记录地窟守卫已被击败，暗格可开启。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+      "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+      "base_world_version": 32,
+      "base_state_hash": "sha256:4682a3a8a03c9067a5a3c6bf7bdd9a78b7ca99b54e88cbf6eb83dd654bdbc9c7"
+    },
+    "resolved_bundle": null,
+    "temp_id_map": {},
+    "candidate_world": null,
+    "candidate_state_hash": null,
+    "base_world_version": 32,
+    "base_state_hash": "sha256:4682a3a8a03c9067a5a3c6bf7bdd9a78b7ca99b54e88cbf6eb83dd654bdbc9c7",
+    "bundle_sha256": "sha256:cdcb6f550c9904ffb06e2d369b41de4bbd88ff4c72365143092a9d3c1417cea0",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:8ffa2ce8fef7d779fba5accbe27c335330c05f49e66bb056e032c405fd224263",
+        "fingerprint": "sha256:c67d9a2823c5905835cf91cb50a4ef4a9f66d7bd42fb21eb8b720823371bc1d5",
+        "stage": "patch_processing",
+        "field_path": "patch.id",
+        "baseline": false,
+        "details": {}
+      }
+    ],
+    "functional": null,
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "738c988007af4af091a0a2a7d8f21d3e",
+      "architecture": "G1",
+      "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32"
+    }
+  },
+  "budget": {
+    "budget_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 11.192496,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 18646,
+    "output_tokens_used": 3624,
+    "total_tokens_used": 22270,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.007985736,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "745a518ce6de51f68fb0ea17_g1_req_world_goal_orbs_001_v32_obs_000023_a1_r32",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

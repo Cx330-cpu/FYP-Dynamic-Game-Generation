@@ -1,0 +1,1464 @@
+{
+  "applier_log": [],
+  "artefacts": {
+    "opening": [
+      {
+        "data": {
+          "backend": "http://127.0.0.1:50286",
+          "concurrency": 1,
+          "cooldown": "none",
+          "dedup": "one generation per committed world_version",
+          "g1_mode": "replay",
+          "manual_hotkey": false,
+          "non_trigger_actions": [
+            "checkpoint_sync",
+            "goal_completed",
+            "player_respawned",
+            "player_damaged",
+            "enemy_engaged",
+            "manual_debug"
+          ],
+          "opening_gate": true,
+          "opening_max_attempts": 1,
+          "profile": "goal_world_v1",
+          "queue": "coalesce into one slot",
+          "replay_script": "",
+          "session_mode": "",
+          "stop_on": "HTTP 429 *BUDGET_EXHAUSTED"
+        },
+        "event": "session_start",
+        "generation": 1,
+        "t_ms": 0,
+        "world_version": 0
+      },
+      {
+        "data": {
+          "attempt": 1,
+          "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+          "base_world_version": 2
+        },
+        "event": "opening_attempt_started",
+        "generation": 1,
+        "t_ms": 41,
+        "world_version": 2
+      },
+      {
+        "data": {
+          "attempt": 1,
+          "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+          "base_world_version": 2,
+          "client_ms": 73,
+          "code": "REJECTED_KEEP_S1",
+          "generation": 1,
+          "generation_source": {
+            "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+            "base_world_version": 2,
+            "cursor": 0,
+            "decision": "STEP",
+            "label": "ARCHIVED_MODEL_OUTPUT",
+            "observation_action": "opening_completed",
+            "origin": {
+              "file": "fyp/results/phase7/imp702/single-agent-adventure/real-20261205T163112Z/backend-audit/real/1c3e6e6a2d9db3d3a2712c8168f931db6951c1ccc55e5c56c29650b3bb1276c9.json",
+              "file_sha256": "sha256:7512c7a1448de1a5e33e854081c79c7b962882db031e89e60daaefbb6dd3d215",
+              "json_pointer": "/model_call/raw_text"
+            },
+            "raw_chars": 3256,
+            "raw_sha256": "sha256:62188c276a51b68e298773255ec55519355a6abafffd61515e7613fd0977397d",
+            "script_id": "g1_opening_rejected",
+            "script_restarted": false,
+            "script_sha256": "sha256:9e460372caaecca20eded46bff7c59f0ae62ca84e1d6ad8aaa34b577cca93b43",
+            "session": "5b724bf8ed3d375046caa1e8_g1",
+            "step_id": "archived_rejected"
+          },
+          "model_usage": {
+            "active": 0,
+            "budget_id": "5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+            "calls_reserved": 1,
+            "calls_sent": 1,
+            "cost_used": 0.0,
+            "elapsed_s": 0.015958,
+            "input_tokens_reserved": 0,
+            "input_tokens_used": 10,
+            "limits": {
+              "cost_currency": null,
+              "max_api_retries": 0,
+              "max_calls": 1,
+              "max_concurrent_calls": null,
+              "max_cost": null,
+              "max_input_tokens": 120000,
+              "max_output_tokens": 2048,
+              "max_rq1_replans": null,
+              "max_rq2_repair_iterations": 0,
+              "max_rq2_scope_expansions": null,
+              "max_total_tokens": null,
+              "max_wall_clock_s": 60.0,
+              "stage_call_limits": {}
+            },
+            "output_tokens_reserved": 0,
+            "output_tokens_used": 814,
+            "overruns": [],
+            "refusals": {},
+            "retries": 0,
+            "special_counters": {},
+            "stage_calls": {
+              "G1": 1
+            },
+            "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+            "total_tokens_used": 824,
+            "unknown_usage_calls": 0
+          },
+          "observation_id": "obs_000001",
+          "ok": false,
+          "proposal": {
+            "generation_intent": "开场结束后，圣殿中显现一位守护者NPC，提供关于四宝珠的第一条线索与主线任务，并暗示圣殿内隐藏的秘币可作旅途补给；不改变玩家已提交的HP、金币、背包与历史。",
+            "operations": [
+              {
+                "domain": "npcs",
+                "name": "圣殿守望者 艾尔玛",
+                "op": "create",
+                "target_id": "npc_sanctuary_keeper"
+              },
+              {
+                "domain": "dialogues",
+                "name": null,
+                "op": "create",
+                "target_id": "dlg_sanctuary_keeper_intro"
+              },
+              {
+                "domain": "quests",
+                "name": "四宝珠之约",
+                "op": "create",
+                "target_id": "quest_gather_four_orbs"
+              },
+              {
+                "domain": "regions",
+                "name": null,
+                "op": "update",
+                "target_id": "reg_sanctuary"
+              }
+            ],
+            "runtime_adjustments": 1
+          },
+          "report": {
+            "bundle_id": "b0_5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+            "checks_executed": [
+              {
+                "check_name": "input_contract",
+                "details": "PASSED",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "base_snapshot",
+                "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "bundle_engine_compatibility",
+                "details": "PASSED",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "patch_processing",
+                "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "referential_integrity",
+                "details": "FAILED",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": false
+              },
+              {
+                "check_name": "engine_compatibility",
+                "details": "PASSED",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "world_state_integrity",
+                "details": "PASSED",
+                "inconclusive": false,
+                "layer": "LAYER_A_DETERMINISTIC",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": true
+              },
+              {
+                "check_name": "functional_validation",
+                "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+                "inconclusive": false,
+                "layer": "LAYER_A_FUNCTIONAL",
+                "mode": "REAL_DETERMINISTIC",
+                "passed": false
+              }
+            ],
+            "conflicts": [
+              {
+                "category": "STRUCTURAL",
+                "conflict_id": "CONF-001",
+                "detection_layer": "LAYER_A_DETERMINISTIC",
+                "detection_mode": "REAL_DETERMINISTIC",
+                "epistemic_note": null,
+                "evidence": "content_definitions.regions.reg_sanctuary.exits.exit_sanctuary_to_wilds.target_region_id = 'reg_orb_wilds' does not exist in regions [field_path=content_definitions.regions.reg_sanctuary.exits.exit_sanctuary_to_wilds.target_region_id]",
+                "evidence_status": "DETERMINISTICALLY_PROVEN",
+                "involved_adjustments": [],
+                "involved_entities": [
+                  "reg_sanctuary",
+                  "reg_orb_wilds"
+                ],
+                "involved_operations": [
+                  "op_update_region_sanctuary_exit"
+                ],
+                "related_tasks": [
+                  "g1"
+                ],
+                "severity": "BLOCKING",
+                "subtype": "DANGLING_REFERENCE",
+                "violated_constraint": "regions_reference_resolves"
+              },
+              {
+                "category": "FUNCTIONAL",
+                "conflict_id": "CONF-002",
+                "detection_layer": "LAYER_A_FUNCTIONAL",
+                "detection_mode": "REAL_DETERMINISTIC",
+                "epistemic_note": null,
+                "evidence": "quest 'quest_gather_four_orbs' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_orb_fire', 'obj_orb_water', 'obj_orb_wind', 'obj_orb_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind'] [field_path=content_definitions.quests.quest_gather_four_orbs]",
+                "evidence_status": "DETERMINISTICALLY_PROVEN",
+                "involved_adjustments": [],
+                "involved_entities": [
+                  "quest_gather_four_orbs",
+                  "item_orb_earth",
+                  "item_orb_fire",
+                  "item_orb_water",
+                  "item_orb_wind"
+                ],
+                "involved_operations": [
+                  "op_create_quest_orbs"
+                ],
+                "related_tasks": [
+                  "g1"
+                ],
+                "severity": "BLOCKING",
+                "subtype": "QUEST_COMPLETION_INFEASIBLE",
+                "violated_constraint": "active_quest_completable_within_model"
+              }
+            ],
+            "contract_version": "1.2.1",
+            "deterministic_valid": false,
+            "functional_status": "FAILED",
+            "overall_valid": false,
+            "read_write_overlaps": [
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "entry_node",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.blessing.choices",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.blessing.text",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.hint.choices",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.hint.text",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.root.choices",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "nodes.root.text",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "dlg_sanctuary_keeper_intro",
+                "field_path": "speaker_npc_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_create_dlg_sanctuary_keeper"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.entry_coords.x",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.entry_coords.y",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.locked",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.target_region_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.target_spawn.x",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "reg_sanctuary",
+                "field_path": "exits.exit_sanctuary_to_wilds.target_spawn.y",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_npc_sanctuary_keeper",
+                "writer_operation": "op_update_region_sanctuary_exit"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "active_dialogue_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "allowed_behaviors",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "archetype_prefab",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "default_position.x",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "default_position.y",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "faction",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "goals",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "home_region_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "inventory_stock",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "name",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "personality",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "relationships",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "role",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_dlg_sanctuary_keeper",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "active_dialogue_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "allowed_behaviors",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "archetype_prefab",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "default_position.x",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "default_position.y",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "faction",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "goals",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "home_region_id",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "inventory_stock",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "name",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "personality",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "relationships",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              },
+              {
+                "entity_id": "npc_sanctuary_keeper",
+                "field_path": "role",
+                "is_conflict": false,
+                "note": "evidence only: the reader references an entity the writer changes",
+                "reader_operation": "op_create_quest_orbs",
+                "writer_operation": "op_create_npc_sanctuary_keeper"
+              }
+            ],
+            "report_id": "val_b0_5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1_e2ba349a4ac8",
+            "semantic_status": "SKIPPED",
+            "warnings": [
+              "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+            ],
+            "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+            "world_version": 2
+          },
+          "request_id": "5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+          "run_id": "5b724bf8ed3d375046caa1e8"
+        },
+        "event": "opening_attempt_finished",
+        "generation": 1,
+        "t_ms": 114,
+        "world_version": 2
+      },
+      {
+        "data": {
+          "status": "NO_PLAYABLE_OPENING"
+        },
+        "event": "opening_finished",
+        "generation": 1,
+        "t_ms": 116,
+        "world_version": 2
+      }
+    ]
+  },
+  "capability_usage": {},
+  "checks": [
+    {
+      "actual": {
+        "content_definitions": {
+          "dialogues": {},
+          "encounters": {},
+          "items": {
+            "item_bomb": {
+              "archetype_prefab": "bomb",
+              "description": "可放置的炸弹，能炸开可破坏墙。",
+              "effects": [],
+              "id": "item_bomb",
+              "item_type": "weapon",
+              "name": "炸弹",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_boss_key": {
+              "archetype_prefab": "treasure_chest",
+              "description": "首领钥匙。",
+              "effects": [],
+              "id": "item_boss_key",
+              "item_type": "key",
+              "name": "首领钥匙",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_bow": {
+              "archetype_prefab": "weapon_bow",
+              "description": "远程武器。",
+              "effects": [],
+              "id": "item_bow",
+              "item_type": "weapon",
+              "name": "弓",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_key": {
+              "archetype_prefab": "key",
+              "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+              "effects": [],
+              "id": "item_key",
+              "item_type": "key",
+              "name": "钥匙",
+              "stackable": true,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_earth": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_earth",
+              "item_type": "relic",
+              "name": "土之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_fire": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_fire",
+              "item_type": "relic",
+              "name": "火之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_water": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_water",
+              "item_type": "relic",
+              "name": "水之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_orb_wind": {
+              "archetype_prefab": "orb",
+              "description": "四颗远古宝珠之一，拯救世界所需。",
+              "effects": [],
+              "id": "item_orb_wind",
+              "item_type": "relic",
+              "name": "风之宝珠",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            },
+            "item_sword": {
+              "archetype_prefab": "weapon_basic_sword",
+              "description": "近战武器，旅程开始时随身携带。",
+              "effects": [],
+              "id": "item_sword",
+              "item_type": "weapon",
+              "name": "基础剑",
+              "stackable": false,
+              "status": "active",
+              "value_gold": 0
+            }
+          },
+          "npcs": {},
+          "quests": {},
+          "regions": {
+            "reg_sanctuary": {
+              "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+              "exits": {},
+              "grid_size": {
+                "height": 7,
+                "width": 7
+              },
+              "id": "reg_sanctuary",
+              "managed_by": "developer_base",
+              "name": "序章圣殿",
+              "poi_anchors": {
+                "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                  "label": "secret_coin:Coin",
+                  "x": 2,
+                  "y": 5
+                },
+                "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                  "label": "secret_coin:Coin",
+                  "x": 4,
+                  "y": 5
+                }
+              },
+              "region_type": "hub",
+              "spawn_point": {
+                "x": 3,
+                "y": 5
+              },
+              "status": "active",
+              "tile_theme": "ground_tileset"
+            }
+          },
+          "world_events": {}
+        },
+        "contract_version": "1.2.1",
+        "meta": {
+          "created_at": "2026-01-01T00:00:00Z",
+          "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+          "seed_snapshot": false,
+          "title": "奥术征途：四宝珠",
+          "world_family_id": "wf_arcane_quest",
+          "world_id": "world_goal_orbs_001"
+        },
+        "runtime_state": {
+          "encounter_runtime": {},
+          "faction_affinity": {},
+          "npc_runtime": {},
+          "player_state": {
+            "current_region_id": "reg_sanctuary",
+            "equipped_weapon_id": "item_sword",
+            "gold": 0,
+            "hp": 20,
+            "inventory": {
+              "item_sword": 1
+            },
+            "max_hp": 20,
+            "position": {
+              "x": 3,
+              "y": 5
+            }
+          },
+          "quest_runtime": {},
+          "world_flags": {
+            "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+            "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+          }
+        },
+        "schema_version": "1.2.1",
+        "state_hash": "sha256:6ac2acad95001ed94c072eac8a797d9ceca1e9984783ac5eb733083b4775827c",
+        "state_stage": "S0_PRE_PLAYER_ACTION",
+        "world_history": {
+          "compressed_summary": "",
+          "immutable_history_ids": [],
+          "recent_events": []
+        },
+        "world_version": 1
+      },
+      "description": "new adventure starts masked at actual spawn with controls blocked",
+      "id": "G1O01",
+      "status": "PASS"
+    },
+    {
+      "actual": [
+        {
+          "data": {
+            "attempt": 1,
+            "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+            "base_world_version": 2,
+            "client_ms": 73,
+            "code": "REJECTED_KEEP_S1",
+            "generation": 1,
+            "generation_source": {
+              "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+              "base_world_version": 2,
+              "cursor": 0,
+              "decision": "STEP",
+              "label": "ARCHIVED_MODEL_OUTPUT",
+              "observation_action": "opening_completed",
+              "origin": {
+                "file": "fyp/results/phase7/imp702/single-agent-adventure/real-20261205T163112Z/backend-audit/real/1c3e6e6a2d9db3d3a2712c8168f931db6951c1ccc55e5c56c29650b3bb1276c9.json",
+                "file_sha256": "sha256:7512c7a1448de1a5e33e854081c79c7b962882db031e89e60daaefbb6dd3d215",
+                "json_pointer": "/model_call/raw_text"
+              },
+              "raw_chars": 3256,
+              "raw_sha256": "sha256:62188c276a51b68e298773255ec55519355a6abafffd61515e7613fd0977397d",
+              "script_id": "g1_opening_rejected",
+              "script_restarted": false,
+              "script_sha256": "sha256:9e460372caaecca20eded46bff7c59f0ae62ca84e1d6ad8aaa34b577cca93b43",
+              "session": "5b724bf8ed3d375046caa1e8_g1",
+              "step_id": "archived_rejected"
+            },
+            "model_usage": {
+              "active": 0,
+              "budget_id": "5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+              "calls_reserved": 1,
+              "calls_sent": 1,
+              "cost_used": 0.0,
+              "elapsed_s": 0.015958,
+              "input_tokens_reserved": 0,
+              "input_tokens_used": 10,
+              "limits": {
+                "cost_currency": null,
+                "max_api_retries": 0,
+                "max_calls": 1,
+                "max_concurrent_calls": null,
+                "max_cost": null,
+                "max_input_tokens": 120000,
+                "max_output_tokens": 2048,
+                "max_rq1_replans": null,
+                "max_rq2_repair_iterations": 0,
+                "max_rq2_scope_expansions": null,
+                "max_total_tokens": null,
+                "max_wall_clock_s": 60.0,
+                "stage_call_limits": {}
+              },
+              "output_tokens_reserved": 0,
+              "output_tokens_used": 814,
+              "overruns": [],
+              "refusals": {},
+              "retries": 0,
+              "special_counters": {},
+              "stage_calls": {
+                "G1": 1
+              },
+              "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage",
+              "total_tokens_used": 824,
+              "unknown_usage_calls": 0
+            },
+            "observation_id": "obs_000001",
+            "ok": false,
+            "proposal": {
+              "generation_intent": "开场结束后，圣殿中显现一位守护者NPC，提供关于四宝珠的第一条线索与主线任务，并暗示圣殿内隐藏的秘币可作旅途补给；不改变玩家已提交的HP、金币、背包与历史。",
+              "operations": [
+                {
+                  "domain": "npcs",
+                  "name": "圣殿守望者 艾尔玛",
+                  "op": "create",
+                  "target_id": "npc_sanctuary_keeper"
+                },
+                {
+                  "domain": "dialogues",
+                  "name": null,
+                  "op": "create",
+                  "target_id": "dlg_sanctuary_keeper_intro"
+                },
+                {
+                  "domain": "quests",
+                  "name": "四宝珠之约",
+                  "op": "create",
+                  "target_id": "quest_gather_four_orbs"
+                },
+                {
+                  "domain": "regions",
+                  "name": null,
+                  "op": "update",
+                  "target_id": "reg_sanctuary"
+                }
+              ],
+              "runtime_adjustments": 1
+            },
+            "report": {
+              "bundle_id": "b0_5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+              "checks_executed": [
+                {
+                  "check_name": "input_contract",
+                  "details": "PASSED",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "base_snapshot",
+                  "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "bundle_engine_compatibility",
+                  "details": "PASSED",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "patch_processing",
+                  "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "referential_integrity",
+                  "details": "FAILED",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": false
+                },
+                {
+                  "check_name": "engine_compatibility",
+                  "details": "PASSED",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "world_state_integrity",
+                  "details": "PASSED",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_DETERMINISTIC",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": true
+                },
+                {
+                  "check_name": "functional_validation",
+                  "details": "FAILED: goals=1 required=1 joint=PROVEN_INFEASIBLE; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+                  "inconclusive": false,
+                  "layer": "LAYER_A_FUNCTIONAL",
+                  "mode": "REAL_DETERMINISTIC",
+                  "passed": false
+                }
+              ],
+              "conflicts": [
+                {
+                  "category": "STRUCTURAL",
+                  "conflict_id": "CONF-001",
+                  "detection_layer": "LAYER_A_DETERMINISTIC",
+                  "detection_mode": "REAL_DETERMINISTIC",
+                  "epistemic_note": null,
+                  "evidence": "content_definitions.regions.reg_sanctuary.exits.exit_sanctuary_to_wilds.target_region_id = 'reg_orb_wilds' does not exist in regions [field_path=content_definitions.regions.reg_sanctuary.exits.exit_sanctuary_to_wilds.target_region_id]",
+                  "evidence_status": "DETERMINISTICALLY_PROVEN",
+                  "involved_adjustments": [],
+                  "involved_entities": [
+                    "reg_sanctuary",
+                    "reg_orb_wilds"
+                  ],
+                  "involved_operations": [
+                    "op_update_region_sanctuary_exit"
+                  ],
+                  "related_tasks": [
+                    "g1"
+                  ],
+                  "severity": "BLOCKING",
+                  "subtype": "DANGLING_REFERENCE",
+                  "violated_constraint": "regions_reference_resolves"
+                },
+                {
+                  "category": "FUNCTIONAL",
+                  "conflict_id": "CONF-002",
+                  "detection_layer": "LAYER_A_FUNCTIONAL",
+                  "detection_mode": "REAL_DETERMINISTIC",
+                  "epistemic_note": null,
+                  "evidence": "quest 'quest_gather_four_orbs' cannot be completed in the fully explored model state space: objectives never satisfied: ['obj_orb_fire', 'obj_orb_water', 'obj_orb_wind', 'obj_orb_earth']; required items never obtained: ['item_orb_earth', 'item_orb_fire', 'item_orb_water', 'item_orb_wind'] [field_path=content_definitions.quests.quest_gather_four_orbs]",
+                  "evidence_status": "DETERMINISTICALLY_PROVEN",
+                  "involved_adjustments": [],
+                  "involved_entities": [
+                    "quest_gather_four_orbs",
+                    "item_orb_earth",
+                    "item_orb_fire",
+                    "item_orb_water",
+                    "item_orb_wind"
+                  ],
+                  "involved_operations": [
+                    "op_create_quest_orbs"
+                  ],
+                  "related_tasks": [
+                    "g1"
+                  ],
+                  "severity": "BLOCKING",
+                  "subtype": "QUEST_COMPLETION_INFEASIBLE",
+                  "violated_constraint": "active_quest_completable_within_model"
+                }
+              ],
+              "contract_version": "1.2.1",
+              "deterministic_valid": false,
+              "functional_status": "FAILED",
+              "overall_valid": false,
+              "read_write_overlaps": [
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "entry_node",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.blessing.choices",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.blessing.text",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.hint.choices",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.hint.text",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.root.choices",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "nodes.root.text",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "dlg_sanctuary_keeper_intro",
+                  "field_path": "speaker_npc_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_create_dlg_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.entry_coords.x",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.entry_coords.y",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.locked",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.target_region_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.target_spawn.x",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "reg_sanctuary",
+                  "field_path": "exits.exit_sanctuary_to_wilds.target_spawn.y",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_npc_sanctuary_keeper",
+                  "writer_operation": "op_update_region_sanctuary_exit"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "active_dialogue_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "allowed_behaviors",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "archetype_prefab",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "default_position.x",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "default_position.y",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "faction",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "goals",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "home_region_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "inventory_stock",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "name",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "personality",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "relationships",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "role",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_dlg_sanctuary_keeper",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "active_dialogue_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "allowed_behaviors",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "archetype_prefab",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "default_position.x",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "default_position.y",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "faction",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "goals",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "home_region_id",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "inventory_stock",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "name",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "personality",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "relationships",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                },
+                {
+                  "entity_id": "npc_sanctuary_keeper",
+                  "field_path": "role",
+                  "is_conflict": false,
+                  "note": "evidence only: the reader references an entity the writer changes",
+                  "reader_operation": "op_create_quest_orbs",
+                  "writer_operation": "op_create_npc_sanctuary_keeper"
+                }
+              ],
+              "report_id": "val_b0_5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1_e2ba349a4ac8",
+              "semantic_status": "SKIPPED",
+              "warnings": [
+                "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+              ],
+              "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+              "world_version": 2
+            },
+            "request_id": "5b724bf8ed3d375046caa1e8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+            "run_id": "5b724bf8ed3d375046caa1e8"
+          },
+          "event": "opening_attempt_finished",
+          "generation": 1,
+          "t_ms": 114,
+          "world_version": 2
+        }
+      ],
+      "description": "each attempt is separately recorded",
+      "id": "G1O02",
+      "status": "PASS"
+    },
+    {
+      "actual": "REJECTED_KEEP_S1",
+      "description": "rejected candidate left no S2 or partial world and player is gated",
+      "id": "G1O03",
+      "status": "PASS"
+    },
+    {
+      "actual": {
+        "status": "NO_PLAYABLE_OPENING"
+      },
+      "description": "terminal status distinguishes unavailable service from unplayable opening",
+      "id": "G1O11",
+      "status": "PASS"
+    },
+    {
+      "actual": {},
+      "description": "terminal failure can return to the main menu",
+      "id": "G1O04",
+      "status": "PASS"
+    }
+  ],
+  "diagnostics": [],
+  "engine_capabilities": {
+    "allowed_condition_predicates": [
+      "has_item",
+      "in_region",
+      "flag_equals",
+      "encounter_defeated",
+      "player_gold_gte",
+      "npc_affinity_gte",
+      "npc_alive",
+      "all_of",
+      "any_of"
+    ],
+    "allowed_effect_ops": [
+      "set_flag",
+      "give_item",
+      "remove_item",
+      "modify_gold",
+      "modify_npc_affinity",
+      "trigger_encounter",
+      "unlock_exit",
+      "heal_player"
+    ],
+    "allowed_patch_ops": [
+      "create",
+      "update",
+      "deactivate",
+      "remove",
+      "noop"
+    ],
+    "immutable_paths": [
+      "world_history.recent_events",
+      "runtime_state.player_state.gold",
+      "runtime_state.player_state.inventory",
+      "runtime_state.player_state.hp"
+    ],
+    "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+    "valid_enemy_prefabs": [
+      "spike_spin"
+    ],
+    "valid_item_prefabs": [
+      "bomb",
+      "coin",
+      "key",
+      "orb",
+      "treasure_chest",
+      "weapon_basic_sword",
+      "weapon_bow"
+    ],
+    "valid_npc_prefabs": [
+      "npc_guard",
+      "npc_villager"
+    ],
+    "valid_tile_themes": [
+      "ground_tileset"
+    ]
+  },
+  "godot_version": "4.3-stable (official)",
+  "notes": [],
+  "probe": "g1_opening_rejected",
+  "s2_pairs": [],
+  "python_revalidation": {},
+  "probe_run": {
+    "exit": 0,
+    "killed": null,
+    "seconds": 1.02,
+    "timeout": 180,
+    "log": "logs/engine.log",
+    "script_errors": [],
+    "completed": true,
+    "status": "COMPLETED"
+  },
+  "provenance": "GODOT_RUNTIME_EXPORTED"
+}

@@ -77,4 +77,57 @@ SEMANTIC_VALIDATION = PromptTemplate(
     "Update intent: {intent}\n\nReturn one JSON object matching this schema: {schema}",
 )
 
+SHARED_CONTRACT_AND_RUNTIME_SEMANTICS = (
+    "Contract and engine semantics: "
+    "1) NPC relationships vs player state: npcs.<id>.relationships keys must reference existing or same-bundle created npcs "
+    "entity IDs (NPC-to-NPC only); 'player' is not in the npcs domain and must never be a relationships key. "
+    "NPC-to-player state is represented in runtime_state.npc_runtime.<npc_id>; never write historical NPC affinity_to_player "
+    "(or alive) via candidate patches or runtime_adjustments—express affinity changes via dialogue or world_event "
+    "modify_npc_affinity effects. runtime_adjustments require parent dicts to exist: update leaf fields (position, region_id, "
+    "disposition_to_player) when npc_runtime.<npc_id> already exists in S1, or write a complete NpcRuntimeState object at "
+    "npc_runtime.<npc_id> (keeping alive=true and affinity_to_player=0 for historical NPCs) when absent. "
+    "2) Condition and flag semantics: unset world_flags keys read as null in the Godot runtime, never false; flag_equals "
+    "compares exact JSON value and type (never treat a missing flag as false: use value=null for a null/unset flag, value=false "
+    "only when explicitly set to false, and initialize new game flags in runtime_adjustments when gating required quest steps "
+    "so quest reachability sees the flag). Committed S1 world_flags cannot be overwritten, and engine-reserved flags "
+    "('__*' or 'obj_*__(collected|opened|unlocked)') cannot be written or targeted by set_flag. "
+    "3) Runtime limits: no active use-item action exists, so items.<id>.effects must be [] (shipped orb items cannot be "
+    "removed via remove_item, and item_key stacks up to 8); encounters.<id>.leader_npc_id must be null, total enemies per "
+    "encounter must be 1..20, and trigger_anchor must be a walkable poi_anchors key with nearby free cells; generated regions "
+    "support layout_template='open_chamber' only with grid_size width/height 4..64 (outer ring is wall except exits.*.entry_coords; "
+    "corridors width 1..3; spawn_point, exits, poi_anchors and resident NPC positions must be unblocked and 4-neighbour "
+    "reachable from spawn_point); every NPC position, poi_anchor and static-region new exit entry_coords must sit on an "
+    "unblocked walkable cell within grid_size; quests.<id>.rewards.gold must be 0..99 (player gold cap 99); adjustable runtime "
+    "roots are npc_runtime, world_flags (new non-reserved keys) and faction_affinity; entity IDs are globally unique across all "
+    "domains (lowercase snake_case permanent IDs 2..128 chars, or $tmp_<name> 6..65 chars); required quests (optional=false) must "
+    "be completable via modelled exits, encounters/loot or dialogue choice effects."
+)
+SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_1 = SHARED_CONTRACT_AND_RUNTIME_SEMANTICS
+
+# Braces are doubled because the block is embedded in str.format templates.
+SHARED_PATCH_DELETE_SEMANTICS = (
+    "4) Deletion: in update/deactivate patches a member is deleted only when its value is \"__DELETE__\", e.g. "
+    "{{\"existing_key\": \"__DELETE__\"}} or {{\"parent\": {{\"existing_key\": \"__DELETE__\"}}}}; never use it as a key "
+    "({{\"__DELETE__\": null}} is invalid). Omitting a field keeps it unchanged; null sets an explicit null (nullable fields "
+    "only); neither deletes. The marker is kept as literal text inside arrays, create patches and objects not already "
+    "present at that path. A runtime_adjustments value \"__DELETE__\" removes that leaf (never a RuntimeState root)."
+)
+SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_2 = SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_1 + " " + SHARED_PATCH_DELETE_SEMANTICS
+
+
+SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_3 = (
+    SHARED_CONTRACT_AND_RUNTIME_SEMANTICS_V1_2 + " "
+    "5) Use the authoritative NpcRuntimeState schema for NPC state. The NPC ID is in the NPC definition "
+    "and identifies the runtime record; it is not a field of NpcRuntimeState. A RegionExit specifies its "
+    "entry_coords, target_region_id and target_spawn. The target must exist in S1 or be created in this proposal. "
+    "Every content path may be written only once per proposal. "
+    "6) Check whether required quests can be completed in the world after applying this proposal. Do not assume "
+    "a later checkpoint will supply a missing item, flag, or route. The engine tracks the four-orb objective "
+    "and decides victory, so there is no need to duplicate it as a required quest. The supplied history mutable "
+    "and append-only fields govern committed quests; later checkpoints may create new quests. "
+    "7) For opening_completed, the update must provide a meaningful playable path from the actual player position: "
+    "for example reachable generated exploration, or a reachable NPC choice that changes the world and advances "
+    "play. A chapter can be playable with only a subset of the macro goal represented."
+)
+
 REGISTRY = {t.prompt_id: t for t in (SMOKE_A_CONNECTION, SMOKE_B_STRUCTURED, SMOKE_C_WORLD_PROBE, SEMANTIC_VALIDATION)}

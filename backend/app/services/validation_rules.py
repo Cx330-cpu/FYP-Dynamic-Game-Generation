@@ -374,6 +374,39 @@ def check_state_integrity(s1: Mapping[str, Any], cand: Mapping[str, Any]) -> Lis
     return out
 
 
+# --------------------------------------------------------------------------- objective items (IMP-702, RD-015)
+
+# The terminal objective is identified by item definitions, so an existing objective item keeps
+# its whole definition: no field change, deactivate or remove, whatever the history references.
+# New items are not covered (an impersonating item cannot complete the objective).
+OBJECTIVE_ITEM_TYPE, OBJECTIVE_ITEM_PREFAB = "relic", "orb"
+
+
+def objective_item_ids(s1: Mapping[str, Any]) -> List[str]:
+    items = _get(s1, "content_definitions", "items")
+    if not isinstance(items, Mapping):
+        return []
+    return sorted(i for i, d in items.items() if isinstance(d, Mapping)
+                  and d.get("item_type") == OBJECTIVE_ITEM_TYPE and d.get("archetype_prefab") == OBJECTIVE_ITEM_PREFAB)
+
+
+def check_objective_items(s1: Mapping[str, Any], cand: Mapping[str, Any]) -> List[Finding]:
+    out: List[Finding] = []
+    for iid in objective_item_ids(s1):
+        before, after = _get(s1, "content_definitions", "items", iid), _get(cand, "content_definitions", "items", iid)
+        if not _changed(before, after):
+            continue
+        if after is _MISSING or not isinstance(after, Mapping):
+            evidence, path = f"items.{iid} is an objective item and the candidate removes it", f"content_definitions.items.{iid}"
+        else:
+            fields = [f for f in sorted(set(before) | set(after)) if _changed(_get(before, f), _get(after, f))]
+            evidence = f"items.{iid} is an objective item; the candidate changes {fields}"
+            path = f"content_definitions.items.{iid}.{fields[0]}"
+        out.append(Finding(ConflictCategory.WORLD_STATE, "OBJECTIVE_ITEM_DEFINITION_IMMUTABLE", BLOCKING, LAYER_DET,
+                           "objective_item_definitions_unchanged", evidence, (iid,), path, stage="world_state_integrity"))
+    return out
+
+
 def _protected_field_changes(dom: str, before: Mapping[str, Any], after: Mapping[str, Any]) -> List[str]:
     mutable = set(HISTORY_MUTABLE_CONTENT_FIELDS.get(dom, ()))
     append_only = set(HISTORY_APPEND_ONLY_FIELDS.get(dom, ()))

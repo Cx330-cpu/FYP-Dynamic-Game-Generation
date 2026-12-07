@@ -1,0 +1,1341 @@
+{
+  "world_context": {
+    "checkpoint_type": "combat_resolved",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "player_damaged",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.hp": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      "observation_id": "obs_000006",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家受到1点伤害，生命值19→18",
+      "target_ids": [],
+      "world_version_after": 9,
+      "world_version_before": 8
+    },
+    "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_g1_scribe": {
+            "entry_node": "start",
+            "id": "dlg_g1_scribe",
+            "nodes": {
+              "start": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "scribe_signed_6",
+                        "op": "set_flag",
+                        "value": true
+                      }
+                    ],
+                    "id": "sign",
+                    "text": "签下记录"
+                  },
+                  {
+                    "effects": [],
+                    "id": "leave",
+                    "text": "告辞"
+                  }
+                ],
+                "text": "我已记下你在这里的行动。这是第 6 卷记录。"
+              }
+            },
+            "speaker_npc_id": "npc_g1_scribe"
+          }
+        },
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_g1_scribe": {
+            "active_dialogue_id": "dlg_g1_scribe",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 2,
+              "y": 3
+            },
+            "faction": "travellers",
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_g1_scribe",
+            "name": "巡游书记",
+            "personality": "好奇",
+            "role": "scribe"
+          }
+        },
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 18,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（2 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "player_damaged",
+            "world_version": 4
+          },
+          {
+            "actor": "system",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v4_obs_000002 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "检查点：记录玩家当前状态",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "checkpoint_sync",
+            "world_version": 6
+          },
+          {
+            "actor": "system",
+            "event_seq": 6,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v6_obs_000004 已提交（1 项操作）",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "content_update",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "检查点：记录玩家当前状态",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "checkpoint_sync",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值19→18",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "player_damaged",
+            "world_version": 9
+          }
+        ]
+      },
+      "world_version": 9
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.1",
+  "prompt_sha256": "sha256:23bce5348b46b60492c6bd6c9d7efbe8c2bbe72ed7e5dd81d5f85f45aae0bf2c",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "645bbeeeb91642f78b9154ded03de721",
+    "status": "SUCCESS",
+    "mode": "MOCK_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "op": "update",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_9",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩"
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"decision\": \"update\", \"generation_intent\": \"本地模拟记录玩家行动\", \"operations\": [{\"op_id\": \"op_dlg_g1_scribe\", \"domain\": \"dialogues\", \"target_id\": \"dlg_g1_scribe\", \"op\": \"update\", \"patch\": {\"nodes\": {\"start\": {\"text\": \"我已记下你在这里的行动。这是第 9 卷记录。\", \"choices\": [{\"id\": \"sign\", \"text\": \"签下记录\", \"effects\": [{\"op\": \"set_flag\", \"key\": \"scribe_signed_9\", \"value\": true}]}, {\"id\": \"leave\", \"text\": \"告辞\", \"effects\": []}]}}}, \"agent_id\": \"single_agent_baseline\", \"task_id\": \"g1\", \"reason\": \"本地模拟试玩\"}], \"runtime_adjustments\": []}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "mock-model",
+      "system_fingerprint": null,
+      "provider_request_id": "mock-req",
+      "response_id": null,
+      "finish_reason": "stop",
+      "refusal": null
+    },
+    "attempts": [
+      {
+        "call_id": "645bbeeeb91642f78b9154ded03de721",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "MOCK_MODEL_CALL",
+        "provider": "mock",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.1",
+        "requested_model": "scripted",
+        "returned_model": "mock-model",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10,
+          "output_tokens": 126,
+          "total_tokens": 136,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 126,
+          "total_tokens": 136
+        },
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": null,
+          "pricing_source": null,
+          "pricing_effective_date": null,
+          "rule": "no researcher-confirmed pricing configured"
+        },
+        "timings": {
+          "budget_wait_ms": 0.003,
+          "retry_wait_ms": 0.0,
+          "request_ms": 351.804,
+          "extraction_ms": null,
+          "validation_ms": 0.303
+        },
+        "started_at_utc": "2026-12-05T17:47:27.241+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "g1_playtest",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "scripted",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": null
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_schema",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": [
+        "/$defs/BaselineOperation: optional properties ['patch', 'repaired_from_op_id']",
+        "/$defs/BaselineOperation/properties/patch: object is open (additionalProperties=True)",
+        "/$defs/BaselineOperation/properties/repaired_from_op_id: keyword 'default'"
+      ],
+      "note": "strict json_schema cannot express this contract losslessly; full schema sent in the prompt and the full Pydantic contract validates the output"
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.1",
+      "sha256": "sha256:23bce5348b46b60492c6bd6c9d7efbe8c2bbe72ed7e5dd81d5f85f45aae0bf2c"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "none",
+      "version": "n/a"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 27453,
+      "utf8_bytes": 28335,
+      "estimated_tokens": 27477
+    },
+    "timings_ms": {
+      "total": 352.645
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_9",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "本地模拟记录玩家行动",
+    "operations": [
+      {
+        "op_id": "op_dlg_g1_scribe",
+        "domain": "dialogues",
+        "target_id": "dlg_g1_scribe",
+        "op": "update",
+        "patch": {
+          "nodes": {
+            "start": {
+              "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+              "choices": [
+                {
+                  "id": "sign",
+                  "text": "签下记录",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "scribe_signed_9",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "id": "leave",
+                  "text": "告辞",
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "本地模拟试玩"
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+    "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+    "base_world_version": 9,
+    "base_state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9"
+  },
+  "validation_ms": 4.678,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006_33b2a1f4ba63",
+      "bundle_id": "b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+      "world_version": 9,
+      "world_state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.564,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.004,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 2.301,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.086,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.026,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.305,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.048,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "本地模拟记录玩家行动",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "op": "update",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_9",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩"
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+      "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+      "base_world_version": 9,
+      "base_state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+      "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+      "base_world_version": 9,
+      "base_state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9",
+      "operations": [
+        {
+          "op_id": "op_dlg_g1_scribe",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_scribe",
+          "patch": {
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_9",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "本地模拟试玩",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {},
+      "generation_intent": "本地模拟记录玩家行动",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 9,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:33a2ed7172921448b4f75a50d6484bf5aada36d91fda7d72528987bceeea80c6",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {},
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          }
+        },
+        "npcs": {
+          "npc_g1_scribe": {
+            "id": "npc_g1_scribe",
+            "name": "巡游书记",
+            "role": "scribe",
+            "faction": "travellers",
+            "archetype_prefab": "npc_guard",
+            "personality": "好奇",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 2,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_g1_scribe",
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_g1_scribe": {
+            "id": "dlg_g1_scribe",
+            "speaker_npc_id": "npc_g1_scribe",
+            "entry_node": "start",
+            "nodes": {
+              "start": {
+                "text": "我已记下你在这里的行动。这是第 9 卷记录。",
+                "choices": [
+                  {
+                    "id": "sign",
+                    "text": "签下记录",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "scribe_signed_9",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "告辞",
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {},
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "hp": 18,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（2 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v4_obs_000002 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "checkpoint_sync",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "检查点：记录玩家当前状态",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 6,
+            "world_version": 7,
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v6_obs_000004 已提交（1 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 7,
+            "world_version": 8,
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "checkpoint_sync",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "检查点：记录玩家当前状态",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 8,
+            "world_version": 9,
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家受到1点伤害，生命值19→18",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:33a2ed7172921448b4f75a50d6484bf5aada36d91fda7d72528987bceeea80c6",
+    "base_world_version": 9,
+    "base_state_hash": "sha256:3a013f811944f6a980b2621fa18878d4327eda81a5f8a525ffaa4b5715e377b9",
+    "bundle_sha256": "sha256:ae6c166e60853393234d00b91773fa0ba8a0a7d0463ab3ddcb888ad6f890984e",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.032,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "MOCK_MODEL_CALL",
+      "call_id": "645bbeeeb91642f78b9154ded03de721",
+      "architecture": "G1",
+      "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006"
+    }
+  },
+  "budget": {
+    "budget_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": null,
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.368943,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10,
+    "output_tokens_used": 126,
+    "total_tokens_used": 136,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "9a4c17a4241c881dbbd0ff64_g1_req_world_goal_orbs_001_v9_obs_000006",
+  "generation_source": {
+    "label": "MOCK_PLAYTEST_OUTPUT"
+  }
+}

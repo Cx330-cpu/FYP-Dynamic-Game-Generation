@@ -48,6 +48,8 @@ const ITEMS := {
 
 const CHEST_KIND := ["coins", "sword", "bow", "bomb", "key", "boss_key"]
 
+## Region table of the active environment profile; REGIONS is the legacy table.
+var regions: Array = []
 var content_definitions := {}
 ## obj_id -> {"region_id", "kind", "path", "flag", "initial", "grid"}
 var objects := {}
@@ -66,20 +68,22 @@ var _id_re := RegEx.create_from_string(STABLE_ID)
 var _all_ids := {}
 
 
-func build() -> bool:
+func build(region_specs: Array = REGIONS, item_descriptions: Dictionary = {}) -> bool:
+	regions = region_specs.duplicate(true)
 	content_definitions = {"regions": {}, "npcs": {}, "items": {}, "dialogues": {}, "quests": {}, "encounters": {}, "world_events": {}}
 	for item_id in ITEMS:
 		var spec: Dictionary = ITEMS[item_id]
 		_claim(item_id)
 		content_definitions.items[item_id] = {
 			"id": item_id, "name": spec.name, "item_type": spec.item_type, "archetype_prefab": spec.archetype_prefab,
-			"status": "active", "description": spec.description, "value_gold": 0, "stackable": spec.stackable, "effects": [],
+			"status": "active", "description": item_descriptions.get(item_id, spec.description), "value_gold": 0,
+			"stackable": spec.stackable, "effects": [],
 		}
 	var exits_pending: Array = []
-	for spec in REGIONS:
+	for spec in regions:
 		region_by_scene[spec.scene] = spec.id
 		_claim(spec.id)
-	for spec in REGIONS:
+	for spec in regions:
 		var packed: PackedScene = load(spec.scene)
 		if packed == null:
 			errors.append("REGION_SCENE_MISSING: %s" % spec.scene)
@@ -121,19 +125,25 @@ func to_grid(region_id: String, pos: Vector2) -> Variant:
 
 ## Object id for a node of a loaded level scene (path relative to the level root).
 func object_id_for(region_id: String, rel_path: String) -> String:
-	var key := ""
-	for spec in REGIONS:
-		if spec.id == region_id:
-			key = spec.key
-	return "obj_%s_%s" % [key, sanitize(rel_path)]
+	return "obj_%s_%s" % [region_key(region_id), sanitize(rel_path)]
 
 
 func encounter_id_for(region_id: String, rel_path: String) -> String:
-	var key := ""
-	for spec in REGIONS:
+	return "enc_%s_%s" % [region_key(region_id), sanitize(rel_path)]
+
+
+func region_key(region_id: String) -> String:
+	for spec in regions:
 		if spec.id == region_id:
-			key = spec.key
-	return "enc_%s_%s" % [key, sanitize(rel_path)]
+			return spec.key
+	return ""
+
+
+func region_spec(region_id: String) -> Dictionary:
+	for spec in regions:
+		if spec.id == region_id:
+			return spec
+	return {}
 
 
 static func sanitize(text: String) -> String:

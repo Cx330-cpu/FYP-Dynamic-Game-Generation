@@ -19,6 +19,10 @@ var direction := Vector2.ZERO
 var knockback_velocity := Vector2.ZERO
 
 var controls_enabled := true
+var generation_locked := false
+var _generation_process_mode: Node.ProcessMode
+var _generation_disable_mode: CollisionObject2D.DisableMode
+var _generation_previous_controls := true
 
 func _ready() -> void:
 	assert(player_data != null, "Player Data Not Set!")
@@ -71,9 +75,36 @@ func lock_controls() -> void:
 	velocity = Vector2.ZERO
 
 func unlock_controls() -> void:
-	#print("Controls Unlocked")
-	controls_enabled = true
+	if not generation_locked:
+		controls_enabled = true
+
+
+func freeze_for_generation() -> void:
+	if generation_locked:
+		return
+	generation_locked = true
+	_generation_process_mode = process_mode
+	_generation_disable_mode = disable_mode
+	_generation_previous_controls = controls_enabled
+	lock_controls()
+	knockback_velocity = Vector2.ZERO
+	# Leave the body in the physics space so exits retain their overlap state.
+	disable_mode = CollisionObject2D.DISABLE_MODE_KEEP_ACTIVE
+	process_mode = Node.PROCESS_MODE_DISABLED
+
+
+func release_generation_freeze() -> void:
+	if not generation_locked:
+		return
+	process_mode = _generation_process_mode
+	disable_mode = _generation_disable_mode
+	controls_enabled = _generation_previous_controls
+	generation_locked = false
 
 func game_over() -> void:
-	SceneManager.change_scene("res://Scenes/main_menu.tscn")
+	if WorldRegistry.profile.get("respawn_on_death", false):
+		WorldRegistry.note_respawn()
+		SceneManager.change_scene(WorldRegistry.start_scene())
+	else:
+		SceneManager.change_scene("res://Scenes/main_menu.tscn")
 	queue_free()

@@ -1,0 +1,344 @@
+{
+  "label": "ROUND5_FUNCTIONAL_OFFLINE_DIAGNOSIS",
+  "source": "fyp/results/phase7/imp701/pro-v1_2-round5-20261204/live/requests/real/64d81ac730073592af9a2c41fc84fd0d766cb0087ad75a5caa866ce5cc75f7f7.json",
+  "provider_calls": 0,
+  "s1_quest_runtime": {
+    "quest_gen_herb_quest": {
+      "completed_objectives": [
+        "fetch"
+      ],
+      "state": "completed"
+    }
+  },
+  "bfs_initial": {
+    "completed": [
+      "quest_gen_herb_quest"
+    ],
+    "accepted": [
+      "quest_gen_herb_quest"
+    ],
+    "herb_completed_in_initial": true,
+    "inventory": [
+      [
+        "item_gen_charm",
+        1
+      ],
+      [
+        "item_gen_herb",
+        1
+      ]
+    ]
+  },
+  "fire_key_quest": {
+    "id": "quest_gen_fire_key_quest",
+    "title": "火焰之匙",
+    "giver_npc_id": "npc_gen_warden",
+    "status": "active",
+    "optional": false,
+    "description": "从火焰之境取回钥匙，交给守林人艾琳。",
+    "objectives": {
+      "retrieve_key": {
+        "description": "取得火焰之境中的钥匙",
+        "completion_condition": {
+          "predicate": "has_item",
+          "item_id": "item_key",
+          "quantity": 1
+        },
+        "optional": false
+      }
+    },
+    "rewards": {
+      "gold": 5,
+      "items": [
+        "item_gen_charm"
+      ]
+    },
+    "prerequisite_quest_ids": [
+      "quest_gen_herb_quest"
+    ]
+  },
+  "item_key_world_refs_on_s1": {
+    "item_key_definition": {
+      "archetype_prefab": "key",
+      "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+      "effects": [],
+      "id": "item_key",
+      "item_type": "key",
+      "name": "钥匙",
+      "stackable": true,
+      "status": "active",
+      "value_gold": 0
+    },
+    "item_key_literal_count": 2,
+    "player_inventory": {
+      "item_gen_charm": 1,
+      "item_gen_herb": 1
+    },
+    "dialogue_give_item": [
+      {
+        "dialogue": "dialogue_gen_herbalist_talk",
+        "node": "greet",
+        "choice": "herb",
+        "item_id": "item_gen_herb"
+      }
+    ],
+    "encounter_loot": {},
+    "npc_inventory_stock": {
+      "npc_gen_herbalist": [
+        "item_gen_herb"
+      ]
+    }
+  },
+  "item_key_world_refs_on_candidate": {
+    "item_key_definition": {
+      "id": "item_key",
+      "name": "钥匙",
+      "item_type": "key",
+      "archetype_prefab": "key",
+      "status": "active",
+      "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+      "value_gold": 0,
+      "stackable": true,
+      "effects": []
+    },
+    "item_key_literal_count": 3,
+    "player_inventory": {
+      "item_gen_charm": 1,
+      "item_gen_herb": 1
+    },
+    "dialogue_give_item": [
+      {
+        "dialogue": "dialogue_gen_herbalist_talk",
+        "node": "greet",
+        "choice": "herb",
+        "item_id": "item_gen_herb"
+      }
+    ],
+    "encounter_loot": {},
+    "npc_inventory_stock": {
+      "npc_gen_herbalist": [
+        "item_gen_herb"
+      ]
+    }
+  },
+  "items_that_matter_on_candidate": [
+    "item_gen_herb",
+    "item_key"
+  ],
+  "herbalist_stock_relevance_probe": {
+    "stock": [
+      "item_gen_herb"
+    ],
+    "relevant_unmodelled": [
+      "npc_inventory_stock:npc_gen_herbalist"
+    ],
+    "item_key_in_stock": false
+  },
+  "original_validation": {
+    "overall_valid": false,
+    "functional_status": "UNKNOWN_INCONCLUSIVE",
+    "conflicts": [
+      {
+        "conflict_id": "CONF-001",
+        "category": "FUNCTIONAL",
+        "subtype": "QUEST_FEASIBILITY_UNMODELLED",
+        "severity": "WARNING",
+        "detection_layer": "LAYER_A_FUNCTIONAL",
+        "detection_mode": "REAL_DETERMINISTIC",
+        "evidence_status": "SUSPECTED_UNCERTAIN",
+        "involved_entities": [
+          "quest_gen_fire_key_quest",
+          "item_key",
+          "quest_gen_herb_quest"
+        ],
+        "involved_operations": [
+          "create_quest_gen_fire_key_quest"
+        ],
+        "involved_adjustments": [],
+        "related_tasks": [
+          "g1"
+        ],
+        "violated_constraint": "active_quest_completable_within_model",
+        "evidence": "quest 'quest_gen_fire_key_quest' feasibility undecided (UNMODELLED); budget hits=[], unmodelled mechanisms=['npc_inventory_stock:npc_gen_herbalist'] [field_path=content_definitions.quests.quest_gen_fire_key_quest]",
+        "epistemic_note": "undecided is not a pass and not a proof of infeasibility"
+      }
+    ],
+    "goal": null,
+    "functional": {
+      "status": "UNKNOWN_INCONCLUSIVE",
+      "goals": {
+        "quest_gen_fire_key_quest": {
+          "required": true,
+          "outcome": "UNMODELLED",
+          "diagnosis": {
+            "summary": "prerequisite 'quest_gen_herb_quest' never completed; objectives never satisfied: ['retrieve_key']; required items never obtained: ['item_key']",
+            "entities": [
+              "item_key",
+              "quest_gen_herb_quest"
+            ],
+            "regions_reached": [
+              "reg_epilogue",
+              "reg_level1_fireorb",
+              "reg_level2_waterorb",
+              "reg_level_final",
+              "reg_prologue"
+            ]
+          }
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 1068,
+          "transitions": 1620,
+          "max_depth": 13,
+          "runtime_ms": 5.706,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_epilogue",
+            "reg_level1_fireorb",
+            "reg_level2_waterorb",
+            "reg_level_final",
+            "reg_prologue"
+          ],
+          "unmodelled_mechanisms": [
+            "npc_inventory_stock:npc_gen_herbalist"
+          ]
+        },
+        "permissive": {
+          "states": 1068,
+          "transitions": 1622,
+          "max_depth": 13,
+          "runtime_ms": 5.725,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_epilogue",
+            "reg_level1_fireorb",
+            "reg_level2_waterorb",
+            "reg_level_final",
+            "reg_prologue"
+          ],
+          "unmodelled_mechanisms": [
+            "npc_inventory_stock:npc_gen_herbalist"
+          ]
+        },
+        "joint_outcome": "UNMODELLED",
+        "relevant_unmodelled": [
+          "npc_inventory_stock:npc_gen_herbalist"
+        ]
+      },
+      "detail": "goals=1 required=1 joint=UNMODELLED; unmodelled=['npc_inventory_stock:npc_gen_herbalist'] (outcome-relevant=['npc_inventory_stock:npc_gen_herbalist']); budget_hits=[]",
+      "overall_valid": false,
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "FUNCTIONAL",
+          "subtype": "QUEST_FEASIBILITY_UNMODELLED",
+          "severity": "WARNING",
+          "detection_layer": "LAYER_A_FUNCTIONAL",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "SUSPECTED_UNCERTAIN",
+          "involved_entities": [
+            "quest_gen_fire_key_quest",
+            "item_key",
+            "quest_gen_herb_quest"
+          ],
+          "involved_operations": [
+            "create_quest_gen_fire_key_quest"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "active_quest_completable_within_model",
+          "evidence": "quest 'quest_gen_fire_key_quest' feasibility undecided (UNMODELLED); budget hits=[], unmodelled mechanisms=['npc_inventory_stock:npc_gen_herbalist'] [field_path=content_definitions.quests.quest_gen_fire_key_quest]",
+          "epistemic_note": "undecided is not a pass and not a proof of infeasibility"
+        }
+      ]
+    }
+  },
+  "human_corrected_diff": {
+    "label": "HUMAN_CORRECTED_DIAGNOSTIC_BUNDLE",
+    "edits": [
+      {
+        "op": "add",
+        "path": "/operations/upd_dialogue_gen_warden_talk_v2/patch/nodes/new_quest/choices/0/effects/-",
+        "value": {
+          "op": "give_item",
+          "item_id": "item_key",
+          "quantity": 1
+        },
+        "previous_effects": [
+          {
+            "op": "set_flag",
+            "key": "fire_key_quest_offered",
+            "value": true
+          }
+        ],
+        "rationale": "Add an engine-supported give_item acquisition path for item_key so functional search can prove FOUND."
+      },
+      {
+        "op": "replace",
+        "path": "/operations/create_quest_gen_fire_key_quest/patch/rewards",
+        "previous_value": {
+          "gold": 5,
+          "items": [
+            "item_gen_charm"
+          ]
+        },
+        "value": {
+          "gold": 5,
+          "items": []
+        },
+        "rationale": "Remove duplicate non-stackable item_gen_charm reward so Godot turn-in can succeed while retaining herb charm."
+      }
+    ],
+    "counts_as_llm_success": false,
+    "counts_as_rq2": false
+  },
+  "corrected_validation": {
+    "overall_valid": true,
+    "functional_status": "PASSED",
+    "conflicts": [],
+    "deterministic_valid": true,
+    "functional": {
+      "status": "PASSED",
+      "goals": {
+        "quest_gen_fire_key_quest": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 8,
+          "transitions": 15,
+          "max_depth": 2,
+          "runtime_ms": 0.304,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_level1_fireorb",
+            "reg_level2_waterorb",
+            "reg_prologue"
+          ],
+          "unmodelled_mechanisms": [
+            "npc_inventory_stock:npc_gen_herbalist"
+          ]
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": [
+          "npc_inventory_stock:npc_gen_herbalist"
+        ]
+      },
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=['npc_inventory_stock:npc_gen_herbalist'] (outcome-relevant=['npc_inventory_stock:npc_gen_herbalist']); budget_hits=[]",
+      "overall_valid": true,
+      "conflicts": []
+    }
+  },
+  "hypotheses": {
+    "H1_s1_completed_missing_from_bfs_init": false,
+    "H2_diagnose_uses_completed_found_not_initial": true,
+    "H3_herbalist_stock_relevant_via_herb_not_key": true,
+    "H4_item_key_has_no_acquisition_source_on_original": true,
+    "H5_corrected_reaches_found": true
+  }
+}

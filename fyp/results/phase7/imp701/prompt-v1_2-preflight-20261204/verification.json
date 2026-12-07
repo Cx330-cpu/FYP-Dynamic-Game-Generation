@@ -1,0 +1,277 @@
+{
+  "provider_calls": 0,
+  "default_prompt_version": "1.1",
+  "history_reproducible": {
+    "R1": true,
+    "R2": true,
+    "R3": true,
+    "R4": true
+  },
+  "v1_2_delta": {
+    "only_delete_rule_inserted": true,
+    "user_template_unchanged": true,
+    "added_text": "4) Deletion: in update/deactivate patches a member is deleted only when its value is \"__DELETE__\", e.g. {{\"existing_key\": \"__DELETE__\"}} or {{\"parent\": {{\"existing_key\": \"__DELETE__\"}}}}; never use it as a key ({{\"__DELETE__\": null}} is invalid). Omitting a field keeps it unchanged; null sets an explicit null (nullable fields only); neither deletes. The marker is kept as literal text inside arrays, create patches and objects not already present at that path. A runtime_adjustments value \"__DELETE__\" removes that leaf (never a RuntimeState root).",
+    "added_chars": 551,
+    "scenario_tokens_found": []
+  },
+  "parity": {
+    "python": [
+      {
+        "id": "value_form",
+        "result": {
+          "keep": "a"
+        }
+      },
+      {
+        "id": "nested_value_form",
+        "result": {
+          "parent": {
+            "keep": "a"
+          }
+        }
+      },
+      {
+        "id": "key_form",
+        "result": {
+          "keep": "a",
+          "__DELETE__": null
+        }
+      },
+      {
+        "id": "explicit_null",
+        "result": {
+          "keep": "a",
+          "field": null
+        }
+      },
+      {
+        "id": "omitted_field",
+        "result": {
+          "keep": "a",
+          "field": "b"
+        }
+      },
+      {
+        "id": "absent_key",
+        "result": {
+          "keep": "a"
+        }
+      },
+      {
+        "id": "inside_array",
+        "result": {
+          "list": [
+            "__DELETE__"
+          ]
+        }
+      },
+      {
+        "id": "inside_new_object",
+        "result": {
+          "keep": "a",
+          "new_object": {
+            "field": "__DELETE__"
+          }
+        }
+      },
+      {
+        "id": "runtime_value_form",
+        "result": {
+          "world_flags": {
+            "flag_a": true
+          }
+        },
+        "error": ""
+      },
+      {
+        "id": "runtime_null",
+        "result": {
+          "world_flags": {
+            "flag_a": true,
+            "flag_b": null
+          }
+        },
+        "error": ""
+      }
+    ],
+    "godot": [
+      {
+        "id": "value_form",
+        "result": {
+          "keep": "a"
+        }
+      },
+      {
+        "id": "nested_value_form",
+        "result": {
+          "parent": {
+            "keep": "a"
+          }
+        }
+      },
+      {
+        "id": "key_form",
+        "result": {
+          "__DELETE__": null,
+          "keep": "a"
+        }
+      },
+      {
+        "id": "explicit_null",
+        "result": {
+          "field": null,
+          "keep": "a"
+        }
+      },
+      {
+        "id": "omitted_field",
+        "result": {
+          "field": "b",
+          "keep": "a"
+        }
+      },
+      {
+        "id": "absent_key",
+        "result": {
+          "keep": "a"
+        }
+      },
+      {
+        "id": "inside_array",
+        "result": {
+          "list": [
+            "__DELETE__"
+          ]
+        }
+      },
+      {
+        "id": "inside_new_object",
+        "result": {
+          "keep": "a",
+          "new_object": {
+            "field": "__DELETE__"
+          }
+        }
+      },
+      {
+        "error": "",
+        "id": "runtime_value_form",
+        "result": {
+          "world_flags": {
+            "flag_a": true
+          }
+        }
+      },
+      {
+        "error": "",
+        "id": "runtime_null",
+        "result": {
+          "world_flags": {
+            "flag_a": true,
+            "flag_b": null
+          }
+        }
+      }
+    ],
+    "godot_log": [
+      {
+        "cmd": [
+          "--import"
+        ],
+        "exit": 0,
+        "stderr_tail": ""
+      },
+      {
+        "cmd": [
+          "--script",
+          "res://delete_semantics_parity.gd"
+        ],
+        "exit": 0,
+        "stderr_tail": ""
+      }
+    ],
+    "identical": true
+  },
+  "r4_original_b0": {
+    "overall_valid": false,
+    "conflicts": [
+      [
+        "CONF-001",
+        "CANDIDATE_SCHEMA_INVALID",
+        "candidate.content_definitions.dialogues.dialogue_gen_warden_talk.nodes.__DELETE__: Input should be a valid dictionary or instance of DialogueNode [field_path=content_definitions.dialogues.dialogue_gen_warden_talk.nodes.__DELETE__]"
+      ]
+    ]
+  },
+  "value_form_legal_delete": {
+    "target": "npcs.npc_gen_herbalist.relationships.npc_gen_warden",
+    "overall_valid": true,
+    "deleted": true,
+    "conflicts": []
+  },
+  "budget": {
+    "R3_v1.1": {
+      "estimated_input_tokens": 38517,
+      "deepseek_flash_dev": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.014012700000000001,
+        "max_cost": 0.01446
+      },
+      "deepseek_pro_integration_diagnostic": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.05895252,
+        "max_cost": 0.06091008
+      }
+    },
+    "R3_v1.2": {
+      "estimated_input_tokens": 39060,
+      "deepseek_flash_dev": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.0141756,
+        "max_cost": 0.01446
+      },
+      "deepseek_pro_integration_diagnostic": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.059669280000000005,
+        "max_cost": 0.06091008
+      }
+    },
+    "R4_v1.1": {
+      "estimated_input_tokens": 38517,
+      "deepseek_flash_dev": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.014012700000000001,
+        "max_cost": 0.01446
+      },
+      "deepseek_pro_integration_diagnostic": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.05895252,
+        "max_cost": 0.06091008
+      }
+    },
+    "R4_v1.2": {
+      "estimated_input_tokens": 39060,
+      "deepseek_flash_dev": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.0141756,
+        "max_cost": 0.01446
+      },
+      "deepseek_pro_integration_diagnostic": {
+        "limit_tokens": 40000,
+        "within_tokens": true,
+        "ceiling_usd": 0.059669280000000005,
+        "max_cost": 0.06091008
+      }
+    },
+    "provider_reported_input_tokens": {
+      "R3": 11746,
+      "R4": 11740
+    }
+  }
+}

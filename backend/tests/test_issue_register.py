@@ -25,9 +25,9 @@ def u_issue(issue_id):
 def test_register_is_the_single_authoritative_list():
     reg = load_register()
     assert reg["authoritative"] is True
-    assert [i["id"] for i in reg["u_issues"]] == [f"U-{n:02d}" for n in range(1, 20)]
+    assert [i["id"] for i in reg["u_issues"]] == [f"U-{n:02d}" for n in range(1, 42)]
     assert not any((REPO_ROOT / "fyp" / "docs" / "phase6").glob("issue_tracker*"))
-    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13"]
+    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13", "U-36"]
     for section in ("master_issues_linked_to_imp601", "master_issues_linked_to_imp602", "master_issues_linked_to_imp501"):
         if section in reg:
             assert all("Closed" not in mi["production_status"] for mi in reg[section])
@@ -80,7 +80,7 @@ def test_imp501_closes_u11_u13_keeps_u19_open_and_records_mi():
     assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in (14, 15, 16, 17, 18, 19))
     reg = load_register()
     assert [mi["id"] for mi in reg["master_issues_linked_to_imp501"]] == ["MI-001", "MI-026"]
-    assert [i["id"] for i in reg["u_issues"] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13"]
+    assert [i["id"] for i in reg["u_issues"][:22] if i["status"] == "Closed"] == ["U-11", "U-12", "U-13"]
 
 
 def test_imp602_acceptance_decisions_remain_recorded():
@@ -103,3 +103,34 @@ def test_u11_fixture17_hash_evidence_is_current():
     assert world["state_hash"] == evidence["recorded_state_hash"]
     assert compute_world_state_hash(world) == evidence["recomputed_state_hash"]
     assert evidence["recorded_state_hash"] != evidence["recomputed_state_hash"]
+
+
+def test_imp702_results_keep_research_issues_open():
+    statuses = {f"U-{n}": u_issue(f"U-{n}")["status"] for n in range(23, 42)}
+    assert all(statuses.pop(i) == "Integration-tested" for i in ("U-24", "U-25", "U-26", "U-29", "U-34", "U-35", "U-37", "U-40"))
+    assert statuses.pop("U-36") == "Closed"
+    assert set(statuses.values()) == {"Open"}
+    assert all(u_issue(f"U-{n}")["imp702_progress"] for n in range(23, 42))
+    assert "Feedback round 2026-12-05:" in u_issue("U-32")["imp702_progress"]
+    assert u_issue("U-32")["imp702_progress"].startswith("Registered at Gate G")
+    assert all(u_issue(f"U-{n:02d}")["status"] == "Open" for n in (15, 16, 18, 19, 21, 22))
+    assert u_issue("U-20")["status"] == "Unit-tested"
+
+
+def test_first_real_victory_closes_u36_only_with_existing_evidence_and_no_gold_standard():
+    u36 = u_issue("U-36")
+    progress = u36["imp702_progress"]
+    assert u36["status"] == "Closed" and "First real victory review 2026-12-05:" in progress
+    assert "EXTERNAL_VERIFICATION_PENDING" in progress and "no completion rate is inferred" in progress
+    for ref in u36["evidence"]:
+        assert (REPO_ROOT / ref.split(" ")[0]).exists(), ref
+    assert [(u_issue(i)["priority"], u_issue(i)["status"]) for i in ("U-37", "U-38", "U-39", "U-40", "U-41")] == \
+        [("P1", "Integration-tested"), ("P2", "Open"), ("P2", "Open"),
+         ("P1", "Integration-tested"), ("P2", "Open")]
+    for i in ("U-40", "U-41"):
+        for ref in u_issue(i)["evidence"]:
+            assert (REPO_ROOT / ref.split(" ")[0]).exists(), ref
+    review = REPO_ROOT / "fyp" / "results" / "phase7" / "imp702" / "first-real-victory-review"
+    samples = json.loads((review / "ncc_dev_samples.json").read_text(encoding="utf-8"))
+    assert samples["gold_standard_added"] == 0
+    assert all(s["gold_standard"] is False and s["human_truth_review"] == "NOT_DONE" for s in samples["samples"])

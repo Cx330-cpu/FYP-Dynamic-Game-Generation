@@ -1,0 +1,3709 @@
+{
+  "world_context": {
+    "checkpoint_type": "quest_milestone",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "quest_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.gold": {
+          "from": 0,
+          "to": 5
+        },
+        "runtime_state.player_state.inventory": {
+          "from": {
+            "item_orb_fire": 1,
+            "item_sword": 1
+          },
+          "to": {
+            "item_orb_fire": 1,
+            "item_orb_water": 1,
+            "item_sword": 1
+          }
+        },
+        "runtime_state.quest_runtime.quest_gen_tide_quest.state": {
+          "from": "in_progress",
+          "to": "completed"
+        },
+        "runtime_state.world_flags.__goal__orb__item_orb_water": {
+          "from": null,
+          "to": "v16:obs_000014:quest_completed:quest_gen_tide_quest,npc_gen_fisher"
+        }
+      },
+      "observation_id": "obs_000014",
+      "region_id": "region_gen_tide",
+      "summary": "玩家完成任务「平息潮汐」并领取奖励；获得水之宝珠（宝珠 2/4）",
+      "target_ids": [
+        "quest_gen_tide_quest",
+        "npc_gen_fisher"
+      ],
+      "world_version_after": 16,
+      "world_version_before": 15
+    },
+    "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dialogue_gen_fisher_talk": {
+            "entry_node": "greet",
+            "id": "dialogue_gen_fisher_talk",
+            "nodes": {
+              "greet": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "promise",
+                    "next_node": null,
+                    "text": "交给我吧。"
+                  }
+                ],
+                "text": "潮池里的怪物抢走了水之宝珠……谁能赶走它们，我就把宝珠交给谁。"
+              }
+            },
+            "speaker_npc_id": "npc_gen_fisher",
+            "status": "active"
+          },
+          "dialogue_gen_keeper_talk": {
+            "entry_node": "greet",
+            "id": "dialogue_gen_keeper_talk",
+            "nodes": {
+              "advice": {
+                "choices": [],
+                "text": "荒原上的尖刺怪守着余烬。击败它们，宝珠自会现身。"
+              },
+              "greet": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "ask",
+                    "next_node": "advice",
+                    "text": "我该怎么做？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "leave",
+                    "next_node": null,
+                    "text": "我这就出发。"
+                  }
+                ],
+                "text": "火之宝珠回来了！西边的潮汐洞窟里，渔夫洛恩正在等人帮忙。"
+              }
+            },
+            "speaker_npc_id": "npc_gen_keeper",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "encounter_gen_ash_enc": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 1,
+                "hp": 2
+              }
+            ],
+            "id": "encounter_gen_ash_enc",
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "region_gen_ash",
+            "status": "active",
+            "trigger_anchor": "poi_embers"
+          },
+          "encounter_gen_tide_enc": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "damage": 1,
+                "hp": 2
+              }
+            ],
+            "id": "encounter_gen_tide_enc",
+            "loot_table": [],
+            "region_id": "region_gen_tide",
+            "status": "active",
+            "trigger_anchor": "poi_pool"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_gen_fisher": {
+            "active_dialogue_id": "dialogue_gen_fisher_talk",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "夺回潮池"
+            ],
+            "home_region_id": "region_gen_tide",
+            "id": "npc_gen_fisher",
+            "inventory_stock": [],
+            "name": "渔夫洛恩",
+            "personality": "朴实、焦急",
+            "relationships": {},
+            "role": "fisher",
+            "status": "active"
+          },
+          "npc_gen_keeper": {
+            "active_dialogue_id": "dialogue_gen_keeper_talk",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_villager",
+            "default_position": {
+              "x": 2,
+              "y": 2
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "指引旅人寻找四颗宝珠"
+            ],
+            "home_region_id": "reg_sanctuary",
+            "id": "npc_gen_keeper",
+            "inventory_stock": [],
+            "name": "圣殿守望者塞拉",
+            "personality": "沉稳、慈祥",
+            "relationships": {},
+            "role": "guide",
+            "status": "active"
+          }
+        },
+        "quests": {
+          "quest_gen_tide_quest": {
+            "description": "赶走潮池里的尖刺怪，然后回到渔夫洛恩身边领取水之宝珠。",
+            "giver_npc_id": "npc_gen_fisher",
+            "id": "quest_gen_tide_quest",
+            "objectives": {
+              "clear": {
+                "completion_condition": {
+                  "encounter_id": "encounter_gen_tide_enc",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败潮池里的尖刺怪",
+                "optional": false
+              }
+            },
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": [
+                "item_orb_water"
+              ]
+            },
+            "status": "active",
+            "title": "平息潮汐"
+          }
+        },
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_sanctuary_to_ash": {
+                "entry_coords": {
+                  "x": 5,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "region_gen_ash",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              },
+              "exit_sanctuary_to_tide": {
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "region_gen_tide",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "region_gen_ash": {
+            "description": "圣殿东门外被火焰灼烧过的荒原，一道焦黑的断墙横在中央。",
+            "exits": {
+              "exit_ash_to_sanctuary": {
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 8,
+              "width": 10
+            },
+            "id": "region_gen_ash",
+            "managed_by": "llm_generated",
+            "name": "灰烬荒原",
+            "poi_anchors": {
+              "poi_embers": {
+                "label": "余烬中盘旋的尖刺怪",
+                "x": 7,
+                "y": 3
+              },
+              "poi_ruin": {
+                "label": "坍塌的火神祭坛",
+                "x": 7,
+                "y": 6
+              }
+            },
+            "region_type": "wilderness",
+            "spatial_layout": {
+              "blocked_zones": [
+                {
+                  "h": 5,
+                  "w": 1,
+                  "x": 5,
+                  "y": 1
+                }
+              ],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 4,
+                    "y": 3
+                  },
+                  "to": {
+                    "x": 6,
+                    "y": 3
+                  },
+                  "width": 1
+                }
+              ],
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "h": 8,
+                "w": 10,
+                "x": 0,
+                "y": 0
+              }
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "region_gen_tide": {
+            "description": "圣殿西侧的海蚀洞窟，潮水在石缝间回响。",
+            "exits": {
+              "exit_tide_to_sanctuary": {
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 8,
+              "width": 10
+            },
+            "id": "region_gen_tide",
+            "managed_by": "llm_generated",
+            "name": "潮汐洞窟",
+            "poi_anchors": {
+              "poi_dock": {
+                "label": "渔夫的小码头",
+                "x": 7,
+                "y": 6
+              },
+              "poi_pool": {
+                "label": "被怪物占据的潮池",
+                "x": 6,
+                "y": 2
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "blocked_zones": [],
+              "corridors": [],
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "h": 8,
+                "w": 10,
+                "x": 0,
+                "y": 0
+              }
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {
+          "encounter_gen_ash_enc": {
+            "defeated": true,
+            "engaged": true
+          },
+          "encounter_gen_tide_enc": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "region_gen_tide",
+          "equipped_weapon_id": "item_sword",
+          "gold": 5,
+          "hp": 20,
+          "inventory": {
+            "item_orb_fire": 1,
+            "item_orb_water": 1,
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 3
+          }
+        },
+        "quest_runtime": {
+          "quest_gen_tide_quest": {
+            "completed_objectives": [
+              "clear"
+            ],
+            "state": "completed"
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "__goal__orb__item_orb_fire": "v9:obs_000008:item_pickup:item_orb_fire,encounter_gen_ash_enc",
+          "__goal__orb__item_orb_water": "v16:obs_000014:quest_completed:quest_gen_tide_quest,npc_gen_fisher",
+          "__loot__encounter_gen_ash_enc__item_orb_fire": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "region_gen_ash",
+            "summary": "玩家从序章圣殿前往灰烬荒原",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "player",
+            "event_seq": 4,
+            "immutable_entity_refs": [
+              "encounter_gen_ash_enc"
+            ],
+            "region_id": "region_gen_ash",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "enemy_engaged",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [],
+            "region_id": "region_gen_ash",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "player_damaged",
+            "world_version": 6
+          },
+          {
+            "actor": "player",
+            "event_seq": 6,
+            "immutable_entity_refs": [],
+            "region_id": "region_gen_ash",
+            "summary": "玩家受到1点伤害，生命值19→18",
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "player_damaged",
+            "world_version": 7
+          },
+          {
+            "actor": "player",
+            "event_seq": 7,
+            "immutable_entity_refs": [
+              "encounter_gen_ash_enc"
+            ],
+            "region_id": "region_gen_ash",
+            "summary": "玩家击败了敌人",
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_defeated",
+            "world_version": 8
+          },
+          {
+            "actor": "player",
+            "event_seq": 8,
+            "immutable_entity_refs": [
+              "item_orb_fire"
+            ],
+            "region_id": "region_gen_ash",
+            "summary": "玩家拾取了火之宝珠；获得火之宝珠（宝珠 1/4）",
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "item_pickup",
+            "world_version": 9
+          },
+          {
+            "actor": "system",
+            "event_seq": 9,
+            "immutable_entity_refs": [],
+            "region_id": "region_gen_ash",
+            "summary": "内容更新 b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v9_obs_000008 已提交（7 项操作）",
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "world_version": 10
+          },
+          {
+            "actor": "player",
+            "event_seq": 10,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从灰烬荒原前往序章圣殿",
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "region_transition",
+            "world_version": 11
+          },
+          {
+            "actor": "player",
+            "event_seq": 11,
+            "immutable_entity_refs": [],
+            "region_id": "region_gen_tide",
+            "summary": "玩家从序章圣殿前往潮汐洞窟",
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "region_transition",
+            "world_version": 12
+          },
+          {
+            "actor": "player",
+            "event_seq": 12,
+            "immutable_entity_refs": [
+              "npc_gen_fisher",
+              "quest_gen_tide_quest"
+            ],
+            "region_id": "region_gen_tide",
+            "summary": "玩家接受了任务「平息潮汐」",
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "quest_accepted",
+            "world_version": 13
+          },
+          {
+            "actor": "player",
+            "event_seq": 13,
+            "immutable_entity_refs": [
+              "encounter_gen_tide_enc"
+            ],
+            "region_id": "region_gen_tide",
+            "summary": "玩家与敌人交战",
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "enemy_engaged",
+            "world_version": 14
+          },
+          {
+            "actor": "player",
+            "event_seq": 14,
+            "immutable_entity_refs": [
+              "encounter_gen_tide_enc",
+              "quest_gen_tide_quest"
+            ],
+            "region_id": "region_gen_tide",
+            "summary": "玩家击败了敌人；任务「平息潮汐」目标完成：击败潮池里的尖刺怪",
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "enemy_defeated",
+            "world_version": 15
+          },
+          {
+            "actor": "player",
+            "event_seq": 15,
+            "immutable_entity_refs": [
+              "item_orb_water",
+              "npc_gen_fisher",
+              "quest_gen_tide_quest"
+            ],
+            "region_id": "region_gen_tide",
+            "summary": "玩家完成任务「平息潮汐」并领取奖励；获得水之宝珠（宝珠 2/4）",
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "quest_completed",
+            "world_version": 16
+          }
+        ]
+      },
+      "world_version": 16
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "model_call": {
+    "call_id": "a27ce186277b47a1b4888dba94778293",
+    "status": "SUCCESS",
+    "mode": "MOCK_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。",
+      "operations": [
+        {
+          "op_id": "op_region_wind",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "$tmp_wind",
+          "patch": {
+            "name": "风语高地",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_wind_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_peak": {
+                "x": 7,
+                "y": 3,
+                "label": "山顶躁动的石灵"
+              },
+              "poi_cairn": {
+                "x": 7,
+                "y": 6,
+                "label": "隐士堆起的石塚"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 8
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "第三个生成区域"
+        },
+        {
+          "op_id": "op_tide_exit_wind",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "region_gen_tide",
+          "patch": {
+            "exits": {
+              "exit_tide_to_wind": {
+                "target_region_id": "$tmp_wind",
+                "entry_coords": {
+                  "x": 9,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "洞窟深处的石阶"
+        },
+        {
+          "op_id": "op_npc_hermit",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_hermit",
+          "patch": {
+            "name": "风之隐士伊芙",
+            "role": "hermit",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "空灵、审慎",
+            "home_region_id": "$tmp_wind",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "$tmp_hermit_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "风之宝珠守护者"
+        },
+        {
+          "op_id": "op_dlg_hermit",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "$tmp_hermit_talk",
+          "patch": {
+            "speaker_npc_id": "$tmp_hermit",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "风只对带着水之宝珠的人开口。",
+                "choices": [
+                  {
+                    "id": "listen",
+                    "text": "我愿意倾听风声。",
+                    "next_node": "gift",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_orb_wind",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "wind_trial_passed",
+                        "value": true
+                      }
+                    ],
+                    "condition": {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    }
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还会再来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "gift": {
+                "text": "风选择了你。带着风之宝珠继续前进吧。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐士对话"
+        },
+        {
+          "op_id": "op_dlg_fisher_thanks",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dialogue_gen_fisher_talk",
+          "patch": {
+            "nodes": {
+              "greet": {
+                "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "指引下一站"
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\n \"decision\": \"update\",\n \"generation_intent\": \"水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。\",\n \"operations\": [\n  {\n   \"op_id\": \"op_region_wind\",\n   \"op\": \"create\",\n   \"domain\": \"regions\",\n   \"target_id\": \"$tmp_wind\",\n   \"patch\": {\n    \"name\": \"风语高地\",\n    \"region_type\": \"wilderness\",\n    \"status\": \"active\",\n    \"description\": \"潮汐洞窟深处的石阶通往的高地，狂风从不停歇。\",\n    \"grid_size\": {\n     \"width\": 10,\n     \"height\": 8\n    },\n    \"tile_theme\": \"ground_tileset\",\n    \"spawn_point\": {\n     \"x\": 2,\n     \"y\": 4\n    },\n    \"exits\": {\n     \"exit_wind_to_tide\": {\n      \"target_region_id\": \"region_gen_tide\",\n      \"entry_coords\": {\n       \"x\": 0,\n       \"y\": 4\n      },\n      \"target_spawn\": {\n       \"x\": 7,\n       \"y\": 5\n      },\n      \"locked\": false\n     }\n    },\n    \"poi_anchors\": {\n     \"poi_peak\": {\n      \"x\": 7,\n      \"y\": 3,\n      \"label\": \"山顶躁动的石灵\"\n     },\n     \"poi_cairn\": {\n      \"x\": 7,\n      \"y\": 6,\n      \"label\": \"隐士堆起的石塚\"\n     }\n    },\n    \"spatial_layout\": {\n     \"layout_template\": \"open_chamber\",\n     \"walkable_bounds\": {\n      \"x\": 0,\n      \"y\": 0,\n      \"w\": 10,\n      \"h\": 8\n     },\n     \"blocked_zones\": [],\n     \"corridors\": []\n    },\n    \"managed_by\": \"llm_generated\"\n   },\n   \"agent_id\": \"single_agent_baseline\",\n   \"task_id\": \"g1\",\n   \"reason\": \"第三个生成区域\"\n  },\n  {\n   \"op_id\": \"op_tide_exit_wind\",\n   \"op\": \"update\",\n   \"domain\": \"regions\",\n   \"target_id\": \"region_gen_tide\",\n   \"patch\": {\n    \"exits\": {\n     \"exit_tide_to_wind\": {\n      \"target_region_id\": \"$tmp_wind\",\n      \"entry_coords\": {\n       \"x\": 9,\n       \"y\": 4\n      },\n      \"target_spawn\": {\n       \"x\": 2,\n       \"y\": 4\n      },\n      \"locked\": false\n     }\n    }\n   },\n   \"agent_id\": \"single_agent_baseline\",\n   \"task_id\": \"g1\",\n   \"reason\": \"洞窟深处的石阶\"\n  },\n  {\n   \"op_id\": \"op_npc_hermit\",\n   \"op\": \"create\",\n   \"domain\": \"npcs\",\n   \"target_id\": \"$tmp_hermit\",\n   \"patch\": {\n    \"name\": \"风之隐士伊芙\",\n    \"role\": \"hermit\",\n    \"faction\": \"sanctuary\",\n    \"archetype_prefab\": \"npc_guard\",\n    \"status\": \"active\",\n    \"personality\": \"空灵、审慎\",\n    \"home_region_id\": \"$tmp_wind\",\n    \"default_position\": {\n     \"x\": 3,\n     \"y\": 2\n    },\n    \"active_dialogue_id\": \"$tmp_hermit_talk\",\n    \"inventory_stock\": [],\n    \"relationships\": {},\n    \"goals\": [\n     \"守护风之宝珠\"\n    ],\n    \"allowed_behaviors\": [\n     \"talk\"\n    ]\n   },\n   \"agent_id\": \"single_agent_baseline\",\n   \"task_id\": \"g1\",\n   \"reason\": \"风之宝珠守护者\"\n  },\n  {\n   \"op_id\": \"op_dlg_hermit\",\n   \"op\": \"create\",\n   \"domain\": \"dialogues\",\n   \"target_id\": \"$tmp_hermit_talk\",\n   \"patch\": {\n    \"speaker_npc_id\": \"$tmp_hermit\",\n    \"status\": \"active\",\n    \"entry_node\": \"greet\",\n    \"nodes\": {\n     \"greet\": {\n      \"text\": \"风只对带着水之宝珠的人开口。\",\n      \"choices\": [\n       {\n        \"id\": \"listen\",\n        \"text\": \"我愿意倾听风声。\",\n        \"next_node\": \"gift\",\n        \"effects\": [\n         {\n          \"op\": \"give_item\",\n          \"item_id\": \"item_orb_wind\",\n          \"quantity\": 1\n         },\n         {\n          \"op\": \"set_flag\",\n          \"key\": \"wind_trial_passed\",\n          \"value\": true\n         }\n        ],\n        \"condition\": {\n         \"predicate\": \"has_item\",\n         \"item_id\": \"item_orb_water\",\n         \"quantity\": 1\n        }\n       },\n       {\n        \"id\": \"leave\",\n        \"text\": \"我还会再来。\",\n        \"next_node\": null,\n        \"effects\": []\n       }\n      ]\n     },\n     \"gift\": {\n      \"text\": \"风选择了你。带着风之宝珠继续前进吧。\",\n      \"choices\": []\n     }\n    }\n   },\n   \"agent_id\": \"single_agent_baseline\",\n   \"task_id\": \"g1\",\n   \"reason\": \"隐士对话\"\n  },\n  {\n   \"op_id\": \"op_dlg_fisher_thanks\",\n   \"op\": \"update\",\n   \"domain\": \"dialogues\",\n   \"target_id\": \"dialogue_gen_fisher_talk\",\n   \"patch\": {\n    \"nodes\": {\n     \"greet\": {\n      \"text\": \"谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。\"\n     }\n    }\n   },\n   \"agent_id\": \"single_agent_baseline\",\n   \"task_id\": \"g1\",\n   \"reason\": \"指引下一站\"\n  }\n ],\n \"runtime_adjustments\": []\n}\n",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "replay:imp702_b1_full_adventure",
+      "system_fingerprint": null,
+      "provider_request_id": "mock-req",
+      "response_id": null,
+      "finish_reason": "stop",
+      "refusal": null
+    },
+    "attempts": [
+      {
+        "call_id": "a27ce186277b47a1b4888dba94778293",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "MOCK_MODEL_CALL",
+        "provider": "mock",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "replay:imp702_b1_full_adventure",
+        "returned_model": "replay:imp702_b1_full_adventure",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10,
+          "output_tokens": 957,
+          "total_tokens": 967,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 957,
+          "total_tokens": 967
+        },
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": null,
+          "pricing_source": null,
+          "pricing_effective_date": null,
+          "rule": "no researcher-confirmed pricing configured"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 0.175,
+          "extraction_ms": null,
+          "validation_ms": 0.379
+        },
+        "started_at_utc": "2026-12-05T07:14:21.327+00:00",
+        "effective_params": {
+          "max_tokens": 2048
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "g1_replay",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "replay:imp702_b1_full_adventure",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 2048,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 2048
+      },
+      "response_format_type": "json_object",
+      "extra_body": null
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_schema",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": [
+        "/$defs/BaselineOperation: optional properties ['patch', 'repaired_from_op_id']",
+        "/$defs/BaselineOperation/properties/patch: object is open (additionalProperties=True)",
+        "/$defs/BaselineOperation/properties/repaired_from_op_id: keyword 'default'"
+      ],
+      "note": "strict json_schema cannot express this contract losslessly; full schema sent in the prompt and the full Pydantic contract validates the output"
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:da65fb4b75177c0a9eb1d00b983ea2e1d1265a4ab34987c243a73ab2f46264b0"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "none",
+      "version": "n/a"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33814,
+      "utf8_bytes": 35414,
+      "estimated_tokens": 33838
+    },
+    "timings_ms": {
+      "total": 1.114
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。",
+      "operations": [
+        {
+          "op_id": "op_region_wind",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "$tmp_wind",
+          "patch": {
+            "name": "风语高地",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_wind_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_peak": {
+                "x": 7,
+                "y": 3,
+                "label": "山顶躁动的石灵"
+              },
+              "poi_cairn": {
+                "x": 7,
+                "y": 6,
+                "label": "隐士堆起的石塚"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 8
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "第三个生成区域",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_tide_exit_wind",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "region_gen_tide",
+          "patch": {
+            "exits": {
+              "exit_tide_to_wind": {
+                "target_region_id": "$tmp_wind",
+                "entry_coords": {
+                  "x": 9,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "洞窟深处的石阶",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_npc_hermit",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_hermit",
+          "patch": {
+            "name": "风之隐士伊芙",
+            "role": "hermit",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "空灵、审慎",
+            "home_region_id": "$tmp_wind",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "$tmp_hermit_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "风之宝珠守护者",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_dlg_hermit",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "$tmp_hermit_talk",
+          "patch": {
+            "speaker_npc_id": "$tmp_hermit",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "风只对带着水之宝珠的人开口。",
+                "choices": [
+                  {
+                    "id": "listen",
+                    "text": "我愿意倾听风声。",
+                    "next_node": "gift",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_orb_wind",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "wind_trial_passed",
+                        "value": true
+                      }
+                    ],
+                    "condition": {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    }
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还会再来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "gift": {
+                "text": "风选择了你。带着风之宝珠继续前进吧。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐士对话",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_dlg_fisher_thanks",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dialogue_gen_fisher_talk",
+          "patch": {
+            "nodes": {
+              "greet": {
+                "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "指引下一站",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。",
+    "operations": [
+      {
+        "op_id": "op_region_wind",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "$tmp_wind",
+        "patch": {
+          "name": "风语高地",
+          "region_type": "wilderness",
+          "status": "active",
+          "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+          "grid_size": {
+            "width": 10,
+            "height": 8
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 4
+          },
+          "exits": {
+            "exit_wind_to_tide": {
+              "target_region_id": "region_gen_tide",
+              "entry_coords": {
+                "x": 0,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 7,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_peak": {
+              "x": 7,
+              "y": 3,
+              "label": "山顶躁动的石灵"
+            },
+            "poi_cairn": {
+              "x": 7,
+              "y": 6,
+              "label": "隐士堆起的石塚"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "walkable_bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 10,
+              "h": 8
+            },
+            "blocked_zones": [],
+            "corridors": []
+          },
+          "managed_by": "llm_generated"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "第三个生成区域"
+      },
+      {
+        "op_id": "op_tide_exit_wind",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "region_gen_tide",
+        "patch": {
+          "exits": {
+            "exit_tide_to_wind": {
+              "target_region_id": "$tmp_wind",
+              "entry_coords": {
+                "x": 9,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 4
+              },
+              "locked": false
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "洞窟深处的石阶"
+      },
+      {
+        "op_id": "op_npc_hermit",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "$tmp_hermit",
+        "patch": {
+          "name": "风之隐士伊芙",
+          "role": "hermit",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_guard",
+          "status": "active",
+          "personality": "空灵、审慎",
+          "home_region_id": "$tmp_wind",
+          "default_position": {
+            "x": 3,
+            "y": 2
+          },
+          "active_dialogue_id": "$tmp_hermit_talk",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "守护风之宝珠"
+          ],
+          "allowed_behaviors": [
+            "talk"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "风之宝珠守护者"
+      },
+      {
+        "op_id": "op_dlg_hermit",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "$tmp_hermit_talk",
+        "patch": {
+          "speaker_npc_id": "$tmp_hermit",
+          "status": "active",
+          "entry_node": "greet",
+          "nodes": {
+            "greet": {
+              "text": "风只对带着水之宝珠的人开口。",
+              "choices": [
+                {
+                  "id": "listen",
+                  "text": "我愿意倾听风声。",
+                  "next_node": "gift",
+                  "effects": [
+                    {
+                      "op": "give_item",
+                      "item_id": "item_orb_wind",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "set_flag",
+                      "key": "wind_trial_passed",
+                      "value": true
+                    }
+                  ],
+                  "condition": {
+                    "predicate": "has_item",
+                    "item_id": "item_orb_water",
+                    "quantity": 1
+                  }
+                },
+                {
+                  "id": "leave",
+                  "text": "我还会再来。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            },
+            "gift": {
+              "text": "风选择了你。带着风之宝珠继续前进吧。",
+              "choices": []
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "隐士对话"
+      },
+      {
+        "op_id": "op_dlg_fisher_thanks",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dialogue_gen_fisher_talk",
+        "patch": {
+          "nodes": {
+            "greet": {
+              "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。"
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "指引下一站"
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+    "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+    "base_world_version": 16,
+    "base_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54"
+  },
+  "validation_ms": 6.546,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014_0ba6b15eec6b",
+      "bundle_id": "b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+      "world_version": 16,
+      "world_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_tide",
+          "reader_operation": "op_region_wind",
+          "writer_operation": "op_tide_exit_wind",
+          "field_path": "exits.exit_tide_to_wind.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.h",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.w",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_tide_exit_wind",
+          "writer_operation": "op_region_wind",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "nodes.gift.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "nodes.gift.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dialogue_gen_hermit_talk",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_dlg_hermit",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "exits.exit_wind_to_tide.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_cairn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "poi_anchors.poi_peak.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.h",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.w",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spatial_layout.walkable_bounds.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "region_gen_wind",
+          "reader_operation": "op_npc_hermit",
+          "writer_operation": "op_region_wind",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_hermit",
+          "reader_operation": "op_dlg_hermit",
+          "writer_operation": "op_npc_hermit",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.863,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.003,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.429,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.156,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.224,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.32,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.035,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。",
+      "operations": [
+        {
+          "op_id": "op_region_wind",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "$tmp_wind",
+          "patch": {
+            "name": "风语高地",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_wind_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_peak": {
+                "x": 7,
+                "y": 3,
+                "label": "山顶躁动的石灵"
+              },
+              "poi_cairn": {
+                "x": 7,
+                "y": 6,
+                "label": "隐士堆起的石塚"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 8
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "第三个生成区域"
+        },
+        {
+          "op_id": "op_tide_exit_wind",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "region_gen_tide",
+          "patch": {
+            "exits": {
+              "exit_tide_to_wind": {
+                "target_region_id": "$tmp_wind",
+                "entry_coords": {
+                  "x": 9,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "洞窟深处的石阶"
+        },
+        {
+          "op_id": "op_npc_hermit",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_hermit",
+          "patch": {
+            "name": "风之隐士伊芙",
+            "role": "hermit",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "空灵、审慎",
+            "home_region_id": "$tmp_wind",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "$tmp_hermit_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "风之宝珠守护者"
+        },
+        {
+          "op_id": "op_dlg_hermit",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "$tmp_hermit_talk",
+          "patch": {
+            "speaker_npc_id": "$tmp_hermit",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "风只对带着水之宝珠的人开口。",
+                "choices": [
+                  {
+                    "id": "listen",
+                    "text": "我愿意倾听风声。",
+                    "next_node": "gift",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_orb_wind",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "wind_trial_passed",
+                        "value": true
+                      }
+                    ],
+                    "condition": {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    }
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还会再来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "gift": {
+                "text": "风选择了你。带着风之宝珠继续前进吧。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐士对话"
+        },
+        {
+          "op_id": "op_dlg_fisher_thanks",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dialogue_gen_fisher_talk",
+          "patch": {
+            "nodes": {
+              "greet": {
+                "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "指引下一站"
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+      "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+      "base_world_version": 16,
+      "base_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+      "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+      "base_world_version": 16,
+      "base_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54",
+      "operations": [
+        {
+          "op_id": "op_region_wind",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "region_gen_wind",
+          "patch": {
+            "name": "风语高地",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_wind_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_peak": {
+                "x": 7,
+                "y": 3,
+                "label": "山顶躁动的石灵"
+              },
+              "poi_cairn": {
+                "x": 7,
+                "y": 6,
+                "label": "隐士堆起的石塚"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 8
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "第三个生成区域",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_tide_exit_wind",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "region_gen_tide",
+          "patch": {
+            "exits": {
+              "exit_tide_to_wind": {
+                "target_region_id": "region_gen_wind",
+                "entry_coords": {
+                  "x": 9,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "洞窟深处的石阶",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_npc_hermit",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_gen_hermit",
+          "patch": {
+            "name": "风之隐士伊芙",
+            "role": "hermit",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "空灵、审慎",
+            "home_region_id": "region_gen_wind",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dialogue_gen_hermit_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "风之宝珠守护者",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_dlg_hermit",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dialogue_gen_hermit_talk",
+          "patch": {
+            "speaker_npc_id": "npc_gen_hermit",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "风只对带着水之宝珠的人开口。",
+                "choices": [
+                  {
+                    "id": "listen",
+                    "text": "我愿意倾听风声。",
+                    "next_node": "gift",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_orb_wind",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "wind_trial_passed",
+                        "value": true
+                      }
+                    ],
+                    "condition": {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    }
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还会再来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "gift": {
+                "text": "风选择了你。带着风之宝珠继续前进吧。",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐士对话",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_dlg_fisher_thanks",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dialogue_gen_fisher_talk",
+          "patch": {
+            "nodes": {
+              "greet": {
+                "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "指引下一站",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {
+        "$tmp_hermit": "npc_gen_hermit",
+        "$tmp_hermit_talk": "dialogue_gen_hermit_talk",
+        "$tmp_wind": "region_gen_wind"
+      },
+      "generation_intent": "水之宝珠到手后，洞窟深处的石阶通往风语高地；隐士只对带着水之宝珠的人赠出风之宝珠。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {
+      "$tmp_wind": "region_gen_wind",
+      "$tmp_hermit": "npc_gen_hermit",
+      "$tmp_hermit_talk": "dialogue_gen_hermit_talk"
+    },
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 16,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:b284a11861685ce0c7db424d03a2c053e6705ce014a177f0a91d53cda7645a8b",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_ash": {
+                "target_region_id": "region_gen_ash",
+                "entry_coords": {
+                  "x": 5,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              },
+              "exit_sanctuary_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 1,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "region_gen_ash": {
+            "id": "region_gen_ash",
+            "name": "灰烬荒原",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "圣殿东门外被火焰灼烧过的荒原，一道焦黑的断墙横在中央。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_ash_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_embers": {
+                "x": 7,
+                "y": 3,
+                "label": "余烬中盘旋的尖刺怪"
+              },
+              "poi_ruin": {
+                "x": 7,
+                "y": 6,
+                "label": "坍塌的火神祭坛"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "h": 8,
+                "w": 10,
+                "x": 0,
+                "y": 0
+              },
+              "blocked_zones": [
+                {
+                  "h": 5,
+                  "w": 1,
+                  "x": 5,
+                  "y": 1
+                }
+              ],
+              "corridors": [
+                {
+                  "from": {
+                    "x": 4,
+                    "y": 3
+                  },
+                  "to": {
+                    "x": 6,
+                    "y": 3
+                  },
+                  "width": 1
+                }
+              ]
+            },
+            "managed_by": "llm_generated"
+          },
+          "region_gen_tide": {
+            "id": "region_gen_tide",
+            "name": "潮汐洞窟",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "圣殿西侧的海蚀洞窟，潮水在石缝间回响。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_tide_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              },
+              "exit_tide_to_wind": {
+                "target_region_id": "region_gen_wind",
+                "entry_coords": {
+                  "x": 9,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_dock": {
+                "x": 7,
+                "y": 6,
+                "label": "渔夫的小码头"
+              },
+              "poi_pool": {
+                "x": 6,
+                "y": 2,
+                "label": "被怪物占据的潮池"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "h": 8,
+                "w": 10,
+                "x": 0,
+                "y": 0
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          },
+          "region_gen_wind": {
+            "id": "region_gen_wind",
+            "name": "风语高地",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "潮汐洞窟深处的石阶通往的高地，狂风从不停歇。",
+            "grid_size": {
+              "width": 10,
+              "height": 8
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_wind_to_tide": {
+                "target_region_id": "region_gen_tide",
+                "entry_coords": {
+                  "x": 0,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 7,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_peak": {
+                "x": 7,
+                "y": 3,
+                "label": "山顶躁动的石灵"
+              },
+              "poi_cairn": {
+                "x": 7,
+                "y": 6,
+                "label": "隐士堆起的石塚"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "walkable_bounds": {
+                "x": 0,
+                "y": 0,
+                "w": 10,
+                "h": 8
+              },
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_gen_fisher": {
+            "id": "npc_gen_fisher",
+            "name": "渔夫洛恩",
+            "role": "fisher",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "朴实、焦急",
+            "home_region_id": "region_gen_tide",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dialogue_gen_fisher_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "夺回潮池"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "npc_gen_keeper": {
+            "id": "npc_gen_keeper",
+            "name": "圣殿守望者塞拉",
+            "role": "guide",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "沉稳、慈祥",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 2,
+              "y": 2
+            },
+            "active_dialogue_id": "dialogue_gen_keeper_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引旅人寻找四颗宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "npc_gen_hermit": {
+            "id": "npc_gen_hermit",
+            "name": "风之隐士伊芙",
+            "role": "hermit",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "空灵、审慎",
+            "home_region_id": "region_gen_wind",
+            "default_position": {
+              "x": 3,
+              "y": 2
+            },
+            "active_dialogue_id": "dialogue_gen_hermit_talk",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dialogue_gen_fisher_talk": {
+            "id": "dialogue_gen_fisher_talk",
+            "speaker_npc_id": "npc_gen_fisher",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "谢谢你！洞窟东侧的石阶通往风语高地，那里住着一位隐士。",
+                "choices": [
+                  {
+                    "id": "promise",
+                    "text": "交给我吧。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "dialogue_gen_keeper_talk": {
+            "id": "dialogue_gen_keeper_talk",
+            "speaker_npc_id": "npc_gen_keeper",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "advice": {
+                "text": "荒原上的尖刺怪守着余烬。击败它们，宝珠自会现身。",
+                "choices": []
+              },
+              "greet": {
+                "text": "火之宝珠回来了！西边的潮汐洞窟里，渔夫洛恩正在等人帮忙。",
+                "choices": [
+                  {
+                    "id": "ask",
+                    "text": "我该怎么做？",
+                    "next_node": "advice",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我这就出发。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "dialogue_gen_hermit_talk": {
+            "id": "dialogue_gen_hermit_talk",
+            "speaker_npc_id": "npc_gen_hermit",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "风只对带着水之宝珠的人开口。",
+                "choices": [
+                  {
+                    "id": "listen",
+                    "text": "我愿意倾听风声。",
+                    "condition": {
+                      "predicate": "has_item",
+                      "item_id": "item_orb_water",
+                      "quantity": 1
+                    },
+                    "next_node": "gift",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_orb_wind",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "set_flag",
+                        "key": "wind_trial_passed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我还会再来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "gift": {
+                "text": "风选择了你。带着风之宝珠继续前进吧。",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_gen_tide_quest": {
+            "id": "quest_gen_tide_quest",
+            "title": "平息潮汐",
+            "giver_npc_id": "npc_gen_fisher",
+            "status": "active",
+            "optional": false,
+            "description": "赶走潮池里的尖刺怪，然后回到渔夫洛恩身边领取水之宝珠。",
+            "objectives": {
+              "clear": {
+                "description": "击败潮池里的尖刺怪",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "encounter_gen_tide_enc"
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 5,
+              "items": [
+                "item_orb_water"
+              ]
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "encounter_gen_ash_enc": {
+            "id": "encounter_gen_ash_enc",
+            "region_id": "region_gen_ash",
+            "status": "active",
+            "trigger_anchor": "poi_embers",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 2,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "encounter_gen_tide_enc": {
+            "id": "encounter_gen_tide_enc",
+            "region_id": "region_gen_tide",
+            "status": "active",
+            "trigger_anchor": "poi_pool",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 2,
+                "damage": 1
+              }
+            ],
+            "loot_table": []
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "region_gen_tide",
+          "position": {
+            "x": 3,
+            "y": 3
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 5,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_orb_fire": 1,
+            "item_orb_water": 1,
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "__goal__orb__item_orb_fire": "v9:obs_000008:item_pickup:item_orb_fire,encounter_gen_ash_enc",
+          "__goal__orb__item_orb_water": "v16:obs_000014:quest_completed:quest_gen_tide_quest,npc_gen_fisher",
+          "__loot__encounter_gen_ash_enc__item_orb_fire": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        },
+        "npc_runtime": {},
+        "quest_runtime": {
+          "quest_gen_tide_quest": {
+            "state": "completed",
+            "completed_objectives": [
+              "clear"
+            ]
+          }
+        },
+        "encounter_runtime": {
+          "encounter_gen_ash_enc": {
+            "defeated": true,
+            "engaged": true
+          },
+          "encounter_gen_tide_enc": {
+            "defeated": true,
+            "engaged": true
+          }
+        },
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v2_obs_000001 已提交（5 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家从序章圣殿前往灰烬荒原",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "enemy_engaged",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家与敌人交战",
+            "immutable_entity_refs": [
+              "encounter_gen_ash_enc"
+            ]
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家受到1点伤害，生命值20→19",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 6,
+            "world_version": 7,
+            "timestamp": "2026-01-01T00:00:06Z",
+            "type": "player_damaged",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家受到1点伤害，生命值19→18",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 7,
+            "world_version": 8,
+            "timestamp": "2026-01-01T00:00:07Z",
+            "type": "enemy_defeated",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家击败了敌人",
+            "immutable_entity_refs": [
+              "encounter_gen_ash_enc"
+            ]
+          },
+          {
+            "event_seq": 8,
+            "world_version": 9,
+            "timestamp": "2026-01-01T00:00:08Z",
+            "type": "item_pickup",
+            "actor": "player",
+            "region_id": "region_gen_ash",
+            "summary": "玩家拾取了火之宝珠；获得火之宝珠（宝珠 1/4）",
+            "immutable_entity_refs": [
+              "item_orb_fire"
+            ]
+          },
+          {
+            "event_seq": 9,
+            "world_version": 10,
+            "timestamp": "2026-01-01T00:00:09Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "region_gen_ash",
+            "summary": "内容更新 b0_e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v9_obs_000008 已提交（7 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 10,
+            "world_version": 11,
+            "timestamp": "2026-01-01T00:00:10Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家从灰烬荒原前往序章圣殿",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 11,
+            "world_version": 12,
+            "timestamp": "2026-01-01T00:00:11Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "region_gen_tide",
+            "summary": "玩家从序章圣殿前往潮汐洞窟",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 12,
+            "world_version": 13,
+            "timestamp": "2026-01-01T00:00:12Z",
+            "type": "quest_accepted",
+            "actor": "player",
+            "region_id": "region_gen_tide",
+            "summary": "玩家接受了任务「平息潮汐」",
+            "immutable_entity_refs": [
+              "npc_gen_fisher",
+              "quest_gen_tide_quest"
+            ]
+          },
+          {
+            "event_seq": 13,
+            "world_version": 14,
+            "timestamp": "2026-01-01T00:00:13Z",
+            "type": "enemy_engaged",
+            "actor": "player",
+            "region_id": "region_gen_tide",
+            "summary": "玩家与敌人交战",
+            "immutable_entity_refs": [
+              "encounter_gen_tide_enc"
+            ]
+          },
+          {
+            "event_seq": 14,
+            "world_version": 15,
+            "timestamp": "2026-01-01T00:00:14Z",
+            "type": "enemy_defeated",
+            "actor": "player",
+            "region_id": "region_gen_tide",
+            "summary": "玩家击败了敌人；任务「平息潮汐」目标完成：击败潮池里的尖刺怪",
+            "immutable_entity_refs": [
+              "encounter_gen_tide_enc",
+              "quest_gen_tide_quest"
+            ]
+          },
+          {
+            "event_seq": 15,
+            "world_version": 16,
+            "timestamp": "2026-01-01T00:00:15Z",
+            "type": "quest_completed",
+            "actor": "player",
+            "region_id": "region_gen_tide",
+            "summary": "玩家完成任务「平息潮汐」并领取奖励；获得水之宝珠（宝珠 2/4）",
+            "immutable_entity_refs": [
+              "item_orb_water",
+              "npc_gen_fisher",
+              "quest_gen_tide_quest"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:b284a11861685ce0c7db424d03a2c053e6705ce014a177f0a91d53cda7645a8b",
+    "base_world_version": 16,
+    "base_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54",
+    "bundle_sha256": "sha256:772a7f69e12ee9c534c0bae5f7fadfc353e590a7d68f43c679c5e9b5e2064ff5",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.022,
+          "budget_hit": null,
+          "regions_reached": [
+            "region_gen_tide"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "MOCK_MODEL_CALL",
+      "call_id": "a27ce186277b47a1b4888dba94778293",
+      "architecture": "G1",
+      "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014"
+    }
+  },
+  "budget": {
+    "budget_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 120000,
+      "max_output_tokens": 2048,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": null,
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.019951,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10,
+    "output_tokens_used": 957,
+    "total_tokens_used": 967,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "e6c22caecefdfde9c8b112b2_g1_req_world_goal_orbs_001_v16_obs_000014",
+  "generation_source": {
+    "script_id": "imp702_b1_full_adventure",
+    "script_sha256": "sha256:5c8611fbfa5cd6864f19a04710b0b992aea0d65a71d3d9d7040d65d5f6daa2f5",
+    "cursor": 2,
+    "session": "e6c22caecefdfde9c8b112b2_g1",
+    "script_restarted": false,
+    "base_world_version": 16,
+    "base_state_hash": "sha256:8a42b2f4fc281688f6758337ee0c67555ccb4208124adcd276acef5eb5e6fa54",
+    "observation_action": "quest_completed",
+    "decision": "STEP",
+    "step_id": "b3_wind_highland",
+    "label": "HUMAN_AUTHORED_CONTROL",
+    "raw_sha256": "sha256:78840769da4e988ebb5fc9fd76fe9a36c1ac0ef8b2c1def0a017480f9a22be83",
+    "origin": {
+      "file": "fyp/tests/imp702/fixtures/full_adventure/b3_wind_highland.json"
+    },
+    "raw_chars": 3828
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "opening_attempt": 10,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a10_r10",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": null,
+  "structured_proposal_received": false,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:b202ae342de81bb17439f468ca6cffa6b52e24519136397a3a8b40fa9b32848c",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "be76f8bc9fc84e33ac93f0b050ce01eb",
+    "status": "FAILED",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": "SCHEMA_VIOLATION",
+    "error_message": "1 contract error(s): model_output.operations.1.create_region.op_id_note: Extra inputs are not permitted",
+    "termination_reason": "output rejected: SCHEMA_VIOLATION",
+    "parsed_json": null,
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"开场完成后为玩家提供可行进的第一段旅程：修缮圣殿东北出口通向新生成的荒野石板路，安排一名守路老向导交付可选任务并给出火之宝珠的线索与第一处试炼（钥匙持有者），使玩家有明确的探索路径且仍可返程。\",\"operations\":[{\"op_id\":\"op_connect_sanctuary_to_wilds_001\",\"reason\":\"圣殿目前没有任何出口，玩家听完开场后无路可走；新增一条通往新荒野区域的出口，提供可玩路径。\",\"kind\":\"connect_regions\",\"source_region_id\":\"reg_sanctuary\",\"exit_id\":\"exit_sanctuary_to_ember_wilds\",\"exit\":{\"target_region_id\":\"reg_ember_wilds\",\"entry_coords\":{\"x\":3,\"y\":1},\"target_spawn\":{\"x\":3,\"y\":2},\"locked\":false,\"lock_item_id\":null,\"unlock_condition\":null}},{\"op_id\":\"op_create_region_ember_wilds_001\",\"reason\":\"创建立即可玩耍的中转荒野区域，容纳向导 NPC 与后续探索点，并连回圣殿。\",\"kind\":\"create_region\",\"region\":{\"id\":\"reg_ember_wilds\",\"name\":\"余烬荒野\",\"region_type\":\"wilderness\",\"description\":\"圣殿外荒芜的原野，碎石间散落着冒着余温的余烬。一条古道向北延伸，尽头是火之宝珠传闻中的试炼之门。\",\"grid_size\":{\"width\":12,\"height\":12},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":3,\"y\":9},\"managed_by\":\"llm_generated\",\"spatial_layout\":{\"layout_template\":\"open_chamber\",\"walkable_bounds\":{\"x_min\":1,\"y_min\":1,\"x_max\":10,\"y_max\":10}},\"exits\":{\"exit_ember_wilds_to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":3,\"y\":1},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false,\"lock_item_id\":null,\"unlock_condition\":null}},\"poi_anchors\":{\"poi_ember_wilds_campfire\":{\"x\":5,\"y\":7,\"label\":\"余烬营火\"},\"poi_ember_wilds_north_road\":{\"x\":3,\"y\":2,\"label\":\"北方古道口\"}}},\"op_id_note\":\"\"},{\"op_id\":\"op_create_npc_wayfarer_001\",\"reason\":\"在余烬荒野放置向导 NPC，借对话交付线索与可选任务，让玩家开场后立即有可互动目标。\",\"kind\":\"create_npc\",\"npc\":{\"id\":\"npc_wayfarer_ember\",\"name\":\"旅者赫兰\",\"role\":\"荒野向导\",\"faction\":\"无属旅人\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"谨慎而温和，习惯用比喻讲述远古传说\",\"home_region_id\":\"reg_ember_wilds\",\"default_position\":{\"x\":4,\"y\":8},\"active_dialogue_id\":\"dlg_wayfarer_ember_intro\",\"goals\":[\"指引旅人寻找四颗宝珠\",\"守护古道口的余烬营火\"],\"allowed_behaviors\":[\"talk\",\"idle\"],\"inventory_stock\":[],\"relationships\":{}},\"runtime\":{\"region_id\":\"reg_ember_wilds\",\"position\":{\"x\":4,\"y\":8},\"alive\":true,\"affinity_to_player\":0,\"disposition_to_player\":\"friendly\"}},{\"op_id\":\"op_create_dialogue_wayfarer_001\",\"reason\":\"为向导编写对话：解释四宝珠、给出火之宝珠的北方线索，并提供可选任务分支。\",\"kind\":\"standard\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_wayfarer_ember_intro\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"patch\":{\"id\":\"dlg_wayfarer_ember_intro\",\"speaker_npc_id\":\"npc_wayfarer_ember\",\"status\":\"active\",\"entry_node\":\"root\",\"nodes\":{\"root\":{\"text\":\"你出来了？圣殿之声的话我也听过——四颗宝珠，火、水、风、土，缺一不可。\",\"choices\":[{\"id\":\"ch_ash_01\",\"text\":\"火之宝珠在哪里？\",\"next_node\":\"fire_hint\"},{\"id\":\"ch_ash_02\",\"text\":\"我该从哪里开始？\",\"next_node\":\"advice\"},{\"id\":\"ch_ash_03\",\"text\":\"先告辞了。\",\"next_node\":null,\"effects\":[]}]},\"fire_hint\":{\"text\":\"北边的古道尽头有座试炼之门，守门人只认钥匙。先去荒野东侧的碎石堆寻一把，再往北走。别急，火之宝珠不会自己跑来。\",\"choices\":[{\"id\":\"ch_ash_fire_accept\",\"text\":\"我去找钥匙。\",\"next_node\":\"quest_accepted\",\"effects\":[{\"op\":\"set_flag\",\"key\":\"quest_ember_trial_started\",\"value\":true}]},{\"id\":\"ch_ash_fire_back\",\"text\":\"我再想想。\",\"next_node\":\"root\",\"effects\":[]}]},\"advice\":{\"text\":\"记住顺序无关紧要——重要的是一颗都别落下。营火就在旁边，累了就靠一靠。\",\"choices\":[{\"id\":\"ch_ash_advice_back\",\"text\":\"明白了。\",\"next_node\":\"root\",\"effects\":[]}]},\"quest_accepted\":{\"text\":\"去吧。钥匙到手后，北门会认得你。我在营火边等你的好消息。\",\"choices\":[{\"id\":\"ch_ash_go\",\"text\":\"这就出发。\",\"next_node\":null,\"effects\":[{\"op\":\"modify_npc_affinity\",\"npc_id\":\"npc_wayfarer_ember\",\"delta\":5}]}]}}}},{\"op_id\":\"op_create_quest_ember_trial_001\",\"reason\":\"给出开场后的第一个可选任务，目标为拾取一把钥匙并触碰北方古道口 POI，奖励少量金币，完全可通过已建模路线完成。\",\"kind\":\"standard\",\"op\":\"create\",\"domain\":\"quests\",\"target_id\":\"quest_ember_trial\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"patch\":{\"id\":\"quest_ember_trial\",\"title\":\"余烬试炼的钥匙\",\"description\":\"旅者赫兰说，北方古道尽头的试炼之门只认钥匙。先在余烬荒野寻得一把钥匙，再走到北方古道口回应门扉的低语。\",\"giver_npc_id\":\"npc_wayfarer_ember\",\"optional\":true,\"status\":\"active\",\"prerequisite_quest_ids\":[],\"objectives\":{\"obj_ember_get_key\":{\"description\":\"在余烬荒野寻得一把钥匙\",\"completion_condition\":{\"predicate\":\"has_item\",\"item_id\":\"item_key\",\"quantity\":1}},\"obj_ember_reach_road\":{\"description\":\"抵达余烬荒野的北方古道口\",\"completion_condition\":{\"predicate\":\"in_region\",\"region_id\":\"reg_ember_wilds\"}}},\"rewards\":{\"gold\":10,\"items\":[]},\"failure_condition\":null}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_init_quest_ember_flag\",\"path\":\"world_flags.quest_ember_trial_started\",\"value\":false,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化任务相关标记为显式 false，避免缺失标记与 false 的语义混淆，供后续步骤条件判断使用。\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.1.create_region.op_id_note: Extra inputs are not permitted",
+        "path": "operations.1.create_region.op_id_note",
+        "details": {
+          "type": "extra_forbidden",
+          "input": ""
+        }
+      }
+    ],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+      "provider_request_id": null,
+      "response_id": "19739d1a-a442-4cbc-af0a-4b822ea935a8",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1796495124,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "be76f8bc9fc84e33ac93f0b050ce01eb",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "bc19ba97cbe016479903222bb1578db6",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "FAILED",
+        "error_class": "SCHEMA_VIOLATION",
+        "error_message": "1 contract error(s): model_output.operations.1.create_region.op_id_note: Extra inputs are not permitted",
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8278,
+          "output_tokens": 1648,
+          "total_tokens": 9926,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1648,
+          "prompt_tokens": 8278,
+          "total_tokens": 9926,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 1494
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002466504,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.003,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6022.104,
+          "extraction_ms": null,
+          "validation_ms": 1.42
+        },
+        "started_at_utc": "2026-12-05T18:25:24.870+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 150.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:b202ae342de81bb17439f468ca6cffa6b52e24519136397a3a8b40fa9b32848c"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29643,
+      "utf8_bytes": 30333,
+      "estimated_tokens": 29667
+    },
+    "timings_ms": {
+      "total": 6025.577
+    },
+    "parsed": null
+  },
+  "budget": {
+    "budget_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a10_r10",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 150.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.035762,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8278,
+    "output_tokens_used": 1648,
+    "total_tokens_used": 9926,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002466504,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "INVALID_MODEL_OUTPUT",
+  "request_id": "681caa0ea846a07409a9915d_g1_req_world_goal_orbs_001_v2_obs_000001_a10_r10",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

@@ -1,0 +1,32 @@
+........................................................................ [  9%]
+........................................................................ [ 19%]
+........................................................................ [ 28%]
+........................................................................ [ 38%]
+........................................................................ [ 47%]
+........................................................................ [ 57%]
+........................................................................ [ 67%]
+.................................F...................................... [ 76%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+_ test_first_real_victory_closes_u36_only_with_existing_evidence_and_no_gold_standard _
+
+    def test_first_real_victory_closes_u36_only_with_existing_evidence_and_no_gold_standard():
+        u36 = u_issue("U-36")
+        progress = u36["imp702_progress"]
+        assert u36["status"] == "Closed" and "First real victory review 2026-12-05:" in progress
+        assert "EXTERNAL_VERIFICATION_PENDING" in progress and "no completion rate is inferred" in progress
+        for ref in u36["evidence"]:
+            assert (REPO_ROOT / ref.split(" ")[0]).exists(), ref
+>       assert [(u_issue(i)["priority"], u_issue(i)["status"]) for i in ("U-37", "U-38", "U-39", "U-40", "U-41")] == \
+            [("P1", "Open"), ("P2", "Open"), ("P2", "Open"), ("P1", "Open"), ("P2", "Open")]
+E       AssertionError: assert [('P1', 'Inte...'P2', 'Open')] == [('P1', 'Open...'P2', 'Open')]
+E         
+E         At index 0 diff: ('P1', 'Integration-tested') != ('P1', 'Open')
+E         Use -v to get more diff
+
+tests/test_issue_register.py:127: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_issue_register.py::test_first_real_victory_closes_u36_only_with_existing_evidence_and_no_gold_standard
+1 failed, 750 passed in 6.53s
