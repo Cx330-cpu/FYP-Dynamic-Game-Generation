@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ImpactAnalysisResult",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "observation_id",
+    "base_world_version",
+    "no_update_needed",
+    "direct_impacts",
+    "indirect_impacts",
+    "recommended_updates",
+    "inspect_only_entities",
+    "preserved_entities"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "generation_mode": {
+      "type": "string"
+    },
+    "observation_id": {
+      "type": "string"
+    },
+    "base_world_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "no_update_needed": {
+      "type": "boolean"
+    },
+    "objective_seeds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "direct_impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "domain",
+          "evidence_refs",
+          "rationale"
+        ]
+      }
+    },
+    "indirect_impacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "domain",
+          "hop_distance",
+          "rationale"
+        ]
+      }
+    },
+    "recommended_updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "domain",
+          "action",
+          "target_fields",
+          "rationale"
+        ]
+      }
+    },
+    "new_entities_to_create": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "temp_id",
+          "domain",
+          "purpose"
+        ]
+      }
+    },
+    "inspect_only_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "entity_id",
+          "domain",
+          "reason"
+        ]
+      }
+    },
+    "preserved_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertain_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

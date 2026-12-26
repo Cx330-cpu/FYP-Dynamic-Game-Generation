@@ -1,0 +1,1590 @@
+{
+  "$defs": {
+    "ConditionPrimitive": {
+      "additionalProperties": false,
+      "description": "Declarative condition primitive preserved from Task 3.6 and unified in v1.2.",
+      "properties": {
+        "predicate": {
+          "enum": [
+            "has_item",
+            "in_region",
+            "flag_equals",
+            "encounter_defeated",
+            "player_gold_gte",
+            "npc_affinity_gte",
+            "npc_alive",
+            "all_of",
+            "any_of"
+          ],
+          "title": "Predicate",
+          "type": "string"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "region_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Id"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "encounter_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encounter Id"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        },
+        "npc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Npc Id"
+        },
+        "min_affinity": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Min Affinity"
+        },
+        "conditions": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/ConditionPrimitive"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Conditions"
+        }
+      },
+      "required": [
+        "predicate"
+      ],
+      "title": "ConditionPrimitive",
+      "type": "object"
+    },
+    "ContentDefinitions": {
+      "additionalProperties": false,
+      "properties": {
+        "regions": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RegionEntity"
+          },
+          "title": "Regions",
+          "type": "object"
+        },
+        "npcs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NpcEntity"
+          },
+          "title": "Npcs",
+          "type": "object"
+        },
+        "items": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ItemEntity"
+          },
+          "title": "Items",
+          "type": "object"
+        },
+        "dialogues": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DialogueEntity"
+          },
+          "title": "Dialogues",
+          "type": "object"
+        },
+        "quests": {
+          "additionalProperties": {
+            "$ref": "#/$defs/QuestEntity"
+          },
+          "title": "Quests",
+          "type": "object"
+        },
+        "encounters": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EncounterEntity"
+          },
+          "title": "Encounters",
+          "type": "object"
+        },
+        "world_events": {
+          "additionalProperties": {
+            "$ref": "#/$defs/WorldEventEntity"
+          },
+          "title": "World Events",
+          "type": "object"
+        }
+      },
+      "title": "ContentDefinitions",
+      "type": "object"
+    },
+    "DialogueChoice": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionPrimitive"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "next_node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Node"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectPrimitive"
+          },
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "title": "DialogueChoice",
+      "type": "object"
+    },
+    "DialogueEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "speaker_npc_id": {
+          "minLength": 1,
+          "title": "Speaker Npc Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "entry_node": {
+          "minLength": 1,
+          "title": "Entry Node",
+          "type": "string"
+        },
+        "nodes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DialogueNode"
+          },
+          "minProperties": 1,
+          "title": "Nodes",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "speaker_npc_id",
+        "entry_node",
+        "nodes"
+      ],
+      "title": "DialogueEntity",
+      "type": "object"
+    },
+    "DialogueNode": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "choices": {
+          "items": {
+            "$ref": "#/$defs/DialogueChoice"
+          },
+          "title": "Choices",
+          "type": "array"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "title": "DialogueNode",
+      "type": "object"
+    },
+    "EffectPrimitive": {
+      "additionalProperties": false,
+      "description": "Declarative effect primitive executed deterministically by Godot 4.3.",
+      "properties": {
+        "op": {
+          "enum": [
+            "set_flag",
+            "give_item",
+            "remove_item",
+            "modify_gold",
+            "modify_npc_affinity",
+            "trigger_encounter",
+            "unlock_exit",
+            "heal_player"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key"
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Item Id"
+        },
+        "quantity": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantity"
+        },
+        "delta": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta"
+        },
+        "npc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Npc Id"
+        },
+        "encounter_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Encounter Id"
+        },
+        "region_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Id"
+        },
+        "exit_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit Id"
+        },
+        "amount": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Amount"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "title": "EffectPrimitive",
+      "type": "object"
+    },
+    "EncounterEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "region_id": {
+          "minLength": 1,
+          "title": "Region Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "trigger_anchor": {
+          "minLength": 1,
+          "title": "Trigger Anchor",
+          "type": "string"
+        },
+        "leader_npc_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Leader Npc Id"
+        },
+        "enemies": {
+          "items": {
+            "$ref": "#/$defs/EnemyGroup"
+          },
+          "minItems": 1,
+          "title": "Enemies",
+          "type": "array"
+        },
+        "loot_table": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Loot Table",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "region_id",
+        "trigger_anchor",
+        "enemies"
+      ],
+      "title": "EncounterEntity",
+      "type": "object"
+    },
+    "EncounterRuntimeState": {
+      "additionalProperties": false,
+      "properties": {
+        "defeated": {
+          "default": false,
+          "title": "Defeated",
+          "type": "boolean"
+        },
+        "engaged": {
+          "default": false,
+          "title": "Engaged",
+          "type": "boolean"
+        }
+      },
+      "title": "EncounterRuntimeState",
+      "type": "object"
+    },
+    "EnemyGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "archetype_prefab": {
+          "minLength": 1,
+          "title": "Archetype Prefab",
+          "type": "string"
+        },
+        "count": {
+          "maximum": 20,
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        },
+        "hp": {
+          "minimum": 1,
+          "title": "Hp",
+          "type": "integer"
+        },
+        "damage": {
+          "minimum": 0,
+          "title": "Damage",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "archetype_prefab",
+        "count",
+        "hp",
+        "damage"
+      ],
+      "title": "EnemyGroup",
+      "type": "object"
+    },
+    "EntityStatus": {
+      "enum": [
+        "active",
+        "inactive",
+        "completed",
+        "failed",
+        "removed"
+      ],
+      "title": "EntityStatus",
+      "type": "string"
+    },
+    "GridCoords": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "title": "GridCoords",
+      "type": "object"
+    },
+    "GridSize": {
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "maximum": 256,
+          "minimum": 4,
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "maximum": 256,
+          "minimum": 4,
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "GridSize",
+      "type": "object"
+    },
+    "ItemEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "item_type": {
+          "enum": [
+            "weapon",
+            "consumable",
+            "quest_item",
+            "key",
+            "material",
+            "armor",
+            "relic"
+          ],
+          "title": "Item Type",
+          "type": "string"
+        },
+        "archetype_prefab": {
+          "minLength": 1,
+          "title": "Archetype Prefab",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "value_gold": {
+          "minimum": 0,
+          "title": "Value Gold",
+          "type": "integer"
+        },
+        "stackable": {
+          "default": true,
+          "title": "Stackable",
+          "type": "boolean"
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectPrimitive"
+          },
+          "title": "Effects",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "item_type",
+        "archetype_prefab",
+        "description",
+        "value_gold"
+      ],
+      "title": "ItemEntity",
+      "type": "object"
+    },
+    "NpcEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "role": {
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "faction": {
+          "minLength": 1,
+          "title": "Faction",
+          "type": "string"
+        },
+        "archetype_prefab": {
+          "minLength": 1,
+          "title": "Archetype Prefab",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "personality": {
+          "minLength": 1,
+          "title": "Personality",
+          "type": "string"
+        },
+        "home_region_id": {
+          "minLength": 1,
+          "title": "Home Region Id",
+          "type": "string"
+        },
+        "default_position": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "active_dialogue_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Active Dialogue Id"
+        },
+        "inventory_stock": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Inventory Stock",
+          "type": "array"
+        },
+        "relationships": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NpcRelationship"
+          },
+          "title": "Relationships",
+          "type": "object"
+        },
+        "goals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Goals",
+          "type": "array"
+        },
+        "allowed_behaviors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Behaviors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "faction",
+        "archetype_prefab",
+        "personality",
+        "home_region_id",
+        "default_position"
+      ],
+      "title": "NpcEntity",
+      "type": "object"
+    },
+    "NpcRelationship": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "ally",
+            "neutral",
+            "rival",
+            "hostile",
+            "mentor",
+            "dependent",
+            "subordinate",
+            "sympathizer"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "affinity": {
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Affinity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "affinity"
+      ],
+      "title": "NpcRelationship",
+      "type": "object"
+    },
+    "NpcRuntimeState": {
+      "additionalProperties": false,
+      "properties": {
+        "region_id": {
+          "minLength": 1,
+          "title": "Region Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "alive": {
+          "default": true,
+          "title": "Alive",
+          "type": "boolean"
+        },
+        "disposition_to_player": {
+          "default": "neutral",
+          "enum": [
+            "friendly",
+            "neutral",
+            "hostile",
+            "wary"
+          ],
+          "title": "Disposition To Player",
+          "type": "string"
+        },
+        "affinity_to_player": {
+          "default": 0,
+          "maximum": 100,
+          "minimum": -100,
+          "title": "Affinity To Player",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "region_id",
+        "position"
+      ],
+      "title": "NpcRuntimeState",
+      "type": "object"
+    },
+    "PlayerState": {
+      "additionalProperties": false,
+      "properties": {
+        "current_region_id": {
+          "minLength": 1,
+          "title": "Current Region Id",
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "hp": {
+          "minimum": 0,
+          "title": "Hp",
+          "type": "integer"
+        },
+        "max_hp": {
+          "minimum": 1,
+          "title": "Max Hp",
+          "type": "integer"
+        },
+        "gold": {
+          "minimum": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "equipped_weapon_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Equipped Weapon Id"
+        },
+        "inventory": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Inventory",
+          "type": "object"
+        }
+      },
+      "required": [
+        "current_region_id",
+        "position",
+        "hp",
+        "max_hp",
+        "gold"
+      ],
+      "title": "PlayerState",
+      "type": "object"
+    },
+    "PoiAnchor": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "minimum": 0,
+          "title": "X",
+          "type": "integer"
+        },
+        "y": {
+          "minimum": 0,
+          "title": "Y",
+          "type": "integer"
+        },
+        "label": {
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "label"
+      ],
+      "title": "PoiAnchor",
+      "type": "object"
+    },
+    "QuestEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "giver_npc_id": {
+          "minLength": 1,
+          "title": "Giver Npc Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "objectives": {
+          "additionalProperties": {
+            "$ref": "#/$defs/QuestObjective"
+          },
+          "minProperties": 1,
+          "title": "Objectives",
+          "type": "object"
+        },
+        "rewards": {
+          "$ref": "#/$defs/QuestRewards"
+        },
+        "prerequisite_quest_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prerequisite Quest Ids",
+          "type": "array"
+        },
+        "failure_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionPrimitive"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "giver_npc_id",
+        "objectives"
+      ],
+      "title": "QuestEntity",
+      "type": "object"
+    },
+    "QuestObjective": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "completion_condition": {
+          "$ref": "#/$defs/ConditionPrimitive"
+        },
+        "optional": {
+          "default": false,
+          "title": "Optional",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "description",
+        "completion_condition"
+      ],
+      "title": "QuestObjective",
+      "type": "object"
+    },
+    "QuestRewards": {
+      "additionalProperties": false,
+      "properties": {
+        "gold": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Gold",
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Items",
+          "type": "array"
+        }
+      },
+      "title": "QuestRewards",
+      "type": "object"
+    },
+    "QuestRuntimeState": {
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "not_started",
+            "in_progress",
+            "completed",
+            "failed",
+            "abandoned"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "completed_objectives": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Completed Objectives",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "title": "QuestRuntimeState",
+      "type": "object"
+    },
+    "RegionEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "region_type": {
+          "enum": [
+            "hub",
+            "exploration",
+            "dungeon",
+            "settlement",
+            "wilderness"
+          ],
+          "title": "Region Type",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "grid_size": {
+          "$ref": "#/$defs/GridSize"
+        },
+        "tile_theme": {
+          "minLength": 1,
+          "title": "Tile Theme",
+          "type": "string"
+        },
+        "spawn_point": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "exits": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RegionExit"
+          },
+          "title": "Exits",
+          "type": "object"
+        },
+        "poi_anchors": {
+          "additionalProperties": {
+            "$ref": "#/$defs/PoiAnchor"
+          },
+          "title": "Poi Anchors",
+          "type": "object"
+        },
+        "spatial_layout": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SpatialLayout"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "managed_by": {
+          "default": "developer_base",
+          "enum": [
+            "developer_base",
+            "llm_generated"
+          ],
+          "title": "Managed By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "region_type",
+        "description",
+        "grid_size",
+        "tile_theme",
+        "spawn_point"
+      ],
+      "title": "RegionEntity",
+      "type": "object"
+    },
+    "RegionExit": {
+      "additionalProperties": false,
+      "properties": {
+        "target_region_id": {
+          "minLength": 1,
+          "title": "Target Region Id",
+          "type": "string"
+        },
+        "entry_coords": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "target_spawn": {
+          "$ref": "#/$defs/GridCoords"
+        },
+        "locked": {
+          "default": false,
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "lock_item_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lock Item Id"
+        },
+        "unlock_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionPrimitive"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "target_region_id",
+        "entry_coords",
+        "target_spawn"
+      ],
+      "title": "RegionExit",
+      "type": "object"
+    },
+    "RuntimeState": {
+      "additionalProperties": false,
+      "properties": {
+        "player_state": {
+          "$ref": "#/$defs/PlayerState"
+        },
+        "world_flags": {
+          "additionalProperties": true,
+          "title": "World Flags",
+          "type": "object"
+        },
+        "npc_runtime": {
+          "additionalProperties": {
+            "$ref": "#/$defs/NpcRuntimeState"
+          },
+          "title": "Npc Runtime",
+          "type": "object"
+        },
+        "quest_runtime": {
+          "additionalProperties": {
+            "$ref": "#/$defs/QuestRuntimeState"
+          },
+          "title": "Quest Runtime",
+          "type": "object"
+        },
+        "encounter_runtime": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EncounterRuntimeState"
+          },
+          "title": "Encounter Runtime",
+          "type": "object"
+        },
+        "faction_affinity": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Faction Affinity",
+          "type": "object"
+        }
+      },
+      "required": [
+        "player_state"
+      ],
+      "title": "RuntimeState",
+      "type": "object"
+    },
+    "SpatialLayout": {
+      "additionalProperties": false,
+      "description": "Structured spatial layout specification for Godot TileMapLayer instantiation.",
+      "properties": {
+        "layout_template": {
+          "default": "open_chamber",
+          "title": "Layout Template",
+          "type": "string"
+        },
+        "walkable_bounds": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Walkable Bounds"
+        },
+        "blocked_zones": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Blocked Zones",
+          "type": "array"
+        },
+        "corridors": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Corridors",
+          "type": "array"
+        }
+      },
+      "title": "SpatialLayout",
+      "type": "object"
+    },
+    "StateStage": {
+      "enum": [
+        "S0_PRE_PLAYER_ACTION",
+        "S1_POST_PLAYER_ACTION",
+        "CANDIDATE_UNCOMMITTED",
+        "S2_COMMITTED"
+      ],
+      "title": "StateStage",
+      "type": "string"
+    },
+    "WorldEventEntity": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/EntityStatus",
+          "default": "active"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "affected_region_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Region Ids",
+          "type": "array"
+        },
+        "affected_npc_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Affected Npc Ids",
+          "type": "array"
+        },
+        "trigger_condition": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConditionPrimitive"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "effects": {
+          "items": {
+            "$ref": "#/$defs/EffectPrimitive"
+          },
+          "title": "Effects",
+          "type": "array"
+        },
+        "delay_turns": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Delay Turns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description"
+      ],
+      "title": "WorldEventEntity",
+      "type": "object"
+    },
+    "WorldHistory": {
+      "additionalProperties": false,
+      "properties": {
+        "compressed_summary": {
+          "default": "",
+          "title": "Compressed Summary",
+          "type": "string"
+        },
+        "recent_events": {
+          "items": {
+            "$ref": "#/$defs/WorldHistoryEvent"
+          },
+          "title": "Recent Events",
+          "type": "array"
+        },
+        "immutable_history_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Immutable History Ids",
+          "type": "array"
+        }
+      },
+      "title": "WorldHistory",
+      "type": "object"
+    },
+    "WorldHistoryEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_seq": {
+          "minimum": 1,
+          "title": "Event Seq",
+          "type": "integer"
+        },
+        "world_version": {
+          "minimum": 1,
+          "title": "World Version",
+          "type": "integer"
+        },
+        "timestamp": {
+          "minLength": 1,
+          "title": "Timestamp",
+          "type": "string"
+        },
+        "type": {
+          "minLength": 1,
+          "title": "Type",
+          "type": "string"
+        },
+        "actor": {
+          "minLength": 1,
+          "title": "Actor",
+          "type": "string"
+        },
+        "region_id": {
+          "minLength": 1,
+          "title": "Region Id",
+          "type": "string"
+        },
+        "summary": {
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "immutable_entity_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Immutable Entity Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "event_seq",
+        "world_version",
+        "timestamp",
+        "type",
+        "actor",
+        "region_id",
+        "summary"
+      ],
+      "title": "WorldHistoryEvent",
+      "type": "object"
+    },
+    "WorldMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "world_id": {
+          "minLength": 1,
+          "title": "World Id",
+          "type": "string"
+        },
+        "world_family_id": {
+          "minLength": 1,
+          "title": "World Family Id",
+          "type": "string"
+        },
+        "title": {
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "macro_goal": {
+          "minLength": 1,
+          "title": "Macro Goal",
+          "type": "string"
+        },
+        "created_at": {
+          "minLength": 1,
+          "title": "Created At",
+          "type": "string"
+        },
+        "seed_snapshot": {
+          "default": false,
+          "title": "Seed Snapshot",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "world_id",
+        "world_family_id",
+        "title",
+        "macro_goal",
+        "created_at"
+      ],
+      "title": "WorldMeta",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "world_version": {
+      "minimum": 1,
+      "title": "World Version",
+      "type": "integer"
+    },
+    "state_stage": {
+      "$ref": "#/$defs/StateStage",
+      "default": "S1_POST_PLAYER_ACTION"
+    },
+    "state_hash": {
+      "minLength": 1,
+      "title": "State Hash",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/WorldMeta"
+    },
+    "content_definitions": {
+      "$ref": "#/$defs/ContentDefinitions"
+    },
+    "runtime_state": {
+      "$ref": "#/$defs/RuntimeState"
+    },
+    "world_history": {
+      "$ref": "#/$defs/WorldHistory"
+    }
+  },
+  "required": [
+    "world_version",
+    "state_hash",
+    "meta",
+    "content_definitions",
+    "runtime_state",
+    "world_history"
+  ],
+  "title": "WorldSnapshot",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/WorldSnapshot.schema.json",
+  "x-contract-version": "1.2.0"
+}

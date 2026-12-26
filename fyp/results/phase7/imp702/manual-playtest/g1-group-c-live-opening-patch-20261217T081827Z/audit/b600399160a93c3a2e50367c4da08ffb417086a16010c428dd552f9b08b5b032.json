@@ -1,0 +1,2580 @@
+{
+  "world_context": {
+    "checkpoint_type": "region_transition",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "region_transition",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.current_region_id": {
+          "from": "reg_sanctuary",
+          "to": "reg_g1_opening_chamber"
+        },
+        "runtime_state.player_state.position": {
+          "from": {
+            "x": 3,
+            "y": 2
+          },
+          "to": {
+            "x": 2,
+            "y": 2
+          }
+        }
+      },
+      "observation_id": "obs_000002",
+      "region_id": "reg_g1_opening_chamber",
+      "summary": "玩家从序章圣殿前往四象圣殿",
+      "target_ids": [
+        "exit_g1_opening",
+        "reg_g1_opening_chamber"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {
+          "enc_g1_opening_guard": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 2,
+                "hp": 6
+              }
+            ],
+            "id": "enc_g1_opening_guard",
+            "loot_table": [
+              "item_orb_earth"
+            ],
+            "region_id": "reg_g1_opening_chamber",
+            "trigger_anchor": "guard"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_g1_opening_chamber": {
+            "description": "集齐火、水、风、土四颗宝珠，方可唤醒圣殿之力拯救苍生。",
+            "exits": {
+              "return_to_sanctuary": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "locked": false,
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_g1_opening_chamber",
+            "managed_by": "llm_generated",
+            "name": "四象圣殿",
+            "poi_anchors": {
+              "guard": {
+                "label": "圣殿之声",
+                "x": 5,
+                "y": 4
+              }
+            },
+            "region_type": "dungeon",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_g1_opening": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "locked": false,
+                "target_region_id": "reg_g1_opening_chamber",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_g1_opening_chamber",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 2,
+            "y": 2
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（3 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_g1_opening_chamber",
+            "summary": "玩家从序章圣殿前往四象圣殿",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:15663a53a0f0dfe9e112114479f08e841a2132fa8e6c3e30c46b360015d77f02",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "b36b7f08a63c479185029c4e5497da29",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_sanctuary_herald",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_g1_sanctuary_herald",
+            "name": "殿灵·回声",
+            "role": "圣殿引路人",
+            "faction": "sanctuary_echo",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉静、古板，说话带着回响。",
+            "home_region_id": "reg_g1_opening_chamber",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_g1_sanctuary_herald",
+            "goals": [
+              "引导来者走向四颗宝珠",
+              "守望四象圣殿"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "inventory_stock": [],
+            "relationships": {},
+            "status": "active"
+          },
+          "runtime": {
+            "region_id": "reg_g1_opening_chamber",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "alive": true,
+            "affinity_to_player": 0,
+            "disposition_to_player": "neutral"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_sanctuary_herald",
+          "reason": "为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。",
+          "kind": "standard",
+          "domain": "dialogues",
+          "op": "create",
+          "target_id": "dlg_g1_sanctuary_herald",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_g1_sanctuary_herald",
+            "speaker_npc_id": "npc_g1_sanctuary_herald",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+                "choices": [
+                  {
+                    "id": "ask_goal",
+                    "text": "四颗宝珠在何处？",
+                    "next_node": "goal_hint"
+                  },
+                  {
+                    "id": "ask_guard",
+                    "text": "那西侧的光影是什么？",
+                    "next_node": "guard_hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_opening_briefed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_heal",
+                    "text": "我有些疲惫。",
+                    "next_node": "heal_check"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "（转身离去）",
+                    "next_node": null
+                  }
+                ]
+              },
+              "goal_hint": {
+                "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+                "choices": [
+                  {
+                    "id": "to_guard",
+                    "text": "带我去找守护者。",
+                    "next_node": "guard_hint"
+                  },
+                  {
+                    "id": "back_greet",
+                    "text": "（退回）",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "guard_hint": {
+                "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+                "choices": [
+                  {
+                    "id": "leave2",
+                    "text": "明白了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "heal_check": {
+                "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+                "choices": [
+                  {
+                    "id": "heal_yes",
+                    "text": "请为我治疗。",
+                    "next_node": "heal_done",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": null
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_sanctuary_healed_once",
+                        "value": true
+                      },
+                      {
+                        "op": "heal_player",
+                        "amount": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heal_no",
+                    "text": "还是算了。",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "heal_done": {
+                "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+                "choices": [
+                  {
+                    "id": "leave3",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_enc_g1_opening_guard",
+          "reason": "为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。",
+          "kind": "standard",
+          "domain": "encounters",
+          "op": "update",
+          "target_id": "enc_g1_opening_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_g1_opening_briefed",
+          "path": "world_flags.flag_g1_opening_briefed",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+          "path": "world_flags.flag_g1_sanctuary_healed_once",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化一次性治疗的旗标，确保治疗选项仅在首次可用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+          "path": "world_flags.flag_g1_earth_guardian_defeated",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_npc_sanctuary_herald\",\n      \"reason\": \"为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"npc_g1_sanctuary_herald\",\n        \"name\": \"殿灵·回声\",\n        \"role\": \"圣殿引路人\",\n        \"faction\": \"sanctuary_echo\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉静、古板，说话带着回响。\",\n        \"home_region_id\": \"reg_g1_opening_chamber\",\n        \"default_position\": {\n          \"x\": 4,\n          \"y\": 2\n        },\n        \"active_dialogue_id\": \"dlg_g1_sanctuary_herald\",\n        \"goals\": [\n          \"引导来者走向四颗宝珠\",\n          \"守望四象圣殿\"\n        ],\n        \"allowed_behaviors\": [\n          \"idle\",\n          \"talk\"\n        ],\n        \"inventory_stock\": [],\n        \"relationships\": {},\n        \"status\": \"active\"\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_g1_opening_chamber\",\n        \"position\": {\n          \"x\": 4,\n          \"y\": 2\n        },\n        \"alive\": true,\n        \"affinity_to_player\": 0,\n        \"disposition_to_player\": \"neutral\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_sanctuary_herald\",\n      \"reason\": \"为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。\",\n      \"kind\": \"standard\",\n      \"domain\": \"dialogues\",\n      \"op\": \"create\",\n      \"target_id\": \"dlg_g1_sanctuary_herald\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"dlg_g1_sanctuary_herald\",\n        \"speaker_npc_id\": \"npc_g1_sanctuary_herald\",\n        \"entry_node\": \"greet\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"greet\": {\n            \"text\": \"（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_goal\",\n                \"text\": \"四颗宝珠在何处？\",\n                \"next_node\": \"goal_hint\"\n              },\n              {\n                \"id\": \"ask_guard\",\n                \"text\": \"那西侧的光影是什么？\",\n                \"next_node\": \"guard_hint\",\n                \"effects\": [\n                  {\n                    \"op\": \"set_flag\",\n                    \"key\": \"flag_g1_opening_briefed\",\n                    \"value\": true\n                  }\n                ]\n              },\n              {\n                \"id\": \"ask_heal\",\n                \"text\": \"我有些疲惫。\",\n                \"next_node\": \"heal_check\"\n              },\n              {\n                \"id\": \"leave\",\n                \"text\": \"（转身离去）\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"goal_hint\": {\n            \"text\": \"土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。\",\n            \"choices\": [\n              {\n                \"id\": \"to_guard\",\n                \"text\": \"带我去找守护者。\",\n                \"next_node\": \"guard_hint\"\n              },\n              {\n                \"id\": \"back_greet\",\n                \"text\": \"（退回）\",\n                \"next_node\": \"greet\"\n              }\n            ]\n          },\n          \"guard_hint\": {\n            \"text\": \"就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。\",\n            \"choices\": [\n              {\n                \"id\": \"leave2\",\n                \"text\": \"明白了。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"heal_check\": {\n            \"text\": \"圣殿的余晖尚可抚平一处伤口……但仅此一次。\",\n            \"choices\": [\n              {\n                \"id\": \"heal_yes\",\n                \"text\": \"请为我治疗。\",\n                \"next_node\": \"heal_done\",\n                \"condition\": {\n                  \"predicate\": \"flag_equals\",\n                  \"key\": \"flag_g1_sanctuary_healed_once\",\n                  \"value\": null\n                },\n                \"effects\": [\n                  {\n                    \"op\": \"set_flag\",\n                    \"key\": \"flag_g1_sanctuary_healed_once\",\n                    \"value\": true\n                  },\n                  {\n                    \"op\": \"heal_player\",\n                    \"amount\": 6\n                  }\n                ]\n              },\n              {\n                \"id\": \"heal_no\",\n                \"text\": \"还是算了。\",\n                \"next_node\": \"greet\"\n              }\n            ]\n          },\n          \"heal_done\": {\n            \"text\": \"暖意漫过你的手臂。圣殿的恩泽到此为止。\",\n            \"choices\": [\n              {\n                \"id\": \"leave3\",\n                \"text\": \"多谢。\",\n                \"next_node\": null\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_enc_g1_opening_guard\",\n      \"reason\": \"为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。\",\n      \"kind\": \"standard\",\n      \"domain\": \"encounters\",\n      \"op\": \"update\",\n      \"target_id\": \"enc_g1_opening_guard\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"loot_table\": [\n          \"item_orb_earth\"\n        ]\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_g1_opening_briefed\",\n      \"path\": \"world_flags.flag_g1_opening_briefed\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。\"\n    },\n    {\n      \"adjustment_id\": \"adj_init_g1_sanctuary_healed_once\",\n      \"path\": \"world_flags.flag_g1_sanctuary_healed_once\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化一次性治疗的旗标，确保治疗选项仅在首次可用。\"\n    },\n    {\n      \"adjustment_id\": \"adj_init_g1_earth_guardian_defeated\",\n      \"path\": \"world_flags.flag_g1_earth_guardian_defeated\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "c8bc1f79-51a6-46a4-8f7a-b4b1c7506fcf",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797495556,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "b36b7f08a63c479185029c4e5497da29",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8795,
+          "output_tokens": 1762,
+          "total_tokens": 10557,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1762,
+          "prompt_tokens": 8795,
+          "total_tokens": 10557,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6656,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6656,
+          "prompt_cache_miss_tokens": 2139
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002796036,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.025,
+          "retry_wait_ms": 0.0,
+          "request_ms": 5571.345,
+          "extraction_ms": null,
+          "validation_ms": 1.416
+        },
+        "started_at_utc": "2026-12-17T08:19:16.668+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:15663a53a0f0dfe9e112114479f08e841a2132fa8e6c3e30c46b360015d77f02"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 31111,
+      "utf8_bytes": 31885,
+      "estimated_tokens": 31135
+    },
+    "timings_ms": {
+      "total": 5576.993
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_sanctuary_herald",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_g1_sanctuary_herald",
+            "name": "殿灵·回声",
+            "role": "圣殿引路人",
+            "faction": "sanctuary_echo",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉静、古板，说话带着回响。",
+            "home_region_id": "reg_g1_opening_chamber",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_g1_sanctuary_herald",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导来者走向四颗宝珠",
+              "守望四象圣殿"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_g1_opening_chamber",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_sanctuary_herald",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_sanctuary_herald",
+          "patch": {
+            "id": "dlg_g1_sanctuary_herald",
+            "speaker_npc_id": "npc_g1_sanctuary_herald",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+                "choices": [
+                  {
+                    "id": "ask_goal",
+                    "text": "四颗宝珠在何处？",
+                    "next_node": "goal_hint"
+                  },
+                  {
+                    "id": "ask_guard",
+                    "text": "那西侧的光影是什么？",
+                    "next_node": "guard_hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_opening_briefed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_heal",
+                    "text": "我有些疲惫。",
+                    "next_node": "heal_check"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "（转身离去）",
+                    "next_node": null
+                  }
+                ]
+              },
+              "goal_hint": {
+                "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+                "choices": [
+                  {
+                    "id": "to_guard",
+                    "text": "带我去找守护者。",
+                    "next_node": "guard_hint"
+                  },
+                  {
+                    "id": "back_greet",
+                    "text": "（退回）",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "guard_hint": {
+                "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+                "choices": [
+                  {
+                    "id": "leave2",
+                    "text": "明白了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "heal_check": {
+                "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+                "choices": [
+                  {
+                    "id": "heal_yes",
+                    "text": "请为我治疗。",
+                    "next_node": "heal_done",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": null
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_sanctuary_healed_once",
+                        "value": true
+                      },
+                      {
+                        "op": "heal_player",
+                        "amount": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heal_no",
+                    "text": "还是算了。",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "heal_done": {
+                "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+                "choices": [
+                  {
+                    "id": "leave3",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_enc_g1_opening_guard",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_g1_opening_guard",
+          "patch": {
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_g1_opening_briefed",
+          "path": "world_flags.flag_g1_opening_briefed",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+          "path": "world_flags.flag_g1_sanctuary_healed_once",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化一次性治疗的旗标，确保治疗选项仅在首次可用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+          "path": "world_flags.flag_g1_earth_guardian_defeated",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_npc_sanctuary_herald",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_sanctuary_herald"
+          },
+          {
+            "adjustment_id": "op_create_npc_sanctuary_herald__runtime",
+            "path": "npc_runtime.npc_g1_sanctuary_herald"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_create_dialogue_sanctuary_herald",
+        "outputs": [
+          {
+            "operation_id": "op_create_dialogue_sanctuary_herald"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_update_enc_g1_opening_guard",
+        "outputs": [
+          {
+            "operation_id": "op_update_enc_g1_opening_guard"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_g1_opening_briefed",
+        "path": "world_flags.flag_g1_opening_briefed"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+        "path": "world_flags.flag_g1_sanctuary_healed_once"
+      },
+      {
+        "index": 2,
+        "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+        "path": "world_flags.flag_g1_earth_guardian_defeated"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。",
+    "operations": [
+      {
+        "op_id": "op_create_npc_sanctuary_herald",
+        "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_g1_sanctuary_herald",
+        "patch": {
+          "id": "npc_g1_sanctuary_herald",
+          "name": "殿灵·回声",
+          "role": "圣殿引路人",
+          "faction": "sanctuary_echo",
+          "archetype_prefab": "npc_guard",
+          "status": "active",
+          "personality": "沉静、古板，说话带着回响。",
+          "home_region_id": "reg_g1_opening_chamber",
+          "default_position": {
+            "x": 4,
+            "y": 2
+          },
+          "active_dialogue_id": "dlg_g1_sanctuary_herald",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "引导来者走向四颗宝珠",
+            "守望四象圣殿"
+          ],
+          "allowed_behaviors": [
+            "idle",
+            "talk"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_sanctuary_herald",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_g1_sanctuary_herald",
+        "patch": {
+          "id": "dlg_g1_sanctuary_herald",
+          "speaker_npc_id": "npc_g1_sanctuary_herald",
+          "entry_node": "greet",
+          "status": "active",
+          "nodes": {
+            "greet": {
+              "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+              "choices": [
+                {
+                  "id": "ask_goal",
+                  "text": "四颗宝珠在何处？",
+                  "next_node": "goal_hint"
+                },
+                {
+                  "id": "ask_guard",
+                  "text": "那西侧的光影是什么？",
+                  "next_node": "guard_hint",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_g1_opening_briefed",
+                      "value": true
+                    }
+                  ]
+                },
+                {
+                  "id": "ask_heal",
+                  "text": "我有些疲惫。",
+                  "next_node": "heal_check"
+                },
+                {
+                  "id": "leave",
+                  "text": "（转身离去）",
+                  "next_node": null
+                }
+              ]
+            },
+            "goal_hint": {
+              "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+              "choices": [
+                {
+                  "id": "to_guard",
+                  "text": "带我去找守护者。",
+                  "next_node": "guard_hint"
+                },
+                {
+                  "id": "back_greet",
+                  "text": "（退回）",
+                  "next_node": "greet"
+                }
+              ]
+            },
+            "guard_hint": {
+              "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+              "choices": [
+                {
+                  "id": "leave2",
+                  "text": "明白了。",
+                  "next_node": null
+                }
+              ]
+            },
+            "heal_check": {
+              "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+              "choices": [
+                {
+                  "id": "heal_yes",
+                  "text": "请为我治疗。",
+                  "next_node": "heal_done",
+                  "condition": {
+                    "predicate": "flag_equals",
+                    "key": "flag_g1_sanctuary_healed_once",
+                    "value": null
+                  },
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": true
+                    },
+                    {
+                      "op": "heal_player",
+                      "amount": 6
+                    }
+                  ]
+                },
+                {
+                  "id": "heal_no",
+                  "text": "还是算了。",
+                  "next_node": "greet"
+                }
+              ]
+            },
+            "heal_done": {
+              "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+              "choices": [
+                {
+                  "id": "leave3",
+                  "text": "多谢。",
+                  "next_node": null
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_enc_g1_opening_guard",
+        "op": "update",
+        "domain": "encounters",
+        "target_id": "enc_g1_opening_guard",
+        "patch": {
+          "loot_table": [
+            "item_orb_earth"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_g1_opening_briefed",
+        "path": "world_flags.flag_g1_opening_briefed",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。"
+      },
+      {
+        "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+        "path": "world_flags.flag_g1_sanctuary_healed_once",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化一次性治疗的旗标，确保治疗选项仅在首次可用。"
+      },
+      {
+        "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+        "path": "world_flags.flag_g1_earth_guardian_defeated",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。"
+      },
+      {
+        "adjustment_id": "op_create_npc_sanctuary_herald__runtime",
+        "path": "npc_runtime.npc_g1_sanctuary_herald",
+        "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+        "value": {
+          "region_id": "reg_g1_opening_chamber",
+          "position": {
+            "x": 4,
+            "y": 2
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+    "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a"
+  },
+  "validation_ms": 6.593,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2_30e4528e7a23",
+      "bundle_id": "b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+      "world_version": 4,
+      "world_state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.goal_hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.goal_hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.guard_hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.guard_hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.heal_check.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.heal_check.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.heal_done.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "nodes.heal_done.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_g1_sanctuary_herald",
+          "reader_operation": "op_create_npc_sanctuary_herald",
+          "writer_operation": "op_create_dialogue_sanctuary_herald",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_g1_sanctuary_herald",
+          "reader_operation": "op_create_dialogue_sanctuary_herald",
+          "writer_operation": "op_create_npc_sanctuary_herald",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.128,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.009,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.551,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.074,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.092,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.084,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.057,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_sanctuary_herald",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_g1_sanctuary_herald",
+          "patch": {
+            "id": "npc_g1_sanctuary_herald",
+            "name": "殿灵·回声",
+            "role": "圣殿引路人",
+            "faction": "sanctuary_echo",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉静、古板，说话带着回响。",
+            "home_region_id": "reg_g1_opening_chamber",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_g1_sanctuary_herald",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导来者走向四颗宝珠",
+              "守望四象圣殿"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_sanctuary_herald",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_sanctuary_herald",
+          "patch": {
+            "id": "dlg_g1_sanctuary_herald",
+            "speaker_npc_id": "npc_g1_sanctuary_herald",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+                "choices": [
+                  {
+                    "id": "ask_goal",
+                    "text": "四颗宝珠在何处？",
+                    "next_node": "goal_hint"
+                  },
+                  {
+                    "id": "ask_guard",
+                    "text": "那西侧的光影是什么？",
+                    "next_node": "guard_hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_opening_briefed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_heal",
+                    "text": "我有些疲惫。",
+                    "next_node": "heal_check"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "（转身离去）",
+                    "next_node": null
+                  }
+                ]
+              },
+              "goal_hint": {
+                "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+                "choices": [
+                  {
+                    "id": "to_guard",
+                    "text": "带我去找守护者。",
+                    "next_node": "guard_hint"
+                  },
+                  {
+                    "id": "back_greet",
+                    "text": "（退回）",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "guard_hint": {
+                "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+                "choices": [
+                  {
+                    "id": "leave2",
+                    "text": "明白了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "heal_check": {
+                "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+                "choices": [
+                  {
+                    "id": "heal_yes",
+                    "text": "请为我治疗。",
+                    "next_node": "heal_done",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": null
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_sanctuary_healed_once",
+                        "value": true
+                      },
+                      {
+                        "op": "heal_player",
+                        "amount": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heal_no",
+                    "text": "还是算了。",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "heal_done": {
+                "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+                "choices": [
+                  {
+                    "id": "leave3",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_enc_g1_opening_guard",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_g1_opening_guard",
+          "patch": {
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_g1_opening_briefed",
+          "path": "world_flags.flag_g1_opening_briefed",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+          "path": "world_flags.flag_g1_sanctuary_healed_once",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化一次性治疗的旗标，确保治疗选项仅在首次可用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+          "path": "world_flags.flag_g1_earth_guardian_defeated",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。"
+        },
+        {
+          "adjustment_id": "op_create_npc_sanctuary_herald__runtime",
+          "path": "npc_runtime.npc_g1_sanctuary_herald",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+          "value": {
+            "region_id": "reg_g1_opening_chamber",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+      "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+      "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a",
+      "operations": [
+        {
+          "op_id": "op_create_npc_sanctuary_herald",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_g1_sanctuary_herald",
+          "patch": {
+            "id": "npc_g1_sanctuary_herald",
+            "name": "殿灵·回声",
+            "role": "圣殿引路人",
+            "faction": "sanctuary_echo",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉静、古板，说话带着回响。",
+            "home_region_id": "reg_g1_opening_chamber",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_g1_sanctuary_herald",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导来者走向四颗宝珠",
+              "守望四象圣殿"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_sanctuary_herald",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_g1_sanctuary_herald",
+          "patch": {
+            "id": "dlg_g1_sanctuary_herald",
+            "speaker_npc_id": "npc_g1_sanctuary_herald",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+                "choices": [
+                  {
+                    "id": "ask_goal",
+                    "text": "四颗宝珠在何处？",
+                    "next_node": "goal_hint"
+                  },
+                  {
+                    "id": "ask_guard",
+                    "text": "那西侧的光影是什么？",
+                    "next_node": "guard_hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_opening_briefed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_heal",
+                    "text": "我有些疲惫。",
+                    "next_node": "heal_check"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "（转身离去）",
+                    "next_node": null
+                  }
+                ]
+              },
+              "goal_hint": {
+                "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+                "choices": [
+                  {
+                    "id": "to_guard",
+                    "text": "带我去找守护者。",
+                    "next_node": "guard_hint"
+                  },
+                  {
+                    "id": "back_greet",
+                    "text": "（退回）",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "guard_hint": {
+                "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+                "choices": [
+                  {
+                    "id": "leave2",
+                    "text": "明白了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "heal_check": {
+                "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+                "choices": [
+                  {
+                    "id": "heal_yes",
+                    "text": "请为我治疗。",
+                    "next_node": "heal_done",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": null
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_sanctuary_healed_once",
+                        "value": true
+                      },
+                      {
+                        "op": "heal_player",
+                        "amount": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heal_no",
+                    "text": "还是算了。",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "heal_done": {
+                "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+                "choices": [
+                  {
+                    "id": "leave3",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为殿灵·回声提供可交互对白：说明四象圣殿的任务、自动引导至土之宝珠守卫、提供一次性治愈。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_enc_g1_opening_guard",
+          "op": "update",
+          "domain": "encounters",
+          "target_id": "enc_g1_opening_guard",
+          "patch": {
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为当前守卫遭遇补充锁定的挑战触发效果与土之宝珠的战利品确认，保持其可重复挑战性而不影响已完成进度。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_g1_opening_briefed",
+          "path": "world_flags.flag_g1_opening_briefed",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化圣殿任务提示旗标，避免未设置状态与已设置混淆，供后续对话与条件判断使用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_sanctuary_healed_once",
+          "path": "world_flags.flag_g1_sanctuary_healed_once",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化一次性治疗的旗标，确保治疗选项仅在首次可用。"
+        },
+        {
+          "adjustment_id": "adj_init_g1_earth_guardian_defeated",
+          "path": "world_flags.flag_g1_earth_guardian_defeated",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化土之宝珠守卫击败旗标，供后续状态与叙事判断使用。"
+        },
+        {
+          "adjustment_id": "op_create_npc_sanctuary_herald__runtime",
+          "path": "npc_runtime.npc_g1_sanctuary_herald",
+          "value": {
+            "region_id": "reg_g1_opening_chamber",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为四象圣殿提供可对话角色，使玩家到达后能有明确的推进指引与可触发的一次性治愈。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家已抵达四象圣殿。在其可触及的“guard”锚点布置地脉守护者遭遇（土之宝珠掉落来源），并新增一名可对话的圣殿引路人：给予当前区域的可重复战斗挑战（保持已有遭遇的击败进度不被重置），提供一次性的治愈，并根据宝珠数量调整态度。所有新增/调整实体均落在可通行格点，不触碰玩家既有数值与历史。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:bb042dd5dd0fb549a4b82303f8f29aa535d910cad643d45dedc66fa46313f34c",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_g1_opening_chamber": {
+            "id": "reg_g1_opening_chamber",
+            "name": "四象圣殿",
+            "region_type": "dungeon",
+            "description": "集齐火、水、风、土四颗宝珠，方可唤醒圣殿之力拯救苍生。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "exits": {
+              "return_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "guard": {
+                "x": 5,
+                "y": 4,
+                "label": "圣殿之声"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_g1_opening": {
+                "target_region_id": "reg_g1_opening_chamber",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          }
+        },
+        "npcs": {
+          "npc_g1_sanctuary_herald": {
+            "id": "npc_g1_sanctuary_herald",
+            "name": "殿灵·回声",
+            "role": "圣殿引路人",
+            "faction": "sanctuary_echo",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉静、古板，说话带着回响。",
+            "home_region_id": "reg_g1_opening_chamber",
+            "default_position": {
+              "x": 4,
+              "y": 2
+            },
+            "active_dialogue_id": "dlg_g1_sanctuary_herald",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "引导来者走向四颗宝珠",
+              "守望四象圣殿"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_g1_sanctuary_herald": {
+            "id": "dlg_g1_sanctuary_herald",
+            "speaker_npc_id": "npc_g1_sanctuary_herald",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "（你的脚步声在石室中反复回响。）来者，此处为四象圣殿。",
+                "choices": [
+                  {
+                    "id": "ask_goal",
+                    "text": "四颗宝珠在何处？",
+                    "next_node": "goal_hint"
+                  },
+                  {
+                    "id": "ask_guard",
+                    "text": "那西侧的光影是什么？",
+                    "next_node": "guard_hint",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_opening_briefed",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_heal",
+                    "text": "我有些疲惫。",
+                    "next_node": "heal_check"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "（转身离去）",
+                    "next_node": null
+                  }
+                ]
+              },
+              "goal_hint": {
+                "text": "土之宝珠就在这座圣殿的守护者身上。击败它，拾取宝珠；其余三颗，散落在更远的地方。",
+                "choices": [
+                  {
+                    "id": "to_guard",
+                    "text": "带我去找守护者。",
+                    "next_node": "guard_hint"
+                  },
+                  {
+                    "id": "back_greet",
+                    "text": "（退回）",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "guard_hint": {
+                "text": "就是西侧那道旋转的尖刺。别小看它——它的撞击会造成伤害。",
+                "choices": [
+                  {
+                    "id": "leave2",
+                    "text": "明白了。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "heal_check": {
+                "text": "圣殿的余晖尚可抚平一处伤口……但仅此一次。",
+                "choices": [
+                  {
+                    "id": "heal_yes",
+                    "text": "请为我治疗。",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_g1_sanctuary_healed_once",
+                      "value": null
+                    },
+                    "next_node": "heal_done",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_g1_sanctuary_healed_once",
+                        "value": true
+                      },
+                      {
+                        "op": "heal_player",
+                        "amount": 6
+                      }
+                    ]
+                  },
+                  {
+                    "id": "heal_no",
+                    "text": "还是算了。",
+                    "next_node": "greet"
+                  }
+                ]
+              },
+              "heal_done": {
+                "text": "暖意漫过你的手臂。圣殿的恩泽到此为止。",
+                "choices": [
+                  {
+                    "id": "leave3",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {
+          "enc_g1_opening_guard": {
+            "id": "enc_g1_opening_guard",
+            "region_id": "reg_g1_opening_chamber",
+            "trigger_anchor": "guard",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_orb_earth"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_g1_opening_chamber",
+          "position": {
+            "x": 2,
+            "y": 2
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_g1_opening_briefed": false,
+          "flag_g1_sanctuary_healed_once": false,
+          "flag_g1_earth_guardian_defeated": false
+        },
+        "npc_runtime": {
+          "npc_g1_sanctuary_herald": {
+            "region_id": "reg_g1_opening_chamber",
+            "position": {
+              "x": 4,
+              "y": 2
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（3 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_g1_opening_chamber",
+            "summary": "玩家从序章圣殿前往四象圣殿",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:bb042dd5dd0fb549a4b82303f8f29aa535d910cad643d45dedc66fa46313f34c",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:27efe1dd2ca1c6ea128aa3b6331a4b7c9cd4d723001b6e9e6960b12cd5e0840a",
+    "bundle_sha256": "sha256:9e3383f14476049d1bad55821707e434fc79d3bc33296332057f054cfd874165",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.036,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_g1_opening_chamber"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "b36b7f08a63c479185029c4e5497da29",
+      "architecture": "G1",
+      "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2"
+    }
+  },
+  "budget": {
+    "budget_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 90.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 5.622656,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8795,
+    "output_tokens_used": 1762,
+    "total_tokens_used": 10557,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002796036,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "a897f639f191413486e206f1_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r2",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

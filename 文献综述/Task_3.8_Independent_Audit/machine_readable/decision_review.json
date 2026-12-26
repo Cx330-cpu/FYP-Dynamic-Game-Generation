@@ -1,0 +1,126 @@
+{
+  "audit_date": "2026-12-02",
+  "source_register": "Task_3.8_Research/11_design_decision_register.md",
+  "decisions": [
+    {
+      "decision_id": "DEC-01",
+      "original_recommendation": "B. 严格锁定 S1 不可变边界，失败保留 S1",
+      "independent_assessment": "Sound and aligned with Task 3.6/3.7 constraints, EXCEPT PoC currently has P0 bypasses (P0-001, P0-002) allowing create-overwrite and runtime_adjustments to violate S1.",
+      "evidence": "A07, A08 in independent_test_results.json; Task 3.6 accepted constraints.",
+      "recommended_choice": "Keep B, but require fixing P0-001 & P0-002 before implementation sign-off.",
+      "status": "Accept with Conditions"
+    },
+    {
+      "decision_id": "DEC-02",
+      "original_recommendation": "B. 5 主类 (STRUCTURAL, WRITE_CONFLICT, WORLD_STATE, FUNCTIONAL, SEMANTIC) + RW 仅作证据",
+      "independent_assessment": "Well-grounded in CoAgent & MAST; avoids over-fragmentation and false positives. Must define counting/deduplication rules for multi-label conflicts in Exp A.",
+      "evidence": "02_conflict_taxonomy_specification.md; LIT-C02, LIT-C06; C03 duplicate RW bug.",
+      "recommended_choice": "Accept 5 categories + RW-as-evidence; add explicit deduplication & multi-label counting rules.",
+      "status": "Accept with Conditions"
+    },
+    {
+      "decision_id": "DEC-03",
+      "original_recommendation": "B. 三态证据状态 (DETERMINISTICALLY_PROVEN, CANDIDATE_SEMANTIC, SUSPECTED_UNCERTAIN)",
+      "independent_assessment": "Well-justified by CRT (LIT-C13) against uncalibrated LLM confidence scores.",
+      "evidence": "LIT-C13 (arXiv:2611.41382v1); conflict_record.schema.json.",
+      "recommended_choice": "Accept as designed.",
+      "status": "Accept"
+    },
+    {
+      "decision_id": "DEC-04",
+      "original_recommendation": "B. 三层严格分离 + Exp A/B/C 解耦",
+      "independent_assessment": "Strong methodological separation preventing circular verification and conflating detection with repair. However, validation_report.schema.json currently blocks REAL_LLM_SEMANTIC mode (P1-010) and Layer B/C are unimplemented (P1-004).",
+      "evidence": "audit_schemas.py PROBE-01; A12; 03_validation_specification.md.",
+      "recommended_choice": "Approve architecture after fixing P1-010 schema enum and defining Layer C rubric.",
+      "status": "Requires User Approval"
+    },
+    {
+      "decision_id": "DEC-05",
+      "original_recommendation": "D. Hybrid 依赖感知范围识别（检查范围 != 修复范围）",
+      "independent_assessment": "Clear RQ2 hypothesis separating inspection scope from repair scope; cannot assume superiority over R2 on small worlds (P3-001). Must be empirically tested.",
+      "evidence": "04_repair_scope_identification_specification.md; 09_research_gap_and_contribution_analysis.md.",
+      "recommended_choice": "Keep as primary RQ2 candidate method (R3) for empirical comparison against R2.",
+      "status": "Requires Experimental Evaluation"
+    },
+    {
+      "decision_id": "DEC-06",
+      "original_recommendation": "C. Operation-level 为主 + Field-level 辅助",
+      "independent_assessment": "Practical alignment with ContentUpdateBundle, but repair_scope.schema.json omits FIELD_LEVEL (P1-010) and nested field write conflicts are unhandled (P1-002).",
+      "evidence": "audit_schemas.py PROBE-03; A04.",
+      "recommended_choice": "Revise schema to include FIELD_LEVEL and specify dot-path merge/conflict rules.",
+      "status": "Accept with Conditions"
+    },
+    {
+      "decision_id": "DEC-07",
+      "original_recommendation": "A. Hybrid 确定性引导 + 复用现有 Manager 与 3 专业 Agent（零新增 Agent）",
+      "independent_assessment": "Respects Task 3.7 Decision 2 (3 specialist agents + 1 Manager) and avoids architectural bloat. Scope enforcement must be fixed via post-patch state diff (P0-003) and Manager LLM cost must be tracked fairly against R2 (P2-005).",
+      "evidence": "Task 3.7 Decision 2; A09, A10.",
+      "recommended_choice": "Approve zero-new-agent Hybrid architecture subject to P0-003 fix.",
+      "status": "Requires User Approval"
+    },
+    {
+      "decision_id": "DEC-08",
+      "original_recommendation": "B. 操作级补丁修补 ContentUpdateBundle + 纯函数投影 S2_cand",
+      "independent_assessment": "Clean design, but cross-stage contract divergence (P1-007) and missing $tmp_* support must be reconciled with Task 3.6/3.7, and apply_candidate_bundle() must set state_stage (P2-003).",
+      "evidence": "audit_cross_file_consistency.py; audit_patch_replay.py.",
+      "recommended_choice": "Keep bundle-level patching, but unify schema with Task 3.6/3.7 in Task 3.10.",
+      "status": "Accept with Conditions"
+    },
+    {
+      "decision_id": "DEC-09",
+      "original_recommendation": "B. 局部修复 + 完整候选世界全局重验",
+      "independent_assessment": "Appropriate and pragmatic for undergraduate FYP world scale; avoids incremental validation bugs.",
+      "evidence": "05_local_repair_mechanism_specification.md Sec 3.3.",
+      "recommended_choice": "Accept.",
+      "status": "Accept"
+    },
+    {
+      "decision_id": "DEC-10",
+      "original_recommendation": "B. EVCPR + CVOPR + UMR + JSPS",
+      "independent_assessment": "Separating EVCPR and CVOPR is essential, BUT current JSPS formula suffers from 50/50 dilution (awards 0.50 on total candidate wipeout without manual flags) and returns 1.0 when both sets are empty (P1-006); UMR is diluted by large existing worlds.",
+      "evidence": "audit_preservation_metrics.py (M02, M05, M08, M09); A26.",
+      "recommended_choice": "Revise metrics: report RSR, CVOPR, EVCPR as co-primary metrics; split UMR into Existing-UMR and Candidate-UMR; fix empty-set null handling and gate JSPS on non-empty candidate preservation.",
+      "status": "Revise"
+    },
+    {
+      "decision_id": "DEC-11",
+      "original_recommendation": "B. 独立于 RQ1，暂设 max_iterations=3, max_scope_expansions=1 待 Pilot 校准",
+      "independent_assessment": "Correctly separates RQ2 budget from RQ1 replanning budget (Task 3.7 Decision 3). Exact values (3, 1) are engineering heuristics requiring Pilot calibration.",
+      "evidence": "Task 3.7 Decision 3; 05_local_repair_mechanism_specification.md Sec 4.1.",
+      "recommended_choice": "Keep separated budget; calibrate numeric thresholds via Pilot.",
+      "status": "Requires Pilot Verification"
+    },
+    {
+      "decision_id": "DEC-12",
+      "original_recommendation": "B. R1 + R2 + R3 三组同步进入 Pilot，视结果决定是否增补 R3-NoEnforce 消融",
+      "independent_assessment": "Strong fair-baseline structure (R2 allowed full semantic reasoning). Must explicitly freeze compute-matched retry budget and identical fallback policy across R1/R2/R3 (P2-005), and build 8 full executable scenarios (currently only 3 exist, P1-008).",
+      "evidence": "07_preliminary_rq2_evaluation_design.md; C04.",
+      "recommended_choice": "Accept R1/R2/R3 Pilot design after completing 8 executable fixtures and budget parity rules in Task 3.9.",
+      "status": "Requires User Approval"
+    },
+    {
+      "decision_id": "DEC-13",
+      "original_recommendation": "B. 有界符号可达性与引擎动作兼容性校验",
+      "independent_assessment": "Scoping to bounded symbolic reachability is realistic for FYP, BUT PoC failed to actually implement lock-key check and target NPC reachability despite claiming both (P0-005).",
+      "evidence": "A30 in independent_test_results.json; 03_validation_specification.md Sec 4.",
+      "recommended_choice": "Keep bounded symbolic scope, fix P0-005 in code, and honestly document limits.",
+      "status": "Accept with Conditions"
+    },
+    {
+      "decision_id": "DEC-14",
+      "original_recommendation": "B. 严格限权 Normalizer，禁止解决游戏语义与引用冲突",
+      "independent_assessment": "Correct boundary preventing preprocessing from masking RQ2 conflicts.",
+      "evidence": "LIT-C09 (G-KMS); 03_validation_specification.md Sec 2.",
+      "recommended_choice": "Accept.",
+      "status": "Accept"
+    },
+    {
+      "decision_id": "DEC-15",
+      "original_recommendation": "先完成纯 Python 后端 RQ2 Pilot，再于 Task 3.9/3.10 冻结正式样本量与 Godot 联调",
+      "independent_assessment": "Sensible staged progression for FYP risk reduction.",
+      "evidence": "10_implementation_roadmap.md.",
+      "recommended_choice": "Accept staged Pilot-first progression.",
+      "status": "Accept"
+    }
+  ]
+}

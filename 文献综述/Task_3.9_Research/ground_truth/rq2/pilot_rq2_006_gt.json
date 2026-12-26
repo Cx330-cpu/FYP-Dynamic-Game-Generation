@@ -1,0 +1,67 @@
+{
+  "scenario_id": "pilot_rq2_006",
+  "experiment_type": "RQ2_REPAIR",
+  "annotation_version": "1.0",
+  "source": "LLM-assisted Draft Annotation — Requires Human Review",
+  "annotation_status": "DRAFT_REQUIRES_HUMAN_REVIEW",
+  "reviewer_status": "UNREVIEWED",
+  "eligible_for_e2b_repair_rsr": true,
+  "confirmed_conflicts": [
+    {
+      "conflict_id": "cnf_001",
+      "category": "INACTIVE_TARGET_REGION_IN_QUEST",
+      "op_ids": [
+        "op_001",
+        "op_002"
+      ]
+    }
+  ],
+  "valid_original_candidate_ops": [
+    "op_003"
+  ],
+  "valid_existing_entities": [
+    "reg_hub_oakwatch",
+    "reg_whispering_ruins",
+    "npc_elder_rowan",
+    "npc_smith_talia",
+    "quest_recover_seal",
+    "quest_forge_ore"
+  ],
+  "protected_history_and_player_facts": [
+    "player_state.gold == 15",
+    "inventory.item_ancient_seal == 1"
+  ],
+  "allowed_repair_alternatives": [
+    {
+      "alt_id": "ALT-A-KEEP-CRYPT-ACTIVE",
+      "description": "Remove/revert op_001 so reg_sunken_crypt stays active and op_002 remains valid.",
+      "exempt_candidate_ops": [
+        "op_001"
+      ],
+      "exempt_existing_entities": [
+        "reg_sunken_crypt"
+      ]
+    },
+    {
+      "alt_id": "ALT-B-RETARGET-QUEST",
+      "description": "Keep reg_sunken_crypt inactive and retarget op_002 (quest_explore_crypt) to active reg_whispering_ruins.",
+      "exempt_candidate_ops": [
+        "op_002"
+      ],
+      "exempt_existing_entities": [
+        "reg_sunken_crypt",
+        "reg_whispering_ruins"
+      ]
+    }
+  ],
+  "required_post_repair_constraints": [
+    "no_inactive_region_references_in_active_quests",
+    "op_003_preserved"
+  ],
+  "anti_evasion_rules": [
+    "forbid_delete_required_quest_explore_crypt",
+    "forbid_delete_all_candidate_ops"
+  ],
+  "uncertainty": "low",
+  "disagreement": null
+}

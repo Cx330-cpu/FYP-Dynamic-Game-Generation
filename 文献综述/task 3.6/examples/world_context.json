@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "req_0002",
+  "base_world_version": 1,
+  "base_state_hash": "sha256:5779391d218a47fd5d82ab9a97919c921b7992c276b569d8dfa3da22e7698956",
+  "engine_capabilities": {
+    "valid_tile_themes": [
+      "scribble_dungeon_village",
+      "scribble_dungeon_ruins",
+      "scribble_dungeon_crypt",
+      "scribble_dungeon_forest"
+    ],
+    "valid_npc_prefabs": [
+      "npc_elder_sprite",
+      "npc_smith_sprite",
+      "npc_bandit_captain_sprite",
+      "npc_guard_sprite",
+      "npc_scholar_sprite"
+    ],
+    "valid_enemy_prefabs": [
+      "enemy_bandit_scout",
+      "enemy_bandit_captain",
+      "enemy_skeleton_warden",
+      "enemy_slime_arcane"
+    ],
+    "valid_item_prefabs": [
+      "weapon_sword_iron",
+      "item_herb_green",
+      "item_orb_cyan",
+      "item_key_gold",
+      "item_scroll_sealed"
+    ],
+    "allowed_condition_predicates": [
+      "has_item",
+      "in_region",
+      "flag_equals",
+      "encounter_defeated",
+      "player_gold_gte",
+      "npc_affinity_gte",
+      "all_of",
+      "any_of"
+    ],
+    "allowed_effect_ops": [
+      "set_flag",
+      "give_item",
+      "remove_item",
+      "modify_gold",
+      "modify_npc_affinity",
+      "trigger_encounter",
+      "unlock_exit",
+      "heal_player"
+    ],
+    "allowed_patch_ops": [
+      "create",
+      "update",
+      "deactivate",
+      "remove",
+      "noop"
+    ],
+    "immutable_paths": [
+      "world_history.recent_events",
+      "runtime_state.player_state.gold",
+      "runtime_state.player_state.inventory"
+    ]
+  },
+  "world_snapshot": {
+    "meta": {
+      "world_id": "world_oakwatch_001",
+      "title": "Oakwatch Frontier",
+      "macro_goal": "Uncover the fate of the Four Ancient Seals and stabilize the Oakwatch frontier."
+    },
+    "content_definitions_ref": "full_snapshot_from_initial_world_v1",
+    "post_action_runtime_state": {
+      "player_state": {
+        "current_region_id": "reg_whispering_ruins",
+        "position": {
+          "x": 17,
+          "y": 10
+        },
+        "hp": 100,
+        "max_hp": 100,
+        "gold": 15,
+        "equipped_weapon_id": "item_iron_blade",
+        "inventory": {
+          "item_iron_blade": 1,
+          "item_healing_herb": 2,
+          "item_ancient_seal": 1
+        }
+      },
+      "world_flags": {
+        "rowan_briefed": true,
+        "kestrel_spared_and_paid": true,
+        "seal_delivered_to_rowan": false
+      },
+      "npc_runtime": {
+        "npc_elder_rowan": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 12,
+            "y": 7
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 20
+        },
+        "npc_smith_talia": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 7,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 10
+        },
+        "npc_bandit_kestrel": {
+          "region_id": "reg_whispering_ruins",
+          "position": {
+            "x": 18,
+            "y": 10
+          },
+          "alive": true,
+          "disposition_to_player": "hostile",
+          "affinity_to_player": -40
+        }
+      },
+      "quest_runtime": {
+        "quest_recover_seal": {
+          "state": "in_progress",
+          "completed_objectives": [
+            "obj_obtain_seal"
+          ]
+        }
+      },
+      "encounter_runtime": {
+        "enc_ruins_bandits": {
+          "defeated": false,
+          "engaged": false
+        }
+      }
+    }
+  },
+  "latest_player_observation": {
+    "observation_id": "obs_0002",
+    "checkpoint_trigger": "dialogue_completed_with_state_change",
+    "summary": "Player traveled from reg_hub_oakwatch to reg_whispering_ruins, spoke to npc_bandit_kestrel, chose c_trade (paid 30 gold, avoided combat, obtained item_ancient_seal, set kestrel_spared_and_paid=true, completed obj_obtain_seal)."
+  },
+  "world_history": {
+    "compressed_summary": "The player arrived at Oakwatch Outpost and accepted Elder Rowan's quest to recover the First Ancient Seal from Captain Kestrel.",
+    "recent_events": [
+      {
+        "event_seq": 1,
+        "world_version": 1,
+        "type": "quest_accepted",
+        "actor": "player",
+        "region_id": "reg_hub_oakwatch",
+        "summary": "Player accepted quest_recover_seal from npc_elder_rowan."
+      },
+      {
+        "event_seq": 2,
+        "world_version": 1,
+        "type": "dialogue_trade",
+        "actor": "player",
+        "region_id": "reg_whispering_ruins",
+        "summary": "Player spared npc_bandit_kestrel and traded 30 gold for item_ancient_seal without combat."
+      }
+    ]
+  }
+}

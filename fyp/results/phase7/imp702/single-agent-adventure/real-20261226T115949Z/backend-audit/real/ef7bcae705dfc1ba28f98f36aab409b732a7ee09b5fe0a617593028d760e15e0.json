@@ -1,0 +1,4013 @@
+{
+  "opening_attempt": 1,
+  "uncapped_opening": true,
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:28a6900750a59dc7b859d883372f8f061dcf293421e693ed8ec9a29fe61fe0a2",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "72c644c3d9e24bc98f66af50da895a2f",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。",
+      "operations": [
+        {
+          "op_id": "op_connect_sanctuary_to_west_passage",
+          "reason": "为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_to_west_passage",
+          "exit": {
+            "target_region_id": "reg_west_passage",
+            "entry_coords": {
+              "x": 3,
+              "y": 4
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 6
+            }
+          }
+        },
+        {
+          "op_id": "op_create_reg_west_passage",
+          "reason": "生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "label": "四色徽记石壁",
+                "x": 7,
+                "y": 2
+              },
+              "poi_west_passage_seal": {
+                "label": "林地封印门",
+                "x": 8,
+                "y": 6
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_ake",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ],
+            "relationships": {}
+          },
+          "runtime": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "affinity_to_player": 0,
+            "disposition_to_player": "neutral"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_ake",
+          "reason": "为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ake_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_reg_ember_outpost",
+          "reason": "创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "label": "余烬篝火",
+                "x": 4,
+                "y": 2
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_west_passage_to_ember_outpost",
+          "reason": "从回廊的封印门连接至枯林前哨；出口默认锁定，待阿恪对话解锁后可用。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_west_passage",
+          "exit_id": "exit_west_passage_to_ember_outpost",
+          "exit": {
+            "target_region_id": "reg_ember_outpost",
+            "entry_coords": {
+              "x": 4,
+              "y": 7
+            },
+            "target_spawn": {
+              "x": 4,
+              "y": 7
+            },
+            "locked": true
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_flag_west_passage_door_ready",
+          "path": "world_flags.flag_west_passage_door_ready",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_connect_sanctuary_to_west_passage\",\n      \"reason\": \"为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_sanctuary\",\n      \"exit_id\": \"exit_sanctuary_to_west_passage\",\n      \"exit\": {\n        \"target_region_id\": \"reg_west_passage\",\n        \"entry_coords\": { \"x\": 3, \"y\": 4 },\n        \"target_spawn\": { \"x\": 2, \"y\": 6 }\n      }\n    },\n    {\n      \"op_id\": \"op_create_reg_west_passage\",\n      \"reason\": \"生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_west_passage\",\n        \"name\": \"曦光回廊\",\n        \"region_type\": \"exploration\",\n        \"description\": \"圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。\",\n        \"grid_size\": { \"width\": 11, \"height\": 9 },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": { \"x\": 2, \"y\": 6 },\n        \"exits\": {\n          \"exit_west_passage_to_sanctuary\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": { \"x\": 3, \"y\": 4 },\n            \"target_spawn\": { \"x\": 3, \"y\": 5 }\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_west_passage_relief\": { \"label\": \"四色徽记石壁\", \"x\": 7, \"y\": 2 },\n          \"poi_west_passage_seal\": { \"label\": \"林地封印门\", \"x\": 8, \"y\": 6 }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_ake\",\n      \"reason\": \"在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"npc_ake\",\n        \"name\": \"守殿人阿恪\",\n        \"role\": \"圣殿守望者\",\n        \"faction\": \"sanctuary\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。\",\n        \"home_region_id\": \"reg_west_passage\",\n        \"default_position\": { \"x\": 5, \"y\": 5 },\n        \"active_dialogue_id\": \"dlg_ake_intro\",\n        \"inventory_stock\": [],\n        \"goals\": [\"指引寻珠者前往森林前哨\", \"守护回廊的封印门\"],\n        \"allowed_behaviors\": [\"dialog\"],\n        \"relationships\": {}\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_west_passage\",\n        \"position\": { \"x\": 5, \"y\": 5 },\n        \"alive\": true,\n        \"affinity_to_player\": 0,\n        \"disposition_to_player\": \"neutral\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_ake\",\n      \"reason\": \"为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_ake_intro\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"dlg_ake_intro\",\n        \"speaker_npc_id\": \"npc_ake\",\n        \"entry_node\": \"greet\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"greet\": {\n            \"text\": \"你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。\",\n            \"choices\": [\n              { \"id\": \"ask_orb\", \"text\": \"火之宝珠在哪里？\", \"next_node\": \"answer_orb\", \"effects\": [] },\n              { \"id\": \"ask_door\", \"text\": \"那扇封印门后是什么？\", \"next_node\": \"answer_door\", \"effects\": [] },\n              { \"id\": \"leave\", \"text\": \"我明白了，告辞。\", \"next_node\": null, \"effects\": [] }\n            ]\n          },\n          \"answer_orb\": {\n            \"text\": \"沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。\",\n            \"choices\": [\n              {\n                \"id\": \"open_door\",\n                \"text\": \"请为我打开封印门。\",\n                \"next_node\": \"door_open\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"flag_west_passage_door_ready\", \"value\": true },\n                  { \"op\": \"unlock_exit\", \"region_id\": \"reg_west_passage\", \"exit_id\": \"exit_west_passage_to_ember_outpost\" }\n                ]\n              },\n              { \"id\": \"back\", \"text\": \"我再想想。\", \"next_node\": \"greet\", \"effects\": [] }\n            ]\n          },\n          \"answer_door\": {\n            \"text\": \"门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。\",\n            \"choices\": [\n              {\n                \"id\": \"open_door_2\",\n                \"text\": \"请解开封印。\",\n                \"next_node\": \"door_open\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"flag_west_passage_door_ready\", \"value\": true },\n                  { \"op\": \"unlock_exit\", \"region_id\": \"reg_west_passage\", \"exit_id\": \"exit_west_passage_to_ember_outpost\" }\n                ]\n              },\n              { \"id\": \"back_2\", \"text\": \"稍后再说。\", \"next_node\": \"greet\", \"effects\": [] }\n            ]\n          },\n          \"door_open\": {\n            \"text\": \"封印已解。向东去吧，愿火光指引你。\",\n            \"choices\": [\n              { \"id\": \"thanks\", \"text\": \"多谢。\", \"next_node\": null, \"effects\": [] }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_reg_ember_outpost\",\n      \"reason\": \"创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_ember_outpost\",\n        \"name\": \"枯林前哨\",\n        \"region_type\": \"settlement\",\n        \"description\": \"林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。\",\n        \"grid_size\": { \"width\": 9, \"height\": 9 },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": { \"x\": 4, \"y\": 7 },\n        \"exits\": {\n          \"exit_ember_outpost_to_west_passage\": {\n            \"target_region_id\": \"reg_west_passage\",\n            \"entry_coords\": { \"x\": 8, \"y\": 6 },\n            \"target_spawn\": { \"x\": 8, \"y\": 6 }\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_ember_outpost_campfire\": { \"label\": \"余烬篝火\", \"x\": 4, \"y\": 2 }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_west_passage_to_ember_outpost\",\n      \"reason\": \"从回廊的封印门连接至枯林前哨；出口默认锁定，待阿恪对话解锁后可用。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_west_passage\",\n      \"exit_id\": \"exit_west_passage_to_ember_outpost\",\n      \"exit\": {\n        \"target_region_id\": \"reg_ember_outpost\",\n        \"entry_coords\": { \"x\": 4, \"y\": 7 },\n        \"target_spawn\": { \"x\": 4, \"y\": 7 },\n        \"locked\": true\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_flag_west_passage_door_ready\",\n      \"path\": \"world_flags.flag_west_passage_door_ready\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "005e8a8a-8da7-434f-bab9-e14772940a0b",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1798286408,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "72c644c3d9e24bc98f66af50da895a2f",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8276,
+          "output_tokens": 2262,
+          "total_tokens": 10538,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": 0,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2262,
+          "prompt_tokens": 8276,
+          "total_tokens": 10538,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null,
+            "safety_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 8276
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.0051972,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 8069.927,
+          "extraction_ms": null,
+          "validation_ms": 2.21
+        },
+        "started_at_utc": "2026-12-26T12:00:07.984+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:28a6900750a59dc7b859d883372f8f061dcf293421e693ed8ec9a29fe61fe0a2"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29641,
+      "utf8_bytes": 30331,
+      "estimated_tokens": 29665
+    },
+    "timings_ms": {
+      "total": 8074.393
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。",
+      "operations": [
+        {
+          "op_id": "op_connect_sanctuary_to_west_passage",
+          "reason": "为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_to_west_passage",
+          "exit": {
+            "target_region_id": "reg_west_passage",
+            "entry_coords": {
+              "x": 3,
+              "y": 4
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 6
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_reg_west_passage",
+          "reason": "生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            },
+            "spatial_layout": null,
+            "managed_by": "developer_base"
+          }
+        },
+        {
+          "op_id": "op_create_npc_ake",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_ake",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ake_intro",
+          "patch": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_reg_ember_outpost",
+          "reason": "创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "status": "active",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                },
+                "locked": false,
+                "lock_item_id": null,
+                "unlock_condition": null
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              }
+            },
+            "spatial_layout": null,
+            "managed_by": "developer_base"
+          }
+        },
+        {
+          "op_id": "op_connect_west_passage_to_ember_outpost",
+          "reason": "从回廊的封印门连接至枯林前哨；出口默认锁定，待阿恪对话解锁后可用。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_west_passage",
+          "exit_id": "exit_west_passage_to_ember_outpost",
+          "exit": {
+            "target_region_id": "reg_ember_outpost",
+            "entry_coords": {
+              "x": 4,
+              "y": 7
+            },
+            "target_spawn": {
+              "x": 4,
+              "y": 7
+            },
+            "locked": true,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_flag_west_passage_door_ready",
+          "path": "world_flags.flag_west_passage_door_ready",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_connect_sanctuary_to_west_passage",
+        "outputs": [
+          {
+            "operation_id": "op_connect_sanctuary_to_west_passage",
+            "path": "exits.exit_sanctuary_to_west_passage"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_create_reg_west_passage",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_west_passage"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_create_npc_ake",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_ake"
+          },
+          {
+            "adjustment_id": "op_create_npc_ake__runtime",
+            "path": "npc_runtime.npc_ake"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_create_dialogue_ake",
+        "outputs": [
+          {
+            "operation_id": "op_create_dialogue_ake"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_create_reg_ember_outpost",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_ember_outpost"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_connect_west_passage_to_ember_outpost",
+        "outputs": [
+          {
+            "operation_id": "op_create_reg_west_passage",
+            "path": "exits.exit_west_passage_to_ember_outpost"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_flag_west_passage_door_ready",
+        "path": "world_flags.flag_west_passage_door_ready"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。",
+    "operations": [
+      {
+        "op_id": "op_connect_sanctuary_to_west_passage",
+        "reason": "为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "exits": {
+            "exit_sanctuary_to_west_passage": {
+              "target_region_id": "reg_west_passage",
+              "entry_coords": {
+                "x": 3,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 6
+              }
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_reg_west_passage",
+        "reason": "生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_west_passage",
+        "patch": {
+          "id": "reg_west_passage",
+          "name": "曦光回廊",
+          "region_type": "exploration",
+          "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+          "grid_size": {
+            "width": 11,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 6
+          },
+          "exits": {
+            "exit_west_passage_to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 3,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              }
+            },
+            "exit_west_passage_to_ember_outpost": {
+              "target_region_id": "reg_ember_outpost",
+              "entry_coords": {
+                "x": 4,
+                "y": 7
+              },
+              "target_spawn": {
+                "x": 4,
+                "y": 7
+              },
+              "locked": true
+            }
+          },
+          "poi_anchors": {
+            "poi_west_passage_relief": {
+              "x": 7,
+              "y": 2,
+              "label": "四色徽记石壁"
+            },
+            "poi_west_passage_seal": {
+              "x": 8,
+              "y": 6,
+              "label": "林地封印门"
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_ake",
+        "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_ake",
+        "patch": {
+          "id": "npc_ake",
+          "name": "守殿人阿恪",
+          "role": "圣殿守望者",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_guard",
+          "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+          "home_region_id": "reg_west_passage",
+          "default_position": {
+            "x": 5,
+            "y": 5
+          },
+          "active_dialogue_id": "dlg_ake_intro",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "指引寻珠者前往森林前哨",
+            "守护回廊的封印门"
+          ],
+          "allowed_behaviors": [
+            "dialog"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_ake",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_ake_intro",
+        "patch": {
+          "id": "dlg_ake_intro",
+          "speaker_npc_id": "npc_ake",
+          "entry_node": "greet",
+          "status": "active",
+          "nodes": {
+            "greet": {
+              "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+              "choices": [
+                {
+                  "id": "ask_orb",
+                  "text": "火之宝珠在哪里？",
+                  "next_node": "answer_orb",
+                  "effects": []
+                },
+                {
+                  "id": "ask_door",
+                  "text": "那扇封印门后是什么？",
+                  "next_node": "answer_door",
+                  "effects": []
+                },
+                {
+                  "id": "leave",
+                  "text": "我明白了，告辞。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            },
+            "answer_orb": {
+              "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+              "choices": [
+                {
+                  "id": "open_door",
+                  "text": "请为我打开封印门。",
+                  "next_node": "door_open",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_west_passage_door_ready",
+                      "value": true
+                    },
+                    {
+                      "op": "unlock_exit",
+                      "region_id": "reg_west_passage",
+                      "exit_id": "exit_west_passage_to_ember_outpost"
+                    }
+                  ]
+                },
+                {
+                  "id": "back",
+                  "text": "我再想想。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "answer_door": {
+              "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+              "choices": [
+                {
+                  "id": "open_door_2",
+                  "text": "请解开封印。",
+                  "next_node": "door_open",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_west_passage_door_ready",
+                      "value": true
+                    },
+                    {
+                      "op": "unlock_exit",
+                      "region_id": "reg_west_passage",
+                      "exit_id": "exit_west_passage_to_ember_outpost"
+                    }
+                  ]
+                },
+                {
+                  "id": "back_2",
+                  "text": "稍后再说。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "door_open": {
+              "text": "封印已解。向东去吧，愿火光指引你。",
+              "choices": [
+                {
+                  "id": "thanks",
+                  "text": "多谢。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_reg_ember_outpost",
+        "reason": "创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_ember_outpost",
+        "patch": {
+          "id": "reg_ember_outpost",
+          "name": "枯林前哨",
+          "region_type": "settlement",
+          "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 4,
+            "y": 7
+          },
+          "exits": {
+            "exit_ember_outpost_to_west_passage": {
+              "target_region_id": "reg_west_passage",
+              "entry_coords": {
+                "x": 8,
+                "y": 6
+              },
+              "target_spawn": {
+                "x": 8,
+                "y": 6
+              }
+            }
+          },
+          "poi_anchors": {
+            "poi_ember_outpost_campfire": {
+              "x": 4,
+              "y": 2,
+              "label": "余烬篝火"
+            }
+          }
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_flag_west_passage_door_ready",
+        "path": "world_flags.flag_west_passage_door_ready",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。"
+      },
+      {
+        "adjustment_id": "op_create_npc_ake__runtime",
+        "path": "npc_runtime.npc_ake",
+        "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+        "value": {
+          "region_id": "reg_west_passage",
+          "position": {
+            "x": 5,
+            "y": 5
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 7.725,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1_8b199ec2528d",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_connect_sanctuary_to_west_passage",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "exits.exit_ember_outpost_to_west_passage.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "exits.exit_ember_outpost_to_west_passage.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "exits.exit_ember_outpost_to_west_passage.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "exits.exit_ember_outpost_to_west_passage.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "exits.exit_ember_outpost_to_west_passage.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "poi_anchors.poi_ember_outpost_campfire.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "poi_anchors.poi_ember_outpost_campfire.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "poi_anchors.poi_ember_outpost_campfire.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_create_reg_ember_outpost",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_connect_sanctuary_to_west_passage",
+          "field_path": "exits.exit_sanctuary_to_west_passage.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_connect_sanctuary_to_west_passage",
+          "field_path": "exits.exit_sanctuary_to_west_passage.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_connect_sanctuary_to_west_passage",
+          "field_path": "exits.exit_sanctuary_to_west_passage.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_connect_sanctuary_to_west_passage",
+          "field_path": "exits.exit_sanctuary_to_west_passage.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_reg_west_passage",
+          "writer_operation": "op_connect_sanctuary_to_west_passage",
+          "field_path": "exits.exit_sanctuary_to_west_passage.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.answer_door.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.answer_door.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.answer_orb.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.answer_orb.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.door_open.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.door_open.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_ake_intro",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_dialogue_ake",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_npc_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_ake",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_npc_ake",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_dialogue_ake",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_ember_outpost.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "exits.exit_west_passage_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_relief.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "poi_anchors.poi_west_passage_seal.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_west_passage",
+          "reader_operation": "op_create_reg_ember_outpost",
+          "writer_operation": "op_create_reg_west_passage",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.079,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.009,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.232,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.247,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.051,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.137,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.068,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。",
+      "operations": [
+        {
+          "op_id": "op_connect_sanctuary_to_west_passage",
+          "reason": "为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_reg_west_passage",
+          "reason": "生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_west_passage",
+          "patch": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              "exit_west_passage_to_ember_outpost": {
+                "target_region_id": "reg_ember_outpost",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_ake",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ake",
+          "patch": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_ake",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ake_intro",
+          "patch": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_reg_ember_outpost",
+          "reason": "创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "patch": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_flag_west_passage_door_ready",
+          "path": "world_flags.flag_west_passage_door_ready",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。"
+        },
+        {
+          "adjustment_id": "op_create_npc_ake__runtime",
+          "path": "npc_runtime.npc_ake",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+          "value": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_connect_sanctuary_to_west_passage",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章圣殿添加可走到的出口，通往新探索区域。出口位于玩家出生点正上方，确保可达且可逆。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_reg_west_passage",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_west_passage",
+          "patch": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              "exit_west_passage_to_ember_outpost": {
+                "target_region_id": "reg_ember_outpost",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "生成开场后的探索区域，作为圣殿与更广阔世界的连接，提供可发现的线索与 NPC。布局采用开放腔室，保证所有锚点与出生点连通。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_ake",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_ake",
+          "patch": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_ake",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_ake_intro",
+          "patch": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为阿恪编写开场后的引导对话，说明火之宝珠线索，并在玩家选择时设置世界标记、解锁通往森林前哨的出口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_reg_ember_outpost",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "patch": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建火之宝珠线索所在的森林前哨，作为后续推进的可选区域；与回廊通过封印门相连。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_flag_west_passage_door_ready",
+          "path": "world_flags.flag_west_passage_door_ready",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化封印门标记为未就绪，避免未设值为 null 时条件判断歧义；对话将其置为 true 后解锁出口。"
+        },
+        {
+          "adjustment_id": "op_create_npc_ake__runtime",
+          "path": "npc_runtime.npc_ake",
+          "value": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在新区域安置守殿人阿恪，通过对话提供四宝珠线索并开启通往森林前哨的可选路径，形成玩家可执行的下一步。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "在玩家听完开场后开放圣殿的出口，进入新生成的「曦光回廊」探索区域；安排守殿人阿恪提供线索与一条通往森林前哨的新路，让火之宝珠的线索触手可及且不强制战斗，从而提供可执行的推进路径。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:8eaeaeb67d1ad3f2ec47305610a2925ee50e644c75b4b08511d764cdacdfad66",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_west_passage": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              },
+              "exit_west_passage_to_ember_outpost": {
+                "target_region_id": "reg_ember_outpost",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            }
+          },
+          "reg_ember_outpost": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              }
+            }
+          }
+        },
+        "npcs": {
+          "npc_ake": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_ake_intro": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {},
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_west_passage_door_ready": false
+        },
+        "npc_runtime": {
+          "npc_ake": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:8eaeaeb67d1ad3f2ec47305610a2925ee50e644c75b4b08511d764cdacdfad66",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:673e6ed6de48db15a7a87d393d91839597b7e17cc22e64ce4c99220b34cede87",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.041,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "72c644c3d9e24bc98f66af50da895a2f",
+      "architecture": "G1",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1"
+    },
+    "opening_paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_sanctuary_to_west_passage",
+            "target": "reg_west_passage"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_west_passage",
+            "id": "npc_ake",
+            "dialogue": "dlg_ake_intro",
+            "choices": [
+              {
+                "node": "greet",
+                "index": 0,
+                "id": "ask_orb"
+              },
+              {
+                "node": "answer_orb",
+                "index": 0,
+                "id": "open_door"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_sanctuary_to_west_passage",
+            "target": "reg_west_passage"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_west_passage",
+            "id": "npc_ake",
+            "dialogue": "dlg_ake_intro",
+            "choices": [
+              {
+                "node": "greet",
+                "index": 1,
+                "id": "ask_door"
+              },
+              {
+                "node": "answer_door",
+                "index": 0,
+                "id": "open_door_2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "opening_playability": {
+    "status": "PATHS_FOUND",
+    "paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_sanctuary_to_west_passage",
+            "target": "reg_west_passage"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_west_passage",
+            "id": "npc_ake",
+            "dialogue": "dlg_ake_intro",
+            "choices": [
+              {
+                "node": "greet",
+                "index": 0,
+                "id": "ask_orb"
+              },
+              {
+                "node": "answer_orb",
+                "index": 0,
+                "id": "open_door"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_sanctuary_to_west_passage",
+            "target": "reg_west_passage"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_west_passage",
+            "id": "npc_ake",
+            "dialogue": "dlg_ake_intro",
+            "choices": [
+              {
+                "node": "greet",
+                "index": 1,
+                "id": "ask_door"
+              },
+              {
+                "node": "answer_door",
+                "index": 0,
+                "id": "open_door_2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "budget_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 8.114607,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8276,
+    "output_tokens_used": 2262,
+    "total_tokens_used": 10538,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0051972,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "repair_plan_id": "rplan_obs_001_iter1",
+  "scope_id": "scope_bundle_obs_001_iter1",
+  "bundle_id": "bundle_obs_001_v2",
+  "world_version": 2,
+  "repair_tasks": [
+    {
+      "repair_task_id": "rtask_01",
+      "assigned_agent": "world_combat_agent",
+      "target_conflicts": [
+        "CONF-003"
+      ],
+      "target_operations": [
+        "op_wc_001"
+      ],
+      "target_entities": [
+        "reg_sunken_crypt"
+      ],
+      "instruction": "Replace deactivation of reg_sunken_crypt with an active status update noting damaged gate unlockable via item_iron_key.",
+      "depends_on": []
+    },
+    {
+      "repair_task_id": "rtask_02",
+      "assigned_agent": "npc_narrative_agent",
+      "target_conflicts": [
+        "CONF-002"
+      ],
+      "target_operations": [
+        "op_nn_002"
+      ],
+      "target_entities": [
+        "dlg_kane_taunt"
+      ],
+      "instruction": "Remove invalid live dialogue dlg_kane_taunt assigned to deceased NPC npc_bandit_leader_kane.",
+      "depends_on": []
+    },
+    {
+      "repair_task_id": "rtask_03",
+      "assigned_agent": "quest_event_agent",
+      "target_conflicts": [
+        "CONF-001"
+      ],
+      "target_operations": [
+        "rt_qe_001"
+      ],
+      "target_entities": [
+        "reg_whispering_woods"
+      ],
+      "instruction": "Remove conflicting runtime adjustment rt_qe_001 on reg_whispering_woods.threat_level to align with post-bandit threat reduction.",
+      "depends_on": []
+    }
+  ],
+  "allowed_write_set": {
+    "operation_ids": [
+      "op_wc_001",
+      "op_nn_002",
+      "rt_qe_001"
+    ],
+    "entity_ids": [
+      "reg_sunken_crypt",
+      "dlg_kane_taunt",
+      "reg_whispering_woods"
+    ],
+    "runtime_adjustment_paths": [
+      "reg_whispering_woods.threat_level"
+    ]
+  },
+  "protected_content": {
+    "protected_operations": [
+      "op_wc_002",
+      "op_nn_001",
+      "op_nn_003",
+      "op_qe_001",
+      "op_qe_002",
+      "rt_wc_001"
+    ],
+    "protected_entities": [
+      "npc_blacksmith_torin",
+      "quest_herbs_for_torin",
+      "item_forge_hammer",
+      "dlg_torin_shop",
+      "npc_bandit_leader_kane"
+    ],
+    "immutable_history_ids": [
+      "evt_kane_defeated",
+      "quest_clear_woods"
+    ],
+    "protected_player_state_fields": [
+      "inventory",
+      "completed_quests",
+      "killed_npcs",
+      "committed_actions"
+    ]
+  },
+  "budget": {
+    "max_iterations": 3,
+    "max_scope_expansions": 1,
+    "max_llm_calls": 6,
+    "max_tokens": 12000,
+    "timeout_seconds": 30.0
+  },
+  "revalidation_policy": {
+    "require_local_check": true,
+    "require_final_global_validation": true,
+    "oscillation_window": 2
+  }
+}

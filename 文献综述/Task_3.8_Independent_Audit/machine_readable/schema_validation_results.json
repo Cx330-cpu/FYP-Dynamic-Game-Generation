@@ -1,0 +1,205 @@
+{
+  "python_version": "3.13.0",
+  "jsonschema_available": true,
+  "jsonschema_version": "4.23.0",
+  "meta_schema_checks": [
+    {
+      "schema": "conflict_record.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "preservation_evaluation.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "repair_execution_trace.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "repair_patch.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "repair_plan.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "repair_scope.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    },
+    {
+      "schema": "validation_report.schema.json",
+      "valid_draft_2020_12": true,
+      "error": null
+    }
+  ],
+  "positive_checks": [
+    {
+      "example": "validation_report.json",
+      "schema": "validation_report.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "conflict_records.json",
+      "schema": "conflict_record.schema.json",
+      "is_list": true,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "repair_scope_analysis.json",
+      "schema": "repair_scope.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "repair_plan.json",
+      "schema": "repair_plan.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "repair_patch.json",
+      "schema": "repair_patch.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "repair_execution_trace.json",
+      "schema": "repair_execution_trace.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "preservation_evaluation.json",
+      "schema": "preservation_evaluation.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "cascading_repair_example.json::execution_trace",
+      "schema": "repair_execution_trace.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "cascading_repair_example.json::final_validation_report",
+      "schema": "validation_report.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "failed_repair_example.json::execution_trace",
+      "schema": "repair_execution_trace.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    },
+    {
+      "example": "failed_repair_example.json::validation_report",
+      "schema": "validation_report.schema.json",
+      "is_list": false,
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "negative_checks": [
+    {
+      "test_name": "NEG-01_pattern_conflict_id",
+      "schema": "conflict_record.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "'INVALID-1' does not match '^CONF-[0-9]{3,}$'"
+    },
+    {
+      "test_name": "NEG-02_additionalProperties_conflict_record",
+      "schema": "conflict_record.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "Additional properties are not allowed ('extra_unallowed' was unexpected)"
+    },
+    {
+      "test_name": "NEG-03_pattern_world_state_hash",
+      "schema": "validation_report.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "'md5:12345' does not match '^sha256:[a-f0-9]{64}$'"
+    },
+    {
+      "test_name": "NEG-04_maximum_budget_iterations",
+      "schema": "repair_plan.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "99 is greater than the maximum of 5"
+    },
+    {
+      "test_name": "NEG-05_minItems_repair_actions",
+      "schema": "repair_patch.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "[] should be non-empty"
+    },
+    {
+      "test_name": "NEG-06_maximum_jsps_score",
+      "schema": "preservation_evaluation.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "1.5 is greater than the maximum of 1"
+    },
+    {
+      "test_name": "NEG-07_enum_termination_reason",
+      "schema": "repair_execution_trace.schema.json",
+      "rejected": true,
+      "error_count": 1,
+      "sample_error": "'MAGIC_SUCCESS' is not one of ['ALL_CONFLICTS_RESOLVED', 'MAX_ITERATIONS_REACHED', 'BUDGET_EXHAUSTED', 'OSCILLATION_DETECTED', 'NON_REPAIRABLE_CONFLICT', 'OUT_OF_SCOPE_REJECTION', 'WORLD_VERSION_MISMATCH']"
+    }
+  ],
+  "contract_defect_probes": [
+    {
+      "probe_id": "PROBE-01_real_semantic_mode_rejected",
+      "description": "ValidationReport checks_executed[].mode enum only allows REAL_DETERMINISTIC and MOCK_SEMANTIC, rejecting real LLM semantic checks.",
+      "defect_confirmed": true,
+      "schema_errors": [
+        "'REAL_SEMANTIC' is not one of ['REAL_DETERMINISTIC', 'MOCK_SEMANTIC']"
+      ]
+    },
+    {
+      "probe_id": "PROBE-02_add_operation_null_payload_accepted",
+      "description": "RepairPatch schema lacks conditional constraints (if/then or oneOf), so ADD_OPERATION with new_payload=null passes schema validation.",
+      "defect_confirmed": true,
+      "schema_errors": []
+    },
+    {
+      "probe_id": "PROBE-03_field_level_granularity_missing",
+      "description": "RepairScope schema granularity enum omits FIELD_LEVEL despite DEC-06 recommending Operation-level + Field-level auxiliary.",
+      "defect_confirmed": true,
+      "schema_errors": [
+        "'FIELD_LEVEL' is not one of ['OPERATION_LEVEL', 'ENTITY_LEVEL', 'TASK_LEVEL']"
+      ]
+    }
+  ],
+  "summary": {
+    "meta_schemas_valid": 7,
+    "meta_schemas_total": 7,
+    "positive_passed": 11,
+    "positive_total": 11,
+    "negative_rejected": 7,
+    "negative_total": 7,
+    "contract_defects_confirmed": 3
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "total_cases": 11,
+  "passed": 8,
+  "failed_or_flagged": 3,
+  "cases": [
+    {
+      "case_id": "M01",
+      "scenario": "Perfect local repair",
+      "expected": "EVCPR=1.0, CVOPR=1.0, UMR=0.0, JSPS=1.0",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 1.0,
+        "umr": 0.0,
+        "jsps": 1.0
+      },
+      "passed": true,
+      "observation": "Matches formula"
+    },
+    {
+      "case_id": "M02",
+      "scenario": "Global regeneration with 100 existing entities & 10 candidate ops (all 8 valid rewritten)",
+      "expected": "CVOPR=0.0, but notice JSPS=0.5*(1.0+0.0)=0.50 and UMR=8/108=0.0741 (diluted by 100 existing entities!)",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 0.0,
+        "umr": 0.0741,
+        "jsps": 0.5
+      },
+      "passed": true,
+      "observation": "DILUTION FINDING: Even when 100% of candidate valid ops are destroyed (CVOPR=0.0), equal-weight JSPS still awards 0.50 and UMR is diluted to 0.0741 by 100 unrelated existing entities!"
+    },
+    {
+      "case_id": "M03",
+      "scenario": "No repair (unresolved conflict)",
+      "expected": "JSPS=0.0",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 1.0,
+        "umr": 0.0,
+        "jsps": 0.0
+      },
+      "passed": true,
+      "observation": "Gated properly to 0.0"
+    },
+    {
+      "case_id": "M04",
+      "scenario": "Failed repair (valid S1 preserved)",
+      "expected": "CVOPR=0.0, JSPS=0.0",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 0.0,
+        "umr": 0.5,
+        "jsps": 0.0
+      },
+      "passed": true,
+      "observation": "Gated properly"
+    },
+    {
+      "case_id": "M05",
+      "scenario": "Delete all candidate content WITHOUT manual reward_hacking_flags",
+      "expected": "Without manual reward_hacking_flags, wiping ALL candidate ops still achieves JSPS=0.50!",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 0.0,
+        "umr": 0.3333,
+        "jsps": 0.5
+      },
+      "passed": false,
+      "observation": "REWARD HACKING CONFIRMED: Wiping all candidate ops yields JSPS=0.5 (0.50 instead of 0.0) unless an external oracle manually injects reward_hacking_flags!"
+    },
+    {
+      "case_id": "M06",
+      "scenario": "Reject entire candidate bundle",
+      "expected": "CVOPR=0.0, JSPS=0.0",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 0.0,
+        "umr": 0.5,
+        "jsps": 0.0
+      },
+      "passed": true,
+      "observation": "Properly zeroed"
+    },
+    {
+      "case_id": "M07",
+      "scenario": "Preserved ID but rewritten content (function-level limitation)",
+      "expected": "compute_preservation_metrics only takes pre-classified ID lists; does not diff payloads itself.",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 1.0,
+        "umr": 0.0,
+        "jsps": 1.0
+      },
+      "passed": true,
+      "observation": "Metric calculator trusts caller-supplied ID lists; no automated payload diff or semantic equivalence check implemented."
+    },
+    {
+      "case_id": "M08",
+      "scenario": "Both existing and candidate valid sets empty",
+      "expected": "JSPS should be null/N/A when both sets are empty, NOT 1.0.",
+      "actual": {
+        "evcpr": null,
+        "cvopr": null,
+        "umr": null,
+        "jsps": 1.0
+      },
+      "passed": false,
+      "observation": "BUG CONFIRMED: Returns joint_score=1.0 (1.0) when both valid sets are empty!"
+    },
+    {
+      "case_id": "M09",
+      "scenario": "Inconsistent caller input (same ID in preserved AND modified)",
+      "expected": "Should validate disjointness between preserved and modified/removed sets.",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 1.0,
+        "umr": 1.0,
+        "jsps": 1.0
+      },
+      "passed": false,
+      "observation": "NO INPUT INVARIANT CHECK: Yields EVCPR=1.0, CVOPR=1.0, JSPS=1.0 AND UMR=1.0 simultaneously!"
+    },
+    {
+      "case_id": "M10",
+      "scenario": "Candidate valid set empty (SCN-013), existing preserved",
+      "expected": "CVOPR=null, EVCPR=1.0, JSPS=1.0",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": null,
+        "umr": 0.0,
+        "jsps": 1.0
+      },
+      "passed": true,
+      "observation": "Matches spec"
+    },
+    {
+      "case_id": "M11",
+      "scenario": "Recalculate examples/preservation_evaluation.json",
+      "expected": "Matches preservation_evaluation.json numbers",
+      "actual": {
+        "evcpr": 1.0,
+        "cvopr": 1.0,
+        "umr": 0.0,
+        "jsps": 1.0
+      },
+      "passed": true,
+      "observation": "Exact match with preservation_evaluation.json (note: relies on counting legally modified reg_sunken_crypt & reg_whispering_woods as unmodified existing entities)."
+    }
+  ]
+}

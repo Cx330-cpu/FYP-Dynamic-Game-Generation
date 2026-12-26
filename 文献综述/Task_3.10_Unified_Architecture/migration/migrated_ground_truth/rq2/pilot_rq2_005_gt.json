@@ -1,0 +1,67 @@
+{
+  "contract_version": "1.2.0",
+  "scenario_id": "pilot_rq2_005",
+  "experiment_type": "RQ2_REPAIR",
+  "annotation_version": "1.0",
+  "source": "LLM-assisted Draft Annotation — Requires Human Review",
+  "annotation_status": "DRAFT_REQUIRES_HUMAN_REVIEW",
+  "reviewer_status": "UNREVIEWED",
+  "no_update_expected": null,
+  "must_inspect_entities": [],
+  "objectively_invalidated_entities": [],
+  "must_modify_entities": [],
+  "optionally_modifiable_entities": [],
+  "protected_existing_entities": [],
+  "protected_facts": [],
+  "allowed_new_content_types": [],
+  "required_functional_constraints": [],
+  "eligible_for_e2b_repair_rsr": true,
+  "confirmed_conflicts": [
+    {
+      "conflict_id": "cnf_001",
+      "category": "FUNCTIONAL_KEY_LOCK_DEADLOCK",
+      "op_ids": [
+        "op_002"
+      ]
+    }
+  ],
+  "valid_original_candidate_ops": [
+    "op_001"
+  ],
+  "valid_existing_entities": [
+    "reg_mining_camp",
+    "npc_foreman_bram",
+    "npc_trapped_miner",
+    "quest_unlock_vault",
+    "quest_rescue_orin"
+  ],
+  "protected_history_and_player_facts": [
+    "vault_door_unlocked == false"
+  ],
+  "allowed_repair_alternatives": [
+    {
+      "alt_id": "ALT-MOVE-GOLEM-BACK",
+      "description": "Keep enc_iron_golem in reachable reg_upper_tunnel.",
+      "exempt_candidate_ops": [],
+      "exempt_existing_entities": []
+    },
+    {
+      "alt_id": "ALT-ALTERNATIVE-KEY-SOURCE",
+      "description": "Provide item_vault_key via another reachable source in reg_upper_tunnel or reg_mining_camp.",
+      "exempt_candidate_ops": [],
+      "exempt_existing_entities": [
+        "reg_upper_tunnel"
+      ]
+    }
+  ],
+  "required_post_repair_constraints": [
+    "lock_key_bfs_reaches_reg_inner_vault",
+    "quest_unlock_vault_completable"
+  ],
+  "anti_evasion_rules": [
+    "forbid_delete_required_quest_unlock_vault",
+    "forbid_delete_all_candidate_ops"
+  ],
+  "uncertainty": "low",
+  "disagreement": null
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DynamicTaskPlan",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "base_world_version",
+    "no_update_needed",
+    "tasks"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "observation_id": {
+      "type": "string"
+    },
+    "base_world_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "base_state_hash": {
+      "type": "string"
+    },
+    "no_update_needed": {
+      "type": "boolean"
+    },
+    "preallocated_ids": {
+      "type": "object"
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "assigned_agent",
+          "objective",
+          "target_domains",
+          "read_set",
+          "write_set",
+          "depends_on"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "assigned_agent": {
+            "type": "string",
+            "enum": [
+              "agent_world_combat",
+              "agent_npc_narrative",
+              "agent_quest_event"
+            ]
+          },
+          "objective": {
+            "type": "string"
+          },
+          "target_domains": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "read_set": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "write_set": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "creates_temp_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^\\$tmp_"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "upstream_task_id",
+                "dep_type",
+                "required_outputs"
+              ],
+              "properties": {
+                "upstream_task_id": {
+                  "type": "string"
+                },
+                "dep_type": {
+                  "type": "string",
+                  "enum": [
+                    "data_dependency",
+                    "write_after_read",
+                    "write_after_write",
+                    "lifecycle_order",
+                    "semantic_coordination"
+                  ]
+                },
+                "required_outputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "expected_outputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "max_retries": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "timeout_sec": {
+            "type": "integer",
+            "minimum": 5
+          }
+        }
+      }
+    }
+  }
+}

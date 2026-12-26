@@ -1,0 +1,209 @@
+{
+  "$defs": {
+    "AgentId": {
+      "enum": [
+        "llm_manager",
+        "agent_world_combat",
+        "agent_npc_narrative",
+        "agent_quest_event",
+        "single_agent_baseline",
+        "system_deterministic"
+      ],
+      "title": "AgentId",
+      "type": "string"
+    },
+    "ContentOperation": {
+      "additionalProperties": false,
+      "description": "Canonical unified operation (resolves Task 3.6/3.7/3.8 divergence & P1-005).",
+      "properties": {
+        "op_id": {
+          "minLength": 1,
+          "title": "Op Id",
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/PatchOp"
+        },
+        "domain": {
+          "$ref": "#/$defs/DomainName"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "title": "Patch",
+          "type": "object"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "repaired_from_op_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repaired From Op Id"
+        }
+      },
+      "required": [
+        "op_id",
+        "op",
+        "domain",
+        "target_id",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "ContentOperation",
+      "type": "object"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    },
+    "PatchOp": {
+      "enum": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "title": "PatchOp",
+      "type": "string"
+    },
+    "RuntimeAdjustment": {
+      "additionalProperties": false,
+      "description": "Unified path-scoped runtime adjustment with mandatory provenance (fixes P0-001, P0-002, P1-002, P1-005).",
+      "properties": {
+        "adjustment_id": {
+          "minLength": 1,
+          "title": "Adjustment Id",
+          "type": "string"
+        },
+        "path": {
+          "description": "Canonical dot-path under runtime_state, e.g. 'world_flags.quest_unlocked'",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adjustment_id",
+        "path",
+        "value",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "RuntimeAdjustment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Individual specialist agent output prior to aggregation.",
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "agent_id": {
+      "$ref": "#/$defs/AgentId"
+    },
+    "status": {
+      "default": "completed",
+      "enum": [
+        "completed",
+        "failed",
+        "no_op"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/$defs/ContentOperation"
+      },
+      "title": "Operations",
+      "type": "array"
+    },
+    "runtime_adjustments": {
+      "items": {
+        "$ref": "#/$defs/RuntimeAdjustment"
+      },
+      "title": "Runtime Adjustments",
+      "type": "array"
+    },
+    "declared_temp_ids": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Declared Temp Ids",
+      "type": "object"
+    },
+    "summary": {
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "task_id",
+    "agent_id",
+    "summary"
+  ],
+  "title": "AgentOutput",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/AgentOutput.schema.json",
+  "x-contract-version": "1.2.0"
+}

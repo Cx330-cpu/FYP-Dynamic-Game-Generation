@@ -10,14 +10,18 @@ var _button: Button
 
 func enabled() -> bool:
 	return WorldRegistry.uses_goal_objective() and (OS.get_environment("FYP_G1_OPENING_GATE") == "1" \
-		or real_session())
+		or real_session() or OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4")
 
 
 func uncapped_adventure() -> bool:
+	if OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4":
+		return false
 	return OS.get_environment("FYP_G1_UNCAPPED_ADVENTURE") == "1"
 
 
 func max_attempts() -> int:
+	if OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4":
+		return 1
 	if uncapped_adventure():
 		return 0
 	var configured := OS.get_environment("FYP_G1_OPENING_MAX_ATTEMPTS").to_int()
@@ -30,6 +34,8 @@ func max_attempts() -> int:
 
 
 func real_session() -> bool:
+	if OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4":
+		return OS.get_environment("FYP_G4_MODE") == "real"
 	return OS.get_environment("FYP_G1_MODE") == "real" and OS.get_environment("FYP_G1_SESSION_MODE") == "adventure"
 
 

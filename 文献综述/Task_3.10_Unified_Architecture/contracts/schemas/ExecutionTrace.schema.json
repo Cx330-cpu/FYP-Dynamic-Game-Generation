@@ -1,0 +1,233 @@
+{
+  "$defs": {
+    "AgentId": {
+      "enum": [
+        "llm_manager",
+        "agent_world_combat",
+        "agent_npc_narrative",
+        "agent_quest_event",
+        "single_agent_baseline",
+        "system_deterministic"
+      ],
+      "title": "AgentId",
+      "type": "string"
+    },
+    "ExecutionTerminationStatus": {
+      "enum": [
+        "COMMITTED",
+        "CANDIDATE_READY",
+        "REPAIRED_CANDIDATE_READY",
+        "NO_UPDATE_NEEDED",
+        "REJECTED_KEEP_S1",
+        "STALE_WORLD_REJECTED",
+        "CANCELLED",
+        "FAILED_BUDGET_EXHAUSTED",
+        "FAILED_SYSTEM_ERROR"
+      ],
+      "title": "ExecutionTerminationStatus",
+      "type": "string"
+    },
+    "TaskExecutionRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "wave_index": {
+          "minimum": 0,
+          "title": "Wave Index",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "failed",
+            "blocked",
+            "skipped",
+            "timeout"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "duration_ms": {
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "llm_calls": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Llm Calls",
+          "type": "integer"
+        },
+        "input_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Input Tokens",
+          "type": "integer"
+        },
+        "output_tokens": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Output Tokens",
+          "type": "integer"
+        },
+        "produced_op_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Produced Op Ids",
+          "type": "array"
+        },
+        "error_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error Code"
+        }
+      },
+      "required": [
+        "task_id",
+        "agent_id",
+        "wave_index",
+        "status",
+        "duration_ms"
+      ],
+      "title": "TaskExecutionRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "trace_id": {
+      "minLength": 1,
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "architecture_id": {
+      "minLength": 1,
+      "title": "Architecture Id",
+      "type": "string"
+    },
+    "base_world_version": {
+      "minimum": 1,
+      "title": "Base World Version",
+      "type": "integer"
+    },
+    "base_state_hash": {
+      "title": "Base State Hash",
+      "type": "string"
+    },
+    "rq1_replan_count": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Rq1 Replan Count",
+      "type": "integer"
+    },
+    "rq2_repair_iterations": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Rq2 Repair Iterations",
+      "type": "integer"
+    },
+    "rq2_scope_expansions": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Rq2 Scope Expansions",
+      "type": "integer"
+    },
+    "effective_global_regeneration_flagged": {
+      "default": false,
+      "title": "Effective Global Regeneration Flagged",
+      "type": "boolean"
+    },
+    "touched_op_ratio": {
+      "anyOf": [
+        {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Touched Op Ratio"
+    },
+    "total_llm_calls": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Llm Calls",
+      "type": "integer"
+    },
+    "total_input_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Input Tokens",
+      "type": "integer"
+    },
+    "total_output_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Output Tokens",
+      "type": "integer"
+    },
+    "total_latency_ms": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Total Latency Ms",
+      "type": "integer"
+    },
+    "task_records": {
+      "items": {
+        "$ref": "#/$defs/TaskExecutionRecord"
+      },
+      "title": "Task Records",
+      "type": "array"
+    },
+    "termination_status": {
+      "$ref": "#/$defs/ExecutionTerminationStatus"
+    },
+    "termination_reason": {
+      "minLength": 1,
+      "title": "Termination Reason",
+      "type": "string"
+    }
+  },
+  "required": [
+    "trace_id",
+    "request_id",
+    "architecture_id",
+    "base_world_version",
+    "base_state_hash",
+    "termination_status",
+    "termination_reason"
+  ],
+  "title": "ExecutionTrace",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ExecutionTrace.schema.json",
+  "x-contract-version": "1.2.0"
+}

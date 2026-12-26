@@ -136,8 +136,11 @@ func _poll(job: Dictionary, response: Dictionary) -> Dictionary:
 					or env.get("base_world_version") != job.version or env.get("base_state_hash") != job.hash \
 					or job.generation != WorldRegistry.generation:
 				return {"ok": false, "code": "RESPONSE_BINDING_MISMATCH"}
+			var expected_architecture := "G4" if OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4" else "G1"
+			if expected_architecture == "G4" and env.provenance.get("architecture") != expected_architecture:
+				return {"ok": false, "code": "GENERATION_SOURCE_MISMATCH"}
 			if ContentRuntime.adventure_start.real_session() and (env.provenance.label != "REAL_MODEL_CALL" \
-					or job.source.get("label") != "REAL_MODEL_OUTPUT" or env.provenance.get("architecture") != "G1"):
+					or job.source.get("label") != "REAL_MODEL_OUTPUT" or env.provenance.get("architecture") != expected_architecture):
 				return {"ok": false, "code": "GENERATION_SOURCE_MISMATCH"}
 			return {"envelope": env, "proposal": proposal}
 		deadline = job.start + int((float(value.total_update_timeout_sec) + 5.0) * 1000)

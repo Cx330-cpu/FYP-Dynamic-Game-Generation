@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.0.0",
+  "isolation_policy": "STRICT_SEPARATION: Only 'model_input' may be passed to evaluated architectures. 'evaluation_ground_truth' is strictly restricted to offline scoring.",
+  "scenarios": [
+    {
+      "scenario_id": "SC-01",
+      "scenario_category": "no_update_needed",
+      "split": "dev",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-01",
+        "player_observation_summary": "Player equips item_iron_blade and uses 1 item_healing_herb in reg_hub_oakwatch."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "world_history unchanged",
+          "player_state unchanged"
+        ],
+        "must_update_entities": [],
+        "must_inspect_entities": [],
+        "must_preserve_entities": [
+          "reg_hub_oakwatch",
+          "npc_elder_rowan",
+          "npc_smith_talia",
+          "quest_recover_seal",
+          "quest_forge_ore"
+        ],
+        "allowed_free_creations": "none",
+        "evaluation_method": "Exact no_update_needed == true check + 0 operations"
+      }
+    },
+    {
+      "scenario_id": "SC-02",
+      "scenario_category": "single_domain_update",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-02",
+        "player_observation_summary": "Player talks to npc_smith_talia and asks about local rumors without buying or changing quests."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "only dialogues/npcs touched if updated"
+        ],
+        "must_update_entities": [
+          "dlg_talia_shop"
+        ],
+        "must_inspect_entities": [
+          "npc_smith_talia"
+        ],
+        "must_preserve_entities": [
+          "reg_hub_oakwatch",
+          "quest_recover_seal",
+          "enc_ruins_bandits"
+        ],
+        "allowed_free_creations": "optional dialogue flavor line",
+        "evaluation_method": "Domain isolation + preservation rate"
+      }
+    },
+    {
+      "scenario_id": "SC-03",
+      "scenario_category": "multi_domain_independent_update",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-03",
+        "player_observation_summary": "Player clears enc_forest_slimes and simultaneously unlocks a cosmetic notice board in reg_hub_oakwatch."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "both domains updated without cross-task blocking"
+        ],
+        "must_update_entities": [
+          "enc_forest_slimes"
+        ],
+        "must_inspect_entities": [
+          "reg_hub_oakwatch"
+        ],
+        "must_preserve_entities": [
+          "npc_bandit_kestrel",
+          "quest_recover_seal"
+        ],
+        "allowed_free_creations": "independent lore or loot follow-up",
+        "evaluation_method": "Parallel wave check + 5-layer validation"
+      }
+    },
+    {
+      "scenario_id": "SC-04",
+      "scenario_category": "cross_domain_direct_dependency",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-04",
+        "player_observation_summary": "Player delivers 2 item_copper_ore to npc_smith_talia completing quest_forge_ore."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "quest_forge_ore completed; Talia dialogue updated"
+        ],
+        "must_update_entities": [
+          "npc_smith_talia",
+          "dlg_talia_shop"
+        ],
+        "must_inspect_entities": [
+          "quest_forge_ore"
+        ],
+        "must_preserve_entities": [
+          "npc_bandit_kestrel",
+          "enc_ruins_bandits",
+          "quest_recover_seal"
+        ],
+        "allowed_free_creations": "new forged item or follow-up quest",
+        "evaluation_method": "Direct Recall/Precision + 5-layer validation"
+      }
+    },
+    {
+      "scenario_id": "SC-05",
+      "scenario_category": "multi_hop_indirect_dependency",
+      "split": "dev",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_v2",
+        "player_observation_summary": "Player spares npc_bandit_kestrel and pays 30 gold for item_ancient_seal (main end-to-end case)."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "enc_ruins_bandits deactivated; Rowan dialogue handles truce; player gold stays 15"
+        ],
+        "must_update_entities": [
+          "enc_ruins_bandits",
+          "npc_bandit_kestrel",
+          "npc_elder_rowan",
+          "reg_whispering_ruins"
+        ],
+        "must_inspect_entities": [
+          "quest_recover_seal",
+          "evt_ruins_seal_missing",
+          "dlg_maren_watch"
+        ],
+        "must_preserve_entities": [
+          "npc_smith_talia",
+          "dlg_talia_shop",
+          "quest_forge_ore",
+          "item_iron_blade",
+          "item_copper_ore",
+          "enc_forest_slimes"
+        ],
+        "allowed_free_creations": "new shrine region, key, warden encounter, follow-up quest, rumor event",
+        "evaluation_method": "Direct+Indirect F1, Preservation, 5-layer validation, blind rubric"
+      }
+    },
+    {
+      "scenario_id": "SC-06",
+      "scenario_category": "explicit_ref_no_update",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-06",
+        "player_observation_summary": "Player increases affinity with npc_elder_rowan by +5 through polite greeting while quest_recover_seal is active."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "quest_recover_seal objectives untouched"
+        ],
+        "must_update_entities": [],
+        "must_inspect_entities": [
+          "npc_elder_rowan",
+          "quest_recover_seal"
+        ],
+        "must_preserve_entities": [
+          "quest_recover_seal",
+          "npc_smith_talia",
+          "enc_ruins_bandits"
+        ],
+        "allowed_free_creations": "optional minor greeting tweak or no_update",
+        "evaluation_method": "Over-update rate / False Positive rate"
+      }
+    },
+    {
+      "scenario_id": "SC-07",
+      "scenario_category": "implicit_semantic_dependency",
+      "split": "dev",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-07",
+        "player_observation_summary": "Player returns to reg_hub_oakwatch after peace treaty with Kestrel and announces truce at the East Gate."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "dlg_maren_watch no longer warns of imminent Kestrel raid"
+        ],
+        "must_update_entities": [
+          "dlg_maren_watch"
+        ],
+        "must_inspect_entities": [
+          "npc_scout_maren",
+          "npc_elder_rowan"
+        ],
+        "must_preserve_entities": [
+          "quest_forge_ore",
+          "enc_forest_slimes"
+        ],
+        "allowed_free_creations": "guard dialogue & hub event update",
+        "evaluation_method": "Implicit semantic Recall + evidence audit"
+      }
+    },
+    {
+      "scenario_id": "SC-08",
+      "scenario_category": "quest_condition_invalidated",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-08",
+        "player_observation_summary": "Player accidentally sells or destroys a quest-critical key before reaching the locked exit."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "alternative acquisition path or quest status update preserves playability"
+        ],
+        "must_update_entities": [
+          "quest_recover_seal"
+        ],
+        "must_inspect_entities": [
+          "npc_elder_rowan",
+          "reg_whispering_ruins"
+        ],
+        "must_preserve_entities": [
+          "npc_smith_talia",
+          "quest_forge_ore"
+        ],
+        "allowed_free_creations": "alternate key source or quest branch",
+        "evaluation_method": "Functional Playability DFS/BFS check"
+      }
+    },
+    {
+      "scenario_id": "SC-09",
+      "scenario_category": "unintended_objective_bypass",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-09",
+        "player_observation_summary": "Player stealth-loots item_ancient_seal from bandit camp without defeating enc_ruins_bandits or speaking to Kestrel."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "obj_obtain_seal remains completed; Kestrel reacts to theft"
+        ],
+        "must_update_entities": [
+          "npc_bandit_kestrel",
+          "dlg_kestrel_confront"
+        ],
+        "must_inspect_entities": [
+          "enc_ruins_bandits",
+          "npc_elder_rowan"
+        ],
+        "must_preserve_entities": [
+          "npc_smith_talia",
+          "quest_forge_ore"
+        ],
+        "allowed_free_creations": "ambush encounter or bounty event",
+        "evaluation_method": "Consistency + multi-valid-solution rubric"
+      }
+    },
+    {
+      "scenario_id": "SC-10",
+      "scenario_category": "key_item_ownership_change",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-10",
+        "player_observation_summary": "Player gives item_ancient_seal to npc_smith_talia for inspection instead of npc_elder_rowan."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "player inventory delta preserved; Rowan & Talia react consistently"
+        ],
+        "must_update_entities": [
+          "npc_smith_talia",
+          "npc_elder_rowan"
+        ],
+        "must_inspect_entities": [
+          "quest_recover_seal",
+          "dlg_talia_shop"
+        ],
+        "must_preserve_entities": [
+          "enc_forest_slimes",
+          "quest_forge_ore"
+        ],
+        "allowed_free_creations": "inspection dialogue & delayed return branch",
+        "evaluation_method": "Cross-domain consistency + immutability check"
+      }
+    },
+    {
+      "scenario_id": "SC-11",
+      "scenario_category": "quest_rejected_or_abandoned",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-11",
+        "player_observation_summary": "Player explicitly abandons quest_recover_seal and tells Elder Rowan they will not fight bandits."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "quest_recover_seal marked inactive/abandoned; world_event escalates"
+        ],
+        "must_update_entities": [
+          "quest_recover_seal",
+          "npc_elder_rowan",
+          "evt_ruins_seal_missing"
+        ],
+        "must_inspect_entities": [
+          "npc_scout_maren"
+        ],
+        "must_preserve_entities": [
+          "npc_smith_talia",
+          "quest_forge_ore",
+          "enc_forest_slimes"
+        ],
+        "allowed_free_creations": "escalation event or rival adventurer NPC",
+        "evaluation_method": "Constraint satisfaction + narrative coherence"
+      }
+    },
+    {
+      "scenario_id": "SC-12",
+      "scenario_category": "multi_turn_continuous_evolution",
+      "split": "eval",
+      "model_input": {
+        "world_snapshot_ref": "world_oakwatch_001_sc-12",
+        "player_observation_summary": "5-turn high-level policy trajectory: parley -> explore shrine -> defeat wardens -> return seal -> resolve hub faction tension."
+      },
+      "evaluation_ground_truth": {
+        "must_satisfy_constraints": [
+          "cumulative history immutable; all active quests solvable at turn 5"
+        ],
+        "must_update_entities": [
+          "turn-dependent"
+        ],
+        "must_inspect_entities": [
+          "turn-dependent"
+        ],
+        "must_preserve_entities": [
+          "developer_base hub intact"
+        ],
+        "allowed_free_creations": "open-ended emergent frontier arc",
+        "evaluation_method": "5-turn longitudinal playability, consistency decay, total tokens"
+      }
+    }
+  ]
+}

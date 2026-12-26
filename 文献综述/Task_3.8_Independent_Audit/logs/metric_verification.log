@@ -1,0 +1,13 @@
+=== audit_preservation_metrics.py ===
+Total: 11 | Passed: 8 | Flagged/Failed: 3
+  [PASS     ] M01 (Perfect local repair): Matches formula
+  [PASS     ] M02 (Global regeneration with 100 existing entities & 10 candidate ops (all 8 valid rewritten)): DILUTION FINDING: Even when 100% of candidate valid ops are destroyed (CVOPR=0.0), equal-weight JSPS still awards 0.50 and UMR is diluted to 0.0741 by 100 unrelated existing entities!
+  [PASS     ] M03 (No repair (unresolved conflict)): Gated properly to 0.0
+  [PASS     ] M04 (Failed repair (valid S1 preserved)): Gated properly
+  [FLAG/FAIL] M05 (Delete all candidate content WITHOUT manual reward_hacking_flags): REWARD HACKING CONFIRMED: Wiping all candidate ops yields JSPS=0.5 (0.50 instead of 0.0) unless an external oracle manually injects reward_hacking_flags!
+  [PASS     ] M06 (Reject entire candidate bundle): Properly zeroed
+  [PASS     ] M07 (Preserved ID but rewritten content (function-level limitation)): Metric calculator trusts caller-supplied ID lists; no automated payload diff or semantic equivalence check implemented.
+  [FLAG/FAIL] M08 (Both existing and candidate valid sets empty): BUG CONFIRMED: Returns joint_score=1.0 (1.0) when both valid sets are empty!
+  [FLAG/FAIL] M09 (Inconsistent caller input (same ID in preserved AND modified)): NO INPUT INVARIANT CHECK: Yields EVCPR=1.0, CVOPR=1.0, JSPS=1.0 AND UMR=1.0 simultaneously!
+  [PASS     ] M10 (Candidate valid set empty (SCN-013), existing preserved): Matches spec
+  [PASS     ] M11 (Recalculate examples/preservation_evaluation.json): Exact match with preservation_evaluation.json (note: relies on counting legally modified reg_sunken_crypt & reg_whispering_woods as unmodified existing entities).

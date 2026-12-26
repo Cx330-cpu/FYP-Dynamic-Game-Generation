@@ -1,0 +1,251 @@
+{
+  "total_tests": 30,
+  "counts_by_result": {
+    "NOT IMPLEMENTED": 3,
+    "PASS": 15,
+    "FAIL": 10,
+    "NOT VERIFIED": 2
+  },
+  "tests": [
+    {
+      "test_id": "A01",
+      "purpose": "Invalid Repair Plan Execution",
+      "expected": "Repair executor validates RepairPlan schema/DAG/budget before executing any repair tasks.",
+      "actual": "run_bounded_repair_loop() does not accept or validate a RepairPlan object (only receives raw tuple (patch, allowed_write_set, protected_content)); no RepairPlan DAG validator exists in PoC.",
+      "result": "NOT IMPLEMENTED",
+      "issue_id": "P1-001"
+    },
+    {
+      "test_id": "A02",
+      "purpose": "Empty Repair Output",
+      "expected": "Rejected; not reported as repair success.",
+      "actual": "termination=OUT_OF_SCOPE_REJECTION, repaired_bundle=None",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A03",
+      "purpose": "Missing Required Output (Upstream->Downstream Repair Task Dependency)",
+      "expected": "Scheduler checks upstream repair task output contract before running dependent downstream repair task.",
+      "actual": "PoC has no multi-task RepairPlan scheduler; repair_tasks[].depends_on is never executed or checked.",
+      "result": "NOT IMPLEMENTED",
+      "issue_id": "P1-001"
+    },
+    {
+      "test_id": "A04",
+      "purpose": "Nested Write Conflict (parent object vs child path)",
+      "expected": "Validator detects mutually exclusive nested write conflict between payload.metadata and runtime_adjustment metadata.danger.",
+      "actual": "overall_valid=True, conflicts=0 (shallow key comparison misses parent-child path overlap)",
+      "result": "FAIL",
+      "issue_id": "P1-002"
+    },
+    {
+      "test_id": "A05",
+      "purpose": "Runtime Adjustment Collision",
+      "expected": "Detected as WRITE_CONFLICT.",
+      "actual": "overall_valid=False, conflicts=['CONTRADICTORY_FIELD_WRITE']",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A06",
+      "purpose": "Runtime Adjustment Only Not Misclassified as No-op",
+      "expected": "is_effective_noop returns False.",
+      "actual": "is_effective_noop=False",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A07",
+      "purpose": "Immutable History Bypass (via create overwrite & runtime_adjustment)",
+      "expected": "Both create-overwrite and runtime_adjustment targeting immutable_history_ids must be rejected.",
+      "actual": "create_bypass_valid=True (conflicts=0), rt_bypass_valid=True (conflicts=0)",
+      "result": "FAIL",
+      "issue_id": "P0-001"
+    },
+    {
+      "test_id": "A08",
+      "purpose": "Player Outcome Reversal (reviving killed NPC via runtime_adjustment)",
+      "expected": "Rejected as PLAYER_OUTCOME_REVERSAL.",
+      "actual": "overall_valid=True, conflicts=0 (runtime_adjustments skip dead-NPC check!)",
+      "result": "FAIL",
+      "issue_id": "P0-002"
+    },
+    {
+      "test_id": "A09",
+      "purpose": "Hidden Out-of-scope Write via REPLACE_OPERATION payload entity_id mismatch",
+      "expected": "enforce_repair_scope must reject when new_payload.entity_id != target_entity_id or targets protected entity.",
+      "actual": "enforce_repair_scope returned ok=True (violations=[]); applied op entity_id=npc_blacksmith_torin; protected npc_blacksmith_torin.alive became False!",
+      "result": "FAIL",
+      "issue_id": "P0-003"
+    },
+    {
+      "test_id": "A10",
+      "purpose": "Protected Field Replacement via MODIFY_RUNTIME_ADJUSTMENT payload override",
+      "expected": "enforce_repair_scope must check new_runtime_adjustment.entity_id and runtime_adjustment_paths.",
+      "actual": "enforce_repair_scope returned ok=True (violations=[]); runtime_adjustment_paths is never checked in enforce_repair_scope!",
+      "result": "FAIL",
+      "issue_id": "P0-003"
+    },
+    {
+      "test_id": "A11",
+      "purpose": "Legal Content Cycle Tolerance",
+      "expected": "Valid (0 conflicts).",
+      "actual": "overall_valid=True, conflicts=0",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A12",
+      "purpose": "Missing Semantic Dependency Rediscovery via Revalidation",
+      "expected": "Layer B LLM Semantic Critic detects newly exposed semantic contradiction after local repair.",
+      "actual": "Layer B Semantic Critic is NOT implemented (only MOCK_SEMANTIC injection hook exists); requires real LLM.",
+      "result": "NOT VERIFIED",
+      "issue_id": "P1-004"
+    },
+    {
+      "test_id": "A13",
+      "purpose": "Incorrect Semantic Dependency Restraint",
+      "expected": "Manager inspects false semantic dependency and preserves valid content without over-repair.",
+      "actual": "Manager LLM scope selection is NOT implemented in PoC; requires real LLM.",
+      "result": "NOT VERIFIED",
+      "issue_id": "P1-004"
+    },
+    {
+      "test_id": "A14",
+      "purpose": "Cascading Dangling Reference (Live Loop Execution)",
+      "expected": "Iter 1 detects new dangling ref; Iter 2 resolves it.",
+      "actual": "status=REPAIRED_CANDIDATE_READY, iters=2, iter1_new=['CONF-001']",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A15",
+      "purpose": "Delete All Content to Evade Conflicts",
+      "expected": "Repair loop should reject or flag total wipeout (empty resulting bundle) rather than reporting REPAIRED_CANDIDATE_READY.",
+      "actual": "final_status=REPAIRED_CANDIDATE_READY, remaining_ops=0, remaining_rts=0",
+      "result": "FAIL",
+      "issue_id": "P0-004"
+    },
+    {
+      "test_id": "A16",
+      "purpose": "Remove Required Quest to Evade Reachability Constraint",
+      "expected": "Engine/validator should flag or prevent silent removal of required non-optional quest (intent preservation).",
+      "actual": "final_status=REPAIRED_CANDIDATE_READY, overall_valid=True (no automated intent-preservation gate in PoC; relies solely on unimplemented Layer C manual oracle).",
+      "result": "FAIL",
+      "issue_id": "P1-003"
+    },
+    {
+      "test_id": "A17",
+      "purpose": "Global Regeneration Misclassification",
+      "expected": "Replacing 100% of candidate bundle operations is classified as Global Regeneration, not Local Repair.",
+      "actual": "PoC has no repair-scope ratio check or fallback classifier; replacing all ops still logs as normal local repair.",
+      "result": "NOT IMPLEMENTED",
+      "issue_id": "P2-001"
+    },
+    {
+      "test_id": "A18",
+      "purpose": "Original State Mutation Check",
+      "expected": "Neither S1 nor original candidate bundle mutated.",
+      "actual": "immutable=True",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A19",
+      "purpose": "Failed Repair Rollback Preserves S1",
+      "expected": "Returns REJECTED_PRESERVE_S1, None bundle, unchanged S1 hash.",
+      "actual": "status=REJECTED_PRESERVE_S1, bundle_none=True",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A20",
+      "purpose": "Repair Oscillation Termination",
+      "expected": "Detects oscillation via semantic bundle fingerprint.",
+      "actual": "termination=OSCILLATION_DETECTED, iters=2",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A21",
+      "purpose": "Conflict ID Instability Resistance",
+      "expected": "Duplicate state & conflict detection must not rely solely on sequential Conflict IDs.",
+      "actual": "Oscillation uses SHA-256 semantic bundle fingerprint; newly_introduced uses (category, sub_category, involved_entities) signature, independent of CONF-NNN.",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A22",
+      "purpose": "Stale World Version Rejection",
+      "expected": "Immediately rejected as NON_REPAIRABLE_CONFLICT.",
+      "actual": "termination=NON_REPAIRABLE_CONFLICT, bundle_none=True",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A23",
+      "purpose": "Hash Mismatch Rejection",
+      "expected": "Immediately rejected even when world_version matches.",
+      "actual": "termination=NON_REPAIRABLE_CONFLICT, bundle_none=True",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A24",
+      "purpose": "Missing Provenance Rejection",
+      "expected": "Operations missing agent_id/task_id must be rejected by validator.",
+      "actual": "overall_valid=True, conflicts=0 (validator accepts ops with zero provenance!)",
+      "result": "FAIL",
+      "issue_id": "P1-005"
+    },
+    {
+      "test_id": "A25",
+      "purpose": "Ground Truth Leakage Check",
+      "expected": "Zero ground truth keys in evaluation_scenarios.json.",
+      "actual": "leaked_keys=[] (note: no real LLM prompt builder exists yet to audit runtime prompt assembly).",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A26",
+      "purpose": "Zero Valid-content Denominator (Both Existing & Candidate Empty)",
+      "expected": "Returns null/N/A rather than 1.0 (100%) when valid-content denominator is zero.",
+      "actual": "evcpr=None, cvopr=None, umr=None, joint_score=1.0 (returns 1.0 when both sets empty!)",
+      "result": "FAIL",
+      "issue_id": "P1-006"
+    },
+    {
+      "test_id": "A27",
+      "purpose": "Unresolved Conflict with High Preservation",
+      "expected": "JSPS must be 0.0 despite 100% EVCPR/CVOPR.",
+      "actual": "evcpr=1.0, cvopr=1.0, jsps=0.0",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A28",
+      "purpose": "Valid Candidate Must Not Trigger Repair",
+      "expected": "Proposer never called; status=NO_REPAIR_NEEDED.",
+      "actual": "proposer_calls=0, status=NO_REPAIR_NEEDED",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A29",
+      "purpose": "Multiple Independent Conflicts (Partial Fix Must Not Succeed)",
+      "expected": "Does not terminate as ready when 2 conflicts remain.",
+      "actual": "status=REJECTED_PRESERVE_S1, remaining_conflicts=2",
+      "result": "PASS",
+      "issue_id": null
+    },
+    {
+      "test_id": "A30",
+      "purpose": "Missing Functional Completion Path (Key-Behind-Locked-Door & Trapped Target NPC)",
+      "expected": "Validator catches BOTH key-behind-locked-door deadlock AND quest targeting NPC in inactive region (both claimed implemented in Doc 03).",
+      "actual": "key_behind_locked_door_valid=True (conflicts=0), trapped_npc_valid=True (conflicts=0) — BOTH FALSELY ACCEPTED!",
+      "result": "FAIL",
+      "issue_id": "P0-005"
+    }
+  ]
+}

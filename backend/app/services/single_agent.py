@@ -170,7 +170,7 @@ class SingleAgentBaseline:
                     return "rejected", "INVALID_MODEL_OUTPUT", None
                 return "failed", "UPSTREAM_LLM_ERROR", None
             authored = call.parsed_json
-            if typed:
+            if isinstance(call.parsed, G1ProposalV1_3):
                 try:
                     b0, mapping = compile_g1_proposal(call.parsed, snapshot["content_definitions"])
                 except ValueError as exc:

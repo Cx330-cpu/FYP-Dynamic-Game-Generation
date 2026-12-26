@@ -12,6 +12,8 @@ func run() -> Dictionary:
 		started and ContentRuntime.adventure_start.pending and not player.controls_enabled
 		and player.global_position == spawn and WorldRegistry.world_version == 1)
 	await _read_dialogue()
+	if variant == "exit_experiment":
+		return await _exit_experiment()
 	if variant == "cancel":
 		await _test_cancel()
 		return {}
@@ -158,6 +160,28 @@ func run() -> Dictionary:
 	artefacts["content_updates"] = WorldRegistry.content_updates
 	save_final_state()
 	return {}
+
+
+func _exit_experiment() -> Dictionary:
+	var deadline := Time.get_ticks_msec() + 45000
+	while policy().telemetry.count("opening_finished") == 0 and Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+	var timed_out := policy().telemetry.count("opening_finished") == 0
+	if timed_out:
+		ContentRuntime.checkpoint.invalidate("EXPERIMENT_TIMEOUT")
+	var rows := telemetry_events()
+	var attempts: Array = rows.filter(func(row): return row.event == "opening_attempt_finished")
+	var releases: Array = rows.filter(func(row): return row.event == "player_control_released")
+	var commits := WorldRegistry.content_updates.size()
+	var s2_ok: bool = not timed_out and not attempts.is_empty() and attempts[-1].data.get("s2_hash_verified", false)
+	var witness: Dictionary = attempts[-1].data.get("opening_path", {}) if s2_ok else {}
+	var exits: Array = witness.get("steps", []).filter(func(step):
+		return step.kind == "exit" and step.region == "reg_sanctuary" and step.target != "reg_sanctuary")
+	var validated: bool = s2_ok and not exits.is_empty() and commits == 1 and releases.size() == 1
+	if validated:
+		s2_pairs.append({"label": "opening", "candidate": ContentRuntime.checkpoint.last_envelope.candidate_world, "s2": snapshot()})
+	return {"events": rows, "timed_out": timed_out, "playable_exit_committed": validated,
+		"destination": exits[0].target if validated else "", "commit_count": commits}
 
 
 func _exit_labels_match() -> bool:

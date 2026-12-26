@@ -1,6 +1,6 @@
 # 当前实施路线图（Current Implementation Roadmap）
 
-- 版本：2026-12-05（IMP-702 Gate A 建立；Gate G 更新 IMP-702 状态；后续任务在本文件更新状态）
+- 版本：2026-12-17（记录 IMP-801/802 离线开发验收；IMP-702 的人工审核状态保留）
 - 冻结基线：`docs/Task_3.10_Unified_Architecture/13_implementation_roadmap.md`（v1.2.0，保持不变，作为历史设计路线）
 - 本文件是当前有效路线；与冻结路线的唯一结构差异是新增 IMP-702（编号此前未被使用）。决策依据：`fyp/docs/research_decision_register.json` RD-011。
 
@@ -13,8 +13,8 @@
 | IMP-501 | AtomicPatchApplier 与真实 S2 | PASS（有受控边界；历史；未关闭项保持） | `fyp/docs/phase5/IMP-501_Implementation_Report.md` |
 | IMP-701 | Single-Agent Baseline（G1） | **PARTIAL — Accepted for progression to IMP-801**（不改写） | `fyp/docs/phase7/IMP-701_Implementation_Report.md`；NCC 索引 `fyp/results/phase7/imp701/natural_conflict_candidates_index.json` |
 | **IMP-702** | Goal-oriented Dynamic Game Environment & Controlled Runtime Demonstration | **PARTIAL — 自动化验收完成，待研究者审核与其余人工检查**（Gate A–G 已实施；反馈轮：研究人员 B1 人工通关，MP 部分覆盖；实流程轮：真实 Single-Agent 冒险由研究人员亲自游玩通关并经证据审查接受为开发诊断成功案例，RD-022） | `fyp/docs/phase7/IMP-702_Implementation_Report.md`、`IMP-702_Acceptance_Matrix.md` |
-| IMP-801 | Dependency-aware Multi-Agent 架构（G4） | 未开始；待研究者完成首次真实通关审查的最终审核后实施（RD-022） | 接入约束见 `IMP-702_Architecture_Delta.md` §6；就绪评估见 `IMP-702_Implementation_Report.md` §9 |
-| IMP-802 | RQ1 集成 | 未开始 | |
+| IMP-801 | Dependency-aware Multi-Agent 架构（G4） | 开发实现完成，AT-SCH-001 离线通过 | [实现与计划核对](phase8/IMP-801_802_Implementation_Report.md)。待研究者完成 G1 交接和正式运行前审核（RD-022） |
+| IMP-802 | RQ1 集成 | 开发实现完成，共享校验和 Godot 离线通过 | [验证摘要](../results/phase8/imp801/verification_summary.json)。三类专家、G4 聚合及正常检查点已接通，真实模型与 Pilot 待验证 |
 | IMP-901 | RQ2 局部修复 | 未开始 | |
 | IMP-902 | RQ2 集成 | 未开始 | |
 | IMP-1001 | 实验运行器 | 未开始（U-10 保持 Integration-tested 至此） | |
@@ -63,7 +63,7 @@
 
 正常「新冒险」入口已加入开场暂存、出生点可玩性核验、原子提交及持续重生成。真实试玩的开场与后续章节默认只记账，不以局数、次数或费用拒绝生成。正式实验可显式启用预算并设为单次开场。U-37 的观察匹配和 U-40 的开场停滞均有 Godot 离线证据。Prompt 1.3 与类型化输出用于 G1，G4 可复用共享语义。真实模型遵从率和 Pilot 配置待在线评估，U-41 继续作为独立的 Validator 精度问题。证据及启动命令见 IMP-702 实施报告第 18 节和试玩指南。
 
-## IMP-801 前置条件
+## IMP-801/802 正式运行与实验前待审事项
 
 1. IMP-702 Gate G 验收矩阵经研究者审核。
 2. 研究者人工试玩（U-32，MP-01..MP-12）或明确接受仅自动化证据。
@@ -74,3 +74,5 @@
 7. 首次真实通关审查（RD-022）仍需研究者最终审核。U-37 已离线复核。
 8. 确认正式实验采用一次开场尝试，并为 RD-023 / RD-024 的在线评估确定样本、预算和指标。
 9. 世界事件效果未建模导致 UNKNOWN（U-41）是否在 IMP-801 前处理（需要新的 RD 与回归），由研究者决定；见 `phase7/IMP-702_Opening_Failure_Analysis_and_Improvement_Report.md`。
+
+2026-12-17 的离线验收复用了正式运行入口和 Godot 检查点，由脚本响应模拟模型。U-37 回归再次通过。MI-018 的调度保护已有运行代码和自动化证据。U-41 保持现行 UNKNOWN 拒绝行为，预算、模型和正式实验协议待研究者审核。

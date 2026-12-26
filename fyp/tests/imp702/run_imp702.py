@@ -143,6 +143,20 @@ PROBES["g1_generation_freeze"] = {
 }
 
 
+for branch in ("key", "rumor"):
+    PROBES[f"choice_{branch}"] = dict(
+        probe="choice_comparison_probe", profile=GOAL, mode="replay", prompt="1.3",
+        script=FIX / "choice_comparison/script.json", subdir=f"choice-{branch}", timeout=180,
+        extra_args=[f"--variant={branch}"], backend_env={"FYP_G1_OPENING_GATE": "1"},
+    )
+    PROBES[f"choice_{branch}_recorded"] = {
+        **PROBES[f"choice_{branch}"],
+        "script": FIX / f"choice_comparison/{branch}.json",
+        "subdir": f"choice-{branch}-recorded",
+        "extra_args": [f"--variant={branch}", "--recorded=yes"],
+    }
+
+
 def install_imp702(project):
     probe_dir = project / "fyp_probe_imp702"
     (probe_dir / "data").mkdir(parents=True, exist_ok=True)

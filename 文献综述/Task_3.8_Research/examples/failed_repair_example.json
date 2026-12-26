@@ -1,0 +1,335 @@
+{
+  "example_type": "SYNTHETIC_FAILED_REPAIR",
+  "description": "Bundle targets stale world_version=1 while authoritative S1 is version 2. Correctly rejected without mutating S1 or falsely reporting repair success.",
+  "initial_bundle": {
+    "bundle_id": "bundle_stale_v1",
+    "base_world_version": 1,
+    "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "operations": [
+      {
+        "operation_id": "op_wc_001",
+        "agent_id": "world_combat_agent",
+        "task_id": "task_wc_01",
+        "op_type": "deactivate",
+        "entity_id": "reg_sunken_crypt",
+        "read_entities": [
+          "reg_whispering_woods",
+          "enc_woods_patrol"
+        ],
+        "payload": {
+          "status": "inactive",
+          "deactivation_reason": "Bandit retreat collapsed crypt archway."
+        }
+      },
+      {
+        "operation_id": "op_wc_002",
+        "agent_id": "world_combat_agent",
+        "task_id": "task_wc_01",
+        "op_type": "create",
+        "entity_id": "enc_woods_wolves",
+        "read_entities": [
+          "reg_whispering_woods"
+        ],
+        "payload": {
+          "type": "encounter",
+          "region_id": "reg_whispering_woods",
+          "status": "active",
+          "enemy_group": [
+            "timber_wolf",
+            "timber_wolf"
+          ]
+        }
+      },
+      {
+        "operation_id": "op_nn_001",
+        "agent_id": "npc_narrative_agent",
+        "task_id": "task_nn_01",
+        "op_type": "update",
+        "entity_id": "dlg_rowan_greeting",
+        "read_entities": [
+          "npc_elder_rowan",
+          "quest_clear_woods"
+        ],
+        "payload": {
+          "text": "You broke Kane's hold on the woods! Oakwatch owes you a debt."
+        }
+      },
+      {
+        "operation_id": "op_nn_002",
+        "agent_id": "npc_narrative_agent",
+        "task_id": "task_nn_01",
+        "op_type": "create",
+        "entity_id": "dlg_kane_taunt",
+        "read_entities": [
+          "npc_bandit_leader_kane"
+        ],
+        "payload": {
+          "type": "dialogue",
+          "speaker_id": "npc_bandit_leader_kane",
+          "status": "active",
+          "allow_posthumous": false,
+          "text": "You think you beat me? Meet me at the crypt gate!"
+        }
+      },
+      {
+        "operation_id": "op_nn_003",
+        "agent_id": "npc_narrative_agent",
+        "task_id": "task_nn_01",
+        "op_type": "create",
+        "entity_id": "dlg_lyra_crypt_rumor",
+        "read_entities": [
+          "npc_scout_lyra",
+          "reg_sunken_crypt"
+        ],
+        "payload": {
+          "type": "dialogue",
+          "speaker_id": "npc_scout_lyra",
+          "status": "active",
+          "allow_posthumous": false,
+          "region_id": "reg_sunken_crypt",
+          "text": "I heard strange tremors near the Sunken Crypt after the fight."
+        }
+      },
+      {
+        "operation_id": "op_qe_001",
+        "agent_id": "quest_event_agent",
+        "task_id": "task_qe_01",
+        "op_type": "create",
+        "entity_id": "quest_explore_crypt",
+        "read_entities": [
+          "item_iron_key",
+          "reg_sunken_crypt",
+          "enc_crypt_guardian"
+        ],
+        "payload": {
+          "type": "quest",
+          "title": "Secrets of the Sunken Crypt",
+          "status": "active",
+          "optional": false,
+          "giver_npc_id": "npc_elder_rowan",
+          "objectives": [
+            {
+              "action": "unlock_passage",
+              "target_region_id": "reg_sunken_crypt",
+              "target_item_id": "item_iron_key"
+            },
+            {
+              "action": "defeat_encounter",
+              "target_region_id": "reg_sunken_crypt",
+              "target_encounter_id": "enc_crypt_guardian"
+            }
+          ]
+        }
+      },
+      {
+        "operation_id": "op_qe_002",
+        "agent_id": "quest_event_agent",
+        "task_id": "task_qe_01",
+        "op_type": "create",
+        "entity_id": "evt_oakwatch_celebration",
+        "read_entities": [
+          "reg_oakwatch_hub",
+          "quest_clear_woods"
+        ],
+        "payload": {
+          "type": "world_event",
+          "region_id": "reg_oakwatch_hub",
+          "status": "active",
+          "summary": "Oakwatch villagers celebrate the clearing of Whispering Woods."
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "rt_wc_001",
+        "agent_id": "world_combat_agent",
+        "task_id": "task_wc_01",
+        "entity_id": "reg_whispering_woods",
+        "field": "threat_level",
+        "value": "low"
+      },
+      {
+        "adjustment_id": "rt_qe_001",
+        "agent_id": "quest_event_agent",
+        "task_id": "task_qe_01",
+        "entity_id": "reg_whispering_woods",
+        "field": "threat_level",
+        "value": "high"
+      }
+    ]
+  },
+  "execution_trace": {
+    "trace_id": "trace_bundle_stale_v1",
+    "execution_mode": "SYNTHETIC_EXECUTION_TRACE",
+    "bundle_id": "bundle_stale_v1",
+    "world_version": 2,
+    "initial_conflict_ids": [
+      "CONF-001",
+      "CONF-002",
+      "CONF-003",
+      "CONF-004"
+    ],
+    "iterations": [],
+    "termination_reason": "NON_REPAIRABLE_CONFLICT",
+    "final_status": "REJECTED_PRESERVE_S1",
+    "resource_usage": {
+      "llm_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "scope_expansions": 0
+    }
+  },
+  "repaired_bundle": null,
+  "validation_report": {
+    "report_id": "val_bundle_stale_v1_v2",
+    "bundle_id": "bundle_stale_v1",
+    "world_version": 2,
+    "world_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "overall_valid": false,
+    "deterministic_valid": false,
+    "semantic_status": "SKIPPED",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_version_and_hash_integrity",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified base_world_version and canonical SHA-256 state_hash against S1."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "operation_structural_schema",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Checked 7 operations for valid op_type, entity_id, and uniqueness."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "immutable_history_and_player_protection",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified S1 immutable history, killed NPCs, and committed player state."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "write_and_runtime_adjustment_conflicts",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Checked field-level writes across 7 ops and 2 runtime adjustments."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity_with_cycle_tolerance",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Two-phase entity reference check; legal entity reference cycles are permitted."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_entity_invariants",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified alive-speaker invariant and unique-item single-ownership invariant."
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "bounded_spatial_and_objective_reachability",
+        "passed": false,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "BFS from player region found 2 reachable active regions."
+      }
+    ],
+    "conflicts": [
+      "CONF-001",
+      "CONF-002",
+      "CONF-003",
+      "CONF-004"
+    ],
+    "warnings": [],
+    "read_write_overlaps": [
+      {
+        "entity_id": "reg_whispering_woods",
+        "reader_operation": "op_wc_001",
+        "writer_operation": "rt_wc_001",
+        "field_path": "reg_whispering_woods.threat_level",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_whispering_woods",
+        "reader_operation": "op_wc_001",
+        "writer_operation": "rt_qe_001",
+        "field_path": "reg_whispering_woods.threat_level",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_whispering_woods",
+        "reader_operation": "op_wc_002",
+        "writer_operation": "rt_wc_001",
+        "field_path": "reg_whispering_woods.threat_level",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_whispering_woods",
+        "reader_operation": "op_wc_002",
+        "writer_operation": "rt_qe_001",
+        "field_path": "reg_whispering_woods.threat_level",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_nn_003",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.status",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_nn_003",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.status",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_nn_003",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.deactivation_reason",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_qe_001",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.status",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_qe_001",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.status",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      },
+      {
+        "entity_id": "reg_sunken_crypt",
+        "reader_operation": "op_qe_001",
+        "writer_operation": "op_wc_001",
+        "field_path": "reg_sunken_crypt.deactivation_reason",
+        "is_conflict": false,
+        "note": "Read-write overlap recorded as candidate dependency evidence; requires constraint or semantic check."
+      }
+    ]
+  },
+  "authoritative_s1_preserved": true,
+  "s1_state_hash_unchanged": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411"
+}

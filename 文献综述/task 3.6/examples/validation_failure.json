@@ -1,0 +1,146 @@
+{
+  "submitted_bundle": {
+    "schema_version": "1.0.0",
+    "bundle_id": "upd_invalid_test_01",
+    "base_world_version": 1,
+    "base_state_hash": "sha256:5779391d218a47fd5d82ab9a97919c921b7992c276b569d8dfa3da22e7698956",
+    "source_note": "SYNTHETIC_NEGATIVE_TEST_CASE_FOR_VALIDATOR",
+    "no_update_needed": false,
+    "operations": [
+      {
+        "op_id": "bad_op_01",
+        "op": "create",
+        "domain": "regions",
+        "temp_id": "$tmp_reg_floating_isle",
+        "payload": {
+          "name": "Isolated Floating Isle",
+          "region_type": "exploration",
+          "status": "active",
+          "grid_size": {
+            "width": 16,
+            "height": 16
+          },
+          "tile_theme": "sci_fi_neon_station",
+          "spawn_point": {
+            "x": 40,
+            "y": 40
+          },
+          "exits": {}
+        }
+      },
+      {
+        "op_id": "bad_op_02",
+        "op": "create",
+        "domain": "quests",
+        "temp_id": "$tmp_quest_broken",
+        "payload": {
+          "title": "Ghostly Errand",
+          "giver_npc_id": "npc_nonexistent_ghost",
+          "status": "active",
+          "objectives": {
+            "obj_1": {
+              "description": "Use an unsupported predicate",
+              "completion_condition": {
+                "predicate": "cast_custom_fireball_spell",
+                "target": "npc_elder_rowan"
+              }
+            }
+          }
+        }
+      },
+      {
+        "op_id": "bad_op_03",
+        "op": "remove",
+        "domain": "npcs",
+        "target_id": "npc_elder_rowan",
+        "reason": "Attempted hard delete of referenced quest giver"
+      },
+      {
+        "op_id": "bad_op_04",
+        "op": "update",
+        "domain": "world_history",
+        "target_id": "recent_events",
+        "patch": {
+          "overwrite_all": []
+        }
+      }
+    ]
+  },
+  "validation_report": {
+    "valid": false,
+    "bundle_id": "upd_invalid_test_01",
+    "base_world_version": 1,
+    "commit_decision": "REJECT_AND_PRESERVE_PLAYER_STATE",
+    "errors": [
+      {
+        "error_id": "VAL-001",
+        "layer": "Structural Validation",
+        "severity": "blocking",
+        "op_id": "bad_op_02",
+        "entity_ref": "$tmp_quest_broken",
+        "constraint": "required_fields_missing",
+        "message": "Quest payload is missing required fields: 'description', 'rewards', 'prerequisite_quest_ids'."
+      },
+      {
+        "error_id": "VAL-002",
+        "layer": "Referential Integrity",
+        "severity": "blocking",
+        "op_id": "bad_op_02",
+        "entity_ref": "$tmp_quest_broken",
+        "constraint": "dangling_entity_reference",
+        "message": "Field 'giver_npc_id' references unknown NPC 'npc_nonexistent_ghost'."
+      },
+      {
+        "error_id": "VAL-003",
+        "layer": "Referential Integrity",
+        "severity": "blocking",
+        "op_id": "bad_op_03",
+        "entity_ref": "npc_elder_rowan",
+        "constraint": "referenced_entity_deletion_forbidden",
+        "message": "Cannot remove 'npc_elder_rowan': still referenced by active quest 'quest_recover_seal' and dialogue 'dlg_rowan_intro'. Use 'deactivate' instead."
+      },
+      {
+        "error_id": "VAL-004",
+        "layer": "Runtime Compatibility",
+        "severity": "blocking",
+        "op_id": "bad_op_01",
+        "entity_ref": "$tmp_reg_floating_isle",
+        "constraint": "invalid_asset_whitelist",
+        "message": "Tile theme 'sci_fi_neon_station' is not in engine_capabilities.valid_tile_themes."
+      },
+      {
+        "error_id": "VAL-005",
+        "layer": "Runtime Compatibility",
+        "severity": "blocking",
+        "op_id": "bad_op_02",
+        "entity_ref": "$tmp_quest_broken",
+        "constraint": "unsupported_condition_predicate",
+        "message": "Condition predicate 'cast_custom_fireball_spell' is not in engine_capabilities.allowed_condition_predicates."
+      },
+      {
+        "error_id": "VAL-006",
+        "layer": "Basic Functional Constraints",
+        "severity": "blocking",
+        "op_id": "bad_op_01",
+        "entity_ref": "$tmp_reg_floating_isle",
+        "constraint": "spawn_out_of_bounds_and_unreachable_region",
+        "message": "Spawn point (40, 40) exceeds grid_size (16x16), and region '$tmp_reg_floating_isle' has no bidirectional path from hub 'reg_hub_oakwatch'."
+      },
+      {
+        "error_id": "VAL-007",
+        "layer": "Semantic Consistency",
+        "severity": "blocking",
+        "op_id": "bad_op_04",
+        "entity_ref": "world_history.recent_events",
+        "constraint": "immutable_history_violation",
+        "message": "Domain 'world_history' is append-only and immutable; LLM updates cannot rewrite past player actions."
+      }
+    ],
+    "preserved_state_assertion": {
+      "world_version_unchanged": 1,
+      "player_gold_preserved": 15,
+      "player_has_item_ancient_seal": true,
+      "flag_kestrel_spared_and_paid": true
+    }
+  }
+}

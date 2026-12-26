@@ -1,0 +1,198 @@
+{
+  "example_type": "SYNTHETIC_CASCADING_REPAIR",
+  "description": "Iteration 1 removes op_c_01 (dangling cave ref), introducing a new dangling reference in op_c_02. Bounded scope expansion in Iteration 2 redirects op_c_02 to item_healing_herb.",
+  "initial_bundle": {
+    "bundle_id": "bundle_cascading_demo",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "operations": [
+      {
+        "operation_id": "op_c_01",
+        "agent_id": "world_combat_agent",
+        "task_id": "task_c_01",
+        "op_type": "create",
+        "entity_id": "item_dup_key",
+        "payload": {
+          "type": "item",
+          "name": "Duplicate Iron Key",
+          "unique": true,
+          "owner_id": "npc_scout_lyra",
+          "location_id": "reg_nonexistent_cave"
+        }
+      },
+      {
+        "operation_id": "op_c_02",
+        "agent_id": "quest_event_agent",
+        "task_id": "task_c_02",
+        "op_type": "create",
+        "entity_id": "quest_find_dup_key",
+        "payload": {
+          "type": "quest",
+          "title": "Recover Extra Key",
+          "status": "active",
+          "optional": true,
+          "giver_npc_id": "npc_scout_lyra",
+          "objectives": [
+            {
+              "action": "collect_item",
+              "target_region_id": "reg_whispering_woods",
+              "target_item_id": "item_dup_key"
+            }
+          ]
+        }
+      }
+    ],
+    "runtime_adjustments": []
+  },
+  "execution_trace": {
+    "trace_id": "trace_bundle_cascading_demo",
+    "execution_mode": "SYNTHETIC_EXECUTION_TRACE",
+    "bundle_id": "bundle_cascading_demo",
+    "world_version": 2,
+    "initial_conflict_ids": [
+      "CONF-001",
+      "CONF-002"
+    ],
+    "iterations": [
+      {
+        "iteration": 1,
+        "scope_id": "scope_iter_1",
+        "repair_plan_id": "rplan_casc_iter1",
+        "repair_patch_id": "rpatch_casc_iter1",
+        "scope_check_passed": true,
+        "revalidation_passed": false,
+        "remaining_conflicts": [
+          "CONF-001"
+        ],
+        "newly_introduced_conflicts": [
+          "CONF-001"
+        ],
+        "scope_expanded": true,
+        "state_fingerprint": "12c04bb1a8e8b761"
+      },
+      {
+        "iteration": 2,
+        "scope_id": "scope_iter_2",
+        "repair_plan_id": "rplan_casc_iter2",
+        "repair_patch_id": "rpatch_casc_iter2",
+        "scope_check_passed": true,
+        "revalidation_passed": true,
+        "remaining_conflicts": [],
+        "newly_introduced_conflicts": [],
+        "scope_expanded": false,
+        "state_fingerprint": "75257f89bf8e9d17"
+      }
+    ],
+    "termination_reason": "ALL_CONFLICTS_RESOLVED",
+    "final_status": "REPAIRED_CANDIDATE_READY",
+    "resource_usage": {
+      "llm_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "latency_ms": 0.0,
+      "scope_expansions": 1
+    }
+  },
+  "final_repaired_bundle": {
+    "bundle_id": "bundle_cascading_demo",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "operations": [
+      {
+        "operation_id": "op_c_02",
+        "agent_id": "quest_event_agent",
+        "task_id": "task_c_02",
+        "op_type": "create",
+        "entity_id": "quest_find_dup_key",
+        "payload": {
+          "type": "quest",
+          "title": "Recover Extra Key",
+          "status": "active",
+          "optional": true,
+          "giver_npc_id": "npc_scout_lyra",
+          "objectives": [
+            {
+              "action": "collect_item",
+              "target_region_id": "reg_whispering_woods",
+              "target_item_id": "item_healing_herb"
+            }
+          ]
+        },
+        "repair_history": [
+          {
+            "repair_action_id": "rc_02",
+            "repair_task_id": "rt_c_02",
+            "executing_agent": "quest_event_agent",
+            "resolves_conflicts": [
+              "CONF-001"
+            ]
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": []
+  },
+  "final_validation_report": {
+    "report_id": "val_bundle_cascading_demo_v2",
+    "bundle_id": "bundle_cascading_demo",
+    "world_version": 2,
+    "world_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "overall_valid": true,
+    "deterministic_valid": true,
+    "semantic_status": "SKIPPED",
+    "checks_executed": [
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_version_and_hash_integrity",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified base_world_version and canonical SHA-256 state_hash against S1."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "operation_structural_schema",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Checked 1 operations for valid op_type, entity_id, and uniqueness."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "immutable_history_and_player_protection",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified S1 immutable history, killed NPCs, and committed player state."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "write_and_runtime_adjustment_conflicts",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Checked field-level writes across 1 ops and 0 runtime adjustments."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "referential_integrity_with_cycle_tolerance",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Two-phase entity reference check; legal entity reference cycles are permitted."
+      },
+      {
+        "layer": "LAYER_A_DETERMINISTIC",
+        "check_name": "world_state_entity_invariants",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "Verified alive-speaker invariant and unique-item single-ownership invariant."
+      },
+      {
+        "layer": "LAYER_A_FUNCTIONAL",
+        "check_name": "bounded_spatial_and_objective_reachability",
+        "passed": true,
+        "mode": "REAL_DETERMINISTIC",
+        "details": "BFS from player region found 3 reachable active regions."
+      }
+    ],
+    "conflicts": [],
+    "warnings": [],
+    "read_write_overlaps": []
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "$defs": {
+    "ExperimentBudgetConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "total_update_timeout_sec": {
+          "default": 60,
+          "maximum": 600,
+          "minimum": 5,
+          "title": "Total Update Timeout Sec",
+          "type": "integer"
+        },
+        "max_llm_calls": {
+          "default": 12,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Max Llm Calls",
+          "type": "integer"
+        },
+        "max_input_tokens": {
+          "default": 60000,
+          "minimum": 1000,
+          "title": "Max Input Tokens",
+          "type": "integer"
+        },
+        "max_output_tokens": {
+          "default": 16000,
+          "minimum": 256,
+          "title": "Max Output Tokens",
+          "type": "integer"
+        },
+        "api_retry_limit": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Api Retry Limit",
+          "type": "integer"
+        },
+        "rq1_replan_limit": {
+          "default": 1,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Rq1 Replan Limit",
+          "type": "integer"
+        },
+        "rq2_repair_iteration_limit": {
+          "default": 3,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Rq2 Repair Iteration Limit",
+          "type": "integer"
+        },
+        "rq2_scope_expansion_limit": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Rq2 Scope Expansion Limit",
+          "type": "integer"
+        },
+        "max_parallel_tasks": {
+          "default": 3,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Max Parallel Tasks",
+          "type": "integer"
+        }
+      },
+      "title": "ExperimentBudgetConfig",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "experiment_id": {
+      "minLength": 1,
+      "title": "Experiment Id",
+      "type": "string"
+    },
+    "phase": {
+      "enum": [
+        "E0",
+        "E1",
+        "E2-A",
+        "E2-B",
+        "E3-A",
+        "E3-B"
+      ],
+      "title": "Phase",
+      "type": "string"
+    },
+    "architecture_id": {
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "R1",
+        "R2",
+        "R3",
+        "R3_NO_DEP"
+      ],
+      "title": "Architecture Id",
+      "type": "string"
+    },
+    "rq2_repair_enabled": {
+      "title": "Rq2 Repair Enabled",
+      "type": "boolean"
+    },
+    "global_regeneration_fallback_enabled": {
+      "default": false,
+      "title": "Global Regeneration Fallback Enabled",
+      "type": "boolean"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "model_version": {
+      "minLength": 1,
+      "title": "Model Version",
+      "type": "string"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "dataset_version": {
+      "minLength": 1,
+      "title": "Dataset Version",
+      "type": "string"
+    },
+    "source_commit": {
+      "minLength": 1,
+      "title": "Source Commit",
+      "type": "string"
+    },
+    "repetitions_per_scenario": {
+      "default": 3,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Repetitions Per Scenario",
+      "type": "integer"
+    },
+    "random_seed": {
+      "default": 42,
+      "title": "Random Seed",
+      "type": "integer"
+    },
+    "budget": {
+      "$ref": "#/$defs/ExperimentBudgetConfig"
+    },
+    "is_synthetic_dry_run": {
+      "default": false,
+      "title": "Is Synthetic Dry Run",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "experiment_id",
+    "phase",
+    "architecture_id",
+    "rq2_repair_enabled",
+    "model_id",
+    "model_version",
+    "prompt_version",
+    "dataset_version",
+    "source_commit"
+  ],
+  "title": "ExperimentConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ExperimentConfig.schema.json",
+  "x-contract-version": "1.2.0"
+}

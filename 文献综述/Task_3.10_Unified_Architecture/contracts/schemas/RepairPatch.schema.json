@@ -1,0 +1,370 @@
+{
+  "$defs": {
+    "AgentId": {
+      "enum": [
+        "llm_manager",
+        "agent_world_combat",
+        "agent_npc_narrative",
+        "agent_quest_event",
+        "single_agent_baseline",
+        "system_deterministic"
+      ],
+      "title": "AgentId",
+      "type": "string"
+    },
+    "ContentOperation": {
+      "additionalProperties": false,
+      "description": "Canonical unified operation (resolves Task 3.6/3.7/3.8 divergence & P1-005).",
+      "properties": {
+        "op_id": {
+          "minLength": 1,
+          "title": "Op Id",
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/PatchOp"
+        },
+        "domain": {
+          "$ref": "#/$defs/DomainName"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "title": "Patch",
+          "type": "object"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "repaired_from_op_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repaired From Op Id"
+        }
+      },
+      "required": [
+        "op_id",
+        "op",
+        "domain",
+        "target_id",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "ContentOperation",
+      "type": "object"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    },
+    "PatchOp": {
+      "enum": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "title": "PatchOp",
+      "type": "string"
+    },
+    "RepairAction": {
+      "additionalProperties": false,
+      "description": "Conditional payload validation closes Audit P1-010 (PROBE-02).",
+      "properties": {
+        "repair_action_id": {
+          "minLength": 1,
+          "title": "Repair Action Id",
+          "type": "string"
+        },
+        "action_type": {
+          "$ref": "#/$defs/RepairActionType"
+        },
+        "target_operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Operation Id"
+        },
+        "target_adjustment_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Adjustment Id"
+        },
+        "target_entity_id": {
+          "minLength": 1,
+          "title": "Target Entity Id",
+          "type": "string"
+        },
+        "resolves_conflicts": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Resolves Conflicts",
+          "type": "array"
+        },
+        "field_patch": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field Patch"
+        },
+        "new_operation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ContentOperation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "new_runtime_adjustment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RuntimeAdjustment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "$ref": "#/$defs/RepairActionProvenance"
+        }
+      },
+      "required": [
+        "repair_action_id",
+        "action_type",
+        "target_entity_id",
+        "resolves_conflicts",
+        "provenance"
+      ],
+      "title": "RepairAction",
+      "type": "object"
+    },
+    "RepairActionProvenance": {
+      "additionalProperties": false,
+      "properties": {
+        "repair_task_id": {
+          "minLength": 1,
+          "title": "Repair Task Id",
+          "type": "string"
+        },
+        "executing_agent": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "original_operation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Operation Id"
+        },
+        "original_agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentId"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "original_task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Original Task Id"
+        },
+        "rationale": {
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repair_task_id",
+        "executing_agent",
+        "rationale"
+      ],
+      "title": "RepairActionProvenance",
+      "type": "object"
+    },
+    "RepairActionType": {
+      "enum": [
+        "MODIFY_OPERATION_PAYLOAD",
+        "REPLACE_OPERATION",
+        "REMOVE_OPERATION",
+        "ADD_OPERATION",
+        "MODIFY_RUNTIME_ADJUSTMENT",
+        "REMOVE_RUNTIME_ADJUSTMENT"
+      ],
+      "title": "RepairActionType",
+      "type": "string"
+    },
+    "RuntimeAdjustment": {
+      "additionalProperties": false,
+      "description": "Unified path-scoped runtime adjustment with mandatory provenance (fixes P0-001, P0-002, P1-002, P1-005).",
+      "properties": {
+        "adjustment_id": {
+          "minLength": 1,
+          "title": "Adjustment Id",
+          "type": "string"
+        },
+        "path": {
+          "description": "Canonical dot-path under runtime_state, e.g. 'world_flags.quest_unlocked'",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adjustment_id",
+        "path",
+        "value",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "RuntimeAdjustment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "repair_patch_id": {
+      "minLength": 1,
+      "title": "Repair Patch Id",
+      "type": "string"
+    },
+    "repair_plan_id": {
+      "minLength": 1,
+      "title": "Repair Plan Id",
+      "type": "string"
+    },
+    "bundle_id": {
+      "minLength": 1,
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "world_version": {
+      "minimum": 1,
+      "title": "World Version",
+      "type": "integer"
+    },
+    "iteration": {
+      "minimum": 1,
+      "title": "Iteration",
+      "type": "integer"
+    },
+    "repair_actions": {
+      "items": {
+        "$ref": "#/$defs/RepairAction"
+      },
+      "minItems": 1,
+      "title": "Repair Actions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "repair_patch_id",
+    "repair_plan_id",
+    "bundle_id",
+    "world_version",
+    "iteration",
+    "repair_actions"
+  ],
+  "title": "RepairPatch",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/RepairPatch.schema.json",
+  "x-contract-version": "1.2.0"
+}

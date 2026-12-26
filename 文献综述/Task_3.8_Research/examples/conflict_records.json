@@ -1,0 +1,114 @@
+[
+  {
+    "conflict_id": "CONF-001",
+    "category": "WRITE_CONFLICT",
+    "sub_category": "CONTRADICTORY_FIELD_WRITE",
+    "severity": "BLOCKING",
+    "evidence_status": "DETERMINISTICALLY_PROVEN",
+    "detection_method": "WRITE_CONFLICT_CHECK",
+    "world_version": 2,
+    "involved_entities": [
+      "reg_whispering_woods"
+    ],
+    "involved_operations": [
+      "rt_qe_001",
+      "rt_wc_001"
+    ],
+    "related_tasks": [
+      "task_qe_01",
+      "task_wc_01"
+    ],
+    "related_agents": [
+      "quest_event_agent",
+      "world_combat_agent"
+    ],
+    "violated_constraint": "single_consistent_field_assignment",
+    "evidence": {
+      "summary": "Contradictory writes to reg_whispering_woods.threat_level: rt_wc_001='low', rt_qe_001='high'",
+      "facts": [
+        "rt_wc_001 (world_combat_agent, task_wc_01) sets reg_whispering_woods.threat_level = 'low'",
+        "rt_qe_001 (quest_event_agent, task_qe_01) sets reg_whispering_woods.threat_level = 'high'"
+      ],
+      "field_paths": [
+        "reg_whispering_woods.threat_level"
+      ],
+      "uncertainty_note": null
+    },
+    "repair_eligibility": "REPAIRABLE"
+  },
+  {
+    "conflict_id": "CONF-002",
+    "category": "WORLD_STATE",
+    "sub_category": "DEAD_NPC_ACTIVE_DIALOGUE",
+    "severity": "BLOCKING",
+    "evidence_status": "DETERMINISTICALLY_PROVEN",
+    "detection_method": "STATE_INTEGRITY_CHECK",
+    "world_version": 2,
+    "involved_entities": [
+      "dlg_kane_taunt",
+      "npc_bandit_leader_kane"
+    ],
+    "involved_operations": [
+      "op_nn_002"
+    ],
+    "related_tasks": [
+      "task_nn_01"
+    ],
+    "related_agents": [
+      "npc_narrative_agent"
+    ],
+    "violated_constraint": "active_dialogue_speaker_must_be_alive",
+    "evidence": {
+      "summary": "Active dialogue dlg_kane_taunt assigns deceased NPC npc_bandit_leader_kane as live speaker.",
+      "facts": [
+        "npc_bandit_leader_kane.alive == False in S1/candidate; dlg_kane_taunt.allow_posthumous is False"
+      ],
+      "field_paths": [
+        "dlg_kane_taunt.speaker_id",
+        "npc_bandit_leader_kane.alive"
+      ],
+      "uncertainty_note": null
+    },
+    "repair_eligibility": "REPAIRABLE"
+  },
+  {
+    "conflict_id": "CONF-003",
+    "category": "FUNCTIONAL",
+    "sub_category": "UNREACHABLE_QUEST_TARGET_REGION",
+    "severity": "BLOCKING",
+    "evidence_status": "DETERMINISTICALLY_PROVEN",
+    "detection_method": "BOUNDED_REACHABILITY_CHECK",
+    "world_version": 2,
+    "involved_entities": [
+      "quest_explore_crypt",
+      "reg_sunken_crypt"
+    ],
+    "involved_operations": [
+      "op_qe_001",
+      "op_wc_001"
+    ],
+    "related_tasks": [
+      "task_qe_01",
+      "task_wc_01"
+    ],
+    "related_agents": [
+      "quest_event_agent",
+      "world_combat_agent"
+    ],
+    "violated_constraint": "active_quest_target_region_must_be_reachable",
+    "evidence": {
+      "summary": "Active quest quest_explore_crypt targets region reg_sunken_crypt, which is inactive or unreachable from player hub.",
+      "facts": [
+        "reachable_regions=['reg_oakwatch_hub', 'reg_whispering_woods']",
+        "reg_sunken_crypt.status=inactive"
+      ],
+      "field_paths": [
+        "quest_explore_crypt.objectives[0].target_region_id",
+        "quest_explore_crypt.objectives[1].target_region_id",
+        "reg_sunken_crypt.status"
+      ],
+      "uncertainty_note": null
+    },
+    "repair_eligibility": "REPAIRABLE"
+  }
+]

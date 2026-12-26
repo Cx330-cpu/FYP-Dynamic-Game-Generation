@@ -1,0 +1,165 @@
+{
+  "scope_id": "scope_bundle_obs_001_iter1",
+  "bundle_id": "bundle_obs_001_v2",
+  "world_version": 2,
+  "direct_conflict_locations": [
+    {
+      "conflict_id": "CONF-001",
+      "entity_ids": [
+        "reg_whispering_woods"
+      ],
+      "operation_ids": [
+        "rt_qe_001",
+        "rt_wc_001"
+      ]
+    },
+    {
+      "conflict_id": "CONF-002",
+      "entity_ids": [
+        "dlg_kane_taunt",
+        "npc_bandit_leader_kane"
+      ],
+      "operation_ids": [
+        "op_nn_002"
+      ]
+    },
+    {
+      "conflict_id": "CONF-003",
+      "entity_ids": [
+        "quest_explore_crypt",
+        "reg_sunken_crypt"
+      ],
+      "operation_ids": [
+        "op_qe_001",
+        "op_wc_001"
+      ]
+    }
+  ],
+  "failure_attributions": [
+    {
+      "conflict_id": "CONF-001",
+      "suspected_agent": "quest_event_agent",
+      "suspected_task": "task_qe_01",
+      "suspected_operation": "rt_qe_001",
+      "attribution_basis": "Contradicts world_combat_agent's rt_wc_001 on reg_whispering_woods.threat_level."
+    },
+    {
+      "conflict_id": "CONF-002",
+      "suspected_agent": "npc_narrative_agent",
+      "suspected_task": "task_nn_01",
+      "suspected_operation": "op_nn_002",
+      "attribution_basis": "Assigns dead NPC npc_bandit_leader_kane as active speaker."
+    },
+    {
+      "conflict_id": "CONF-003",
+      "suspected_agent": "world_combat_agent",
+      "suspected_task": "task_wc_01",
+      "suspected_operation": "op_wc_001",
+      "attribution_basis": "Deactivating reg_sunken_crypt blocks active quest_explore_crypt and enc_crypt_guardian."
+    }
+  ],
+  "candidate_inspection_scope": {
+    "entities": [
+      "dlg_kane_taunt",
+      "dlg_lyra_crypt_rumor",
+      "enc_crypt_guardian",
+      "enc_woods_patrol",
+      "enc_woods_wolves",
+      "item_healing_herb",
+      "item_iron_key",
+      "npc_bandit_leader_kane",
+      "npc_elder_rowan",
+      "npc_scout_lyra",
+      "quest_clear_woods",
+      "quest_explore_crypt",
+      "quest_herbs_for_torin",
+      "reg_oakwatch_hub",
+      "reg_sunken_crypt",
+      "reg_whispering_woods"
+    ],
+    "operations": [
+      "op_nn_002",
+      "op_nn_003",
+      "op_qe_001",
+      "op_wc_001",
+      "op_wc_002",
+      "rt_qe_001",
+      "rt_wc_001"
+    ],
+    "max_hops": 1
+  },
+  "proposed_repair_scope": {
+    "granularity": "OPERATION_LEVEL",
+    "target_operations": [
+      "op_wc_001",
+      "op_nn_002",
+      "rt_qe_001"
+    ],
+    "target_entities": [
+      "reg_sunken_crypt",
+      "dlg_kane_taunt",
+      "reg_whispering_woods"
+    ],
+    "selection_rationale": "Updating op_wc_001 to keep reg_sunken_crypt active (partially obstructed, unlockable via item_iron_key) preserves quest_explore_crypt and enc_crypt_guardian; removing op_nn_002 eliminates dead-NPC dialogue without reviving Kane; removing conflicting rt_qe_001 resolves threat_level write conflict."
+  },
+  "preservation_scope": {
+    "dependent_but_valid_entities": [
+      "dlg_lyra_crypt_rumor",
+      "enc_crypt_guardian",
+      "quest_explore_crypt",
+      "npc_scout_lyra"
+    ],
+    "dependent_but_valid_operations": [
+      "op_nn_003",
+      "op_qe_001",
+      "op_wc_002",
+      "rt_wc_001"
+    ],
+    "unrelated_valid_entities": [
+      "npc_blacksmith_torin",
+      "quest_herbs_for_torin",
+      "item_forge_hammer",
+      "dlg_torin_shop",
+      "evt_oakwatch_celebration",
+      "dlg_rowan_greeting"
+    ],
+    "unrelated_valid_operations": [
+      "op_nn_001",
+      "op_qe_002"
+    ],
+    "immutable_history_ids": [
+      "evt_kane_defeated",
+      "quest_clear_woods"
+    ]
+  },
+  "dependency_evidence": [
+    {
+      "from_id": "reg_sunken_crypt",
+      "to_id": "dlg_lyra_crypt_rumor",
+      "dependency_type": "CONTENT_EXPLICIT",
+      "hop_distance": 1,
+      "action_decision": "INSPECT_AND_PRESERVE"
+    },
+    {
+      "from_id": "reg_sunken_crypt",
+      "to_id": "enc_crypt_guardian",
+      "dependency_type": "CONTENT_EXPLICIT",
+      "hop_distance": 1,
+      "action_decision": "INSPECT_AND_PRESERVE"
+    },
+    {
+      "from_id": "reg_sunken_crypt",
+      "to_id": "quest_explore_crypt",
+      "dependency_type": "FUNCTIONAL_DEPENDENCY",
+      "hop_distance": 1,
+      "action_decision": "INSPECT_AND_PRESERVE"
+    }
+  ],
+  "uncertain_dependencies": [
+    {
+      "from_id": "evt_oakwatch_celebration",
+      "to_id": "reg_whispering_woods",
+      "reason": "Celebration tone depends loosely on woods threat_level being low; verified aligned with rt_wc_001."
+    }
+  ]
+}

@@ -1,0 +1,840 @@
+{
+  "opening_attempt": 2,
+  "uncapped_opening": false,
+  "experiment": {
+    "arm": "feedback_full",
+    "case": 1,
+    "archived_first_attempt": false,
+    "under_test": true
+  },
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "56de9a808d9f8153cdf5d043_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": null,
+  "structured_proposal_received": false,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:c8628a764d12675aaa77e0092195d6be2e68ea2db478dbe339f6ca19f3aeedf5",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "d7618440cc8847fe903b67b702377c07",
+    "status": "FAILED",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": "SCHEMA_VIOLATION",
+    "error_message": "7 contract error(s): model_output.operations.0: Unable to extract tag using discriminator 'kind'",
+    "termination_reason": "output rejected: SCHEMA_VIOLATION",
+    "parsed_json": null,
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"开场完成后推进主线：在圣殿中引入向导 NPC「守祠人·艾兰」，交代四宝珠的使命与第一段旅程；利用已验证的圣殿可用出口格（3,1）开辟通往野外「低语原野」的出口，原野中包含可遭遇的尖刺怪、掉落钥匙的宝箱线索与土之宝珠的探索线索，使主线拥有实际可推进的路径。\",\n  \"operations\": [\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"npcs\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_npc_guide\",\n      \"patch\": {\n        \"active_dialogue_id\": \"dlg_keeper_intro\",\n        \"allowed_behaviors\": [\"idle\", \"talk\"],\n        \"archetype_prefab\": \"npc_guard\",\n        \"default_position\": {\"x\": 2, \"y\": 3},\n        \"faction\": \"sanctuary\",\n        \"goals\": [\"指引迷途者踏上收集四宝珠的旅途\", \"守护圣殿的古老秘密\"],\n        \"home_region_id\": \"reg_sanctuary\",\n        \"id\": \"npc_sanctuary_keeper\",\n        \"inventory_stock\": [],\n        \"name\": \"守祠人·艾兰\",\n        \"personality\": \"沉静而恳切，对四宝珠的传说知之甚详\",\n        \"relationships\": {},\n        \"role\": \"圣殿守护者\"\n      },\n      \"reason\": \"开场后需要一位在圣殿中指引主线方向的 NPC，承载宝珠线索对话。\",\n      \"target_id\": \"npc_sanctuary_keeper\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"dialogues\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_dlg_keeper\",\n      \"patch\": {\n        \"entry_node\": \"start\",\n        \"id\": \"dlg_keeper_intro\",\n        \"nodes\": {\n          \"farewell\": {\n            \"choices\": [],\n            \"text\": \"愿圣殿的微光与你同行。当四颗宝珠齐聚，世界便有望重归安宁。\"\n          },\n          \"start\": {\n            \"choices\": [\n              {\"id\": \"c_ask_where\", \"next_node\": \"where\", \"text\": \"宝珠在哪里？\"},\n              {\"id\": \"c_ready\", \"next_node\": \"farewell\", \"text\": \"我这就出发。\"}\n            ],\n            \"text\": \"你醒了。圣殿之声应该已经把那个沉重的使命交给了你——火、水、风、土，四颗宝珠，缺一不可。\"\n          },\n          \"where\": {\n            \"choices\": [\n              {\n                \"effects\": [{\"key\": \"keeper_told_east_path\", \"op\": \"set_flag\", \"value\": true}],\n                \"id\": \"c_go_east\",\n                \"next_node\": \"farewell\",\n                \"text\": \"我先去低语原野看看。\"\n              }\n            ],\n            \"text\": \"四颗宝珠散落在世界各处。往北穿过圣殿之门便是低语原野，土之宝珠的气息就在那里——但原野上盘踞着危险的尖刺怪。\"\n          }\n        },\n        \"speaker_npc_id\": \"npc_sanctuary_keeper\"\n      },\n      \"reason\": \"为向导 NPC 提供交代四宝珠与第一段旅程的对话。\",\n      \"target_id\": \"dlg_keeper_intro\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"regions\",\n      \"op\": \"update\",\n      \"op_id\": \"op_update_region_sanctuary\",\n      \"patch\": {\n        \"exits\": {\n          \"exit_to_whisper_field\": {\n            \"entry_coords\": {\"x\": 3, \"y\": 1},\n            \"target_region_id\": \"reg_whisper_field\",\n            \"target_spawn\": {\"x\": 1, \"y\": 3}\n          }\n        }\n      },\n      \"reason\": \"在圣殿已验证的可用格（3,1）开辟通往低语原野的出口，使主线可实际推进且不占用已占用格。\",\n      \"target_id\": \"reg_sanctuary\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"regions\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_region_whisper_field\",\n      \"patch\": {\n        \"description\": \"圣殿之外的开阔原野，风穿过荒草发出低语。据说土之宝珠的气息沉睡在这片土地深处。\",\n        \"exits\": {\n          \"exit_to_sanctuary\": {\n            \"entry_coords\": {\"x\": 1, \"y\": 3},\n            \"target_region_id\": \"reg_sanctuary\",\n            \"target_spawn\": {\"x\": 3, \"y\": 1}\n          }\n        },\n        \"grid_size\": {\"height\": 12, \"width\": 12},\n        \"id\": \"reg_whisper_field\",\n        \"managed_by\": \"llm_generated\",\n        \"name\": \"低语原野\",\n        \"poi_anchors\": {\n          \"poi_whisper_ambush\": {\"label\": \"尖刺怪出没处\", \"x\": 5, \"y\": 6},\n          \"poi_whisper_chest\": {\"label\": \"原野宝箱\", \"x\": 8, \"y\": 8},\n          \"poi_whisper_earthmark\": {\"label\": \"土之气息\", \"x\": 10, \"y\": 2}\n        },\n        \"region_type\": \"wilderness\",\n        \"spatial_layout\": {\"layout_template\": \"open_chamber\"},\n        \"spawn_point\": {\"x\": 1, \"y\": 3},\n        \"tile_theme\": \"ground_tileset\"\n      },\n      \"reason\": \"为主线第一颗宝珠提供可探索的野外区域，并含返回圣殿的出口。\",\n      \"target_id\": \"reg_whisper_field\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"encounters\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_encounter_whisper\",\n      \"patch\": {\n        \"enemies\": [\n          {\"archetype_prefab\": \"spike_spin\", \"count\": 2, \"damage\": 2, \"hp\": 6}\n        ],\n        \"id\": \"enc_whisper_spikes\",\n        \"leader_npc_id\": null,\n        \"loot_table\": [\"item_key\"],\n        \"region_id\": \"reg_whisper_field\",\n        \"trigger_anchor\": \"poi_whisper_ambush\"\n      },\n      \"reason\": \"为低语原野提供敌人遭遇，守卫探索路线与钥匙掉落。\",\n      \"target_id\": \"enc_whisper_spikes\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"quests\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_quest_orbs\",\n      \"patch\": {\n        \"description\": \"守祠人·艾兰揭示了四宝珠的传说。先前往低语原野，寻找土之宝珠的下落。\",\n        \"giver_npc_id\": \"npc_sanctuary_keeper\",\n        \"id\": \"quest_gather_orbs\",\n        \"objectives\": {\n          \"obj_clear_spikes\": {\n            \"completion_condition\": {\"encounter_id\": \"enc_whisper_spikes\", \"predicate\": \"encounter_defeated\"},\n            \"description\": \"击败原野上的尖刺怪\"\n          },\n          \"obj_reach_field\": {\n            \"completion_condition\": {\"predicate\": \"in_region\", \"region_id\": \"reg_whisper_field\"},\n            \"description\": \"抵达低语原野\"\n          }\n        },\n        \"optional\": false,\n        \"prerequisite_quest_ids\": [],\n        \"rewards\": {\"gold\": 20, \"items\": [\"item_key\"]},\n        \"status\": \"active\",\n        \"title\": \"四宝珠之誓\"\n      },\n      \"reason\": \"将开场使命正式化为可追踪的任务，首个目标为找到土之宝珠。\",\n      \"target_id\": \"quest_gather_orbs\",\n      \"task_id\": \"g1\"\n    },\n    {\n      \"agent_id\": \"single_agent_baseline\",\n      \"domain\": \"world_events\",\n      \"op\": \"create\",\n      \"op_id\": \"op_create_we_whisper_rumor\",\n      \"patch\": {\n        \"affected_npc_ids\": [],\n        \"affected_region_ids\": [\"reg_whisper_field\"],\n        \"delay_turns\": 0,\n        \"description\": \"踏足低语原野后，风中的低语变得清晰：土之宝珠的气息正从原野深处苏醒。\",\n        \"effects\": [{\"key\": \"earth_orb_rumor_heard\", \"op\": \"set_flag\", \"value\": true}],\n        \"id\": \"we_earth_orb_rumor\",\n        \"status\": \"active\",\n        \"title\": \"土之低语\",\n        \"trigger_condition\": {\"predicate\": \"in_region\", \"region_id\": \"reg_whisper_field\"}\n      },\n      \"reason\": \"当玩家进入低语原野时触发事件，提示土之宝珠线索并推进叙事。\",\n      \"target_id\": \"we_earth_orb_rumor\",\n      \"task_id\": \"g1\"\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_quest_flags\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"path\": \"world_flags.keeper_told_east_path\",\n      \"reason\": \"初始化对话中可能设置的事件标记，避免条件判断读到 null。\",\n      \"task_id\": \"g1\",\n      \"value\": false\n    },\n    {\n      \"adjustment_id\": \"adj_init_earth_rumor\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"path\": \"world_flags.earth_orb_rumor_heard\",\n      \"reason\": \"初始化世界事件标记，确保任务与事件条件可判定。\",\n      \"task_id\": \"g1\",\n      \"value\": false\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.0: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.0",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "npcs",
+            "op": "create",
+            "op_id": "op_create_npc_guide",
+            "patch": {
+              "active_dialogue_id": "dlg_keeper_intro",
+              "allowed_behaviors": [
+                "idle",
+                "talk"
+              ],
+              "archetype_prefab": "npc_guard",
+              "default_position": {
+                "x": 2,
+                "y": 3
+              },
+              "faction": "sanctuary",
+              "goals": [
+                "指引迷途者踏上收集四宝珠的旅途",
+                "守护圣殿的古老秘密"
+              ],
+              "home_region_id": "reg_sanctuary",
+              "id": "npc_sanctuary_keeper",
+              "inventory_stock": [],
+              "name": "守祠人·艾兰",
+              "personality": "沉静而恳切，对四宝珠的传说知之甚详",
+              "relationships": {},
+              "role": "圣殿守护者"
+            },
+            "reason": "开场后需要一位在圣殿中指引主线方向的 NPC，承载宝珠线索对话。",
+            "target_id": "npc_sanctuary_keeper",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.1: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.1",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "dialogues",
+            "op": "create",
+            "op_id": "op_create_dlg_keeper",
+            "patch": {
+              "entry_node": "start",
+              "id": "dlg_keeper_intro",
+              "nodes": {
+                "farewell": {
+                  "choices": [],
+                  "text": "愿圣殿的微光与你同行。当四颗宝珠齐聚，世界便有望重归安宁。"
+                },
+                "start": {
+                  "choices": [
+                    {
+                      "id": "c_ask_where",
+                      "next_node": "where",
+                      "text": "宝珠在哪里？"
+                    },
+                    {
+                      "id": "c_ready",
+                      "next_node": "farewell",
+                      "text": "我这就出发。"
+                    }
+                  ],
+                  "text": "你醒了。圣殿之声应该已经把那个沉重的使命交给了你——火、水、风、土，四颗宝珠，缺一不可。"
+                },
+                "where": {
+                  "choices": [
+                    {
+                      "effects": [
+                        {
+                          "key": "keeper_told_east_path",
+                          "op": "set_flag",
+                          "value": true
+                        }
+                      ],
+                      "id": "c_go_east",
+                      "next_node": "farewell",
+                      "text": "我先去低语原野看看。"
+                    }
+                  ],
+                  "text": "四颗宝珠散落在世界各处。往北穿过圣殿之门便是低语原野，土之宝珠的气息就在那里——但原野上盘踞着危险的尖刺怪。"
+                }
+              },
+              "speaker_npc_id": "npc_sanctuary_keeper"
+            },
+            "reason": "为向导 NPC 提供交代四宝珠与第一段旅程的对话。",
+            "target_id": "dlg_keeper_intro",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.2: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.2",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "regions",
+            "op": "update",
+            "op_id": "op_update_region_sanctuary",
+            "patch": {
+              "exits": {
+                "exit_to_whisper_field": {
+                  "entry_coords": {
+                    "x": 3,
+                    "y": 1
+                  },
+                  "target_region_id": "reg_whisper_field",
+                  "target_spawn": {
+                    "x": 1,
+                    "y": 3
+                  }
+                }
+              }
+            },
+            "reason": "在圣殿已验证的可用格（3,1）开辟通往低语原野的出口，使主线可实际推进且不占用已占用格。",
+            "target_id": "reg_sanctuary",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.3: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.3",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "regions",
+            "op": "create",
+            "op_id": "op_create_region_whisper_field",
+            "patch": {
+              "description": "圣殿之外的开阔原野，风穿过荒草发出低语。据说土之宝珠的气息沉睡在这片土地深处。",
+              "exits": {
+                "exit_to_sanctuary": {
+                  "entry_coords": {
+                    "x": 1,
+                    "y": 3
+                  },
+                  "target_region_id": "reg_sanctuary",
+                  "target_spawn": {
+                    "x": 3,
+                    "y": 1
+                  }
+                }
+              },
+              "grid_size": {
+                "height": 12,
+                "width": 12
+              },
+              "id": "reg_whisper_field",
+              "managed_by": "llm_generated",
+              "name": "低语原野",
+              "poi_anchors": {
+                "poi_whisper_ambush": {
+                  "label": "尖刺怪出没处",
+                  "x": 5,
+                  "y": 6
+                },
+                "poi_whisper_chest": {
+                  "label": "原野宝箱",
+                  "x": 8,
+                  "y": 8
+                },
+                "poi_whisper_earthmark": {
+                  "label": "土之气息",
+                  "x": 10,
+                  "y": 2
+                }
+              },
+              "region_type": "wilderness",
+              "spatial_layout": {
+                "layout_template": "open_chamber"
+              },
+              "spawn_point": {
+                "x": 1,
+                "y": 3
+              },
+              "tile_theme": "ground_tileset"
+            },
+            "reason": "为主线第一颗宝珠提供可探索的野外区域，并含返回圣殿的出口。",
+            "target_id": "reg_whisper_field",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.4: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.4",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "encounters",
+            "op": "create",
+            "op_id": "op_create_encounter_whisper",
+            "patch": {
+              "enemies": [
+                {
+                  "archetype_prefab": "spike_spin",
+                  "count": 2,
+                  "damage": 2,
+                  "hp": 6
+                }
+              ],
+              "id": "enc_whisper_spikes",
+              "leader_npc_id": null,
+              "loot_table": [
+                "item_key"
+              ],
+              "region_id": "reg_whisper_field",
+              "trigger_anchor": "poi_whisper_ambush"
+            },
+            "reason": "为低语原野提供敌人遭遇，守卫探索路线与钥匙掉落。",
+            "target_id": "enc_whisper_spikes",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.5: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.5",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "quests",
+            "op": "create",
+            "op_id": "op_create_quest_orbs",
+            "patch": {
+              "description": "守祠人·艾兰揭示了四宝珠的传说。先前往低语原野，寻找土之宝珠的下落。",
+              "giver_npc_id": "npc_sanctuary_keeper",
+              "id": "quest_gather_orbs",
+              "objectives": {
+                "obj_clear_spikes": {
+                  "completion_condition": {
+                    "encounter_id": "enc_whisper_spikes",
+                    "predicate": "encounter_defeated"
+                  },
+                  "description": "击败原野上的尖刺怪"
+                },
+                "obj_reach_field": {
+                  "completion_condition": {
+                    "predicate": "in_region",
+                    "region_id": "reg_whisper_field"
+                  },
+                  "description": "抵达低语原野"
+                }
+              },
+              "optional": false,
+              "prerequisite_quest_ids": [],
+              "rewards": {
+                "gold": 20,
+                "items": [
+                  "item_key"
+                ]
+              },
+              "status": "active",
+              "title": "四宝珠之誓"
+            },
+            "reason": "将开场使命正式化为可追踪的任务，首个目标为找到土之宝珠。",
+            "target_id": "quest_gather_orbs",
+            "task_id": "g1"
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.6: Unable to extract tag using discriminator 'kind'",
+        "path": "operations.6",
+        "details": {
+          "type": "union_tag_not_found",
+          "input": {
+            "agent_id": "single_agent_baseline",
+            "domain": "world_events",
+            "op": "create",
+            "op_id": "op_create_we_whisper_rumor",
+            "patch": {
+              "affected_npc_ids": [],
+              "affected_region_ids": [
+                "reg_whisper_field"
+              ],
+              "delay_turns": 0,
+              "description": "踏足低语原野后，风中的低语变得清晰：土之宝珠的气息正从原野深处苏醒。",
+              "effects": [
+                {
+                  "key": "earth_orb_rumor_heard",
+                  "op": "set_flag",
+                  "value": true
+                }
+              ],
+              "id": "we_earth_orb_rumor",
+              "status": "active",
+              "title": "土之低语",
+              "trigger_condition": {
+                "predicate": "in_region",
+                "region_id": "reg_whisper_field"
+              }
+            },
+            "reason": "当玩家进入低语原野时触发事件，提示土之宝珠线索并推进叙事。",
+            "target_id": "we_earth_orb_rumor",
+            "task_id": "g1"
+          }
+        }
+      }
+    ],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "c28be533-e01a-4777-ab94-cdd22c41e9ed",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797318460,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "d7618440cc8847fe903b67b702377c07",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "FAILED",
+        "error_class": "SCHEMA_VIOLATION",
+        "error_message": "7 contract error(s): model_output.operations.0: Unable to extract tag using discriminator 'kind'",
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10205,
+          "output_tokens": 2389,
+          "total_tokens": 12594,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2389,
+          "prompt_tokens": 10205,
+          "total_tokens": 12594,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 3421
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003933804,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.005,
+          "retry_wait_ms": 0.0,
+          "request_ms": 12650.328,
+          "extraction_ms": null,
+          "validation_ms": 0.951
+        },
+        "started_at_utc": "2026-12-15T07:07:40.388+00:00",
+        "effective_params": {
+          "max_tokens": 4096
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 4096,
+      "max_context_tokens": null,
+      "request_timeout_s": 35.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 4096
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:b94325ad59e8a5f1c51200534cb29544b23c334e670f865a95e1bedc1a9f29e2"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 34759,
+      "utf8_bytes": 36860,
+      "estimated_tokens": 34791
+    },
+    "timings_ms": {
+      "total": 12653.39
+    },
+    "parsed": null
+  },
+  "budget": {
+    "budget_id": "56de9a808d9f8153cdf5d043_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 35.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.024,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 12.674476,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10205,
+    "output_tokens_used": 2389,
+    "total_tokens_used": 12594,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003933804,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "INVALID_MODEL_OUTPUT",
+  "request_id": "56de9a808d9f8153cdf5d043_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+  "generation_source": {
+    "label": "EXPERIMENT_REAL_MODEL_OUTPUT",
+    "experiment_arm": "feedback_full",
+    "case": 1
+  }
+}

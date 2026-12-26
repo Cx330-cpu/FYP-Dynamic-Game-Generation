@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "generation_mode": "SYNTHETIC_TECHNICAL_EXAMPLE_NOT_ACTUAL_LLM_OUTPUT",
+  "observation_id": "obs_0002",
+  "base_world_version": 2,
+  "no_update_needed": false,
+  "objective_seeds": [
+    "reg_whispering_ruins",
+    "npc_bandit_kestrel",
+    "dlg_kestrel_confront",
+    "item_ancient_seal",
+    "flag:kestrel_spared_and_paid",
+    "quest_recover_seal"
+  ],
+  "direct_impacts": [
+    {
+      "entity_id": "npc_bandit_kestrel",
+      "domain": "npcs",
+      "evidence_refs": [
+        "obs_0002.player_actions[1]",
+        "flag:kestrel_spared_and_paid"
+      ],
+      "rationale": "Kestrel accepted 30 gold and struck a peaceful deal instead of fighting."
+    },
+    {
+      "entity_id": "dlg_kestrel_confront",
+      "domain": "dialogues",
+      "evidence_refs": [
+        "obs_0002.player_actions[1]"
+      ],
+      "rationale": "Confrontation dialogue is now obsolete after deal completion."
+    },
+    {
+      "entity_id": "quest_recover_seal",
+      "domain": "quests",
+      "evidence_refs": [
+        "obs_0002.committed_engine_outcomes.quest_progress_changed[0]"
+      ],
+      "rationale": "Objective obj_obtain_seal completed peacefully; obj_return_rowan remains active."
+    }
+  ],
+  "indirect_impacts": [
+    {
+      "entity_id": "enc_ruins_bandits",
+      "domain": "encounters",
+      "hop_distance": 1,
+      "via_edge_ids": [
+        "e25"
+      ],
+      "rationale": "Encounter is led_by npc_bandit_kestrel; keeping bandits hostile contradicts the paid truce."
+    },
+    {
+      "entity_id": "reg_whispering_ruins",
+      "domain": "regions",
+      "hop_distance": 1,
+      "via_edge_ids": [
+        "e13"
+      ],
+      "rationale": "Kestrel's n_deal line reveals a hidden Sunken Smuggler Shrine beneath poi_mossy_arch."
+    },
+    {
+      "entity_id": "npc_elder_rowan",
+      "domain": "npcs",
+      "hop_distance": 2,
+      "via_edge_ids": [
+        "e06",
+        "e20"
+      ],
+      "rationale": "Rowan is hostile to Kestrel and awaits the seal; his active dialogue must handle peaceful delivery and set seal_delivered_to_rowan."
+    },
+    {
+      "entity_id": "dlg_maren_watch",
+      "domain": "dialogues",
+      "hop_distance": 1,
+      "via_edge_ids": [
+        "e_sem_01"
+      ],
+      "rationale": "Implicit narrative link: Maren still warns of imminent raid, though news has not yet reached Oakwatch."
+    }
+  ],
+  "recommended_updates": [
+    {
+      "entity_id": "reg_whispering_ruins",
+      "domain": "regions",
+      "action": "update",
+      "target_fields": [
+        "exits.exit_down_shrine"
+      ],
+      "certainty_level": "high",
+      "rationale": "Add exit at poi_mossy_arch leading to newly revealed Sunken Smuggler Shrine."
+    },
+    {
+      "entity_id": "enc_ruins_bandits",
+      "domain": "encounters",
+      "action": "deactivate",
+      "target_fields": [
+        "status"
+      ],
+      "certainty_level": "high",
+      "rationale": "Deactivate hostile camp encounter while preserving definition for history."
+    },
+    {
+      "entity_id": "npc_bandit_kestrel",
+      "domain": "npcs",
+      "action": "update",
+      "target_fields": [
+        "role",
+        "active_dialogue_id",
+        "npc_runtime.disposition_to_player",
+        "npc_runtime.affinity_to_player"
+      ],
+      "certainty_level": "high",
+      "rationale": "Transition Kestrel from antagonist_leader to neutral informant with post-deal dialogue."
+    },
+    {
+      "entity_id": "npc_elder_rowan",
+      "domain": "npcs",
+      "action": "update",
+      "target_fields": [
+        "active_dialogue_id"
+      ],
+      "certainty_level": "high",
+      "rationale": "Point Rowan to new dialogue acknowledging peaceful bargain and enabling seal delivery."
+    }
+  ],
+  "new_entities_to_create": [
+    {
+      "temp_id": "$tmp_reg_smuggler_shrine",
+      "domain": "regions",
+      "purpose": "Hidden subterranean shrine beneath poi_mossy_arch."
+    },
+    {
+      "temp_id": "$tmp_item_sunstone_key",
+      "domain": "items",
+      "purpose": "Quest item referenced by Kestrel's secret."
+    },
+    {
+      "temp_id": "$tmp_enc_shrine_warden",
+      "domain": "encounters",
+      "purpose": "Guardian encounter protecting the Sunstone Key inside the shrine."
+    },
+    {
+      "temp_id": "$tmp_dlg_rowan_truce",
+      "domain": "dialogues",
+      "purpose": "Rowan's reaction to the truce and seal hand-in effect."
+    },
+    {
+      "temp_id": "$tmp_dlg_kestrel_ally",
+      "domain": "dialogues",
+      "purpose": "Kestrel's post-deal informant dialogue."
+    },
+    {
+      "temp_id": "$tmp_quest_shrine_pact",
+      "domain": "quests",
+      "purpose": "Executable follow-up quest to explore the shrine and claim the Sunstone Key."
+    },
+    {
+      "temp_id": "$tmp_evt_truce_rumor",
+      "domain": "world_events",
+      "purpose": "World event recording rumors of the Oakwatch-Kestrel bargain."
+    }
+  ],
+  "inspect_only_entities": [
+    {
+      "entity_id": "quest_recover_seal",
+      "domain": "quests",
+      "reason": "Existing completion conditions remain valid once dlg_rowan_truce sets seal_delivered_to_rowan."
+    },
+    {
+      "entity_id": "evt_ruins_seal_missing",
+      "domain": "world_events",
+      "reason": "Seal is not yet delivered to Oakwatch; keep active until hand-in."
+    },
+    {
+      "entity_id": "npc_scout_maren",
+      "domain": "npcs",
+      "reason": "News of the truce in the ruins has not yet reached Oakwatch gate."
+    },
+    {
+      "entity_id": "dlg_maren_watch",
+      "domain": "dialogues",
+      "reason": "Checked via candidate_semantic edge e_sem_01; no immediate contradiction before player returns to hub."
+    }
+  ],
+  "preserved_entities": [
+    "reg_hub_oakwatch",
+    "npc_smith_talia",
+    "dlg_talia_shop",
+    "quest_forge_ore",
+    "item_iron_blade",
+    "item_healing_herb",
+    "item_copper_ore",
+    "enc_forest_slimes"
+  ],
+  "uncertain_candidates": [
+    {
+      "entity_id": "dlg_maren_watch",
+      "domain": "dialogues",
+      "uncertainty_reason": "Optional narrative update depending on whether rumors travel instantaneously to the hub.",
+      "conservative_policy": "inspect_only"
+    }
+  ]
+}

@@ -1,0 +1,2642 @@
+{
+  "opening_attempt": 2,
+  "uncapped_opening": false,
+  "experiment": {
+    "arm": "feedback_patch",
+    "case": 14,
+    "archived_first_attempt": false,
+    "under_test": true
+  },
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:93939292244532f76328d0a364c309629a1976b63fb6ef2eba6d58f58033ea41",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "5a9627e1e7e3459b871da5397a1eb7dc",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场目标已确立（集齐四宝珠）。为序章圣殿补充可玩的后续内容：一位圣殿守护者NPC与引导对话（指出四条宝珠线索与去向）、通向四片宝珠区域的出口、以及一个明确的起点区域——火之宝珠所在的余烬洞窟，并在其中放置遭遇与进入占位，使玩家能沿主线推进。",
+      "operations": [
+        {
+          "op_id": "op_g1_001_create_npc_elder",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个引导者来承接开场并指引四宝珠方向",
+          "patch": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·艾莲",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而温和，对远古传说怀有敬畏",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "goals": [
+              "守望圣殿",
+              "指引勇者寻找四颗宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_g1_002_create_dlg_keeper",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守护者提供对话，说明四宝珠所在地并给予第一把钥匙",
+          "patch": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+                "choices": [
+                  {
+                    "id": "ask_path",
+                    "text": "它们分别在何处？",
+                    "next_node": "paths"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "paths": {
+                "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+                "choices": [
+                  {
+                    "id": "take_key",
+                    "text": "收下钥匙",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      }
+                    ],
+                    "next_node": null
+                  },
+                  {
+                    "id": "decline",
+                    "text": "我自有办法。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_003_update_reg_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章圣殿开出通往余烬洞窟的出口，让主线可推进",
+          "patch": {
+            "exits": {
+              "exit_to_ember_hollow": {
+                "target_region_id": "reg_ember_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_004_create_reg_ember_hollow",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_hollow",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之宝珠所在的第一个探索区域",
+          "patch": {
+            "id": "reg_ember_hollow",
+            "name": "余烬洞窟",
+            "region_type": "dungeon",
+            "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "poi_anchors": {
+              "anchor_ember_guard": {
+                "x": 5,
+                "y": 4,
+                "label": "灼热守卫"
+              }
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_005_create_enc_ember",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_hollow_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为洞窟提供一场守卫战斗，作为获得火之宝珠的前置",
+          "patch": {
+            "id": "enc_ember_hollow_guard",
+            "region_id": "reg_ember_hollow",
+            "trigger_anchor": "anchor_ember_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          }
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\"op_id\":\"op_g1_003_update_reg_sanctuary\",\"exit_id\":\"exit_to_ember_hollow\",\"x\":3,\"y\":1}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "11627661-5519-4416-988d-603219b534c5",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797318603,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "5a9627e1e7e3459b871da5397a1eb7dc",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9563,
+          "output_tokens": 34,
+          "total_tokens": 9597,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 9563,
+          "total_tokens": 9597,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 2779
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.000915204,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 994.716,
+          "extraction_ms": null,
+          "validation_ms": 0.253
+        },
+        "started_at_utc": "2026-12-15T07:10:03.167+00:00",
+        "effective_params": {
+          "max_tokens": 4096
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 4096,
+      "max_context_tokens": null,
+      "request_timeout_s": 35.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 4096
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "ExitPatch",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:c249c1e0573ed51a5e8b0a732dc35432c7a5538d9e37290e9b65eebb49f18ae8"
+    },
+    "output_contract": "ExitPatch",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33200,
+      "utf8_bytes": 34753,
+      "estimated_tokens": 33232
+    },
+    "timings_ms": {
+      "total": 995.331
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场目标已确立（集齐四宝珠）。为序章圣殿补充可玩的后续内容：一位圣殿守护者NPC与引导对话（指出四条宝珠线索与去向）、通向四片宝珠区域的出口、以及一个明确的起点区域——火之宝珠所在的余烬洞窟，并在其中放置遭遇与进入占位，使玩家能沿主线推进。",
+      "operations": [
+        {
+          "op_id": "op_g1_001_create_npc_elder",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_keeper",
+          "patch": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·艾莲",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而温和，对远古传说怀有敬畏",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "goals": [
+              "守望圣殿",
+              "指引勇者寻找四颗宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个引导者来承接开场并指引四宝珠方向",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_002_create_dlg_keeper",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "patch": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+                "choices": [
+                  {
+                    "id": "ask_path",
+                    "text": "它们分别在何处？",
+                    "next_node": "paths"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "paths": {
+                "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+                "choices": [
+                  {
+                    "id": "take_key",
+                    "text": "收下钥匙",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      }
+                    ],
+                    "next_node": null
+                  },
+                  {
+                    "id": "decline",
+                    "text": "我自有办法。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守护者提供对话，说明四宝珠所在地并给予第一把钥匙",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_003_update_reg_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_ember_hollow": {
+                "target_region_id": "reg_ember_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章圣殿开出通往余烬洞窟的出口，让主线可推进",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_004_create_reg_ember_hollow",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_hollow",
+          "patch": {
+            "id": "reg_ember_hollow",
+            "name": "余烬洞窟",
+            "region_type": "dungeon",
+            "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "poi_anchors": {
+              "anchor_ember_guard": {
+                "x": 5,
+                "y": 4,
+                "label": "灼热守卫"
+              }
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之宝珠所在的第一个探索区域",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_005_create_enc_ember",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_hollow_guard",
+          "patch": {
+            "id": "enc_ember_hollow_guard",
+            "region_id": "reg_ember_hollow",
+            "trigger_anchor": "anchor_ember_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为洞窟提供一场守卫战斗，作为获得火之宝珠的前置",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "b0": {
+    "generation_intent": "开场目标已确立（集齐四宝珠）。为序章圣殿补充可玩的后续内容：一位圣殿守护者NPC与引导对话（指出四条宝珠线索与去向）、通向四片宝珠区域的出口、以及一个明确的起点区域——火之宝珠所在的余烬洞窟，并在其中放置遭遇与进入占位，使玩家能沿主线推进。",
+    "operations": [
+      {
+        "op_id": "op_g1_001_create_npc_elder",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_sanctuary_keeper",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "圣殿需要一个引导者来承接开场并指引四宝珠方向",
+        "patch": {
+          "id": "npc_sanctuary_keeper",
+          "name": "圣殿守护者·艾莲",
+          "role": "圣殿守护者",
+          "faction": "sanctuary",
+          "archetype_prefab": "npc_villager",
+          "personality": "沉静而温和，对远古传说怀有敬畏",
+          "home_region_id": "reg_sanctuary",
+          "default_position": {
+            "x": 3,
+            "y": 3
+          },
+          "active_dialogue_id": "dlg_sanctuary_keeper",
+          "allowed_behaviors": [
+            "talk"
+          ],
+          "goals": [
+            "守望圣殿",
+            "指引勇者寻找四颗宝珠"
+          ],
+          "inventory_stock": [],
+          "relationships": {}
+        }
+      },
+      {
+        "op_id": "op_g1_002_create_dlg_keeper",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctuary_keeper",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为守护者提供对话，说明四宝珠所在地并给予第一把钥匙",
+        "patch": {
+          "id": "dlg_sanctuary_keeper",
+          "speaker_npc_id": "npc_sanctuary_keeper",
+          "entry_node": "root",
+          "nodes": {
+            "root": {
+              "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+              "choices": [
+                {
+                  "id": "ask_path",
+                  "text": "它们分别在何处？",
+                  "next_node": "paths"
+                },
+                {
+                  "id": "leave",
+                  "text": "我明白了，这就出发。",
+                  "next_node": null
+                }
+              ]
+            },
+            "paths": {
+              "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+              "choices": [
+                {
+                  "id": "take_key",
+                  "text": "收下钥匙",
+                  "effects": [
+                    {
+                      "op": "give_item",
+                      "item_id": "item_key",
+                      "quantity": 1
+                    }
+                  ],
+                  "next_node": null
+                },
+                {
+                  "id": "decline",
+                  "text": "我自有办法。",
+                  "next_node": null
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_003_update_reg_sanctuary",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为序章圣殿开出通往余烬洞窟的出口，让主线可推进",
+        "patch": {
+          "exits": {
+            "exit_to_ember_hollow": {
+              "target_region_id": "reg_ember_hollow",
+              "entry_coords": {
+                "x": 3,
+                "y": 1
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 2
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_004_create_reg_ember_hollow",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_ember_hollow",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "火之宝珠所在的第一个探索区域",
+        "patch": {
+          "id": "reg_ember_hollow",
+          "name": "余烬洞窟",
+          "region_type": "dungeon",
+          "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 2,
+            "y": 2
+          },
+          "managed_by": "llm_generated",
+          "spatial_layout": {
+            "layout_template": "open_chamber"
+          },
+          "poi_anchors": {
+            "anchor_ember_guard": {
+              "x": 5,
+              "y": 4,
+              "label": "灼热守卫"
+            }
+          },
+          "exits": {
+            "exit_back_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 3,
+                "y": 4
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_g1_005_create_enc_ember",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_ember_hollow_guard",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为洞窟提供一场守卫战斗，作为获得火之宝珠的前置",
+        "patch": {
+          "id": "enc_ember_hollow_guard",
+          "region_id": "reg_ember_hollow",
+          "trigger_anchor": "anchor_ember_guard",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": []
+        }
+      }
+    ],
+    "runtime_adjustments": [],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 6.869,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2_ff70cb36a874",
+      "bundle_id": "b0_d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "nodes.paths.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "nodes.paths.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_keeper",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_002_create_dlg_keeper",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_001_create_npc_elder",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_keeper",
+          "reader_operation": "op_g1_002_create_dlg_keeper",
+          "writer_operation": "op_g1_001_create_npc_elder",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_003_update_reg_sanctuary",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_g1_004_create_reg_ember_hollow",
+          "writer_operation": "op_g1_003_update_reg_sanctuary",
+          "field_path": "exits.exit_to_ember_hollow.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "exits.exit_back_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "poi_anchors.anchor_ember_guard.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_hollow",
+          "reader_operation": "op_g1_005_create_enc_ember",
+          "writer_operation": "op_g1_004_create_reg_ember_hollow",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.193,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.017,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.325,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.119,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.125,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.151,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.079,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场目标已确立（集齐四宝珠）。为序章圣殿补充可玩的后续内容：一位圣殿守护者NPC与引导对话（指出四条宝珠线索与去向）、通向四片宝珠区域的出口、以及一个明确的起点区域——火之宝珠所在的余烬洞窟，并在其中放置遭遇与进入占位，使玩家能沿主线推进。",
+      "operations": [
+        {
+          "op_id": "op_g1_001_create_npc_elder",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个引导者来承接开场并指引四宝珠方向",
+          "patch": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·艾莲",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而温和，对远古传说怀有敬畏",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "goals": [
+              "守望圣殿",
+              "指引勇者寻找四颗宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_g1_002_create_dlg_keeper",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守护者提供对话，说明四宝珠所在地并给予第一把钥匙",
+          "patch": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+                "choices": [
+                  {
+                    "id": "ask_path",
+                    "text": "它们分别在何处？",
+                    "next_node": "paths"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "paths": {
+                "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+                "choices": [
+                  {
+                    "id": "take_key",
+                    "text": "收下钥匙",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      }
+                    ],
+                    "next_node": null
+                  },
+                  {
+                    "id": "decline",
+                    "text": "我自有办法。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_003_update_reg_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章圣殿开出通往余烬洞窟的出口，让主线可推进",
+          "patch": {
+            "exits": {
+              "exit_to_ember_hollow": {
+                "target_region_id": "reg_ember_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_004_create_reg_ember_hollow",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_hollow",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之宝珠所在的第一个探索区域",
+          "patch": {
+            "id": "reg_ember_hollow",
+            "name": "余烬洞窟",
+            "region_type": "dungeon",
+            "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "poi_anchors": {
+              "anchor_ember_guard": {
+                "x": 5,
+                "y": 4,
+                "label": "灼热守卫"
+              }
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_005_create_enc_ember",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_hollow_guard",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为洞窟提供一场守卫战斗，作为获得火之宝珠的前置",
+          "patch": {
+            "id": "enc_ember_hollow_guard",
+            "region_id": "reg_ember_hollow",
+            "trigger_anchor": "anchor_ember_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          }
+        }
+      ],
+      "runtime_adjustments": [],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_g1_001_create_npc_elder",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_keeper",
+          "patch": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·艾莲",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而温和，对远古传说怀有敬畏",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "goals": [
+              "守望圣殿",
+              "指引勇者寻找四颗宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "圣殿需要一个引导者来承接开场并指引四宝珠方向",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_002_create_dlg_keeper",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_keeper",
+          "patch": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+                "choices": [
+                  {
+                    "id": "ask_path",
+                    "text": "它们分别在何处？",
+                    "next_node": "paths"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "paths": {
+                "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+                "choices": [
+                  {
+                    "id": "take_key",
+                    "text": "收下钥匙",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      }
+                    ],
+                    "next_node": null
+                  },
+                  {
+                    "id": "decline",
+                    "text": "我自有办法。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守护者提供对话，说明四宝珠所在地并给予第一把钥匙",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_003_update_reg_sanctuary",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_ember_hollow": {
+                "target_region_id": "reg_ember_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章圣殿开出通往余烬洞窟的出口，让主线可推进",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_004_create_reg_ember_hollow",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_ember_hollow",
+          "patch": {
+            "id": "reg_ember_hollow",
+            "name": "余烬洞窟",
+            "region_type": "dungeon",
+            "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "managed_by": "llm_generated",
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "poi_anchors": {
+              "anchor_ember_guard": {
+                "x": 5,
+                "y": 4,
+                "label": "灼热守卫"
+              }
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "火之宝珠所在的第一个探索区域",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_005_create_enc_ember",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_hollow_guard",
+          "patch": {
+            "id": "enc_ember_hollow_guard",
+            "region_id": "reg_ember_hollow",
+            "trigger_anchor": "anchor_ember_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为洞窟提供一场守卫战斗，作为获得火之宝珠的前置",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [],
+      "temp_id_map": {},
+      "generation_intent": "开场目标已确立（集齐四宝珠）。为序章圣殿补充可玩的后续内容：一位圣殿守护者NPC与引导对话（指出四条宝珠线索与去向）、通向四片宝珠区域的出口、以及一个明确的起点区域——火之宝珠所在的余烬洞窟，并在其中放置遭遇与进入占位，使玩家能沿主线推进。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:ae690bb33da53608bd352ef92645ace09bea4093fbbeab9a4c8e9171eabc06c3",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_ember_hollow": {
+                "target_region_id": "reg_ember_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 2
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_ember_hollow": {
+            "id": "reg_ember_hollow",
+            "name": "余烬洞窟",
+            "region_type": "dungeon",
+            "description": "圣殿东侧被岩浆微光照亮的古老洞窟，热气翻涌，灼热守卫在此徘徊，火之宝珠的封印深处其中。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 2
+            },
+            "exits": {
+              "exit_back_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_ember_guard": {
+                "x": 5,
+                "y": 4,
+                "label": "灼热守卫"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber"
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_keeper": {
+            "id": "npc_sanctuary_keeper",
+            "name": "圣殿守护者·艾莲",
+            "role": "圣殿守护者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_villager",
+            "personality": "沉静而温和，对远古传说怀有敬畏",
+            "home_region_id": "reg_sanctuary",
+            "default_position": {
+              "x": 3,
+              "y": 3
+            },
+            "active_dialogue_id": "dlg_sanctuary_keeper",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守望圣殿",
+              "指引勇者寻找四颗宝珠"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_sanctuary_keeper": {
+            "id": "dlg_sanctuary_keeper",
+            "speaker_npc_id": "npc_sanctuary_keeper",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "圣殿之声已在你心中留下回响。火、水、风、土四颗宝珠散落于四方，唯有齐聚，世界方可免于崩解。",
+                "choices": [
+                  {
+                    "id": "ask_path",
+                    "text": "它们分别在何处？",
+                    "next_node": "paths"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，这就出发。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "paths": {
+                "text": "火之宝珠沉眠于东侧的余烬洞窟，为灼热守卫所守。带上这把钥匙，也许能打开某处封尘之门。",
+                "choices": [
+                  {
+                    "id": "take_key",
+                    "text": "收下钥匙",
+                    "next_node": null,
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_key",
+                        "quantity": 1
+                      }
+                    ]
+                  },
+                  {
+                    "id": "decline",
+                    "text": "我自有办法。",
+                    "next_node": null
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {
+          "enc_ember_hollow_guard": {
+            "id": "enc_ember_hollow_guard",
+            "region_id": "reg_ember_hollow",
+            "trigger_anchor": "anchor_ember_guard",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": []
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        },
+        "npc_runtime": {},
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:ae690bb33da53608bd352ef92645ace09bea4093fbbeab9a4c8e9171eabc06c3",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:74c5654ab41c0ef17827922b976a1f7605c26cb2a35149dc5a9c8d0bece9bd8a",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.046,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "5a9627e1e7e3459b871da5397a1eb7dc",
+      "architecture": "G1",
+      "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2"
+    },
+    "opening_paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_ember_hollow",
+            "target": "reg_ember_hollow"
+          },
+          {
+            "kind": "encounter",
+            "region": "reg_ember_hollow",
+            "id": "enc_ember_hollow_guard"
+          }
+        ]
+      }
+    ]
+  },
+  "opening_playability": {
+    "status": "PATHS_FOUND",
+    "paths": [
+      {
+        "steps": [
+          {
+            "kind": "dialogue",
+            "region": "reg_sanctuary",
+            "id": "npc_sanctuary_keeper",
+            "dialogue": "dlg_sanctuary_keeper",
+            "choices": [
+              {
+                "node": "root",
+                "index": 0,
+                "id": "ask_path"
+              },
+              {
+                "node": "paths",
+                "index": 0,
+                "id": "take_key"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_ember_hollow",
+            "target": "reg_ember_hollow"
+          },
+          {
+            "kind": "encounter",
+            "region": "reg_ember_hollow",
+            "id": "enc_ember_hollow_guard"
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "budget_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 35.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.024,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 1.025846,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9563,
+    "output_tokens_used": 34,
+    "total_tokens_used": 9597,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.000915204,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "d4796eafd021f35b77156de5_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+  "generation_source": {
+    "label": "EXPERIMENT_REAL_MODEL_OUTPUT",
+    "experiment_arm": "feedback_patch",
+    "case": 14
+  }
+}

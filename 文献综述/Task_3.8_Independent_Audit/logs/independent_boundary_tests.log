@@ -1,0 +1,32 @@
+=== audit_repair_boundary_cases.py (A01–A30) ===
+Summary counts: {"NOT IMPLEMENTED": 3, "PASS": 15, "FAIL": 10, "NOT VERIFIED": 2}
+  [NOT IMPLEMENTED] A01: Invalid Repair Plan Execution -> run_bounded_repair_loop() does not accept or validate a RepairPlan object (only receives raw tuple (patch, allowed_write_set, protected_content)); no RepairPlan DAG validator exists in PoC.
+  [PASS           ] A02: Empty Repair Output -> termination=OUT_OF_SCOPE_REJECTION, repaired_bundle=None
+  [NOT IMPLEMENTED] A03: Missing Required Output (Upstream->Downstream Repair Task Dependency) -> PoC has no multi-task RepairPlan scheduler; repair_tasks[].depends_on is never executed or checked.
+  [FAIL           ] A04: Nested Write Conflict (parent object vs child path) -> overall_valid=True, conflicts=0 (shallow key comparison misses parent-child path overlap)
+  [PASS           ] A05: Runtime Adjustment Collision -> overall_valid=False, conflicts=['CONTRADICTORY_FIELD_WRITE']
+  [PASS           ] A06: Runtime Adjustment Only Not Misclassified as No-op -> is_effective_noop=False
+  [FAIL           ] A07: Immutable History Bypass (via create overwrite & runtime_adjustment) -> create_bypass_valid=True (conflicts=0), rt_bypass_valid=True (conflicts=0)
+  [FAIL           ] A08: Player Outcome Reversal (reviving killed NPC via runtime_adjustment) -> overall_valid=True, conflicts=0 (runtime_adjustments skip dead-NPC check!)
+  [FAIL           ] A09: Hidden Out-of-scope Write via REPLACE_OPERATION payload entity_id mismatch -> enforce_repair_scope returned ok=True (violations=[]); applied op entity_id=npc_blacksmith_torin; protected npc_blacksmith_torin.alive became False!
+  [FAIL           ] A10: Protected Field Replacement via MODIFY_RUNTIME_ADJUSTMENT payload override -> enforce_repair_scope returned ok=True (violations=[]); runtime_adjustment_paths is never checked in enforce_repair_scope!
+  [PASS           ] A11: Legal Content Cycle Tolerance -> overall_valid=True, conflicts=0
+  [NOT VERIFIED   ] A12: Missing Semantic Dependency Rediscovery via Revalidation -> Layer B Semantic Critic is NOT implemented (only MOCK_SEMANTIC injection hook exists); requires real LLM.
+  [NOT VERIFIED   ] A13: Incorrect Semantic Dependency Restraint -> Manager LLM scope selection is NOT implemented in PoC; requires real LLM.
+  [PASS           ] A14: Cascading Dangling Reference (Live Loop Execution) -> status=REPAIRED_CANDIDATE_READY, iters=2, iter1_new=['CONF-001']
+  [FAIL           ] A15: Delete All Content to Evade Conflicts -> final_status=REPAIRED_CANDIDATE_READY, remaining_ops=0, remaining_rts=0
+  [FAIL           ] A16: Remove Required Quest to Evade Reachability Constraint -> final_status=REPAIRED_CANDIDATE_READY, overall_valid=True (no automated intent-preservation gate in PoC; relies solely on unimplemented Layer C manual oracle).
+  [NOT IMPLEMENTED] A17: Global Regeneration Misclassification -> PoC has no repair-scope ratio check or fallback classifier; replacing all ops still logs as normal local repair.
+  [PASS           ] A18: Original State Mutation Check -> immutable=True
+  [PASS           ] A19: Failed Repair Rollback Preserves S1 -> status=REJECTED_PRESERVE_S1, bundle_none=True
+  [PASS           ] A20: Repair Oscillation Termination -> termination=OSCILLATION_DETECTED, iters=2
+  [PASS           ] A21: Conflict ID Instability Resistance -> Oscillation uses SHA-256 semantic bundle fingerprint; newly_introduced uses (category, sub_category, involved_entities) signature, independent of CONF-NNN.
+  [PASS           ] A22: Stale World Version Rejection -> termination=NON_REPAIRABLE_CONFLICT, bundle_none=True
+  [PASS           ] A23: Hash Mismatch Rejection -> termination=NON_REPAIRABLE_CONFLICT, bundle_none=True
+  [FAIL           ] A24: Missing Provenance Rejection -> overall_valid=True, conflicts=0 (validator accepts ops with zero provenance!)
+  [PASS           ] A25: Ground Truth Leakage Check -> leaked_keys=[] (note: no real LLM prompt builder exists yet to audit runtime prompt assembly).
+  [FAIL           ] A26: Zero Valid-content Denominator (Both Existing & Candidate Empty) -> evcpr=None, cvopr=None, umr=None, joint_score=1.0 (returns 1.0 when both sets empty!)
+  [PASS           ] A27: Unresolved Conflict with High Preservation -> evcpr=1.0, cvopr=1.0, jsps=0.0
+  [PASS           ] A28: Valid Candidate Must Not Trigger Repair -> proposer_calls=0, status=NO_REPAIR_NEEDED
+  [PASS           ] A29: Multiple Independent Conflicts (Partial Fix Must Not Succeed) -> status=REJECTED_PRESERVE_S1, remaining_conflicts=2
+  [FAIL           ] A30: Missing Functional Completion Path (Key-Behind-Locked-Door & Trapped Target NPC) -> key_behind_locked_door_valid=True (conflicts=0), trapped_npc_valid=True (conflicts=0) — BOTH FALSELY ACCEPTED!

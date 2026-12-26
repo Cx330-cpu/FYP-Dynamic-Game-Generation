@@ -1,0 +1,2362 @@
+{
+  "world_context": {
+    "checkpoint_type": "region_transition",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "region_transition",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.current_region_id": {
+          "from": "reg_sanctuary",
+          "to": "reg_west_passage"
+        },
+        "runtime_state.player_state.position": {
+          "from": {
+            "x": 3,
+            "y": 5
+          },
+          "to": {
+            "x": 2,
+            "y": 6
+          }
+        }
+      },
+      "observation_id": "obs_000002",
+      "region_id": "reg_west_passage",
+      "summary": "玩家从序章圣殿前往曦光回廊",
+      "target_ids": [
+        "exit_sanctuary_to_west_passage",
+        "reg_west_passage"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_ake_intro": {
+            "entry_node": "greet",
+            "id": "dlg_ake_intro",
+            "nodes": {
+              "answer_door": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "flag_west_passage_door_ready",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "exit_id": "exit_west_passage_to_ember_outpost",
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage"
+                      }
+                    ],
+                    "id": "open_door_2",
+                    "next_node": "door_open",
+                    "text": "请解开封印。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "back_2",
+                    "next_node": "greet",
+                    "text": "稍后再说。"
+                  }
+                ],
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。"
+              },
+              "answer_orb": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "flag_west_passage_door_ready",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "exit_id": "exit_west_passage_to_ember_outpost",
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage"
+                      }
+                    ],
+                    "id": "open_door",
+                    "next_node": "door_open",
+                    "text": "请为我打开封印门。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "back",
+                    "next_node": "greet",
+                    "text": "我再想想。"
+                  }
+                ],
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。"
+              },
+              "door_open": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "thanks",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "封印已解。向东去吧，愿火光指引你。"
+              },
+              "greet": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "ask_orb",
+                    "next_node": "answer_orb",
+                    "text": "火之宝珠在哪里？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "ask_door",
+                    "next_node": "answer_door",
+                    "text": "那扇封印门后是什么？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "leave",
+                    "next_node": null,
+                    "text": "我明白了，告辞。"
+                  }
+                ],
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。"
+              }
+            },
+            "speaker_npc_id": "npc_ake",
+            "status": "active"
+          }
+        },
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_ake": {
+            "active_dialogue_id": "dlg_ake_intro",
+            "allowed_behaviors": [
+              "dialog"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "home_region_id": "reg_west_passage",
+            "id": "npc_ake",
+            "inventory_stock": [],
+            "name": "守殿人阿恪",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "relationships": {},
+            "role": "圣殿守望者"
+          }
+        },
+        "quests": {},
+        "regions": {
+          "reg_ember_outpost": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。",
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_region_id": "reg_west_passage",
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "label": "余烬篝火",
+                "x": 4,
+                "y": 2
+              }
+            },
+            "region_type": "settlement",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_west_passage",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_west_passage": {
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "exits": {
+              "exit_west_passage_to_ember_outpost": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true,
+                "target_region_id": "reg_ember_outpost",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                }
+              },
+              "exit_west_passage_to_sanctuary": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 11
+            },
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "label": "四色徽记石壁",
+                "x": 7,
+                "y": 2
+              },
+              "poi_west_passage_seal": {
+                "label": "林地封印门",
+                "x": 8,
+                "y": 6
+              }
+            },
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_ake": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "region_id": "reg_west_passage"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_west_passage",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 2,
+            "y": 6
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "flag_west_passage_door_ready": false,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_west_passage",
+            "summary": "玩家从序章圣殿前往曦光回廊",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:fdf135075c733542cbc3ce8f3a183187ef9bc2d84c7e38592a5968241425afed",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "6517134f65174d3d8b37d0a19bf5e120",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs2_track_orb_quest",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_fire_orb_trace",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。",
+          "kind": "standard",
+          "patch": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                }
+              },
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "failure_condition": null
+          }
+        },
+        {
+          "op_id": "op_g1_obs2_create_ember_encounter",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_outpost_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。",
+          "kind": "standard",
+          "patch": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          }
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。",
+          "kind": "standard",
+          "patch": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "label": "焦黑徽记祭台",
+                "x": 6,
+                "y": 3
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_world_event",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_ember_outpost_fire_orb_hint",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。",
+          "kind": "standard",
+          "patch": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "delay_turns": 0,
+            "status": "active",
+            "affected_npc_ids": [],
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "effects": []
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+          "path": "world_flags.flag_fire_orb_hint_seen",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_g1_obs2_track_orb_quest\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_fire_orb_trace\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"quest_fire_orb_trace\",\n        \"title\": \"余烬中的火之宝珠\",\n        \"description\": \"阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。\",\n        \"giver_npc_id\": \"npc_ake\",\n        \"status\": \"active\",\n        \"optional\": false,\n        \"prerequisite_quest_ids\": [],\n        \"objectives\": {\n          \"obj_fire_orb_guardian_defeated\": {\n            \"description\": \"击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。\",\n            \"optional\": false,\n            \"completion_condition\": {\n              \"predicate\": \"encounter_defeated\",\n              \"encounter_id\": \"enc_ember_outpost_guardian\"\n            }\n          },\n          \"obj_fire_orb_acquired\": {\n            \"description\": \"将火之宝珠收入背包。\",\n            \"optional\": false,\n            \"completion_condition\": {\n              \"predicate\": \"has_item\",\n              \"item_id\": \"item_orb_fire\",\n              \"quantity\": 1\n            }\n          }\n        },\n        \"rewards\": {\n          \"gold\": 0,\n          \"items\": []\n        },\n        \"failure_condition\": null\n      }\n    },\n    {\n      \"op_id\": \"op_g1_obs2_create_ember_encounter\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_ember_outpost_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"enc_ember_outpost_guardian\",\n        \"region_id\": \"reg_ember_outpost\",\n        \"trigger_anchor\": \"poi_ember_outpost_campfire\",\n        \"leader_npc_id\": null,\n        \"status\": \"active\",\n        \"enemies\": [\n          {\n            \"archetype_prefab\": \"spike_spin\",\n            \"count\": 1,\n            \"hp\": 8,\n            \"damage\": 1\n          }\n        ],\n        \"loot_table\": [\n          \"item_orb_fire\"\n        ]\n      }\n    },\n    {\n      \"op_id\": \"op_g1_obs2_ember_outpost_update\",\n      \"op\": \"update\",\n      \"domain\": \"regions\",\n      \"target_id\": \"reg_ember_outpost\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"description\": \"林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。\",\n        \"poi_anchors\": {\n          \"poi_ember_outpost_ash_altar\": {\n            \"label\": \"焦黑徽记祭台\",\n            \"x\": 6,\n            \"y\": 3\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_g1_obs2_ember_outpost_world_event\",\n      \"op\": \"create\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"we_ember_outpost_fire_orb_hint\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。\",\n      \"kind\": \"standard\",\n      \"patch\": {\n        \"id\": \"we_ember_outpost_fire_orb_hint\",\n        \"title\": \"余烬中的火光\",\n        \"description\": \"枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。\",\n        \"trigger_condition\": {\n          \"predicate\": \"in_region\",\n          \"region_id\": \"reg_ember_outpost\"\n        },\n        \"delay_turns\": 0,\n        \"status\": \"active\",\n        \"affected_npc_ids\": [],\n        \"affected_region_ids\": [\n          \"reg_ember_outpost\"\n        ],\n        \"effects\": []\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_g1_obs2_fire_orb_flag\",\n      \"path\": \"world_flags.flag_fire_orb_hint_seen\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "9533ac95-89f5-4cfc-bd3e-162e5aab90c4",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1798286429,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "6517134f65174d3d8b37d0a19bf5e120",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9653,
+          "output_tokens": 1402,
+          "total_tokens": 11055,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": 0,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1402,
+          "prompt_tokens": 9653,
+          "total_tokens": 11055,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null,
+            "safety_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 2869
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.002583804,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.003,
+          "retry_wait_ms": 0.0,
+          "request_ms": 5016.533,
+          "extraction_ms": null,
+          "validation_ms": 0.29
+        },
+        "started_at_utc": "2026-12-26T12:00:28.983+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:fdf135075c733542cbc3ce8f3a183187ef9bc2d84c7e38592a5968241425afed"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33296,
+      "utf8_bytes": 34724,
+      "estimated_tokens": 33320
+    },
+    "timings_ms": {
+      "total": 5018.84
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs2_track_orb_quest",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_fire_orb_trace",
+          "patch": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                }
+              },
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "failure_condition": null
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_g1_obs2_create_ember_encounter",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_outpost_guardian",
+          "patch": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "patch": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "label": "焦黑徽记祭台",
+                "x": 6,
+                "y": 3
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_world_event",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_ember_outpost_fire_orb_hint",
+          "patch": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "delay_turns": 0,
+            "status": "active",
+            "affected_npc_ids": [],
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "effects": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+          "path": "world_flags.flag_fire_orb_hint_seen",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_g1_obs2_track_orb_quest",
+        "outputs": [
+          {
+            "operation_id": "op_g1_obs2_track_orb_quest"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_g1_obs2_create_ember_encounter",
+        "outputs": [
+          {
+            "operation_id": "op_g1_obs2_create_ember_encounter"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_g1_obs2_ember_outpost_update",
+        "outputs": [
+          {
+            "operation_id": "op_g1_obs2_ember_outpost_update"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_g1_obs2_ember_outpost_world_event",
+        "outputs": [
+          {
+            "operation_id": "op_g1_obs2_ember_outpost_world_event"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+        "path": "world_flags.flag_fire_orb_hint_seen"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。",
+    "operations": [
+      {
+        "op_id": "op_g1_obs2_track_orb_quest",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_fire_orb_trace",
+        "patch": {
+          "id": "quest_fire_orb_trace",
+          "title": "余烬中的火之宝珠",
+          "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+          "giver_npc_id": "npc_ake",
+          "status": "active",
+          "optional": false,
+          "prerequisite_quest_ids": [],
+          "objectives": {
+            "obj_fire_orb_guardian_defeated": {
+              "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+              "optional": false,
+              "completion_condition": {
+                "predicate": "encounter_defeated",
+                "encounter_id": "enc_ember_outpost_guardian"
+              }
+            },
+            "obj_fire_orb_acquired": {
+              "description": "将火之宝珠收入背包。",
+              "optional": false,
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_orb_fire",
+                "quantity": 1
+              }
+            }
+          },
+          "rewards": {
+            "gold": 0,
+            "items": []
+          },
+          "failure_condition": null
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_g1_obs2_create_ember_encounter",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_ember_outpost_guardian",
+        "patch": {
+          "id": "enc_ember_outpost_guardian",
+          "region_id": "reg_ember_outpost",
+          "trigger_anchor": "poi_ember_outpost_campfire",
+          "leader_npc_id": null,
+          "status": "active",
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 1,
+              "hp": 8,
+              "damage": 1
+            }
+          ],
+          "loot_table": [
+            "item_orb_fire"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_g1_obs2_ember_outpost_update",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_ember_outpost",
+        "patch": {
+          "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+          "poi_anchors": {
+            "poi_ember_outpost_ash_altar": {
+              "label": "焦黑徽记祭台",
+              "x": 6,
+              "y": 3
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_g1_obs2_ember_outpost_world_event",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "we_ember_outpost_fire_orb_hint",
+        "patch": {
+          "id": "we_ember_outpost_fire_orb_hint",
+          "title": "余烬中的火光",
+          "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+          "trigger_condition": {
+            "predicate": "in_region",
+            "region_id": "reg_ember_outpost"
+          },
+          "delay_turns": 0,
+          "status": "active",
+          "affected_npc_ids": [],
+          "affected_region_ids": [
+            "reg_ember_outpost"
+          ],
+          "effects": []
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+        "path": "world_flags.flag_fire_orb_hint_seen",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2"
+  },
+  "validation_ms": 4.053,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3_8c11dd435379",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+      "world_version": 4,
+      "world_state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "enemies",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "leader_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_ember_outpost_guardian",
+          "reader_operation": "op_g1_obs2_track_orb_quest",
+          "writer_operation": "op_g1_obs2_create_ember_encounter",
+          "field_path": "trigger_anchor",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_create_ember_encounter",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_create_ember_encounter",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_create_ember_encounter",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_create_ember_encounter",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_ember_outpost_world_event",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_ember_outpost_world_event",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_ember_outpost_world_event",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_ember_outpost",
+          "reader_operation": "op_g1_obs2_ember_outpost_world_event",
+          "writer_operation": "op_g1_obs2_ember_outpost_update",
+          "field_path": "poi_anchors.poi_ember_outpost_ash_altar.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.168,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.002,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 2.103,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.115,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.031,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.09,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.273,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。",
+      "operations": [
+        {
+          "op_id": "op_g1_obs2_track_orb_quest",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_fire_orb_trace",
+          "patch": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                }
+              },
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "failure_condition": null
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_create_ember_encounter",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_outpost_guardian",
+          "patch": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "patch": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "label": "焦黑徽记祭台",
+                "x": 6,
+                "y": 3
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_world_event",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_ember_outpost_fire_orb_hint",
+          "patch": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "delay_turns": 0,
+            "status": "active",
+            "affected_npc_ids": [],
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "effects": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+          "path": "world_flags.flag_fire_orb_hint_seen",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2",
+      "operations": [
+        {
+          "op_id": "op_g1_obs2_track_orb_quest",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_fire_orb_trace",
+          "patch": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "objectives": {
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                }
+              },
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "optional": false,
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "failure_condition": null
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "建立火之宝珠追踪任务，使玩家在枯林前哨击败守卫后获得可检测的任务目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_create_ember_encounter",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_ember_outpost_guardian",
+          "patch": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在枯林前哨可步行的篝火锚点设置守卫战斗，作为火之宝珠的获取途径。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_update",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_ember_outpost",
+          "patch": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "label": "焦黑徽记祭台",
+                "x": 6,
+                "y": 3
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "扩展枯林前哨的可探索内容与描述，使新增守卫和任务线索与地形一致，并新增描述性 POI 锚点。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_g1_obs2_ember_outpost_world_event",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_ember_outpost_fire_orb_hint",
+          "patch": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "delay_turns": 0,
+            "status": "active",
+            "affected_npc_ids": [],
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "effects": []
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达前哨后提供环境线索，强化火之宝珠任务的可发现性。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_g1_obs2_fire_orb_flag",
+          "path": "world_flags.flag_fire_orb_hint_seen",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化火之宝珠线索相关的新世界标志，供后续任务或事件条件安全读取，避免未设置标志按 null 处理造成歧义。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家抵达曦光回廊，阿恪的对话已提供火之宝珠线索并可解锁封印门。本次将枯林前哨扩展为可完成火之宝珠收集的探索区：新增持宝守卫事件、宝珠掉落与追踪任务，使玩家经封印门进入前哨后通过一场可达战斗取得火之宝珠，并保留后续四宝珠宏观目标的可延续性。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:a28974c6e386dc82215e1104dadb2c323f7ecc74cd3e187356db7b434ca417f0",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_ember_outpost": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              },
+              "poi_ember_outpost_ash_altar": {
+                "x": 6,
+                "y": 3,
+                "label": "焦黑徽记祭台"
+              }
+            }
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_west_passage": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_ember_outpost": {
+                "target_region_id": "reg_ember_outpost",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true
+              },
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            }
+          }
+        },
+        "npcs": {
+          "npc_ake": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_ake_intro": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_fire_orb_trace": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "objectives": {
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                },
+                "optional": false
+              },
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "prerequisite_quest_ids": [],
+            "failure_condition": null
+          }
+        },
+        "encounters": {
+          "enc_ember_outpost_guardian": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "status": "active",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          }
+        },
+        "world_events": {
+          "we_ember_outpost_fire_orb_hint": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "status": "active",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "affected_npc_ids": [],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "effects": [],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_west_passage",
+          "position": {
+            "x": 2,
+            "y": 6
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "flag_west_passage_door_ready": false,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_fire_orb_hint_seen": false
+        },
+        "npc_runtime": {
+          "npc_ake": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（5 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_west_passage",
+            "summary": "玩家从序章圣殿前往曦光回廊",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:a28974c6e386dc82215e1104dadb2c323f7ecc74cd3e187356db7b434ca417f0",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:05b75907dc9d5b6b8d4fb758a42f13bc00e338b0025cde6e4bd3ac25225446b2",
+    "bundle_sha256": "sha256:65c226bdba48e3a1e8784ea108c7969f0c5ab8d538d456c2395e0c9d28b1416e",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_fire_orb_trace": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 23,
+          "transitions": 45,
+          "max_depth": 4,
+          "runtime_ms": 0.234,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_ember_outpost",
+            "reg_sanctuary",
+            "reg_west_passage"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "6517134f65174d3d8b37d0a19bf5e120",
+      "architecture": "G1",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3"
+    }
+  },
+  "budget": {
+    "budget_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 5.034867,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9653,
+    "output_tokens_used": 1402,
+    "total_tokens_used": 11055,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.002583804,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

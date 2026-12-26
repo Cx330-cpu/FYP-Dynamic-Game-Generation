@@ -66,6 +66,7 @@ func config() -> Dictionary:
 		"dedup": "one trigger per committed version; explicit retries allowed",
 		"automatic_followup_retry": ContentRuntime.adventure_start.uncapped_adventure(), "concurrency": 1, "queue": "coalesce into one slot",
 		"cooldown": "none", "manual_hotkey": hotkey_enabled, "backend": ContentRuntime.checkpoint.base_url,
+		"architecture": "G4" if OS.get_environment("FYP_GENERATION_ARCHITECTURE") == "G4" else "G1",
 		"g1_mode": OS.get_environment("FYP_G1_MODE"), "replay_script": OS.get_environment("FYP_G1_REPLAY_SCRIPT"),
 		"session_mode": OS.get_environment("FYP_G1_SESSION_MODE"),
 		"session_budget_enabled": not ContentRuntime.adventure_start.uncapped_adventure(),

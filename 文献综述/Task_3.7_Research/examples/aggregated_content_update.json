@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "bundle_id": "upd_0002_agg",
+  "plan_id": "plan_0002",
+  "base_world_version": 2,
+  "base_state_hash": "sha256:a545a78ee9fecff0c0f1a4d42793216d9ac71e0d512a8ef931167d4960ba3e2c",
+  "source_note": "SYNTHETIC_TECHNICAL_TEST_EXAMPLE_NOT_ACTUAL_LLM_EXPERIMENT",
+  "no_update_needed": false,
+  "operations": [
+    {
+      "op_id": "op_01",
+      "op": "create",
+      "domain": "regions",
+      "temp_id": "$tmp_reg_smuggler_shrine",
+      "payload": {
+        "name": "Sunken Smuggler Shrine",
+        "region_type": "exploration",
+        "status": "active",
+        "description": "A damp subterranean vault beneath the Whispering Ruins revealed by Kestrel's tip.",
+        "grid_size": {
+          "width": 20,
+          "height": 16
+        },
+        "tile_theme": "scribble_dungeon_crypt",
+        "spawn_point": {
+          "x": 2,
+          "y": 8
+        },
+        "exits": {
+          "exit_up_ruins": {
+            "target_region_id": "reg_whispering_ruins",
+            "entry_coords": {
+              "x": 1,
+              "y": 8
+            },
+            "target_spawn": {
+              "x": 24,
+              "y": 6
+            },
+            "locked": false,
+            "unlock_condition": null
+          }
+        },
+        "poi_anchors": {
+          "poi_altar_vault": {
+            "x": 15,
+            "y": 8,
+            "label": "Sunstone Altar"
+          }
+        },
+        "managed_by": "llm_generated"
+      }
+    },
+    {
+      "op_id": "op_02",
+      "op": "update",
+      "domain": "regions",
+      "target_id": "reg_whispering_ruins",
+      "patch": {
+        "exits": {
+          "exit_down_shrine": {
+            "target_region_id": "$tmp_reg_smuggler_shrine",
+            "entry_coords": {
+              "x": 24,
+              "y": 5
+            },
+            "target_spawn": {
+              "x": 2,
+              "y": 8
+            },
+            "locked": false,
+            "unlock_condition": null
+          }
+        }
+      }
+    },
+    {
+      "op_id": "op_03",
+      "op": "create",
+      "domain": "items",
+      "temp_id": "$tmp_item_sunstone_key",
+      "payload": {
+        "name": "Sunstone Key",
+        "item_type": "quest_item",
+        "archetype_prefab": "item_key_gold",
+        "status": "active",
+        "description": "An ornate brass-and-sunstone key once used by Kestrel's former patrons.",
+        "value_gold": 0,
+        "stackable": false,
+        "effects": []
+      }
+    },
+    {
+      "op_id": "op_04",
+      "op": "create",
+      "domain": "encounters",
+      "temp_id": "$tmp_enc_shrine_warden",
+      "payload": {
+        "region_id": "$tmp_reg_smuggler_shrine",
+        "status": "active",
+        "trigger_anchor": "poi_altar_vault",
+        "leader_npc_id": null,
+        "enemies": [
+          {
+            "archetype_prefab": "enemy_skeleton_warden",
+            "count": 2,
+            "hp": 45,
+            "damage": 8
+          }
+        ],
+        "loot_table": [
+          "$tmp_item_sunstone_key"
+        ]
+      }
+    },
+    {
+      "op_id": "op_05",
+      "op": "deactivate",
+      "domain": "encounters",
+      "target_id": "enc_ruins_bandits",
+      "reason": "Player resolved confrontation peacefully via gold trade; bandit camp is no longer hostile."
+    },
+    {
+      "op_id": "op_06",
+      "op": "create",
+      "domain": "dialogues",
+      "temp_id": "$tmp_dlg_rowan_truce",
+      "payload": {
+        "speaker_npc_id": "npc_elder_rowan",
+        "status": "active",
+        "entry_node": "n_return",
+        "nodes": {
+          "n_return": {
+            "text": "You brought the Seal back... and paid Kestrel instead of routing them? Unorthodox, yet the Seal is safe.",
+            "choices": [
+              {
+                "id": "c_deliver",
+                "text": "Here is the First Ancient Seal. Kestrel also mentioned a hidden shrine beneath the ruins.",
+                "condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_ancient_seal",
+                  "quantity": 1
+                },
+                "next_node": "n_thanks",
+                "effects": [
+                  {
+                    "op": "remove_item",
+                    "item_id": "item_ancient_seal",
+                    "quantity": 1
+                  },
+                  {
+                    "op": "set_flag",
+                    "key": "seal_delivered_to_rowan",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "n_thanks": {
+            "text": "Then the smugglers' patrons are still active. Investigate that shrine if you dare.",
+            "choices": []
+          }
+        }
+      }
+    },
+    {
+      "op_id": "op_07",
+      "op": "create",
+      "domain": "dialogues",
+      "temp_id": "$tmp_dlg_kestrel_ally",
+      "payload": {
+        "speaker_npc_id": "npc_bandit_kestrel",
+        "status": "active",
+        "entry_node": "n_post_deal",
+        "nodes": {
+          "n_post_deal": {
+            "text": "A deal is a deal. My scouts will let you pass. Check the Mossy Arch if you want the Sunstone Key.",
+            "choices": []
+          }
+        }
+      }
+    },
+    {
+      "op_id": "op_08",
+      "op": "update",
+      "domain": "npcs",
+      "target_id": "npc_elder_rowan",
+      "patch": {
+        "active_dialogue_id": "$tmp_dlg_rowan_truce"
+      }
+    },
+    {
+      "op_id": "op_09",
+      "op": "update",
+      "domain": "npcs",
+      "target_id": "npc_bandit_kestrel",
+      "patch": {
+        "role": "informant",
+        "active_dialogue_id": "$tmp_dlg_kestrel_ally"
+      }
+    },
+    {
+      "op_id": "op_10",
+      "op": "create",
+      "domain": "quests",
+      "temp_id": "$tmp_quest_shrine_pact",
+      "payload": {
+        "title": "The Smuggler's Bargain",
+        "giver_npc_id": "npc_bandit_kestrel",
+        "status": "active",
+        "description": "Descend into the Sunken Smuggler Shrine beneath the Whispering Ruins and claim the Sunstone Key.",
+        "objectives": {
+          "obj_enter_shrine": {
+            "description": "Enter the Sunken Smuggler Shrine",
+            "completion_condition": {
+              "predicate": "in_region",
+              "region_id": "$tmp_reg_smuggler_shrine"
+            }
+          },
+          "obj_claim_key": {
+            "description": "Defeat the Shrine Wardens and obtain the Sunstone Key",
+            "completion_condition": {
+              "predicate": "all_of",
+              "conditions": [
+                {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "$tmp_enc_shrine_warden"
+                },
+                {
+                  "predicate": "has_item",
+                  "item_id": "$tmp_item_sunstone_key",
+                  "quantity": 1
+                }
+              ]
+            }
+          }
+        },
+        "rewards": {
+          "gold": 40,
+          "items": []
+        },
+        "prerequisite_quest_ids": []
+      }
+    },
+    {
+      "op_id": "op_11",
+      "op": "create",
+      "domain": "world_events",
+      "temp_id": "$tmp_evt_truce_rumor",
+      "payload": {
+        "title": "Rumors of a Bandit Truce",
+        "status": "active",
+        "description": "Word spreads that an Oakwatch envoy bargained with Captain Kestrel instead of spilling blood.",
+        "affected_region_ids": [
+          "reg_hub_oakwatch",
+          "reg_whispering_ruins",
+          "$tmp_reg_smuggler_shrine"
+        ],
+        "affected_npc_ids": [
+          "npc_elder_rowan",
+          "npc_bandit_kestrel"
+        ]
+      }
+    }
+  ],
+  "runtime_adjustments": {
+    "npc_runtime": {
+      "npc_bandit_kestrel": {
+        "disposition_to_player": "neutral",
+        "affinity_to_player": 10
+      }
+    }
+  },
+  "provenance": {
+    "op_01": {
+      "task_id": "task_01",
+      "agent_id": "agent_world_combat",
+      "upstream_refs_consumed": []
+    },
+    "op_02": {
+      "task_id": "task_01",
+      "agent_id": "agent_world_combat",
+      "upstream_refs_consumed": []
+    },
+    "op_03": {
+      "task_id": "task_01",
+      "agent_id": "agent_world_combat",
+      "upstream_refs_consumed": []
+    },
+    "op_04": {
+      "task_id": "task_01",
+      "agent_id": "agent_world_combat",
+      "upstream_refs_consumed": []
+    },
+    "op_05": {
+      "task_id": "task_01",
+      "agent_id": "agent_world_combat",
+      "upstream_refs_consumed": []
+    },
+    "op_06": {
+      "task_id": "task_02",
+      "agent_id": "agent_npc_narrative",
+      "upstream_refs_consumed": []
+    },
+    "op_07": {
+      "task_id": "task_02",
+      "agent_id": "agent_npc_narrative",
+      "upstream_refs_consumed": []
+    },
+    "op_08": {
+      "task_id": "task_02",
+      "agent_id": "agent_npc_narrative",
+      "upstream_refs_consumed": []
+    },
+    "op_09": {
+      "task_id": "task_02",
+      "agent_id": "agent_npc_narrative",
+      "upstream_refs_consumed": []
+    },
+    "op_10": {
+      "task_id": "task_03",
+      "agent_id": "agent_quest_event",
+      "upstream_refs_consumed": [
+        "$task_01.outputs.$tmp_reg_smuggler_shrine",
+        "$task_01.outputs.$tmp_item_sunstone_key",
+        "$task_01.outputs.$tmp_enc_shrine_warden"
+      ]
+    },
+    "op_11": {
+      "task_id": "task_04",
+      "agent_id": "agent_quest_event",
+      "upstream_refs_consumed": [
+        "$task_01.outputs.$tmp_reg_smuggler_shrine",
+        "$task_02.outputs.$tmp_dlg_rowan_truce",
+        "$task_02.outputs.$tmp_dlg_kestrel_ally"
+      ]
+    }
+  }
+}

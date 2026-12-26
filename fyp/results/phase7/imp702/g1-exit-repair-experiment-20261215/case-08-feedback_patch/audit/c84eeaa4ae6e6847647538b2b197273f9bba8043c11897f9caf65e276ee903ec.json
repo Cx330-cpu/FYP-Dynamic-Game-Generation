@@ -1,0 +1,4087 @@
+{
+  "opening_attempt": 1,
+  "uncapped_opening": false,
+  "experiment": {
+    "arm": "feedback_patch",
+    "case": 8,
+    "archived_first_attempt": true,
+    "under_test": false
+  },
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.2",
+  "prompt_sha256": "sha256:ba953172623e1035f72c04f7e589383254dc810061a6a5800ec956b7950bce24",
+  "output_contract": "BaselineProposal",
+  "model_call": {
+    "call_id": "440e653a21bf44d88af7356d93ed9798",
+    "status": "SUCCESS",
+    "mode": "MOCK_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。",
+      "operations": [
+        {
+          "op_id": "op_create_region_oracle_hollow_1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_verdant_hollow",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。",
+          "patch": {
+            "id": "reg_verdant_hollow",
+            "name": "翠语林间",
+            "region_type": "wilderness",
+            "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_hollow_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "符文石阵"
+              },
+              "anchor_hollow_thicket": {
+                "x": 7,
+                "y": 5,
+                "label": "林间小径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit_1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。",
+          "patch": {
+            "exits": {
+              "exit_to_verdant_hollow": {
+                "target_region_id": "reg_verdant_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_hermit_1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_hollow_hermit",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。",
+          "patch": {
+            "id": "npc_hollow_hermit",
+            "name": "林间隐者·苔语",
+            "role": "宝珠线索的守护者",
+            "faction": "verdant_keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+            "home_region_id": "reg_verdant_hollow",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_hollow_hermit_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "goals": [
+              "指引求索者寻找四颗宝珠",
+              "守住符文石阵的秘密"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_hermit_1",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_hollow_hermit_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。",
+          "patch": {
+            "id": "dlg_hollow_hermit_intro",
+            "speaker_npc_id": "npc_hollow_hermit",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind_hint"
+                  },
+                  {
+                    "id": "ask_who",
+                    "text": "你是什么人？",
+                    "next_node": "about_self"
+                  }
+                ]
+              },
+              "wind_hint": {
+                "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+                "choices": [
+                  {
+                    "id": "take_charm",
+                    "text": "收下护符与祝福",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_hollow_charm",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_hollow_hermit",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "thanks_none",
+                    "text": "先记下线索，告辞。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "about_self": {
+                "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "回到宝珠的话题。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+                "choices": []
+              },
+              "farewell": {
+                "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_item_charm_1",
+          "op": "create",
+          "domain": "items",
+          "target_id": "item_hollow_charm",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。",
+          "patch": {
+            "id": "item_hollow_charm",
+            "name": "风磨护符",
+            "item_type": "quest_item",
+            "archetype_prefab": "orb",
+            "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+            "effects": [],
+            "value_gold": 3,
+            "stackable": false,
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_hollow_1",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_hollow_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。",
+          "patch": {
+            "id": "enc_hollow_spikes",
+            "region_id": "reg_verdant_hollow",
+            "trigger_anchor": "anchor_hollow_shrine",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_orb_wind"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_world_event_wind_1",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_wind_awakening",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。",
+          "patch": {
+            "id": "we_wind_awakening",
+            "title": "风之回响",
+            "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+            "status": "active",
+            "delay_turns": 1,
+            "affected_region_ids": [
+              "reg_verdant_hollow"
+            ],
+            "affected_npc_ids": [
+              "npc_hollow_hermit"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_hollow_spikes"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "flag_wind_echo_heard",
+                "value": true
+              }
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_npc_runtime_hermit",
+          "path": "npc_runtime.npc_hollow_hermit",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "region_id": "reg_verdant_hollow",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。"
+        },
+        {
+          "adjustment_id": "adj_init_flag_wind_echo",
+          "path": "world_flags.flag_wind_echo_heard",
+          "value": null,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。"
+        },
+        {
+          "adjustment_id": "adj_init_faction_keepers",
+          "path": "faction_affinity.verdant_keepers",
+          "value": 0,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化隐者所属阵营的亲和值，供后续声望变化使用。"
+        }
+      ]
+    },
+    "raw_text": "{\"decision\":\"update\",\"generation_intent\":\"玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。\",\"operations\":[{\"op_id\":\"op_create_region_oracle_hollow_1\",\"op\":\"create\",\"domain\":\"regions\",\"target_id\":\"reg_verdant_hollow\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。\",\"patch\":{\"id\":\"reg_verdant_hollow\",\"name\":\"翠语林间\",\"region_type\":\"wilderness\",\"description\":\"圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。\",\"grid_size\":{\"width\":9,\"height\":9},\"tile_theme\":\"ground_tileset\",\"spawn_point\":{\"x\":4,\"y\":7},\"managed_by\":\"llm_generated\",\"status\":\"active\",\"exits\":{\"exit_to_sanctuary\":{\"target_region_id\":\"reg_sanctuary\",\"entry_coords\":{\"x\":4,\"y\":8},\"target_spawn\":{\"x\":3,\"y\":5},\"locked\":false}},\"poi_anchors\":{\"anchor_hollow_shrine\":{\"x\":4,\"y\":3,\"label\":\"符文石阵\"},\"anchor_hollow_thicket\":{\"x\":7,\"y\":5,\"label\":\"林间小径\"}},\"spatial_layout\":{\"layout_template\":\"open_chamber\",\"corridors\":[],\"blocked_zones\":[]}}},{\"op_id\":\"op_update_region_sanctuary_exit_1\",\"op\":\"update\",\"domain\":\"regions\",\"target_id\":\"reg_sanctuary\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。\",\"patch\":{\"exits\":{\"exit_to_verdant_hollow\":{\"target_region_id\":\"reg_verdant_hollow\",\"entry_coords\":{\"x\":3,\"y\":6},\"target_spawn\":{\"x\":4,\"y\":7},\"locked\":false}}}},{\"op_id\":\"op_create_npc_hermit_1\",\"op\":\"create\",\"domain\":\"npcs\",\"target_id\":\"npc_hollow_hermit\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。\",\"patch\":{\"id\":\"npc_hollow_hermit\",\"name\":\"林间隐者·苔语\",\"role\":\"宝珠线索的守护者\",\"faction\":\"verdant_keepers\",\"archetype_prefab\":\"npc_villager\",\"personality\":\"谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。\",\"home_region_id\":\"reg_verdant_hollow\",\"default_position\":{\"x\":4,\"y\":4},\"active_dialogue_id\":\"dlg_hollow_hermit_intro\",\"allowed_behaviors\":[\"idle\",\"talk\"],\"goals\":[\"指引求索者寻找四颗宝珠\",\"守住符文石阵的秘密\"],\"inventory_stock\":[],\"relationships\":{}}},{\"op_id\":\"op_create_dialogue_hermit_1\",\"op\":\"create\",\"domain\":\"dialogues\",\"target_id\":\"dlg_hollow_hermit_intro\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。\",\"patch\":{\"id\":\"dlg_hollow_hermit_intro\",\"speaker_npc_id\":\"npc_hollow_hermit\",\"entry_node\":\"root\",\"status\":\"active\",\"nodes\":{\"root\":{\"text\":\"苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”\",\"choices\":[{\"id\":\"ask_wind\",\"text\":\"风之宝珠在哪里？\",\"next_node\":\"wind_hint\"},{\"id\":\"ask_who\",\"text\":\"你是什么人？\",\"next_node\":\"about_self\"}]},\"wind_hint\":{\"text\":\"“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”\",\"choices\":[{\"id\":\"take_charm\",\"text\":\"收下护符与祝福\",\"next_node\":\"blessing\",\"effects\":[{\"op\":\"give_item\",\"item_id\":\"item_hollow_charm\",\"quantity\":1},{\"op\":\"modify_npc_affinity\",\"npc_id\":\"npc_hollow_hermit\",\"delta\":5}]},{\"id\":\"thanks_none\",\"text\":\"先记下线索，告辞。\",\"next_node\":\"farewell\"}]},\"about_self\":{\"text\":\"“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”\",\"choices\":[{\"id\":\"back_root\",\"text\":\"回到宝珠的话题。\",\"next_node\":\"root\"}]},\"blessing\":{\"text\":\"“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。\",\"choices\":[]},\"farewell\":{\"text\":\"“路要一步步走。愿圣殿的声音没有看错人。”\",\"choices\":[]}}}},{\"op_id\":\"op_create_item_charm_1\",\"op\":\"create\",\"domain\":\"items\",\"target_id\":\"item_hollow_charm\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。\",\"patch\":{\"id\":\"item_hollow_charm\",\"name\":\"风磨护符\",\"item_type\":\"quest_item\",\"archetype_prefab\":\"orb\",\"description\":\"苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。\",\"effects\":[],\"value_gold\":3,\"stackable\":false,\"status\":\"active\"}},{\"op_id\":\"op_create_encounter_hollow_1\",\"op\":\"create\",\"domain\":\"encounters\",\"target_id\":\"enc_hollow_spikes\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。\",\"patch\":{\"id\":\"enc_hollow_spikes\",\"region_id\":\"reg_verdant_hollow\",\"trigger_anchor\":\"anchor_hollow_shrine\",\"leader_npc_id\":null,\"status\":\"active\",\"enemies\":[{\"archetype_prefab\":\"spike_spin\",\"count\":2,\"hp\":6,\"damage\":2}],\"loot_table\":[\"item_key\",\"item_orb_wind\"]}},{\"op_id\":\"op_create_world_event_wind_1\",\"op\":\"create\",\"domain\":\"world_events\",\"target_id\":\"we_wind_awakening\",\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。\",\"patch\":{\"id\":\"we_wind_awakening\",\"title\":\"风之回响\",\"description\":\"石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。\",\"status\":\"active\",\"delay_turns\":1,\"affected_region_ids\":[\"reg_verdant_hollow\"],\"affected_npc_ids\":[\"npc_hollow_hermit\"],\"trigger_condition\":{\"predicate\":\"encounter_defeated\",\"encounter_id\":\"enc_hollow_spikes\"},\"effects\":[{\"op\":\"set_flag\",\"key\":\"flag_wind_echo_heard\",\"value\":true}]}}],\"runtime_adjustments\":[{\"adjustment_id\":\"adj_init_npc_runtime_hermit\",\"path\":\"npc_runtime.npc_hollow_hermit\",\"value\":{\"alive\":true,\"affinity_to_player\":0,\"region_id\":\"reg_verdant_hollow\",\"position\":{\"x\":4,\"y\":4},\"disposition_to_player\":\"neutral\"},\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。\"},{\"adjustment_id\":\"adj_init_flag_wind_echo\",\"path\":\"world_flags.flag_wind_echo_heard\",\"value\":null,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。\"},{\"adjustment_id\":\"adj_init_faction_keepers\",\"path\":\"faction_affinity.verdant_keepers\",\"value\":0,\"agent_id\":\"single_agent_baseline\",\"task_id\":\"g1\",\"reason\":\"初始化隐者所属阵营的亲和值，供后续声望变化使用。\"}]}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "mock-model",
+      "system_fingerprint": null,
+      "provider_request_id": "mock-req",
+      "response_id": null,
+      "finish_reason": "stop",
+      "refusal": null
+    },
+    "attempts": [
+      {
+        "call_id": "440e653a21bf44d88af7356d93ed9798",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "MOCK_MODEL_CALL",
+        "provider": "mock",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.2",
+        "requested_model": "fixture",
+        "returned_model": "mock-model",
+        "system_fingerprint": null,
+        "provider_request_id": "mock-req",
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10,
+          "output_tokens": 1332,
+          "total_tokens": 1342,
+          "cached_input_tokens": null,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "prompt_tokens": 10,
+          "completion_tokens": 1332,
+          "total_tokens": 1342
+        },
+        "cost": {
+          "status": "UNKNOWN",
+          "amount": null,
+          "currency": null,
+          "pricing_source": null,
+          "pricing_effective_date": null,
+          "rule": "no researcher-confirmed pricing configured"
+        },
+        "timings": {
+          "budget_wait_ms": 0.015,
+          "retry_wait_ms": 0.0,
+          "request_ms": 0.168,
+          "extraction_ms": null,
+          "validation_ms": 1.24
+        },
+        "started_at_utc": "2026-12-15T07:08:50.644+00:00",
+        "effective_params": {
+          "max_tokens": 4096
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "exit_experiment_fixture",
+      "purpose": "mock_test",
+      "provider": "mock",
+      "model_id": "fixture",
+      "base_url": null,
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 4096,
+      "max_context_tokens": null,
+      "request_timeout_s": 60.0,
+      "structured_output_mode": "json_schema",
+      "supported_params": [
+        "temperature",
+        "top_p",
+        "seed",
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 2,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": null,
+      "pricing": null,
+      "extra_body": null
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 4096
+      },
+      "response_format_type": "json_object",
+      "extra_body": null
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_schema",
+      "schema_name": "BaselineProposal",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": [
+        "/$defs/BaselineOperation: optional properties ['patch', 'repaired_from_op_id']",
+        "/$defs/BaselineOperation/properties/patch: object is open (additionalProperties=True)",
+        "/$defs/BaselineOperation/properties/repaired_from_op_id: keyword 'default'"
+      ],
+      "note": "strict json_schema cannot express this contract losslessly; full schema sent in the prompt and the full Pydantic contract validates the output"
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.2",
+      "sha256": "sha256:ba953172623e1035f72c04f7e589383254dc810061a6a5800ec956b7950bce24"
+    },
+    "output_contract": "BaselineProposal",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "none",
+      "version": "n/a"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 25936,
+      "utf8_bytes": 26626,
+      "estimated_tokens": 25960
+    },
+    "timings_ms": {
+      "total": 2.554
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。",
+      "operations": [
+        {
+          "op_id": "op_create_region_oracle_hollow_1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_verdant_hollow",
+          "patch": {
+            "id": "reg_verdant_hollow",
+            "name": "翠语林间",
+            "region_type": "wilderness",
+            "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_hollow_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "符文石阵"
+              },
+              "anchor_hollow_thicket": {
+                "x": 7,
+                "y": 5,
+                "label": "林间小径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit_1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_verdant_hollow": {
+                "target_region_id": "reg_verdant_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_hermit_1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_hollow_hermit",
+          "patch": {
+            "id": "npc_hollow_hermit",
+            "name": "林间隐者·苔语",
+            "role": "宝珠线索的守护者",
+            "faction": "verdant_keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+            "home_region_id": "reg_verdant_hollow",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_hollow_hermit_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "goals": [
+              "指引求索者寻找四颗宝珠",
+              "守住符文石阵的秘密"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_hermit_1",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_hollow_hermit_intro",
+          "patch": {
+            "id": "dlg_hollow_hermit_intro",
+            "speaker_npc_id": "npc_hollow_hermit",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind_hint"
+                  },
+                  {
+                    "id": "ask_who",
+                    "text": "你是什么人？",
+                    "next_node": "about_self"
+                  }
+                ]
+              },
+              "wind_hint": {
+                "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+                "choices": [
+                  {
+                    "id": "take_charm",
+                    "text": "收下护符与祝福",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_hollow_charm",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_hollow_hermit",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "thanks_none",
+                    "text": "先记下线索，告辞。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "about_self": {
+                "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "回到宝珠的话题。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+                "choices": []
+              },
+              "farewell": {
+                "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_item_charm_1",
+          "op": "create",
+          "domain": "items",
+          "target_id": "item_hollow_charm",
+          "patch": {
+            "id": "item_hollow_charm",
+            "name": "风磨护符",
+            "item_type": "quest_item",
+            "archetype_prefab": "orb",
+            "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+            "effects": [],
+            "value_gold": 3,
+            "stackable": false,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_hollow_1",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_hollow_spikes",
+          "patch": {
+            "id": "enc_hollow_spikes",
+            "region_id": "reg_verdant_hollow",
+            "trigger_anchor": "anchor_hollow_shrine",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_orb_wind"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_world_event_wind_1",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_wind_awakening",
+          "patch": {
+            "id": "we_wind_awakening",
+            "title": "风之回响",
+            "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+            "status": "active",
+            "delay_turns": 1,
+            "affected_region_ids": [
+              "reg_verdant_hollow"
+            ],
+            "affected_npc_ids": [
+              "npc_hollow_hermit"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_hollow_spikes"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "flag_wind_echo_heard",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_npc_runtime_hermit",
+          "path": "npc_runtime.npc_hollow_hermit",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "region_id": "reg_verdant_hollow",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。"
+        },
+        {
+          "adjustment_id": "adj_init_flag_wind_echo",
+          "path": "world_flags.flag_wind_echo_heard",
+          "value": null,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。"
+        },
+        {
+          "adjustment_id": "adj_init_faction_keepers",
+          "path": "faction_affinity.verdant_keepers",
+          "value": 0,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化隐者所属阵营的亲和值，供后续声望变化使用。"
+        }
+      ]
+    }
+  },
+  "b0": {
+    "generation_intent": "玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。",
+    "operations": [
+      {
+        "op_id": "op_create_region_oracle_hollow_1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_verdant_hollow",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。",
+        "patch": {
+          "id": "reg_verdant_hollow",
+          "name": "翠语林间",
+          "region_type": "wilderness",
+          "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+          "grid_size": {
+            "width": 9,
+            "height": 9
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 4,
+            "y": 7
+          },
+          "managed_by": "llm_generated",
+          "status": "active",
+          "exits": {
+            "exit_to_sanctuary": {
+              "target_region_id": "reg_sanctuary",
+              "entry_coords": {
+                "x": 4,
+                "y": 8
+              },
+              "target_spawn": {
+                "x": 3,
+                "y": 5
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "anchor_hollow_shrine": {
+              "x": 4,
+              "y": 3,
+              "label": "符文石阵"
+            },
+            "anchor_hollow_thicket": {
+              "x": 7,
+              "y": 5,
+              "label": "林间小径"
+            }
+          },
+          "spatial_layout": {
+            "layout_template": "open_chamber",
+            "corridors": [],
+            "blocked_zones": []
+          }
+        }
+      },
+      {
+        "op_id": "op_update_region_sanctuary_exit_1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。",
+        "patch": {
+          "exits": {
+            "exit_to_verdant_hollow": {
+              "target_region_id": "reg_verdant_hollow",
+              "entry_coords": {
+                "x": 3,
+                "y": 6
+              },
+              "target_spawn": {
+                "x": 4,
+                "y": 7
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_npc_hermit_1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_hollow_hermit",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。",
+        "patch": {
+          "id": "npc_hollow_hermit",
+          "name": "林间隐者·苔语",
+          "role": "宝珠线索的守护者",
+          "faction": "verdant_keepers",
+          "archetype_prefab": "npc_villager",
+          "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+          "home_region_id": "reg_verdant_hollow",
+          "default_position": {
+            "x": 4,
+            "y": 4
+          },
+          "active_dialogue_id": "dlg_hollow_hermit_intro",
+          "allowed_behaviors": [
+            "idle",
+            "talk"
+          ],
+          "goals": [
+            "指引求索者寻找四颗宝珠",
+            "守住符文石阵的秘密"
+          ],
+          "inventory_stock": [],
+          "relationships": {}
+        }
+      },
+      {
+        "op_id": "op_create_dialogue_hermit_1",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_hollow_hermit_intro",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。",
+        "patch": {
+          "id": "dlg_hollow_hermit_intro",
+          "speaker_npc_id": "npc_hollow_hermit",
+          "entry_node": "root",
+          "status": "active",
+          "nodes": {
+            "root": {
+              "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+              "choices": [
+                {
+                  "id": "ask_wind",
+                  "text": "风之宝珠在哪里？",
+                  "next_node": "wind_hint"
+                },
+                {
+                  "id": "ask_who",
+                  "text": "你是什么人？",
+                  "next_node": "about_self"
+                }
+              ]
+            },
+            "wind_hint": {
+              "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+              "choices": [
+                {
+                  "id": "take_charm",
+                  "text": "收下护符与祝福",
+                  "next_node": "blessing",
+                  "effects": [
+                    {
+                      "op": "give_item",
+                      "item_id": "item_hollow_charm",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_hollow_hermit",
+                      "delta": 5
+                    }
+                  ]
+                },
+                {
+                  "id": "thanks_none",
+                  "text": "先记下线索，告辞。",
+                  "next_node": "farewell"
+                }
+              ]
+            },
+            "about_self": {
+              "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+              "choices": [
+                {
+                  "id": "back_root",
+                  "text": "回到宝珠的话题。",
+                  "next_node": "root"
+                }
+              ]
+            },
+            "blessing": {
+              "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+              "choices": []
+            },
+            "farewell": {
+              "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+              "choices": []
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_item_charm_1",
+        "op": "create",
+        "domain": "items",
+        "target_id": "item_hollow_charm",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。",
+        "patch": {
+          "id": "item_hollow_charm",
+          "name": "风磨护符",
+          "item_type": "quest_item",
+          "archetype_prefab": "orb",
+          "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+          "effects": [],
+          "value_gold": 3,
+          "stackable": false,
+          "status": "active"
+        }
+      },
+      {
+        "op_id": "op_create_encounter_hollow_1",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_hollow_spikes",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。",
+        "patch": {
+          "id": "enc_hollow_spikes",
+          "region_id": "reg_verdant_hollow",
+          "trigger_anchor": "anchor_hollow_shrine",
+          "leader_npc_id": null,
+          "status": "active",
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key",
+            "item_orb_wind"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_world_event_wind_1",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "we_wind_awakening",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。",
+        "patch": {
+          "id": "we_wind_awakening",
+          "title": "风之回响",
+          "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+          "status": "active",
+          "delay_turns": 1,
+          "affected_region_ids": [
+            "reg_verdant_hollow"
+          ],
+          "affected_npc_ids": [
+            "npc_hollow_hermit"
+          ],
+          "trigger_condition": {
+            "predicate": "encounter_defeated",
+            "encounter_id": "enc_hollow_spikes"
+          },
+          "effects": [
+            {
+              "op": "set_flag",
+              "key": "flag_wind_echo_heard",
+              "value": true
+            }
+          ]
+        }
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_npc_runtime_hermit",
+        "path": "npc_runtime.npc_hollow_hermit",
+        "value": {
+          "alive": true,
+          "affinity_to_player": 0,
+          "region_id": "reg_verdant_hollow",
+          "position": {
+            "x": 4,
+            "y": 4
+          },
+          "disposition_to_player": "neutral"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。"
+      },
+      {
+        "adjustment_id": "adj_init_flag_wind_echo",
+        "path": "world_flags.flag_wind_echo_heard",
+        "value": null,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。"
+      },
+      {
+        "adjustment_id": "adj_init_faction_keepers",
+        "path": "faction_affinity.verdant_keepers",
+        "value": 0,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化隐者所属阵营的亲和值，供后续声望变化使用。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 7.145,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1_e8865deeeb28",
+      "bundle_id": "b0_8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_sanctuary",
+          "reader_operation": "op_create_region_oracle_hollow_1",
+          "writer_operation": "op_update_region_sanctuary_exit_1",
+          "field_path": "exits.exit_to_verdant_hollow.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_update_region_sanctuary_exit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.about_self.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.about_self.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.blessing.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.blessing.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.farewell.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.farewell.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.wind_hint.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "nodes.wind_hint.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_hollow_hermit_intro",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_dialogue_hermit_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_npc_hermit_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "effects",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "item_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "stackable",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "item_hollow_charm",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_item_charm_1",
+          "field_path": "value_gold",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_dialogue_hermit_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_encounter_hollow_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "enemies",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "leader_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_hollow_spikes",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_encounter_hollow_1",
+          "field_path": "trigger_anchor",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_hollow_hermit",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_npc_hermit_1",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "exits.exit_to_sanctuary.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_shrine.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "poi_anchors.anchor_hollow_thicket.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.blocked_zones",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.corridors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spatial_layout.layout_template",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_verdant_hollow",
+          "reader_operation": "op_create_world_event_wind_1",
+          "writer_operation": "op_create_region_oracle_hollow_1",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.155,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.009,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 3.619,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.202,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.117,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.127,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.058,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。",
+      "operations": [
+        {
+          "op_id": "op_create_region_oracle_hollow_1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_verdant_hollow",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。",
+          "patch": {
+            "id": "reg_verdant_hollow",
+            "name": "翠语林间",
+            "region_type": "wilderness",
+            "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_hollow_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "符文石阵"
+              },
+              "anchor_hollow_thicket": {
+                "x": 7,
+                "y": 5,
+                "label": "林间小径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            }
+          }
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit_1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。",
+          "patch": {
+            "exits": {
+              "exit_to_verdant_hollow": {
+                "target_region_id": "reg_verdant_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_hermit_1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_hollow_hermit",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。",
+          "patch": {
+            "id": "npc_hollow_hermit",
+            "name": "林间隐者·苔语",
+            "role": "宝珠线索的守护者",
+            "faction": "verdant_keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+            "home_region_id": "reg_verdant_hollow",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_hollow_hermit_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "goals": [
+              "指引求索者寻找四颗宝珠",
+              "守住符文石阵的秘密"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_hermit_1",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_hollow_hermit_intro",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。",
+          "patch": {
+            "id": "dlg_hollow_hermit_intro",
+            "speaker_npc_id": "npc_hollow_hermit",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind_hint"
+                  },
+                  {
+                    "id": "ask_who",
+                    "text": "你是什么人？",
+                    "next_node": "about_self"
+                  }
+                ]
+              },
+              "wind_hint": {
+                "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+                "choices": [
+                  {
+                    "id": "take_charm",
+                    "text": "收下护符与祝福",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_hollow_charm",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_hollow_hermit",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "thanks_none",
+                    "text": "先记下线索，告辞。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "about_self": {
+                "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "回到宝珠的话题。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+                "choices": []
+              },
+              "farewell": {
+                "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_item_charm_1",
+          "op": "create",
+          "domain": "items",
+          "target_id": "item_hollow_charm",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。",
+          "patch": {
+            "id": "item_hollow_charm",
+            "name": "风磨护符",
+            "item_type": "quest_item",
+            "archetype_prefab": "orb",
+            "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+            "effects": [],
+            "value_gold": 3,
+            "stackable": false,
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_hollow_1",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_hollow_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。",
+          "patch": {
+            "id": "enc_hollow_spikes",
+            "region_id": "reg_verdant_hollow",
+            "trigger_anchor": "anchor_hollow_shrine",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_orb_wind"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_world_event_wind_1",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_wind_awakening",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。",
+          "patch": {
+            "id": "we_wind_awakening",
+            "title": "风之回响",
+            "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+            "status": "active",
+            "delay_turns": 1,
+            "affected_region_ids": [
+              "reg_verdant_hollow"
+            ],
+            "affected_npc_ids": [
+              "npc_hollow_hermit"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_hollow_spikes"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "flag_wind_echo_heard",
+                "value": true
+              }
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_npc_runtime_hermit",
+          "path": "npc_runtime.npc_hollow_hermit",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "region_id": "reg_verdant_hollow",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。"
+        },
+        {
+          "adjustment_id": "adj_init_flag_wind_echo",
+          "path": "world_flags.flag_wind_echo_heard",
+          "value": null,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。"
+        },
+        {
+          "adjustment_id": "adj_init_faction_keepers",
+          "path": "faction_affinity.verdant_keepers",
+          "value": 0,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化隐者所属阵营的亲和值，供后续声望变化使用。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_create_region_oracle_hollow_1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_verdant_hollow",
+          "patch": {
+            "id": "reg_verdant_hollow",
+            "name": "翠语林间",
+            "region_type": "wilderness",
+            "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_hollow_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "符文石阵"
+              },
+              "anchor_hollow_thicket": {
+                "x": 7,
+                "y": 5,
+                "label": "林间小径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "corridors": [],
+              "blocked_zones": []
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为序章之后提供第一个可探索区域，承载宝珠线索与遭遇，使玩家听完开场后有可玩目标。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_region_sanctuary_exit_1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_to_verdant_hollow": {
+                "target_region_id": "reg_verdant_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿新增通往翠语林间的出口，开启序章后的探索路线；不改动原有几何与已有会话数据。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_hermit_1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_hollow_hermit",
+          "patch": {
+            "id": "npc_hollow_hermit",
+            "name": "林间隐者·苔语",
+            "role": "宝珠线索的守护者",
+            "faction": "verdant_keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+            "home_region_id": "reg_verdant_hollow",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_hollow_hermit_intro",
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ],
+            "goals": [
+              "指引求索者寻找四颗宝珠",
+              "守住符文石阵的秘密"
+            ],
+            "inventory_stock": [],
+            "relationships": {}
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "提供宝珠线索的引导 NPC，使开场使命有可对话推进的入口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_hermit_1",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_hollow_hermit_intro",
+          "patch": {
+            "id": "dlg_hollow_hermit_intro",
+            "speaker_npc_id": "npc_hollow_hermit",
+            "entry_node": "root",
+            "status": "active",
+            "nodes": {
+              "root": {
+                "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind_hint"
+                  },
+                  {
+                    "id": "ask_who",
+                    "text": "你是什么人？",
+                    "next_node": "about_self"
+                  }
+                ]
+              },
+              "wind_hint": {
+                "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+                "choices": [
+                  {
+                    "id": "take_charm",
+                    "text": "收下护符与祝福",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_hollow_charm",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_hollow_hermit",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "thanks_none",
+                    "text": "先记下线索，告辞。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "about_self": {
+                "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "回到宝珠的话题。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+                "choices": []
+              },
+              "farewell": {
+                "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为隐者提供对话，交代风之宝珠线索并给予小物与好感，推动玩家明确下一步。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_item_charm_1",
+          "op": "create",
+          "domain": "items",
+          "target_id": "item_hollow_charm",
+          "patch": {
+            "id": "item_hollow_charm",
+            "name": "风磨护符",
+            "item_type": "quest_item",
+            "archetype_prefab": "orb",
+            "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+            "effects": [],
+            "value_gold": 3,
+            "stackable": false,
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "隐者给予的线索信物，作为开场后正反馈并纪念与隐者的初遇。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_hollow_1",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_hollow_spikes",
+          "patch": {
+            "id": "enc_hollow_spikes",
+            "region_id": "reg_verdant_hollow",
+            "trigger_anchor": "anchor_hollow_shrine",
+            "leader_npc_id": null,
+            "status": "active",
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_orb_wind"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在符文石阵附近放置轻量遭遇，让玩家开场后立即有可执行的战斗玩法与回报。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_world_event_wind_1",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "we_wind_awakening",
+          "patch": {
+            "id": "we_wind_awakening",
+            "title": "风之回响",
+            "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+            "status": "active",
+            "delay_turns": 1,
+            "affected_region_ids": [
+              "reg_verdant_hollow"
+            ],
+            "affected_npc_ids": [
+              "npc_hollow_hermit"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_hollow_spikes"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "flag_wind_echo_heard",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "以世界事件的形式在玩家经历石阵战斗后给出微弱的宝珠回响，强化四宝珠目标的叙事指引。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_npc_runtime_hermit",
+          "path": "npc_runtime.npc_hollow_hermit",
+          "value": {
+            "alive": true,
+            "affinity_to_player": 0,
+            "region_id": "reg_verdant_hollow",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "disposition_to_player": "neutral"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为新 NPC 初始化运行状态，避免首次对话与位置查询缺失父字典。"
+        },
+        {
+          "adjustment_id": "adj_init_flag_wind_echo",
+          "path": "world_flags.flag_wind_echo_heard",
+          "value": null,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化世界事件将设置的标志键，使其在条件判断中为显式 null 而非缺失。"
+        },
+        {
+          "adjustment_id": "adj_init_faction_keepers",
+          "path": "faction_affinity.verdant_keepers",
+          "value": 0,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化隐者所属阵营的亲和值，供后续声望变化使用。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家已听完序章圣殿的开场使命，世界需要开始可玩的探索：从圣殿开启一条通往新探索区域的道路，设置一位守护/引导 NPC 说明四宝珠线索，并放入一个可重复的小型遭遇与线索物品，使玩家能立刻推进目标。保持圣殿几何不变，仅新增出口与锚点。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:11a5be94ff08d5bc384ff868f2b9a4e898cdf56224ab71bf291523afe5d30d75",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_to_verdant_hollow": {
+                "target_region_id": "reg_verdant_hollow",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_verdant_hollow": {
+            "id": "reg_verdant_hollow",
+            "name": "翠语林间",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "圣殿外侧的翠色林间空地，苔石间散落着古老符文的碎片，风中有低语般的回声。林中东侧的小径通往更深处。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 8
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "anchor_hollow_shrine": {
+                "x": 4,
+                "y": 3,
+                "label": "符文石阵"
+              },
+              "anchor_hollow_thicket": {
+                "x": 7,
+                "y": 5,
+                "label": "林间小径"
+              }
+            },
+            "spatial_layout": {
+              "layout_template": "open_chamber",
+              "blocked_zones": [],
+              "corridors": []
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_hollow_hermit": {
+            "id": "npc_hollow_hermit",
+            "name": "林间隐者·苔语",
+            "role": "宝珠线索的守护者",
+            "faction": "verdant_keepers",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而博学，喜欢用谜语说话，但对真心求索者会给出实情。",
+            "home_region_id": "reg_verdant_hollow",
+            "default_position": {
+              "x": 4,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_hollow_hermit_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引求索者寻找四颗宝珠",
+              "守住符文石阵的秘密"
+            ],
+            "allowed_behaviors": [
+              "idle",
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_hollow_charm": {
+            "id": "item_hollow_charm",
+            "name": "风磨护符",
+            "item_type": "quest_item",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "苔语赠予的护符，表面有风蚀的螺旋纹路，隐约指向风之宝珠的方向。",
+            "value_gold": 3,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_hollow_hermit_intro": {
+            "id": "dlg_hollow_hermit_intro",
+            "speaker_npc_id": "npc_hollow_hermit",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "root": {
+                "text": "苔语抬眼看你：“圣殿的声音果然把你送来了。四颗宝珠，风、水、火、土，都被藏在这片大地的某个角落。”",
+                "choices": [
+                  {
+                    "id": "ask_wind",
+                    "text": "风之宝珠在哪里？",
+                    "next_node": "wind_hint"
+                  },
+                  {
+                    "id": "ask_who",
+                    "text": "你是什么人？",
+                    "next_node": "about_self"
+                  }
+                ]
+              },
+              "wind_hint": {
+                "text": "“风并不住在高处，它藏在会说话的石阵里。去林中的符文石阵看看吧——那里有一枚被风磨亮的护符，或许能指引你。”",
+                "choices": [
+                  {
+                    "id": "take_charm",
+                    "text": "收下护符与祝福",
+                    "next_node": "blessing",
+                    "effects": [
+                      {
+                        "op": "give_item",
+                        "item_id": "item_hollow_charm",
+                        "quantity": 1
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 5,
+                        "npc_id": "npc_hollow_hermit"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "thanks_none",
+                    "text": "先记下线索，告辞。",
+                    "next_node": "farewell"
+                  }
+                ]
+              },
+              "about_self": {
+                "text": "“我是苔语，守着这些石头的人。宝珠沉睡太久，找齐它们的人会唤醒大地。别急，先在这片林子里站稳脚跟。”",
+                "choices": [
+                  {
+                    "id": "back_root",
+                    "text": "回到宝珠的话题。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "blessing": {
+                "text": "“去吧，让风声替你带路。”苔语把一枚温润的护符放进你掌心，随即又隐入石阵之间。",
+                "choices": []
+              },
+              "farewell": {
+                "text": "“路要一步步走。愿圣殿的声音没有看错人。”",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {
+          "enc_hollow_spikes": {
+            "id": "enc_hollow_spikes",
+            "region_id": "reg_verdant_hollow",
+            "status": "active",
+            "trigger_anchor": "anchor_hollow_shrine",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_orb_wind"
+            ]
+          }
+        },
+        "world_events": {
+          "we_wind_awakening": {
+            "id": "we_wind_awakening",
+            "title": "风之回响",
+            "status": "active",
+            "description": "石阵上的螺旋纹路微微发亮，像是远方有风穿过了另一处封印。",
+            "affected_region_ids": [
+              "reg_verdant_hollow"
+            ],
+            "affected_npc_ids": [
+              "npc_hollow_hermit"
+            ],
+            "trigger_condition": {
+              "predicate": "encounter_defeated",
+              "encounter_id": "enc_hollow_spikes"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "flag_wind_echo_heard",
+                "value": true
+              }
+            ],
+            "delay_turns": 1
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_wind_echo_heard": null
+        },
+        "npc_runtime": {
+          "npc_hollow_hermit": {
+            "region_id": "reg_verdant_hollow",
+            "position": {
+              "x": 4,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {
+          "verdant_keepers": 0
+        }
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:11a5be94ff08d5bc384ff868f2b9a4e898cdf56224ab71bf291523afe5d30d75",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:822e84d266881848d9158b24a9cd1524013366b022b3b040cba2213f804ac1d0",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.035,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "MOCK_MODEL_CALL",
+      "call_id": "440e653a21bf44d88af7356d93ed9798",
+      "architecture": "G1",
+      "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1"
+    },
+    "opening_paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_verdant_hollow",
+            "target": "reg_verdant_hollow"
+          },
+          {
+            "kind": "encounter",
+            "region": "reg_verdant_hollow",
+            "id": "enc_hollow_spikes"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_verdant_hollow",
+            "target": "reg_verdant_hollow"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_verdant_hollow",
+            "id": "npc_hollow_hermit",
+            "dialogue": "dlg_hollow_hermit_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 0,
+                "id": "ask_wind"
+              },
+              {
+                "node": "wind_hint",
+                "index": 0,
+                "id": "take_charm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "opening_playability": {
+    "status": "PATHS_FOUND",
+    "paths": [
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_verdant_hollow",
+            "target": "reg_verdant_hollow"
+          },
+          {
+            "kind": "encounter",
+            "region": "reg_verdant_hollow",
+            "id": "enc_hollow_spikes"
+          }
+        ]
+      },
+      {
+        "steps": [
+          {
+            "kind": "exit",
+            "region": "reg_sanctuary",
+            "id": "exit_to_verdant_hollow",
+            "target": "reg_verdant_hollow"
+          },
+          {
+            "kind": "dialogue",
+            "region": "reg_verdant_hollow",
+            "id": "npc_hollow_hermit",
+            "dialogue": "dlg_hollow_hermit_intro",
+            "choices": [
+              {
+                "node": "root",
+                "index": 0,
+                "id": "ask_wind"
+              },
+              {
+                "node": "wind_hint",
+                "index": 0,
+                "id": "take_charm"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "budget": {
+    "budget_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 35.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 0.042265,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10,
+    "output_tokens_used": 1332,
+    "total_tokens_used": 1342,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "8c7cd055fcf90c5bd90141a8_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1",
+  "generation_source": {
+    "label": "ARCHIVED_MODEL_OUTPUT",
+    "experiment_arm": "feedback_patch",
+    "case": 8
+  }
+}

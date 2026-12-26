@@ -1,0 +1,170 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Four concrete invalid task graph counterexamples and expected Scheduler validation reports.",
+  "cases": [
+    {
+      "case_id": "INV-01",
+      "error_category": "MISSING_UPSTREAM_TASK_REF",
+      "plan": {
+        "plan_id": "plan_inv_01",
+        "base_world_version": 2,
+        "tasks": [
+          {
+            "task_id": "task_a",
+            "assigned_agent": "agent_quest_event",
+            "target_domains": [
+              "quests"
+            ],
+            "write_set": [],
+            "depends_on": [
+              {
+                "upstream_task_id": "task_99",
+                "dep_type": "data_dependency",
+                "required_outputs": [
+                  "$tmp_item_x"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected_validation": {
+        "valid": false,
+        "error_codes": [
+          "MISSING_UPSTREAM_TASK_REF"
+        ]
+      }
+    },
+    {
+      "case_id": "INV-02",
+      "error_category": "CYCLIC_TASK_DEPENDENCY",
+      "plan": {
+        "plan_id": "plan_inv_02",
+        "base_world_version": 2,
+        "tasks": [
+          {
+            "task_id": "task_a",
+            "assigned_agent": "agent_world_combat",
+            "target_domains": [
+              "regions"
+            ],
+            "write_set": [
+              "reg_whispering_ruins"
+            ],
+            "depends_on": [
+              {
+                "upstream_task_id": "task_b",
+                "dep_type": "data_dependency",
+                "required_outputs": []
+              }
+            ]
+          },
+          {
+            "task_id": "task_b",
+            "assigned_agent": "agent_npc_narrative",
+            "target_domains": [
+              "npcs"
+            ],
+            "write_set": [
+              "npc_bandit_kestrel"
+            ],
+            "depends_on": [
+              {
+                "upstream_task_id": "task_a",
+                "dep_type": "data_dependency",
+                "required_outputs": []
+              }
+            ]
+          }
+        ]
+      },
+      "expected_validation": {
+        "valid": false,
+        "error_codes": [
+          "CYCLIC_TASK_DEPENDENCY"
+        ]
+      }
+    },
+    {
+      "case_id": "INV-03",
+      "error_category": "SELF_DEPENDENCY",
+      "plan": {
+        "plan_id": "plan_inv_03",
+        "base_world_version": 2,
+        "tasks": [
+          {
+            "task_id": "task_self",
+            "assigned_agent": "agent_npc_narrative",
+            "target_domains": [
+              "npcs"
+            ],
+            "write_set": [
+              "npc_elder_rowan"
+            ],
+            "depends_on": [
+              {
+                "upstream_task_id": "task_self",
+                "dep_type": "semantic_coordination",
+                "required_outputs": []
+              }
+            ]
+          }
+        ]
+      },
+      "expected_validation": {
+        "valid": false,
+        "error_codes": [
+          "SELF_DEPENDENCY"
+        ]
+      }
+    },
+    {
+      "case_id": "INV-04",
+      "error_category": "MISSING_REQUIRED_UPSTREAM_OUTPUT",
+      "plan": {
+        "plan_id": "plan_inv_04",
+        "base_world_version": 2,
+        "tasks": [
+          {
+            "task_id": "task_1",
+            "assigned_agent": "agent_world_combat",
+            "target_domains": [
+              "regions"
+            ],
+            "write_set": [],
+            "expected_outputs": [
+              "$tmp_reg_only"
+            ],
+            "depends_on": []
+          },
+          {
+            "task_id": "task_2",
+            "assigned_agent": "agent_quest_event",
+            "target_domains": [
+              "quests"
+            ],
+            "write_set": [],
+            "expected_outputs": [
+              "$tmp_quest_1"
+            ],
+            "depends_on": [
+              {
+                "upstream_task_id": "task_1",
+                "dep_type": "data_dependency",
+                "required_outputs": [
+                  "$tmp_item_missing"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected_validation": {
+        "valid": false,
+        "error_codes": [
+          "MISSING_REQUIRED_UPSTREAM_OUTPUT"
+        ]
+      }
+    }
+  ]
+}

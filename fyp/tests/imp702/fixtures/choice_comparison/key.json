@@ -1,0 +1,46 @@
+{
+  "script_id": "scavenger_choice_key",
+  "source_label": "ARCHIVED_MODEL_OUTPUT",
+  "steps": [
+    {
+      "step_id": "archived_scavenger_opening",
+      "when": {
+        "action_type_in": [
+          "opening_completed"
+        ]
+      },
+      "raw_text_from": {
+        "file": "fyp/results/phase7/imp702/single-agent-adventure/real-20261205T181022Z/backend-audit/real/27a9f63a85f64b9a29870f534c5574b63ae55df29547ac95eb54796c91f48fad.json",
+        "json_pointer": "/model_call/raw_text"
+      },
+      "expected_sha256": "sha256:4fd8460059fca639e84fa676b3720259a5c1f8fda1f00e4b6961cc10e4387418"
+    },
+    {
+      "step_id": "recorded_key_response",
+      "when": {
+        "action_type_in": [
+          "dialogue_choice"
+        ],
+        "current_region_id": "reg_scavenger_gallery",
+        "target_ids_include": [
+          "npc_scavenger_lin",
+          "dlg_scavenger_lin_intro"
+        ]
+      },
+      "require": {
+        "flags_equal": {
+          "scavenger_met": true
+        }
+      },
+      "raw_text_from": {
+        "file": "fyp/results/phase7/imp702/bryan-choice-comparison/live/key.json",
+        "json_pointer": "/model_call/raw_text"
+      },
+      "expected_sha256": "sha256:15743a92ada84f6edfbb11461ba6c0f752d835fdd118c219bcc22ba8f6cda964"
+    }
+  ],
+  "idle": {
+    "source_label": "HUMAN_AUTHORED_CONTROL",
+    "raw_text_file": "idle.json"
+  }
+}

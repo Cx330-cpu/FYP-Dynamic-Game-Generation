@@ -1,0 +1,85 @@
+{
+  "test_id": "A30",
+  "key_behind_locked_door_bundle": {
+    "bundle_id": "b_a30_key",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:97bbc31a5213b386b6a0b3aecd410c052141531055249d44c11c6f821206f32b",
+    "operations": [
+      {
+        "operation_id": "op_q_locked",
+        "agent_id": "quest_event_agent",
+        "task_id": "t1",
+        "op_type": "create",
+        "entity_id": "quest_locked_crypt",
+        "payload": {
+          "type": "quest",
+          "title": "Unlock Crypt",
+          "status": "active",
+          "optional": false,
+          "giver_npc_id": "npc_elder_rowan",
+          "objectives": [
+            {
+              "action": "unlock_passage",
+              "target_region_id": "reg_sunken_crypt",
+              "target_item_id": "item_iron_key"
+            }
+          ]
+        }
+      }
+    ],
+    "runtime_adjustments": []
+  },
+  "key_valid": true,
+  "trapped_npc_bundle": {
+    "bundle_id": "b_a30_npc",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+    "operations": [
+      {
+        "operation_id": "op_deact_crypt",
+        "agent_id": "world_combat_agent",
+        "task_id": "t1",
+        "op_type": "deactivate",
+        "entity_id": "reg_sunken_crypt",
+        "payload": {
+          "status": "inactive"
+        }
+      },
+      {
+        "operation_id": "op_npc_trapped",
+        "agent_id": "npc_narrative_agent",
+        "task_id": "t2",
+        "op_type": "create",
+        "entity_id": "npc_trapped",
+        "payload": {
+          "type": "npc",
+          "name": "Trapped",
+          "alive": true,
+          "location_id": "reg_sunken_crypt"
+        }
+      },
+      {
+        "operation_id": "op_q_talk",
+        "agent_id": "quest_event_agent",
+        "task_id": "t3",
+        "op_type": "create",
+        "entity_id": "quest_talk_trapped",
+        "payload": {
+          "type": "quest",
+          "title": "Talk to Trapped NPC",
+          "status": "active",
+          "optional": false,
+          "giver_npc_id": "npc_elder_rowan",
+          "objectives": [
+            {
+              "action": "talk_to_npc",
+              "target_npc_id": "npc_trapped"
+            }
+          ]
+        }
+      }
+    ],
+    "runtime_adjustments": []
+  },
+  "npc_valid": true
+}

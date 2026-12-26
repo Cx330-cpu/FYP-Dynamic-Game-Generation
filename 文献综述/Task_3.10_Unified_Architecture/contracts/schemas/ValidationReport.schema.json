@@ -1,0 +1,331 @@
+{
+  "$defs": {
+    "ConflictCategory": {
+      "enum": [
+        "STRUCTURAL",
+        "WRITE_CONFLICT",
+        "WORLD_STATE",
+        "FUNCTIONAL",
+        "SEMANTIC"
+      ],
+      "title": "ConflictCategory",
+      "type": "string"
+    },
+    "ConflictRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "conflict_id": {
+          "pattern": "^CONF-[0-9]{3,}$",
+          "title": "Conflict Id",
+          "type": "string"
+        },
+        "category": {
+          "$ref": "#/$defs/ConflictCategory"
+        },
+        "subtype": {
+          "minLength": 1,
+          "title": "Subtype",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/ConflictSeverity"
+        },
+        "detection_layer": {
+          "enum": [
+            "LAYER_A_DETERMINISTIC",
+            "LAYER_A_FUNCTIONAL",
+            "LAYER_B_SEMANTIC",
+            "LAYER_C_ORACLE"
+          ],
+          "title": "Detection Layer",
+          "type": "string"
+        },
+        "detection_mode": {
+          "$ref": "#/$defs/ValidationMode"
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/EvidenceStatus"
+        },
+        "involved_entities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Involved Entities",
+          "type": "array"
+        },
+        "involved_operations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Involved Operations",
+          "type": "array"
+        },
+        "involved_adjustments": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Involved Adjustments",
+          "type": "array"
+        },
+        "related_tasks": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Related Tasks",
+          "type": "array"
+        },
+        "violated_constraint": {
+          "minLength": 1,
+          "title": "Violated Constraint",
+          "type": "string"
+        },
+        "evidence": {
+          "minLength": 1,
+          "title": "Evidence",
+          "type": "string"
+        },
+        "epistemic_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Epistemic Note"
+        }
+      },
+      "required": [
+        "conflict_id",
+        "category",
+        "subtype",
+        "severity",
+        "detection_layer",
+        "detection_mode",
+        "evidence_status",
+        "violated_constraint",
+        "evidence"
+      ],
+      "title": "ConflictRecord",
+      "type": "object"
+    },
+    "ConflictSeverity": {
+      "enum": [
+        "BLOCKING",
+        "WARNING",
+        "INFO"
+      ],
+      "title": "ConflictSeverity",
+      "type": "string"
+    },
+    "EvidenceStatus": {
+      "enum": [
+        "DETERMINISTICALLY_PROVEN",
+        "CANDIDATE_SEMANTIC",
+        "SUSPECTED_UNCERTAIN"
+      ],
+      "title": "EvidenceStatus",
+      "type": "string"
+    },
+    "ReadWriteOverlap": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "reader_operation": {
+          "minLength": 1,
+          "title": "Reader Operation",
+          "type": "string"
+        },
+        "writer_operation": {
+          "minLength": 1,
+          "title": "Writer Operation",
+          "type": "string"
+        },
+        "field_path": {
+          "minLength": 1,
+          "title": "Field Path",
+          "type": "string"
+        },
+        "is_conflict": {
+          "default": false,
+          "title": "Is Conflict",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "reader_operation",
+        "writer_operation",
+        "field_path"
+      ],
+      "title": "ReadWriteOverlap",
+      "type": "object"
+    },
+    "ValidationCheckSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "enum": [
+            "LAYER_A_DETERMINISTIC",
+            "LAYER_A_FUNCTIONAL",
+            "LAYER_B_SEMANTIC"
+          ],
+          "title": "Layer",
+          "type": "string"
+        },
+        "check_name": {
+          "minLength": 1,
+          "title": "Check Name",
+          "type": "string"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "mode": {
+          "$ref": "#/$defs/ValidationMode"
+        },
+        "inconclusive": {
+          "default": false,
+          "title": "Inconclusive",
+          "type": "boolean"
+        },
+        "details": {
+          "default": "",
+          "title": "Details",
+          "type": "string"
+        }
+      },
+      "required": [
+        "layer",
+        "check_name",
+        "passed",
+        "mode"
+      ],
+      "title": "ValidationCheckSummary",
+      "type": "object"
+    },
+    "ValidationMode": {
+      "enum": [
+        "REAL_DETERMINISTIC",
+        "REAL_LLM_SEMANTIC",
+        "MOCK_SEMANTIC",
+        "OFFLINE_ORACLE"
+      ],
+      "title": "ValidationMode",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "report_id": {
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "bundle_id": {
+      "minLength": 1,
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "world_version": {
+      "minimum": 1,
+      "title": "World Version",
+      "type": "integer"
+    },
+    "world_state_hash": {
+      "title": "World State Hash",
+      "type": "string"
+    },
+    "overall_valid": {
+      "title": "Overall Valid",
+      "type": "boolean"
+    },
+    "deterministic_valid": {
+      "title": "Deterministic Valid",
+      "type": "boolean"
+    },
+    "functional_status": {
+      "default": "PASSED",
+      "enum": [
+        "PASSED",
+        "FAILED",
+        "UNKNOWN_INCONCLUSIVE",
+        "SKIPPED"
+      ],
+      "title": "Functional Status",
+      "type": "string"
+    },
+    "semantic_status": {
+      "default": "SKIPPED",
+      "enum": [
+        "PASSED",
+        "CONFLICTS_FOUND",
+        "UNCERTAIN",
+        "SKIPPED",
+        "MOCK_SIMULATED"
+      ],
+      "title": "Semantic Status",
+      "type": "string"
+    },
+    "checks_executed": {
+      "items": {
+        "$ref": "#/$defs/ValidationCheckSummary"
+      },
+      "minItems": 1,
+      "title": "Checks Executed",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "$ref": "#/$defs/ConflictRecord"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "read_write_overlaps": {
+      "items": {
+        "$ref": "#/$defs/ReadWriteOverlap"
+      },
+      "title": "Read Write Overlaps",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_id",
+    "bundle_id",
+    "world_version",
+    "world_state_hash",
+    "overall_valid",
+    "deterministic_valid",
+    "checks_executed"
+  ],
+  "title": "ValidationReport",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ValidationReport.schema.json",
+  "x-contract-version": "1.2.0"
+}

@@ -8,6 +8,7 @@
 #         r5-corrected  legacy world, quest demo; human-corrected R5 output (HUMAN_CORRECTED_MODEL_OUTPUT)
 #         b1            goal world from the main menu; four-orb adventure (HUMAN_AUTHORED_CONTROL)
 #         g1-opening   normal main menu and opening gate; verbatim historical G1 output
+#         choice-key / choice-rumor   same Lin opening, replay the respective recorded response
 #   --port N      backend port (defaults: r5-archived 8791, r5-corrected 8792, b1 8793)
 #   --dev-hotkey  enable F9 manual checkpoint in the goal world (off by default)
 #   --check       start the backend, print its health and the Godot command, then stop
@@ -21,7 +22,7 @@ setopt PIPE_FAIL
 
 mode=${1:-}
 shift || true
-port="" hotkey=0 check=0
+port="" hotkey=0 check=0 prompt=1.2
 while (( $# )); do
   case $1 in
     --port) port=$2; shift 2 ;;
@@ -43,7 +44,9 @@ case $mode in
                 scene="";                                       port=${port:-8793} ;;
   g1-opening) script=$fix/g1_opening/e2e.json; profile=goal_world_v1; limits=""
               scene=""; port=${port:-8795} ;;
-  *) print -u2 "usage: $0 r5-archived|r5-corrected|b1|g1-opening [--port N] [--dev-hotkey] [--check]"; exit 2 ;;
+  choice-key|choice-rumor) script=$fix/choice_comparison/${mode#choice-}.json; profile=goal_world_v1; limits=""
+                           scene=""; port=${port:-8796}; prompt=1.3 ;;
+  *) print -u2 "usage: $0 r5-archived|r5-corrected|b1|g1-opening|choice-key|choice-rumor [--port N] [--dev-hotkey] [--check]"; exit 2 ;;
 esac
 
 godot=${GODOT_BIN:-/Applications/Godot.app/Contents/MacOS/Godot}
@@ -62,11 +65,11 @@ mkdir -p "$run_dir/logs"
 url=http://127.0.0.1:$port
 
 unset FYP_LLM_API_KEY FYP_G1_SESSION_MODE FYP_G1_OPENING_GATE FYP_G1_OPENING_MAX_ATTEMPTS
-if [[ $mode == g1-opening ]]; then
+if [[ $mode == g1-opening || $mode == choice-* ]]; then
   export FYP_G1_OPENING_GATE=1 FYP_G1_OPENING_MAX_ATTEMPTS=2
 fi
 export FYP_LLM_REAL_CALLS=0 WEB_CONCURRENCY=1 PYTHONDONTWRITEBYTECODE=1
-export FYP_G1_MODE=replay FYP_G1_REPLAY_SCRIPT=$script FYP_G1_PROMPT_VERSION=1.2 FYP_G1_EVIDENCE_DIR=$run_dir/backend-audit
+export FYP_G1_MODE=replay FYP_G1_REPLAY_SCRIPT=$script FYP_G1_PROMPT_VERSION=$prompt FYP_G1_EVIDENCE_DIR=$run_dir/backend-audit
 [[ -n $limits ]] && export FYP_G1_REPLAY_LIMITS=$limits
 backend/.venv/bin/python -B -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port $port --workers 1 \
   > "$run_dir/logs/uvicorn.log" 2>&1 &

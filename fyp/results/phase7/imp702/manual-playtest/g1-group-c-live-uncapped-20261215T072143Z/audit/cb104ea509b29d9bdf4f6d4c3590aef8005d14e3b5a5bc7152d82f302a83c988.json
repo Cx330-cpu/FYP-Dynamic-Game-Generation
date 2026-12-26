@@ -1,0 +1,2922 @@
+{
+  "interactive_group_c": {
+    "stage": "normal_live_continuation",
+    "real_only": true
+  },
+  "world_context": {
+    "checkpoint_type": "region_transition",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "region_transition",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.player_state.current_region_id": {
+          "from": "reg_sanctuary",
+          "to": "reg_sanctuary_corridor"
+        },
+        "runtime_state.player_state.position": {
+          "from": {
+            "x": 4,
+            "y": 4
+          },
+          "to": {
+            "x": 2,
+            "y": 4
+          }
+        }
+      },
+      "observation_id": "obs_000002",
+      "region_id": "reg_sanctuary_corridor",
+      "summary": "玩家从序章圣殿前往圣殿回廊",
+      "target_ids": [
+        "exit_sanctuary_to_corridor",
+        "reg_sanctuary_corridor"
+      ],
+      "world_version_after": 4,
+      "world_version_before": 3
+    },
+    "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_sanctuary_guardian": {
+            "entry_node": "root",
+            "id": "dlg_sanctuary_guardian",
+            "nodes": {
+              "gate_open": {
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。"
+              },
+              "root": {
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "next_node": "where",
+                    "text": "我该从哪里开始？"
+                  },
+                  {
+                    "effects": [
+                      {
+                        "key": "flag_plaza_gate_unlocked",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "exit_id": "exit_corridor_to_plaza",
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor"
+                      },
+                      {
+                        "delta": 5,
+                        "npc_id": "npc_sanctuary_guardian",
+                        "op": "modify_npc_affinity"
+                      }
+                    ],
+                    "id": "ask_open_gate",
+                    "next_node": "gate_open",
+                    "text": "请帮我打开前往广场的拱门。"
+                  },
+                  {
+                    "id": "leave",
+                    "next_node": null,
+                    "text": "我会继续赶路。"
+                  }
+                ],
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。"
+              },
+              "where": {
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "next_node": "root",
+                    "text": "明白了。"
+                  }
+                ],
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。"
+              }
+            },
+            "speaker_npc_id": "npc_sanctuary_guardian",
+            "status": "active"
+          }
+        },
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_guardian": {
+            "active_dialogue_id": "dlg_sanctuary_guardian",
+            "allowed_behaviors": [
+              "talk"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 8,
+              "y": 4
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "指引玩家寻找四颗宝珠"
+            ],
+            "home_region_id": "reg_sanctuary_corridor",
+            "id": "npc_sanctuary_guardian",
+            "inventory_stock": [],
+            "name": "圣殿守望者",
+            "personality": "沉稳而温和，乐于为初来者指路。",
+            "relationships": {},
+            "role": "引路人",
+            "status": "active"
+          }
+        },
+        "quests": {
+          "quest_orbs_guidance": {
+            "description": "圣殿之声托付了拯救世界的使命：集齐火、水、风、土四颗宝珠。先去广场打听宝珠的下落。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "id": "quest_orbs_guidance",
+            "objectives": {
+              "obj_reach_plaza": {
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_plaza"
+                },
+                "description": "前往世界之冠广场"
+              }
+            },
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "status": "active",
+            "title": "四宝珠的指引"
+          }
+        },
+        "regions": {
+          "reg_plaza": {
+            "description": "开阔的圆形广场，四座残破的雕像分别象征着火、水、风、土，暗示着宝珠的归属。",
+            "exits": {
+              "exit_plaza_to_corridor": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 5
+                },
+                "target_region_id": "reg_sanctuary_corridor",
+                "target_spawn": {
+                  "x": 14,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 11,
+              "width": 17
+            },
+            "id": "reg_plaza",
+            "managed_by": "llm_generated",
+            "name": "世界之冠广场",
+            "poi_anchors": {
+              "poi_plaza_idol": {
+                "label": "四元素神像",
+                "x": 8,
+                "y": 3
+              }
+            },
+            "region_type": "wilderness",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_sanctuary_to_corridor": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_region_id": "reg_sanctuary_corridor",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary_corridor": {
+            "description": "一条古老的石铺回廊，墙上的符文隐约指向四颗宝珠所在的方向。",
+            "exits": {
+              "exit_corridor_to_plaza": {
+                "entry_coords": {
+                  "x": 14,
+                  "y": 4
+                },
+                "target_region_id": "reg_plaza",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              },
+              "exit_corridor_to_sanctuary": {
+                "entry_coords": {
+                  "x": 2,
+                  "y": 4
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 17
+            },
+            "id": "reg_sanctuary_corridor",
+            "managed_by": "llm_generated",
+            "name": "圣殿回廊",
+            "poi_anchors": {
+              "poi_corridor_gate": {
+                "label": "通往广场的拱门",
+                "x": 14,
+                "y": 4
+              },
+              "poi_corridor_guard": {
+                "label": "圣殿守望者",
+                "x": 8,
+                "y": 4
+              }
+            },
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_sanctuary_guardian": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "position": {
+              "x": 8,
+              "y": 4
+            },
+            "region_id": "reg_sanctuary_corridor"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_sanctuary_corridor",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 2,
+            "y": 4
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "flag_plaza_gate_unlocked": false,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v2_obs_000001_a3_r3 已提交（6 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary_corridor",
+            "summary": "玩家从序章圣殿前往圣殿回廊",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          }
+        ]
+      },
+      "world_version": 4
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:0cd7e58032bef21754a85fba0c6a44d3558eaa71b038d494a36e4ab25eeba295",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "293d4e9bc2584b21ad1d8a609400ea59",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。",
+      "operations": [
+        {
+          "op_id": "op_create_enc_corridor_spikes",
+          "reason": "在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_corridor_spikes",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "enc_corridor_spikes",
+            "region_id": "reg_sanctuary_corridor",
+            "trigger_anchor": "poi_corridor_gate",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_quest_corridor_gate",
+          "reason": "守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_corridor_gate_cleanup",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "quest_corridor_gate_cleanup",
+            "title": "拱门前的小麻烦",
+            "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "obj_defeat_corridor_spikes": {
+                "description": "击败回廊拱门前的尖刺机关",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_corridor_spikes"
+                },
+                "optional": false
+              },
+              "obj_get_key_from_spikes": {
+                "description": "从尖刺机关处取得一把钥匙",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_update_guardian_dialogue",
+          "reason": "守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。",
+          "kind": "standard",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ask_open_gate",
+                    "text": "请帮我打开前往广场的拱门。",
+                    "next_node": "gate_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_plaza_gate_unlocked",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor",
+                        "exit_id": "exit_corridor_to_plaza"
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_corridor_trouble",
+                    "text": "回廊里有什么需要留意的吗？",
+                    "next_node": "corridor_trouble"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我会继续赶路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "where": {
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "gate_open": {
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "corridor_trouble": {
+                "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+                "choices": [
+                  {
+                    "id": "accept_corridor_cleanup",
+                    "text": "我来处理那些尖刺机关。",
+                    "next_node": "corridor_trouble_accepted",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_corridor_cleanup_offered",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 3
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_to_root_from_trouble",
+                    "text": "我先四处看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble_accepted": {
+                "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+                "choices": [
+                  {
+                    "id": "back_to_root_after_accept",
+                    "text": "我这就去。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_update_guardian_npc",
+          "reason": "守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。",
+          "kind": "standard",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "goals": [
+              "指引玩家寻找四颗宝珠",
+              "照看回廊拱门并提醒旅人留意尖刺机关"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_cleanup_flags",
+          "path": "world_flags.flag_corridor_cleanup_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。"
+        },
+        {
+          "adjustment_id": "adj_guardian_region",
+          "path": "npc_runtime.npc_sanctuary_guardian.region_id",
+          "value": "reg_sanctuary_corridor",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_enc_corridor_spikes\",\n      \"reason\": \"在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_corridor_spikes\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"enc_corridor_spikes\",\n        \"region_id\": \"reg_sanctuary_corridor\",\n        \"trigger_anchor\": \"poi_corridor_gate\",\n        \"leader_npc_id\": null,\n        \"enemies\": [\n          {\n            \"archetype_prefab\": \"spike_spin\",\n            \"count\": 2,\n            \"hp\": 6,\n            \"damage\": 2\n          }\n        ],\n        \"loot_table\": [\"item_key\", \"item_key\"],\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_corridor_gate\",\n      \"reason\": \"守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_corridor_gate_cleanup\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"quest_corridor_gate_cleanup\",\n        \"title\": \"拱门前的小麻烦\",\n        \"description\": \"圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。\",\n        \"giver_npc_id\": \"npc_sanctuary_guardian\",\n        \"optional\": true,\n        \"prerequisite_quest_ids\": [],\n        \"rewards\": {\n          \"gold\": 5,\n          \"items\": []\n        },\n        \"objectives\": {\n          \"obj_defeat_corridor_spikes\": {\n            \"description\": \"击败回廊拱门前的尖刺机关\",\n            \"completion_condition\": {\n              \"predicate\": \"encounter_defeated\",\n              \"encounter_id\": \"enc_corridor_spikes\"\n            },\n            \"optional\": false\n          },\n          \"obj_get_key_from_spikes\": {\n            \"description\": \"从尖刺机关处取得一把钥匙\",\n            \"completion_condition\": {\n              \"predicate\": \"has_item\",\n              \"item_id\": \"item_key\",\n              \"quantity\": 1\n            },\n            \"optional\": false\n          }\n        },\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_update_guardian_dialogue\",\n      \"reason\": \"守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。\",\n      \"kind\": \"standard\",\n      \"op\": \"update\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_sanctuary_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_where\",\n                \"text\": \"我该从哪里开始？\",\n                \"next_node\": \"where\"\n              },\n              {\n                \"id\": \"ask_open_gate\",\n                \"text\": \"请帮我打开前往广场的拱门。\",\n                \"next_node\": \"gate_open\",\n                \"effects\": [\n                  {\n                    \"op\": \"set_flag\",\n                    \"key\": \"flag_plaza_gate_unlocked\",\n                    \"value\": true\n                  },\n                  {\n                    \"op\": \"unlock_exit\",\n                    \"region_id\": \"reg_sanctuary_corridor\",\n                    \"exit_id\": \"exit_corridor_to_plaza\"\n                  },\n                  {\n                    \"op\": \"modify_npc_affinity\",\n                    \"npc_id\": \"npc_sanctuary_guardian\",\n                    \"delta\": 5\n                  }\n                ]\n              },\n              {\n                \"id\": \"ask_corridor_trouble\",\n                \"text\": \"回廊里有什么需要留意的吗？\",\n                \"next_node\": \"corridor_trouble\"\n              },\n              {\n                \"id\": \"leave\",\n                \"text\": \"我会继续赶路。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"where\": {\n            \"text\": \"穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。\",\n            \"choices\": [\n              {\n                \"id\": \"back_to_root\",\n                \"text\": \"明白了。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          },\n          \"gate_open\": {\n            \"text\": \"拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。\",\n            \"choices\": [\n              {\n                \"id\": \"thanks\",\n                \"text\": \"多谢。\",\n                \"next_node\": null\n              }\n            ]\n          },\n          \"corridor_trouble\": {\n            \"text\": \"拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。\",\n            \"choices\": [\n              {\n                \"id\": \"accept_corridor_cleanup\",\n                \"text\": \"我来处理那些尖刺机关。\",\n                \"next_node\": \"corridor_trouble_accepted\",\n                \"condition\": {\n                  \"predicate\": \"flag_equals\",\n                  \"key\": \"flag_corridor_cleanup_offered\",\n                  \"value\": true\n                },\n                \"effects\": [\n                  {\n                    \"op\": \"set_flag\",\n                    \"key\": \"flag_corridor_cleanup_offered\",\n                    \"value\": true\n                  },\n                  {\n                    \"op\": \"modify_npc_affinity\",\n                    \"npc_id\": \"npc_sanctuary_guardian\",\n                    \"delta\": 3\n                  }\n                ]\n              },\n              {\n                \"id\": \"back_to_root_from_trouble\",\n                \"text\": \"我先四处看看。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          },\n          \"corridor_trouble_accepted\": {\n            \"text\": \"有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。\",\n            \"choices\": [\n              {\n                \"id\": \"back_to_root_after_accept\",\n                \"text\": \"我这就去。\",\n                \"next_node\": \"root\"\n              }\n            ]\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_update_guardian_npc\",\n      \"reason\": \"守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。\",\n      \"kind\": \"standard\",\n      \"op\": \"update\",\n      \"domain\": \"npcs\",\n      \"target_id\": \"npc_sanctuary_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"goals\": [\n          \"指引玩家寻找四颗宝珠\",\n          \"照看回廊拱门并提醒旅人留意尖刺机关\"\n        ],\n        \"allowed_behaviors\": [\"talk\"]\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_cleanup_flags\",\n      \"path\": \"world_flags.flag_corridor_cleanup_offered\",\n      \"value\": true,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。\"\n    },\n    {\n      \"adjustment_id\": \"adj_guardian_region\",\n      \"path\": \"npc_runtime.npc_sanctuary_guardian.region_id\",\n      \"value\": \"reg_sanctuary_corridor\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "d2923cb3-7ad8-44f7-b4bb-314209c85e03",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797319791,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "293d4e9bc2584b21ad1d8a609400ea59",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9684,
+          "output_tokens": 2094,
+          "total_tokens": 11778,
+          "cached_input_tokens": 6272,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2094,
+          "prompt_tokens": 9684,
+          "total_tokens": 11778,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6272,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6272,
+          "prompt_cache_miss_tokens": 3412
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003574032,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.009,
+          "retry_wait_ms": 0.0,
+          "request_ms": 5978.333,
+          "extraction_ms": null,
+          "validation_ms": 1.928
+        },
+        "started_at_utc": "2026-12-15T07:29:51.402+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:0cd7e58032bef21754a85fba0c6a44d3558eaa71b038d494a36e4ab25eeba295"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33397,
+      "utf8_bytes": 34791,
+      "estimated_tokens": 33421
+    },
+    "timings_ms": {
+      "total": 5985.889
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。",
+      "operations": [
+        {
+          "op_id": "op_create_enc_corridor_spikes",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_corridor_spikes",
+          "patch": {
+            "id": "enc_corridor_spikes",
+            "region_id": "reg_sanctuary_corridor",
+            "trigger_anchor": "poi_corridor_gate",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_quest_corridor_gate",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_corridor_gate_cleanup",
+          "patch": {
+            "id": "quest_corridor_gate_cleanup",
+            "title": "拱门前的小麻烦",
+            "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "obj_defeat_corridor_spikes": {
+                "description": "击败回廊拱门前的尖刺机关",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_corridor_spikes"
+                },
+                "optional": false
+              },
+              "obj_get_key_from_spikes": {
+                "description": "从尖刺机关处取得一把钥匙",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_guardian_dialogue",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ask_open_gate",
+                    "text": "请帮我打开前往广场的拱门。",
+                    "next_node": "gate_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_plaza_gate_unlocked",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor",
+                        "exit_id": "exit_corridor_to_plaza"
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_corridor_trouble",
+                    "text": "回廊里有什么需要留意的吗？",
+                    "next_node": "corridor_trouble"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我会继续赶路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "where": {
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "gate_open": {
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "corridor_trouble": {
+                "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+                "choices": [
+                  {
+                    "id": "accept_corridor_cleanup",
+                    "text": "我来处理那些尖刺机关。",
+                    "next_node": "corridor_trouble_accepted",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_corridor_cleanup_offered",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 3
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_to_root_from_trouble",
+                    "text": "我先四处看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble_accepted": {
+                "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+                "choices": [
+                  {
+                    "id": "back_to_root_after_accept",
+                    "text": "我这就去。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_update_guardian_npc",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "patch": {
+            "goals": [
+              "指引玩家寻找四颗宝珠",
+              "照看回廊拱门并提醒旅人留意尖刺机关"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_cleanup_flags",
+          "path": "world_flags.flag_corridor_cleanup_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。"
+        },
+        {
+          "adjustment_id": "adj_guardian_region",
+          "path": "npc_runtime.npc_sanctuary_guardian.region_id",
+          "value": "reg_sanctuary_corridor",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_enc_corridor_spikes",
+        "outputs": [
+          {
+            "operation_id": "op_create_enc_corridor_spikes"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_create_quest_corridor_gate",
+        "outputs": [
+          {
+            "operation_id": "op_create_quest_corridor_gate"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_update_guardian_dialogue",
+        "outputs": [
+          {
+            "operation_id": "op_update_guardian_dialogue"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_update_guardian_npc",
+        "outputs": [
+          {
+            "operation_id": "op_update_guardian_npc"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_cleanup_flags",
+        "path": "world_flags.flag_corridor_cleanup_offered"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_guardian_region",
+        "path": "npc_runtime.npc_sanctuary_guardian.region_id"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。",
+    "operations": [
+      {
+        "op_id": "op_create_enc_corridor_spikes",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_corridor_spikes",
+        "patch": {
+          "id": "enc_corridor_spikes",
+          "region_id": "reg_sanctuary_corridor",
+          "trigger_anchor": "poi_corridor_gate",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_key",
+            "item_key"
+          ],
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_quest_corridor_gate",
+        "op": "create",
+        "domain": "quests",
+        "target_id": "quest_corridor_gate_cleanup",
+        "patch": {
+          "id": "quest_corridor_gate_cleanup",
+          "title": "拱门前的小麻烦",
+          "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+          "giver_npc_id": "npc_sanctuary_guardian",
+          "optional": true,
+          "prerequisite_quest_ids": [],
+          "rewards": {
+            "gold": 5,
+            "items": []
+          },
+          "objectives": {
+            "obj_defeat_corridor_spikes": {
+              "description": "击败回廊拱门前的尖刺机关",
+              "completion_condition": {
+                "predicate": "encounter_defeated",
+                "encounter_id": "enc_corridor_spikes"
+              },
+              "optional": false
+            },
+            "obj_get_key_from_spikes": {
+              "description": "从尖刺机关处取得一把钥匙",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_key",
+                "quantity": 1
+              },
+              "optional": false
+            }
+          },
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_guardian_dialogue",
+        "op": "update",
+        "domain": "dialogues",
+        "target_id": "dlg_sanctuary_guardian",
+        "patch": {
+          "nodes": {
+            "root": {
+              "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+              "choices": [
+                {
+                  "id": "ask_where",
+                  "text": "我该从哪里开始？",
+                  "next_node": "where"
+                },
+                {
+                  "id": "ask_open_gate",
+                  "text": "请帮我打开前往广场的拱门。",
+                  "next_node": "gate_open",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_plaza_gate_unlocked",
+                      "value": true
+                    },
+                    {
+                      "op": "unlock_exit",
+                      "region_id": "reg_sanctuary_corridor",
+                      "exit_id": "exit_corridor_to_plaza"
+                    },
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_sanctuary_guardian",
+                      "delta": 5
+                    }
+                  ]
+                },
+                {
+                  "id": "ask_corridor_trouble",
+                  "text": "回廊里有什么需要留意的吗？",
+                  "next_node": "corridor_trouble"
+                },
+                {
+                  "id": "leave",
+                  "text": "我会继续赶路。",
+                  "next_node": null
+                }
+              ]
+            },
+            "where": {
+              "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+              "choices": [
+                {
+                  "id": "back_to_root",
+                  "text": "明白了。",
+                  "next_node": "root"
+                }
+              ]
+            },
+            "gate_open": {
+              "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+              "choices": [
+                {
+                  "id": "thanks",
+                  "text": "多谢。",
+                  "next_node": null
+                }
+              ]
+            },
+            "corridor_trouble": {
+              "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+              "choices": [
+                {
+                  "id": "accept_corridor_cleanup",
+                  "text": "我来处理那些尖刺机关。",
+                  "next_node": "corridor_trouble_accepted",
+                  "condition": {
+                    "predicate": "flag_equals",
+                    "key": "flag_corridor_cleanup_offered",
+                    "value": true
+                  },
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    {
+                      "op": "modify_npc_affinity",
+                      "npc_id": "npc_sanctuary_guardian",
+                      "delta": 3
+                    }
+                  ]
+                },
+                {
+                  "id": "back_to_root_from_trouble",
+                  "text": "我先四处看看。",
+                  "next_node": "root"
+                }
+              ]
+            },
+            "corridor_trouble_accepted": {
+              "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+              "choices": [
+                {
+                  "id": "back_to_root_after_accept",
+                  "text": "我这就去。",
+                  "next_node": "root"
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_update_guardian_npc",
+        "op": "update",
+        "domain": "npcs",
+        "target_id": "npc_sanctuary_guardian",
+        "patch": {
+          "goals": [
+            "指引玩家寻找四颗宝珠",
+            "照看回廊拱门并提醒旅人留意尖刺机关"
+          ],
+          "allowed_behaviors": [
+            "talk"
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_cleanup_flags",
+        "path": "world_flags.flag_corridor_cleanup_offered",
+        "value": true,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。"
+      },
+      {
+        "adjustment_id": "adj_guardian_region",
+        "path": "npc_runtime.npc_sanctuary_guardian.region_id",
+        "value": "reg_sanctuary_corridor",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+    "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02"
+  },
+  "validation_ms": 9.893,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4_aefb5705aab3",
+      "bundle_id": "b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+      "world_version": 4,
+      "world_state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "enemies",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "leader_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "loot_table",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "enc_corridor_spikes",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_create_enc_corridor_spikes",
+          "field_path": "trigger_anchor",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_guardian",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_update_guardian_npc",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_guardian",
+          "reader_operation": "op_create_quest_corridor_gate",
+          "writer_operation": "op_update_guardian_npc",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_dialogue",
+          "writer_operation": "op_update_guardian_npc",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_dialogue",
+          "writer_operation": "op_update_guardian_npc",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.corridor_trouble.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.corridor_trouble.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.corridor_trouble_accepted.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.corridor_trouble_accepted.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.gate_open.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.gate_open.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.root.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.root.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.where.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_sanctuary_guardian",
+          "reader_operation": "op_update_guardian_npc",
+          "writer_operation": "op_update_guardian_dialogue",
+          "field_path": "nodes.where.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.765,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.006,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.95,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.204,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.532,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.16,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.626,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。",
+      "operations": [
+        {
+          "op_id": "op_create_enc_corridor_spikes",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_corridor_spikes",
+          "patch": {
+            "id": "enc_corridor_spikes",
+            "region_id": "reg_sanctuary_corridor",
+            "trigger_anchor": "poi_corridor_gate",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_corridor_gate",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_corridor_gate_cleanup",
+          "patch": {
+            "id": "quest_corridor_gate_cleanup",
+            "title": "拱门前的小麻烦",
+            "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "obj_defeat_corridor_spikes": {
+                "description": "击败回廊拱门前的尖刺机关",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_corridor_spikes"
+                },
+                "optional": false
+              },
+              "obj_get_key_from_spikes": {
+                "description": "从尖刺机关处取得一把钥匙",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_guardian_dialogue",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ask_open_gate",
+                    "text": "请帮我打开前往广场的拱门。",
+                    "next_node": "gate_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_plaza_gate_unlocked",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor",
+                        "exit_id": "exit_corridor_to_plaza"
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_corridor_trouble",
+                    "text": "回廊里有什么需要留意的吗？",
+                    "next_node": "corridor_trouble"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我会继续赶路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "where": {
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "gate_open": {
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "corridor_trouble": {
+                "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+                "choices": [
+                  {
+                    "id": "accept_corridor_cleanup",
+                    "text": "我来处理那些尖刺机关。",
+                    "next_node": "corridor_trouble_accepted",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_corridor_cleanup_offered",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 3
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_to_root_from_trouble",
+                    "text": "我先四处看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble_accepted": {
+                "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+                "choices": [
+                  {
+                    "id": "back_to_root_after_accept",
+                    "text": "我这就去。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_guardian_npc",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "patch": {
+            "goals": [
+              "指引玩家寻找四颗宝珠",
+              "照看回廊拱门并提醒旅人留意尖刺机关"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_cleanup_flags",
+          "path": "world_flags.flag_corridor_cleanup_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。"
+        },
+        {
+          "adjustment_id": "adj_guardian_region",
+          "path": "npc_runtime.npc_sanctuary_guardian.region_id",
+          "value": "reg_sanctuary_corridor",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+      "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+      "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+      "base_world_version": 4,
+      "base_state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02",
+      "operations": [
+        {
+          "op_id": "op_create_enc_corridor_spikes",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_corridor_spikes",
+          "patch": {
+            "id": "enc_corridor_spikes",
+            "region_id": "reg_sanctuary_corridor",
+            "trigger_anchor": "poi_corridor_gate",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在圣殿回廊设置一处可选的尖刺机关遭遇，提供钥匙与金币作为探索奖励，丰富回廊的可玩性且不阻断主要路径。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_quest_corridor_gate",
+          "op": "create",
+          "domain": "quests",
+          "target_id": "quest_corridor_gate_cleanup",
+          "patch": {
+            "id": "quest_corridor_gate_cleanup",
+            "title": "拱门前的小麻烦",
+            "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "optional": true,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "objectives": {
+              "obj_defeat_corridor_spikes": {
+                "description": "击败回廊拱门前的尖刺机关",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_corridor_spikes"
+                },
+                "optional": false
+              },
+              "obj_get_key_from_spikes": {
+                "description": "从尖刺机关处取得一把钥匙",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者托付一项可选任务：清理回廊拱门前的尖刺机关并取得钥匙，鼓励玩家在前往广场前探索回廊。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_guardian_dialogue",
+          "op": "update",
+          "domain": "dialogues",
+          "target_id": "dlg_sanctuary_guardian",
+          "patch": {
+            "nodes": {
+              "root": {
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ask_open_gate",
+                    "text": "请帮我打开前往广场的拱门。",
+                    "next_node": "gate_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_plaza_gate_unlocked",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor",
+                        "exit_id": "exit_corridor_to_plaza"
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 5
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_corridor_trouble",
+                    "text": "回廊里有什么需要留意的吗？",
+                    "next_node": "corridor_trouble"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我会继续赶路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "where": {
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "gate_open": {
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "corridor_trouble": {
+                "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+                "choices": [
+                  {
+                    "id": "accept_corridor_cleanup",
+                    "text": "我来处理那些尖刺机关。",
+                    "next_node": "corridor_trouble_accepted",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_corridor_cleanup_offered",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "npc_id": "npc_sanctuary_guardian",
+                        "delta": 3
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_to_root_from_trouble",
+                    "text": "我先四处看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble_accepted": {
+                "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+                "choices": [
+                  {
+                    "id": "back_to_root_after_accept",
+                    "text": "我这就去。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者现在位于回廊，补充关于拱门、尖刺机关与广场方向的新对话，并提供可选任务的引导与关系修正。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_guardian_npc",
+          "op": "update",
+          "domain": "npcs",
+          "target_id": "npc_sanctuary_guardian",
+          "patch": {
+            "goals": [
+              "指引玩家寻找四颗宝珠",
+              "照看回廊拱门并提醒旅人留意尖刺机关"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者已在回廊就位，更新其目标与允许行为以反映当前引导职责。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_cleanup_flags",
+          "path": "world_flags.flag_corridor_cleanup_offered",
+          "value": true,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化回廊机关委托的引导标记，确保守望者对话中的接取选项可被引擎按显式布尔值判定。"
+        },
+        {
+          "adjustment_id": "adj_guardian_region",
+          "path": "npc_runtime.npc_sanctuary_guardian.region_id",
+          "value": "reg_sanctuary_corridor",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "守望者随玩家进入回廊后仍在此处值守，确认其运行时所在区域与静态定义一致。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家刚进入圣殿回廊，最近的可互动对象是圣殿守望者。本回合为回廊补充一处可选的轻量战斗遭遇与探索收益，同时由守望者给出可选任务与通往广场的指引，确保玩家能沿现有出口继续前往广场，推动寻找四宝珠的主线。守望者对话加入针对回廊遭遇的提示，并为其关系修正提供合理表达。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 4,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:0e741ef21240528c66ada3a2815c547083ce9148377a147630dfdcbae3a46f5d",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_plaza": {
+            "id": "reg_plaza",
+            "name": "世界之冠广场",
+            "region_type": "wilderness",
+            "status": "active",
+            "description": "开阔的圆形广场，四座残破的雕像分别象征着火、水、风、土，暗示着宝珠的归属。",
+            "grid_size": {
+              "width": 17,
+              "height": 11
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 5
+            },
+            "exits": {
+              "exit_plaza_to_corridor": {
+                "target_region_id": "reg_sanctuary_corridor",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 14,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_plaza_idol": {
+                "x": 8,
+                "y": 3,
+                "label": "四元素神像"
+              }
+            },
+            "managed_by": "llm_generated"
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_corridor": {
+                "target_region_id": "reg_sanctuary_corridor",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 5
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_sanctuary_corridor": {
+            "id": "reg_sanctuary_corridor",
+            "name": "圣殿回廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "一条古老的石铺回廊，墙上的符文隐约指向四颗宝珠所在的方向。",
+            "grid_size": {
+              "width": 17,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 4
+            },
+            "exits": {
+              "exit_corridor_to_plaza": {
+                "target_region_id": "reg_plaza",
+                "entry_coords": {
+                  "x": 14,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 4
+                }
+              },
+              "exit_corridor_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 2,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_corridor_gate": {
+                "x": 14,
+                "y": 4,
+                "label": "通往广场的拱门"
+              },
+              "poi_corridor_guard": {
+                "x": 8,
+                "y": 4,
+                "label": "圣殿守望者"
+              }
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_sanctuary_guardian": {
+            "id": "npc_sanctuary_guardian",
+            "name": "圣殿守望者",
+            "role": "引路人",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "沉稳而温和，乐于为初来者指路。",
+            "home_region_id": "reg_sanctuary_corridor",
+            "default_position": {
+              "x": 8,
+              "y": 4
+            },
+            "active_dialogue_id": "dlg_sanctuary_guardian",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引玩家寻找四颗宝珠",
+              "照看回廊拱门并提醒旅人留意尖刺机关"
+            ],
+            "allowed_behaviors": [
+              "talk"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_sanctuary_guardian": {
+            "id": "dlg_sanctuary_guardian",
+            "speaker_npc_id": "npc_sanctuary_guardian",
+            "status": "active",
+            "entry_node": "root",
+            "nodes": {
+              "gate_open": {
+                "text": "拱门已为你开启。去吧，广场的残像会指引你的下一段旅程。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "root": {
+                "text": "你终于来了。圣殿之声已经把使命交给你了吧？四颗宝珠分别散落在世界的四隅，要一一寻回，才能挽救这片土地。",
+                "choices": [
+                  {
+                    "id": "ask_where",
+                    "text": "我该从哪里开始？",
+                    "next_node": "where"
+                  },
+                  {
+                    "id": "ask_open_gate",
+                    "text": "请帮我打开前往广场的拱门。",
+                    "next_node": "gate_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_plaza_gate_unlocked",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_sanctuary_corridor",
+                        "exit_id": "exit_corridor_to_plaza"
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 5,
+                        "npc_id": "npc_sanctuary_guardian"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "ask_corridor_trouble",
+                    "text": "回廊里有什么需要留意的吗？",
+                    "next_node": "corridor_trouble"
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我会继续赶路。",
+                    "next_node": null
+                  }
+                ]
+              },
+              "where": {
+                "text": "穿过我身后的拱门，便是世界之冠广场。广场上的四座残像会告诉你宝珠的去向。记住，火、水、风、土缺一不可。",
+                "choices": [
+                  {
+                    "id": "back_to_root",
+                    "text": "明白了。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble": {
+                "text": "拱门附近近来有带尖刺的机关滚来滚去，虽不致命，却容易伤到过路的人。若你愿意出手清理，并把它们身上的钥匙取回来，我会记下这份人情。",
+                "choices": [
+                  {
+                    "id": "accept_corridor_cleanup",
+                    "text": "我来处理那些尖刺机关。",
+                    "condition": {
+                      "predicate": "flag_equals",
+                      "key": "flag_corridor_cleanup_offered",
+                      "value": true
+                    },
+                    "next_node": "corridor_trouble_accepted",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_corridor_cleanup_offered",
+                        "value": true
+                      },
+                      {
+                        "op": "modify_npc_affinity",
+                        "delta": 3,
+                        "npc_id": "npc_sanctuary_guardian"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_to_root_from_trouble",
+                    "text": "我先四处看看。",
+                    "next_node": "root"
+                  }
+                ]
+              },
+              "corridor_trouble_accepted": {
+                "text": "有劳了。它们在拱门一带，动作虽快，但只要避开尖刺再出手，两三下就能解决。钥匙带在身上，路上或许用得上。",
+                "choices": [
+                  {
+                    "id": "back_to_root_after_accept",
+                    "text": "我这就去。",
+                    "next_node": "root"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_orbs_guidance": {
+            "id": "quest_orbs_guidance",
+            "title": "四宝珠的指引",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "status": "active",
+            "optional": true,
+            "description": "圣殿之声托付了拯救世界的使命：集齐火、水、风、土四颗宝珠。先去广场打听宝珠的下落。",
+            "objectives": {
+              "obj_reach_plaza": {
+                "description": "前往世界之冠广场",
+                "completion_condition": {
+                  "predicate": "in_region",
+                  "region_id": "reg_plaza"
+                }
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          },
+          "quest_corridor_gate_cleanup": {
+            "id": "quest_corridor_gate_cleanup",
+            "title": "拱门前的小麻烦",
+            "giver_npc_id": "npc_sanctuary_guardian",
+            "status": "active",
+            "optional": true,
+            "description": "圣殿守望者说，通往广场的拱门附近最近总有些带尖刺的机关在滚动。除掉它们，并从它们身上取回钥匙，以免后去的旅人受伤。",
+            "objectives": {
+              "obj_defeat_corridor_spikes": {
+                "description": "击败回廊拱门前的尖刺机关",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_corridor_spikes"
+                },
+                "optional": false
+              },
+              "obj_get_key_from_spikes": {
+                "description": "从尖刺机关处取得一把钥匙",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_key",
+                  "quantity": 1
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 5,
+              "items": []
+            },
+            "prerequisite_quest_ids": []
+          }
+        },
+        "encounters": {
+          "enc_corridor_spikes": {
+            "id": "enc_corridor_spikes",
+            "region_id": "reg_sanctuary_corridor",
+            "status": "active",
+            "trigger_anchor": "poi_corridor_gate",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_key",
+              "item_key"
+            ]
+          }
+        },
+        "world_events": {}
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary_corridor",
+          "position": {
+            "x": 2,
+            "y": 4
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "flag_plaza_gate_unlocked": false,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "flag_corridor_cleanup_offered": true
+        },
+        "npc_runtime": {
+          "npc_sanctuary_guardian": {
+            "region_id": "reg_sanctuary_corridor",
+            "position": {
+              "x": 8,
+              "y": 4
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v2_obs_000001_a3_r3 已提交（6 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_sanctuary_corridor",
+            "summary": "玩家从序章圣殿前往圣殿回廊",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:0e741ef21240528c66ada3a2815c547083ce9148377a147630dfdcbae3a46f5d",
+    "base_world_version": 4,
+    "base_state_hash": "sha256:057445c8b4bd0309fb3abc37d2f8830d63b5680440c51c29d7b91eca71881a02",
+    "bundle_sha256": "sha256:3ca30b604051016e0230aac3ad9220a414115f0bff3ce411bb61511c7211f2ed",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=2 required=0 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_corridor_gate_cleanup": {
+          "required": false,
+          "outcome": "FOUND"
+        },
+        "quest_orbs_guidance": {
+          "required": false,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 15,
+          "transitions": 61,
+          "max_depth": 2,
+          "runtime_ms": 0.56,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_plaza",
+            "reg_sanctuary",
+            "reg_sanctuary_corridor"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "293d4e9bc2584b21ad1d8a609400ea59",
+      "architecture": "G1",
+      "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4"
+    }
+  },
+  "budget": {
+    "budget_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": 8192,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 90.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.038558,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9684,
+    "output_tokens_used": 2094,
+    "total_tokens_used": 11778,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003574032,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "1e742e18e4c948cf777e7f89_g1_req_world_goal_orbs_001_v4_obs_000002_a1_r4",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

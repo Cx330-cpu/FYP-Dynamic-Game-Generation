@@ -1,0 +1,89 @@
+{
+  "contract_version": "1.2.0",
+  "schema_version": "1.2.0",
+  "bundle_id": "bnd_e2e_001",
+  "request_id": "req_e2e_oakwatch_001",
+  "base_world_version": 2,
+  "base_state_hash": "sha256:779be5c8af1d7728cead4b063734ea962c851b89965df50f47e563ba3721047d",
+  "operations": [
+    {
+      "op_id": "op_001",
+      "op": "deactivate",
+      "domain": "encounters",
+      "target_id": "enc_ruins_bandits",
+      "patch": {
+        "status": "inactive"
+      },
+      "agent_id": "agent_world_combat",
+      "task_id": "t_01",
+      "reason": "Peaceful truce with Kestrel deactivates ambush encounter.",
+      "repaired_from_op_id": null
+    },
+    {
+      "op_id": "op_002",
+      "op": "update",
+      "domain": "dialogues",
+      "target_id": "dlg_maren_watch",
+      "patch": {
+        "nodes": {
+          "n_watch": {
+            "text": "Word travels fast—heard you struck a deal with Kestrel.",
+            "choices": []
+          }
+        }
+      },
+      "agent_id": "agent_npc_narrative",
+      "task_id": "t_02",
+      "reason": "Scout Maren reacts to the peaceful deal.",
+      "repaired_from_op_id": null
+    },
+    {
+      "op_id": "op_003",
+      "op": "create",
+      "domain": "quests",
+      "target_id": "$tmp_quest_smuggler_trail",
+      "patch": {
+        "id": "$tmp_quest_smuggler_trail",
+        "title": "Follow the Smuggler Trail",
+        "giver_npc_id": "npc_bandit_kestrel",
+        "status": "active",
+        "optional": true,
+        "description": "Investigate the smuggling cache hinted at by Kestrel.",
+        "objectives": {
+          "obj_enter_shrine": {
+            "description": "Search the Sunken Crypt for Kestrel's smuggler cache",
+            "completion_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_sunken_crypt"
+            }
+          }
+        },
+        "rewards": {
+          "gold": 25,
+          "items": []
+        },
+        "prerequisite_quest_ids": []
+      },
+      "agent_id": "agent_quest_event",
+      "task_id": "t_03",
+      "reason": "Create optional follow-up quest (contains dangling region reference for RQ2 demonstration).",
+      "repaired_from_op_id": "op_003"
+    }
+  ],
+  "runtime_adjustments": [
+    {
+      "adjustment_id": "adj_001",
+      "path": "world_flags.bandit_truce_active",
+      "value": true,
+      "agent_id": "agent_quest_event",
+      "task_id": "t_03",
+      "reason": "Record truce flag for future quests."
+    }
+  ],
+  "temp_id_map": {
+    "$tmp_quest_smuggler_trail": "quest_smuggler_trail"
+  },
+  "generation_intent": "Deactivate bandit encounter, update Maren dialogue, and add optional follow-up quest.",
+  "is_repaired": true,
+  "repair_iterations_used": 1
+}

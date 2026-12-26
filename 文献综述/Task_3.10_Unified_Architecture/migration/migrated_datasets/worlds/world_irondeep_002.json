@@ -1,0 +1,567 @@
+{
+  "contract_version": "1.2.0",
+  "schema_version": "1.2.0",
+  "world_version": 1,
+  "state_stage": "S0_PRE_PLAYER_ACTION",
+  "state_hash": "sha256:295b14d887036af4069c0d6c7a597bbcdfc8acb6e8aa2bff0190947022e26edd",
+  "meta": {
+    "world_id": "world_irondeep_002",
+    "world_family_id": "wf_irondeep",
+    "title": "Irondeep Vaults",
+    "macro_goal": "Unlock the Irondeep Vault and recover the Sunstone Core before the cavern collapses.",
+    "created_at": "2026-12-02T21:50:00Z",
+    "seed_snapshot": true
+  },
+  "content_definitions": {
+    "regions": {
+      "reg_mining_camp": {
+        "id": "reg_mining_camp",
+        "name": "Irondeep Mining Camp",
+        "region_type": "hub",
+        "status": "active",
+        "description": "Base camp outside the sealed dwarf-forged vault gates.",
+        "grid_size": {
+          "width": 22,
+          "height": 16
+        },
+        "tile_theme": "scribble_dungeon_village",
+        "spawn_point": {
+          "x": 10,
+          "y": 8
+        },
+        "exits": {
+          "exit_north_tunnel": {
+            "target_region_id": "reg_upper_tunnel",
+            "entry_coords": {
+              "x": 11,
+              "y": 1
+            },
+            "target_spawn": {
+              "x": 11,
+              "y": 14
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        "poi_anchors": {
+          "poi_camp_tent": {
+            "x": 9,
+            "y": 7,
+            "label": "Foreman's Tent"
+          }
+        },
+        "spatial_layout": null,
+        "managed_by": "developer_base"
+      },
+      "reg_upper_tunnel": {
+        "id": "reg_upper_tunnel",
+        "name": "Upper Mine Tunnel",
+        "region_type": "exploration",
+        "status": "active",
+        "description": "Echoing mine shafts patrolled by awakened stone constructs.",
+        "grid_size": {
+          "width": 24,
+          "height": 16
+        },
+        "tile_theme": "scribble_dungeon_cavern",
+        "spawn_point": {
+          "x": 11,
+          "y": 14
+        },
+        "exits": {
+          "exit_south_camp": {
+            "target_region_id": "reg_mining_camp",
+            "entry_coords": {
+              "x": 11,
+              "y": 15
+            },
+            "target_spawn": {
+              "x": 11,
+              "y": 2
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          },
+          "exit_east_vault": {
+            "target_region_id": "reg_inner_vault",
+            "entry_coords": {
+              "x": 23,
+              "y": 8
+            },
+            "target_spawn": {
+              "x": 1,
+              "y": 8
+            },
+            "locked": true,
+            "lock_item_id": "item_vault_key",
+            "unlock_condition": {
+              "predicate": "has_item",
+              "item_id": "item_vault_key",
+              "quantity": 1,
+              "region_id": null,
+              "key": null,
+              "value": null,
+              "encounter_id": null,
+              "amount": null,
+              "npc_id": null,
+              "min_affinity": null,
+              "conditions": null
+            }
+          }
+        },
+        "poi_anchors": {
+          "poi_golem_hall": {
+            "x": 14,
+            "y": 8,
+            "label": "Golem Hall"
+          },
+          "poi_vault_door": {
+            "x": 22,
+            "y": 8,
+            "label": "Sealed Vault Door"
+          }
+        },
+        "spatial_layout": null,
+        "managed_by": "developer_base"
+      },
+      "reg_inner_vault": {
+        "id": "reg_inner_vault",
+        "name": "Inner Sunstone Vault",
+        "region_type": "dungeon",
+        "status": "active",
+        "description": "A sealed chamber housing the ancient Sunstone Core.",
+        "grid_size": {
+          "width": 18,
+          "height": 14
+        },
+        "tile_theme": "scribble_dungeon_crypt",
+        "spawn_point": {
+          "x": 1,
+          "y": 8
+        },
+        "exits": {
+          "exit_west_tunnel": {
+            "target_region_id": "reg_upper_tunnel",
+            "entry_coords": {
+              "x": 0,
+              "y": 8
+            },
+            "target_spawn": {
+              "x": 22,
+              "y": 8
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        "poi_anchors": {
+          "poi_core_pedestal": {
+            "x": 14,
+            "y": 7,
+            "label": "Core Pedestal"
+          }
+        },
+        "spatial_layout": null,
+        "managed_by": "developer_base"
+      }
+    },
+    "npcs": {
+      "npc_foreman_bram": {
+        "id": "npc_foreman_bram",
+        "name": "Foreman Bram",
+        "role": "quest_giver",
+        "faction": "irondeep_guild",
+        "archetype_prefab": "npc_smith_sprite",
+        "status": "active",
+        "personality": "gruff, safety-minded, protective of miners",
+        "home_region_id": "reg_mining_camp",
+        "default_position": {
+          "x": 9,
+          "y": 7
+        },
+        "active_dialogue_id": "dlg_bram_brief",
+        "inventory_stock": [],
+        "relationships": {
+          "npc_scholar_lyra": {
+            "type": "ally",
+            "affinity": 50
+          }
+        },
+        "goals": [],
+        "allowed_behaviors": []
+      },
+      "npc_scholar_lyra": {
+        "id": "npc_scholar_lyra",
+        "name": "Scholar Lyra",
+        "role": "researcher",
+        "faction": "arcane_collegium",
+        "archetype_prefab": "npc_scholar_sprite",
+        "status": "active",
+        "personality": "inquisitive, methodical",
+        "home_region_id": "reg_mining_camp",
+        "default_position": {
+          "x": 13,
+          "y": 8
+        },
+        "active_dialogue_id": "dlg_lyra_notes",
+        "inventory_stock": [],
+        "relationships": {
+          "npc_foreman_bram": {
+            "type": "ally",
+            "affinity": 50
+          }
+        },
+        "goals": [],
+        "allowed_behaviors": []
+      },
+      "npc_trapped_miner": {
+        "id": "npc_trapped_miner",
+        "name": "Miner Orin",
+        "role": "civilian",
+        "faction": "irondeep_guild",
+        "archetype_prefab": "npc_guard_sprite",
+        "status": "active",
+        "personality": "anxious, grateful",
+        "home_region_id": "reg_inner_vault",
+        "default_position": {
+          "x": 10,
+          "y": 7
+        },
+        "active_dialogue_id": "dlg_orin_rescue",
+        "inventory_stock": [],
+        "relationships": {},
+        "goals": [],
+        "allowed_behaviors": []
+      }
+    },
+    "items": {
+      "item_vault_key": {
+        "id": "item_vault_key",
+        "name": "Irondeep Vault Key",
+        "item_type": "key",
+        "archetype_prefab": "item_key_gold",
+        "status": "active",
+        "description": "Heavy brass key carried by the Iron Golem.",
+        "value_gold": 0,
+        "stackable": false,
+        "effects": []
+      },
+      "item_sunstone_core": {
+        "id": "item_sunstone_core",
+        "name": "Sunstone Core",
+        "item_type": "quest_item",
+        "archetype_prefab": "item_orb_cyan",
+        "status": "active",
+        "description": "Radiant core stabilizing the Irondeep mine.",
+        "value_gold": 0,
+        "stackable": false,
+        "effects": []
+      },
+      "item_healing_herb": {
+        "id": "item_healing_herb",
+        "name": "Sunleaf Herb",
+        "item_type": "consumable",
+        "archetype_prefab": "item_herb_green",
+        "status": "active",
+        "description": "Restores 30 HP.",
+        "value_gold": 10,
+        "stackable": true,
+        "effects": [
+          {
+            "op": "heal_player",
+            "key": null,
+            "value": null,
+            "item_id": null,
+            "quantity": null,
+            "delta": null,
+            "npc_id": null,
+            "encounter_id": null,
+            "region_id": null,
+            "exit_id": null,
+            "amount": 30
+          }
+        ]
+      }
+    },
+    "dialogues": {
+      "dlg_bram_brief": {
+        "id": "dlg_bram_brief",
+        "speaker_npc_id": "npc_foreman_bram",
+        "status": "active",
+        "entry_node": "n_start",
+        "nodes": {
+          "n_start": {
+            "text": "The iron golem took the vault key. Defeat it and open the vault!",
+            "choices": []
+          }
+        }
+      },
+      "dlg_lyra_notes": {
+        "id": "dlg_lyra_notes",
+        "speaker_npc_id": "npc_scholar_lyra",
+        "status": "active",
+        "entry_node": "n_notes",
+        "nodes": {
+          "n_notes": {
+            "text": "The Sunstone Core resonates with the upper cavern pillars.",
+            "choices": []
+          }
+        }
+      },
+      "dlg_orin_rescue": {
+        "id": "dlg_orin_rescue",
+        "speaker_npc_id": "npc_trapped_miner",
+        "status": "active",
+        "entry_node": "n_help",
+        "nodes": {
+          "n_help": {
+            "text": "Thank the stars you unlocked the vault door!",
+            "choices": []
+          }
+        }
+      }
+    },
+    "quests": {
+      "quest_unlock_vault": {
+        "id": "quest_unlock_vault",
+        "title": "Unlock the Irondeep Vault",
+        "giver_npc_id": "npc_foreman_bram",
+        "status": "active",
+        "optional": false,
+        "description": "Obtain the Irondeep Vault Key from the golem and enter the Inner Sunstone Vault.",
+        "objectives": {
+          "obj_get_key": {
+            "description": "Obtain the Irondeep Vault Key",
+            "completion_condition": {
+              "predicate": "has_item",
+              "item_id": "item_vault_key",
+              "quantity": 1,
+              "region_id": null,
+              "key": null,
+              "value": null,
+              "encounter_id": null,
+              "amount": null,
+              "npc_id": null,
+              "min_affinity": null,
+              "conditions": null
+            },
+            "optional": false
+          },
+          "obj_reach_vault": {
+            "description": "Enter the Inner Sunstone Vault",
+            "completion_condition": {
+              "predicate": "in_region",
+              "item_id": null,
+              "quantity": null,
+              "region_id": "reg_inner_vault",
+              "key": null,
+              "value": null,
+              "encounter_id": null,
+              "amount": null,
+              "npc_id": null,
+              "min_affinity": null,
+              "conditions": null
+            },
+            "optional": false
+          }
+        },
+        "rewards": {
+          "gold": 60,
+          "items": [
+            "item_healing_herb"
+          ]
+        },
+        "prerequisite_quest_ids": [],
+        "failure_condition": null
+      },
+      "quest_rescue_orin": {
+        "id": "quest_rescue_orin",
+        "title": "Rescue Miner Orin",
+        "giver_npc_id": "npc_foreman_bram",
+        "status": "active",
+        "optional": true,
+        "description": "Reach Miner Orin inside the Inner Sunstone Vault.",
+        "objectives": {
+          "obj_meet_orin": {
+            "description": "Find Miner Orin alive in the Inner Sunstone Vault",
+            "completion_condition": {
+              "predicate": "all_of",
+              "item_id": null,
+              "quantity": null,
+              "region_id": null,
+              "key": null,
+              "value": null,
+              "encounter_id": null,
+              "amount": null,
+              "npc_id": null,
+              "min_affinity": null,
+              "conditions": [
+                {
+                  "predicate": "in_region",
+                  "item_id": null,
+                  "quantity": null,
+                  "region_id": "reg_inner_vault",
+                  "key": null,
+                  "value": null,
+                  "encounter_id": null,
+                  "amount": null,
+                  "npc_id": null,
+                  "min_affinity": null,
+                  "conditions": null
+                },
+                {
+                  "predicate": "npc_alive",
+                  "item_id": null,
+                  "quantity": null,
+                  "region_id": null,
+                  "key": null,
+                  "value": null,
+                  "encounter_id": null,
+                  "amount": null,
+                  "npc_id": "npc_trapped_miner",
+                  "min_affinity": null,
+                  "conditions": null
+                }
+              ]
+            },
+            "optional": false
+          }
+        },
+        "rewards": {
+          "gold": 35,
+          "items": []
+        },
+        "prerequisite_quest_ids": [],
+        "failure_condition": null
+      }
+    },
+    "encounters": {
+      "enc_iron_golem": {
+        "id": "enc_iron_golem",
+        "region_id": "reg_upper_tunnel",
+        "status": "active",
+        "trigger_anchor": "poi_golem_hall",
+        "leader_npc_id": null,
+        "enemies": [
+          {
+            "archetype_prefab": "enemy_golem_iron",
+            "count": 1,
+            "hp": 110,
+            "damage": 14
+          }
+        ],
+        "loot_table": [
+          "item_vault_key"
+        ]
+      }
+    },
+    "world_events": {
+      "evt_cavern_tremors": {
+        "id": "evt_cavern_tremors",
+        "title": "Cavern Tremors",
+        "status": "active",
+        "description": "Periodic tremors shake the mine while the Sunstone Core remains unstable.",
+        "affected_region_ids": [
+          "reg_upper_tunnel",
+          "reg_inner_vault"
+        ],
+        "affected_npc_ids": [
+          "npc_foreman_bram",
+          "npc_trapped_miner"
+        ],
+        "trigger_condition": null,
+        "effects": [],
+        "delay_turns": 0
+      }
+    }
+  },
+  "runtime_state": {
+    "player_state": {
+      "current_region_id": "reg_upper_tunnel",
+      "position": {
+        "x": 14,
+        "y": 9
+      },
+      "hp": 90,
+      "max_hp": 100,
+      "gold": 30,
+      "equipped_weapon_id": "weapon_sword_iron",
+      "inventory": {
+        "item_healing_herb": 2
+      }
+    },
+    "world_flags": {
+      "vault_door_unlocked": false,
+      "orin_rescued": false
+    },
+    "npc_runtime": {
+      "npc_foreman_bram": {
+        "region_id": "reg_mining_camp",
+        "position": {
+          "x": 9,
+          "y": 7
+        },
+        "alive": true,
+        "disposition_to_player": "friendly",
+        "affinity_to_player": 15
+      },
+      "npc_scholar_lyra": {
+        "region_id": "reg_mining_camp",
+        "position": {
+          "x": 13,
+          "y": 8
+        },
+        "alive": true,
+        "disposition_to_player": "friendly",
+        "affinity_to_player": 10
+      },
+      "npc_trapped_miner": {
+        "region_id": "reg_inner_vault",
+        "position": {
+          "x": 10,
+          "y": 7
+        },
+        "alive": true,
+        "disposition_to_player": "friendly",
+        "affinity_to_player": 5
+      }
+    },
+    "quest_runtime": {
+      "quest_unlock_vault": {
+        "state": "in_progress",
+        "completed_objectives": []
+      },
+      "quest_rescue_orin": {
+        "state": "in_progress",
+        "completed_objectives": []
+      }
+    },
+    "encounter_runtime": {
+      "enc_iron_golem": {
+        "defeated": false,
+        "engaged": false
+      }
+    },
+    "faction_affinity": {}
+  },
+  "world_history": {
+    "compressed_summary": "The player entered Irondeep Upper Tunnel to recover the Vault Key from the Iron Golem.",
+    "recent_events": [
+      {
+        "event_seq": 1,
+        "world_version": 1,
+        "timestamp": "2026-12-02T01:00:00Z",
+        "type": "quest_accepted",
+        "actor": "player",
+        "region_id": "reg_mining_camp",
+        "summary": "Player accepted quest_unlock_vault from npc_foreman_bram.",
+        "immutable_entity_refs": []
+      }
+    ],
+    "immutable_history_ids": []
+  }
+}

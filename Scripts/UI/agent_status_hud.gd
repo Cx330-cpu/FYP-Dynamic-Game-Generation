@@ -2,7 +2,7 @@ class_name AgentStatusHud extends CanvasLayer
 
 ## Researcher status panel (top left, goal world only): what the generating architecture is
 ## doing, what it proposed, and whether the update was committed or rejected and why.
-## Read-only: it listens to CheckpointPolicy and never changes state or triggers generation.
+## Read-only: it observes the checkpoint client and policy.
 ## Off unless FYP_AGENT_HUD=1 or --fyp-agent-hud=1; the title comes from FYP_AGENT_HUD_TITLE.
 
 const ENABLE_ARG := "--fyp-agent-hud=1"
@@ -57,6 +57,7 @@ var _reasons: Array = []
 var _last: Array = []
 var _history: Array = []
 var _count := 0
+var _opening_request := ""
 
 
 static func enabled() -> bool:
@@ -87,6 +88,8 @@ func _ready() -> void:
 	add_child(_panel)
 	policy.generation_opened.connect(_on_opened)
 	policy.decision.connect(_on_decision)
+	ContentRuntime.checkpoint.generation_started.connect(_on_checkpoint_started)
+	ContentRuntime.checkpoint.generation_finished.connect(_on_checkpoint_finished)
 	WorldRegistry.experiment_reset_done.connect(func(_g): _reset())
 	_reset()
 
@@ -101,12 +104,41 @@ func _reset() -> void:
 	_last = []
 	_history = []
 	_count = 0
+	_opening_request = ""
 
 
 func _process(_delta: float) -> void:
 	_panel.visible = policy.active()
 	if _panel.visible:
+		# The opening mask is drawn on layer 90 while the player waits.
+		var opening: bool = is_instance_valid(ContentRuntime.adventure_start) and ContentRuntime.adventure_start.pending
+		layer = 91 if opening else 6
+		_panel.position.y = 12 if opening else 160
 		_render()
+
+
+func _on_checkpoint_started(request_id: String) -> void:
+	var job: Dictionary = ContentRuntime.checkpoint.active
+	if job.get("purpose") == "opening":
+		_opening_request = request_id
+		_on_opened({"reasons": ["开场第 %d 次" % int(job.attempt)]})
+
+
+func _on_checkpoint_finished(result: Dictionary) -> void:
+	if _opening_request.is_empty() or result.get("request_id") != _opening_request:
+		return
+	_opening_request = ""
+	var row := result.duplicate()
+	row["world_version"] = WorldRegistry.world_version
+	_on_decision(row)
+	var stage: String = result.get("generation_source", {}).get("interactive_stage", "")
+	var usage: Dictionary = result.get("model_usage", {})
+	var kind: String = {"scoped_repair": "局部补丁", "fresh_generation": "整包生成",
+		"opening_patch": "首轮增量补丁", "opening_patch_repair": "增量补丁修正"}.get(stage, "开场尝试")
+	_last.push_front("%s · %.2f 秒 · 输出 %d token" % [kind, float(result.get("client_ms", 0)) / 1000.0,
+		int(usage.get("output_tokens_used", 0))])
+	for error in result.get("errors", []).slice(0, MAX_CONFLICTS):
+		_last.append("[color=#fb6]引擎拒绝：%s[/color]" % _esc(str(error).left(140)))
 
 
 func _on_opened(record: Dictionary) -> void:

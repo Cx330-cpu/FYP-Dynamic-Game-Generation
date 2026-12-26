@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/validation_report.schema.json",
+  "title": "ValidationReport",
+  "description": "Structured output of the shared validation pipeline separating deterministic checks from semantic checks.",
+  "type": "object",
+  "required": [
+    "report_id",
+    "bundle_id",
+    "world_version",
+    "world_state_hash",
+    "overall_valid",
+    "deterministic_valid",
+    "semantic_status",
+    "checks_executed",
+    "conflicts",
+    "warnings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "report_id": { "type": "string", "minLength": 1 },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "world_version": { "type": "integer", "minimum": 1 },
+    "world_state_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "overall_valid": { "type": "boolean" },
+    "deterministic_valid": { "type": "boolean" },
+    "semantic_status": {
+      "type": "string",
+      "enum": ["PASSED", "CONFLICTS_FOUND", "UNCERTAIN", "SKIPPED", "MOCK_SIMULATED"]
+    },
+    "checks_executed": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["layer", "check_name", "passed", "mode"],
+        "additionalProperties": false,
+        "properties": {
+          "layer": { "type": "string", "enum": ["LAYER_A_DETERMINISTIC", "LAYER_A_FUNCTIONAL", "LAYER_B_SEMANTIC"] },
+          "check_name": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "mode": { "type": "string", "enum": ["REAL_DETERMINISTIC", "MOCK_SEMANTIC"] },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^CONF-[0-9]{3,}$" }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "read_write_overlaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "reader_operation", "writer_operation", "field_path", "is_conflict"],
+        "additionalProperties": false,
+        "properties": {
+          "entity_id": { "type": "string" },
+          "reader_operation": { "type": "string" },
+          "writer_operation": { "type": "string" },
+          "field_path": { "type": "string" },
+          "is_conflict": { "type": "boolean" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

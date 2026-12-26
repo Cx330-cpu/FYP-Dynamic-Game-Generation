@@ -2,6 +2,7 @@
 import asyncio
 import hashlib
 import json
+import math
 import os
 import re
 from contextlib import asynccontextmanager
@@ -16,7 +17,7 @@ from app.core.version import SUPPORTED_CONTRACT_VERSIONS
 from app.llm.client import CancellationToken
 from app.llm.redaction import redact
 from app.services.adventure_session import (
-    PER_CALL_ENV, SESSION_MODES, AdventureSessions, adventure_per_call_limits, adventure_profile_update,
+    PER_CALL_ENV, SESSION_MODES, AdventureSessions, SessionLimits, adventure_per_call_limits, adventure_profile_update,
     session_key, uncapped_adventure,
 )
 from app.services.godot_export_validation import validate_world_context
@@ -47,6 +48,8 @@ def proposal_summary(audit):
     Godot never uses it to accept or apply anything; acceptance stays with the envelope."""
     b0 = audit.get("b0")
     if not isinstance(b0, dict):
+        if audit.get("coordination_error"):
+            return {"model_error": audit["coordination_error"]["code"]}
         call = audit.get("model_call") or {}
         return {"model_error": call.get("error_class") or call.get("status")} if call else None
     operations = []
@@ -104,6 +107,17 @@ class Jobs:
         self.openings = {}
 
     def generation_source(self, request_id, audit=None):
+        if (audit or {}).get("architecture_id") == "G4":
+            calls = audit["model_calls"]
+            if self.mode == "mock":
+                label = "MOCK_MULTI_AGENT_OUTPUT"
+            elif any(call["mode"] == "REAL_MODEL_CALL" and call.get("raw_text") is not None for call in calls):
+                label = "REAL_MODEL_OUTPUT"
+            elif any(call["mode"] == "REAL_MODEL_CALL_BLOCKED" for call in calls):
+                label = "REAL_CALL_BLOCKED"
+            else:
+                label = "REAL_CALL_NO_OUTPUT"
+            return {"label": label, "architecture_id": "G4"}
         if self.mode == "real":
             call = (audit or {}).get("model_call") or {}
             if call.get("mode") == "REAL_MODEL_CALL" and call.get("raw_text") is not None:
@@ -160,6 +174,12 @@ async def lifespan(app):
 
 def jobs_for(request):
     if not hasattr(request.app.state, "g1_jobs"):
+        architecture = os.environ.get("FYP_GENERATION_ARCHITECTURE", "G1")
+        if architecture == "G4":
+            request.app.state.g1_jobs = g4_jobs()
+            return request.app.state.g1_jobs
+        if architecture != "G1":
+            raise ValueError("FYP_GENERATION_ARCHITECTURE must be G1 or G4")
         mode = os.environ.get("FYP_G1_MODE", "mock")
         directory = Path(os.environ.get("FYP_G1_EVIDENCE_DIR", "g1-runs")) / mode
         profile_id = os.environ.get("FYP_G1_PROFILE", "deepseek_flash_dev")
@@ -193,6 +213,47 @@ def jobs_for(request):
         request.app.state.g1_jobs = Jobs(baseline, directory, one_shot=mode == "real" and sessions is None, mode=mode,
                                          sessions=sessions, opening_limit=opening_limit)
     return request.app.state.g1_jobs
+
+
+def g4_jobs():
+    from app.services.multi_agent import MultiAgentGenerator
+    from app.services.task_coordination import MAX_PARALLEL_TASKS, MAX_TASKS
+
+    mode = os.environ.get("FYP_G4_MODE", "mock")
+    directory = Path(os.environ.get("FYP_G4_EVIDENCE_DIR", "g4-runs")) / mode
+    sessions, opening_limit = None, 0
+    if mode == "mock":
+        from app.services.g4_mock import scripted_g4_client
+
+        client = scripted_g4_client(os.environ["FYP_G4_MOCK_SCRIPT"])
+        max_cost = None
+    elif mode == "real":
+        max_cost = float(os.environ["FYP_G4_MAX_CHECKPOINT_COST_USD"])
+        if not math.isfinite(max_cost) or max_cost <= 0:
+            raise ValueError("FYP_G4_MAX_CHECKPOINT_COST_USD must be positive and finite")
+        if "FYP_G4_SESSION_MAX_CHECKPOINTS" in os.environ:
+            session_cost = float(os.environ["FYP_G4_SESSION_MAX_COST_USD"])
+            if not math.isfinite(session_cost):
+                raise ValueError("FYP_G4_SESSION_MAX_COST_USD must be finite")
+            sessions = AdventureSessions(SessionLimits(
+                max_sessions=1, max_calls_per_session=int(os.environ["FYP_G4_SESSION_MAX_CHECKPOINTS"]),
+                max_cost_usd_per_session=session_cost, per_call_max_cost_usd=max_cost,
+            ), directory)
+        client = development_client("real", profile_update={
+            "concurrency_limit": MAX_PARALLEL_TASKS,
+            "max_output_tokens": int(os.environ.get("FYP_G4_MAX_MODEL_OUTPUT_TOKENS", "2048")),
+        })
+        opening_limit = 1
+    else:
+        raise ValueError("FYP_G4_MODE must be mock or real")
+    max_calls = 1 + 2 * (1 + MAX_TASKS)
+    limits = LIMITS.model_copy(update={
+        "max_calls": max_calls, "max_concurrent_calls": MAX_PARALLEL_TASKS,
+        "max_input_tokens": 1_000_000, "max_output_tokens": max_calls * client.profile.max_output_tokens,
+        "max_rq1_replans": 1, "max_cost": max_cost, "cost_currency": "USD" if max_cost is not None else None,
+    })
+    return Jobs(MultiAgentGenerator(client, limits), directory, one_shot=mode == "real" and sessions is None,
+                mode=mode, sessions=sessions, opening_limit=opening_limit)
 
 
 def adventure_sessions(mode, profile_id, prompt_version, limits, directory, environ=None):

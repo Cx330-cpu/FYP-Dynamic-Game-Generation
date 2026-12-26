@@ -1,0 +1,732 @@
+{
+  "opening_attempt": 2,
+  "uncapped_opening": false,
+  "experiment": {
+    "arm": "feedback_full",
+    "case": 7,
+    "archived_first_attempt": false,
+    "under_test": true
+  },
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "e8a9ba9b2a0c547a66bbede9_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": null,
+  "structured_proposal_received": false,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:4a40d6fb7715e75a52707cb81745026210af6d0beab0924dc3748fbf0c1e6856",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "cd2083a90ee84856a1c9982d35f24c0b",
+    "status": "FAILED",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": "SCHEMA_VIOLATION",
+    "error_message": "4 contract error(s): model_output.operations.3.standard.agent_id: Field required",
+    "termination_reason": "output rejected: SCHEMA_VIOLATION",
+    "parsed_json": null,
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家完成开场并得知四宝珠使命后，需要在序章圣殿提供可对话的引导者和一条可通行的探索路线：在圣殿添加通往风之遗迹外庭的出口（使用已验证的可行走格），创建外庭区域与守门人 NPC，并通过对话给出第一颗宝珠的线索与可追踪任务。所有已提交的金币、背包、生命、历史与开场标记保持不变。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_region_wind_ruins_gate_001\",\n      \"reason\": \"为玩家创建第一处可探索区域，作为寻找风之宝珠的起点。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_wind_ruins_gate\",\n        \"name\": \"风之遗迹外庭\",\n        \"region_type\": \"wilderness\",\n        \"description\": \"风蚀的石柱环绕着半塌的遗迹入口，沙砾在青苔石板上打着旋。远处传来低沉的嗡鸣，仿佛有什么东西在门后沉睡。\",\n        \"grid_size\": { \"width\": 9, \"height\": 9 },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": { \"x\": 4, \"y\": 7 },\n        \"managed_by\": \"llm_generated\",\n        \"status\": \"active\",\n        \"exits\": {\n          \"exit_wind_ruins_to_sanctuary\": {\n            \"target_region_id\": \"reg_sanctuary\",\n            \"entry_coords\": { \"x\": 4, \"y\": 5 },\n            \"target_spawn\": { \"x\": 3, \"y\": 5 }\n          }\n        },\n        \"poi_anchors\": {\n          \"poi_wind_ruins_gate\": { \"label\": \"遗迹大门\", \"x\": 4, \"y\": 2 }\n        },\n        \"spatial_layout\": {\n          \"layout_template\": \"open_chamber\",\n          \"blocked_zones\": [],\n          \"corridors\": []\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_sanctuary_to_wind_ruins_001\",\n      \"reason\": \"在序章圣殿添加通往风之遗迹外庭的出口，使用已验证的可行走格 (4,5)，不改变原有几何与秘密金币锚点。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_sanctuary\",\n      \"exit_id\": \"exit_sanctuary_to_wind_ruins\",\n      \"exit\": {\n        \"target_region_id\": \"reg_wind_ruins_gate\",\n        \"entry_coords\": { \"x\": 4, \"y\": 7 },\n        \"target_spawn\": { \"x\": 4, \"y\": 7 }\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_elder_sanctuary_001\",\n      \"reason\": \"在圣殿放置可对话的引导者，向玩家说明风之宝珠的线索，使世界有明确的下一步。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"npc_elder_sanctuary\",\n        \"name\": \"圣殿守望者·莱恩\",\n        \"role\": \"圣殿引导者\",\n        \"faction\": \"sanctuary_keepers\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"沉稳、耐心，对远古传说谙熟于心\",\n        \"home_region_id\": \"reg_sanctuary\",\n        \"default_position\": { \"x\": 3, \"y\": 3 },\n        \"active_dialogue_id\": \"dlg_elder_sanctuary_intro\",\n        \"goals\": [\"指引持剑者踏上寻找四宝珠的旅程\"],\n        \"allowed_behaviors\": [\"idle\", \"talk\"],\n        \"inventory_stock\": [],\n        \"relationships\": {}\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_sanctuary\",\n        \"position\": { \"x\": 3, \"y\": 3 },\n        \"alive\": true,\n        \"affinity_to_player\": 0,\n        \"disposition_to_player\": \"friendly\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_elder_001\",\n      \"reason\": \"通过对话给出第一颗宝珠的线索并设置已初始化的世界标记，同时不影响已提交的开场状态。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_elder_sanctuary_intro\",\n      \"patch\": {\n        \"id\": \"dlg_elder_sanctuary_intro\",\n        \"speaker_npc_id\": \"npc_elder_sanctuary\",\n        \"entry_node\": \"root\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"root\": {\n            \"text\": \"你醒了。圣殿之声的话还在耳边回响吧——四颗宝珠，火、水、风、土。风之宝珠的气息离这里最近，先去找它吧。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_first\",\n                \"text\": \"我先去找哪一颗？\",\n                \"next_node\": \"hint_wind\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"ready\",\n                \"text\": \"我准备好了。\",\n                \"next_node\": \"farewell\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"quest_wind_orb_started\", \"value\": true }\n                ]\n              }\n            ]\n          },\n          \"hint_wind\": {\n            \"text\": \"往东走，穿过圣殿出口便是风之遗迹外庭。风之宝珠据说就沉眠在那扇石门之后。\",\n            \"choices\": [\n              {\n                \"id\": \"accept_wind\",\n                \"text\": \"我去看看。\",\n                \"next_node\": \"farewell\",\n                \"effects\": [\n                  { \"op\": \"set_flag\", \"key\": \"quest_wind_orb_started\", \"value\": true }\n                ]\n              }\n            ]\n          },\n          \"farewell\": {\n            \"text\": \"愿风为你引路。记住，四颗宝珠缺一不可。\",\n            \"choices\": []\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_quest_wind_orb_001\",\n      \"reason\": \"把第一颗宝珠的寻找化为可追踪目标，保证主线有明确的下一步。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"quests\",\n      \"target_id\": \"quest_wind_orb_first\",\n      \"patch\": {\n        \"id\": \"quest_wind_orb_first\",\n        \"title\": \"风之遗迹的低语\",\n        \"description\": \"圣殿守望者莱恩指引你前往风之遗迹外庭，寻找风之宝珠的线索。\",\n        \"giver_npc_id\": \"npc_elder_sanctuary\",\n        \"optional\": false,\n        \"status\": \"active\",\n        \"prerequisite_quest_ids\": [],\n        \"objectives\": {\n          \"obj_reach_wind_ruins\": {\n            \"description\": \"抵达风之遗迹外庭\",\n            \"completion_condition\": {\n              \"predicate\": \"in_region\",\n              \"region_id\": \"reg_wind_ruins_gate\"\n            }\n          }\n        },\n        \"rewards\": { \"gold\": 10, \"items\": [] }\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_quest_wind_orb_started\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"path\": \"world_flags.quest_wind_orb_started\",\n      \"value\": false,\n      \"reason\": \"初始化新游戏标记，避免其处于未设置状态而影响任务可达性判断。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.3.standard.agent_id: Field required",
+        "path": "operations.3.standard.agent_id",
+        "details": {
+          "type": "missing",
+          "input": {
+            "op_id": "op_create_dialogue_elder_001",
+            "reason": "通过对话给出第一颗宝珠的线索并设置已初始化的世界标记，同时不影响已提交的开场状态。",
+            "kind": "standard",
+            "op": "create",
+            "domain": "dialogues",
+            "target_id": "dlg_elder_sanctuary_intro",
+            "patch": {
+              "id": "dlg_elder_sanctuary_intro",
+              "speaker_npc_id": "npc_elder_sanctuary",
+              "entry_node": "root",
+              "status": "active",
+              "nodes": {
+                "root": {
+                  "text": "你醒了。圣殿之声的话还在耳边回响吧——四颗宝珠，火、水、风、土。风之宝珠的气息离这里最近，先去找它吧。",
+                  "choices": [
+                    {
+                      "id": "ask_first",
+                      "text": "我先去找哪一颗？",
+                      "next_node": "hint_wind",
+                      "effects": []
+                    },
+                    {
+                      "id": "ready",
+                      "text": "我准备好了。",
+                      "next_node": "farewell",
+                      "effects": [
+                        {
+                          "op": "set_flag",
+                          "key": "quest_wind_orb_started",
+                          "value": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "hint_wind": {
+                  "text": "往东走，穿过圣殿出口便是风之遗迹外庭。风之宝珠据说就沉眠在那扇石门之后。",
+                  "choices": [
+                    {
+                      "id": "accept_wind",
+                      "text": "我去看看。",
+                      "next_node": "farewell",
+                      "effects": [
+                        {
+                          "op": "set_flag",
+                          "key": "quest_wind_orb_started",
+                          "value": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "farewell": {
+                  "text": "愿风为你引路。记住，四颗宝珠缺一不可。",
+                  "choices": []
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.3.standard.task_id: Field required",
+        "path": "operations.3.standard.task_id",
+        "details": {
+          "type": "missing",
+          "input": {
+            "op_id": "op_create_dialogue_elder_001",
+            "reason": "通过对话给出第一颗宝珠的线索并设置已初始化的世界标记，同时不影响已提交的开场状态。",
+            "kind": "standard",
+            "op": "create",
+            "domain": "dialogues",
+            "target_id": "dlg_elder_sanctuary_intro",
+            "patch": {
+              "id": "dlg_elder_sanctuary_intro",
+              "speaker_npc_id": "npc_elder_sanctuary",
+              "entry_node": "root",
+              "status": "active",
+              "nodes": {
+                "root": {
+                  "text": "你醒了。圣殿之声的话还在耳边回响吧——四颗宝珠，火、水、风、土。风之宝珠的气息离这里最近，先去找它吧。",
+                  "choices": [
+                    {
+                      "id": "ask_first",
+                      "text": "我先去找哪一颗？",
+                      "next_node": "hint_wind",
+                      "effects": []
+                    },
+                    {
+                      "id": "ready",
+                      "text": "我准备好了。",
+                      "next_node": "farewell",
+                      "effects": [
+                        {
+                          "op": "set_flag",
+                          "key": "quest_wind_orb_started",
+                          "value": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "hint_wind": {
+                  "text": "往东走，穿过圣殿出口便是风之遗迹外庭。风之宝珠据说就沉眠在那扇石门之后。",
+                  "choices": [
+                    {
+                      "id": "accept_wind",
+                      "text": "我去看看。",
+                      "next_node": "farewell",
+                      "effects": [
+                        {
+                          "op": "set_flag",
+                          "key": "quest_wind_orb_started",
+                          "value": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "farewell": {
+                  "text": "愿风为你引路。记住，四颗宝珠缺一不可。",
+                  "choices": []
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.4.standard.agent_id: Field required",
+        "path": "operations.4.standard.agent_id",
+        "details": {
+          "type": "missing",
+          "input": {
+            "op_id": "op_create_quest_wind_orb_001",
+            "reason": "把第一颗宝珠的寻找化为可追踪目标，保证主线有明确的下一步。",
+            "kind": "standard",
+            "op": "create",
+            "domain": "quests",
+            "target_id": "quest_wind_orb_first",
+            "patch": {
+              "id": "quest_wind_orb_first",
+              "title": "风之遗迹的低语",
+              "description": "圣殿守望者莱恩指引你前往风之遗迹外庭，寻找风之宝珠的线索。",
+              "giver_npc_id": "npc_elder_sanctuary",
+              "optional": false,
+              "status": "active",
+              "prerequisite_quest_ids": [],
+              "objectives": {
+                "obj_reach_wind_ruins": {
+                  "description": "抵达风之遗迹外庭",
+                  "completion_condition": {
+                    "predicate": "in_region",
+                    "region_id": "reg_wind_ruins_gate"
+                  }
+                }
+              },
+              "rewards": {
+                "gold": 10,
+                "items": []
+              }
+            }
+          }
+        }
+      },
+      {
+        "code": "SCHEMA_VIOLATION",
+        "message": "model_output.operations.4.standard.task_id: Field required",
+        "path": "operations.4.standard.task_id",
+        "details": {
+          "type": "missing",
+          "input": {
+            "op_id": "op_create_quest_wind_orb_001",
+            "reason": "把第一颗宝珠的寻找化为可追踪目标，保证主线有明确的下一步。",
+            "kind": "standard",
+            "op": "create",
+            "domain": "quests",
+            "target_id": "quest_wind_orb_first",
+            "patch": {
+              "id": "quest_wind_orb_first",
+              "title": "风之遗迹的低语",
+              "description": "圣殿守望者莱恩指引你前往风之遗迹外庭，寻找风之宝珠的线索。",
+              "giver_npc_id": "npc_elder_sanctuary",
+              "optional": false,
+              "status": "active",
+              "prerequisite_quest_ids": [],
+              "objectives": {
+                "obj_reach_wind_ruins": {
+                  "description": "抵达风之遗迹外庭",
+                  "completion_condition": {
+                    "predicate": "in_region",
+                    "region_id": "reg_wind_ruins_gate"
+                  }
+                }
+              },
+              "rewards": {
+                "gold": 10,
+                "items": []
+              }
+            }
+          }
+        }
+      }
+    ],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "8790d97f-72aa-43c6-bae5-c71d9dc7dd8a",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797318484,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "cd2083a90ee84856a1c9982d35f24c0b",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "FAILED",
+        "error_class": "SCHEMA_VIOLATION",
+        "error_message": "4 contract error(s): model_output.operations.3.standard.agent_id: Field required",
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 9751,
+          "output_tokens": 1799,
+          "total_tokens": 11550,
+          "cached_input_tokens": 6784,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1799,
+          "prompt_tokens": 9751,
+          "total_tokens": 11550,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6784,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6784,
+          "prompt_cache_miss_tokens": 2967
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003089604,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 5223.8,
+          "extraction_ms": null,
+          "validation_ms": 1.498
+        },
+        "started_at_utc": "2026-12-15T07:08:04.750+00:00",
+        "effective_params": {
+          "max_tokens": 4096
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 4096,
+      "max_context_tokens": null,
+      "request_timeout_s": 35.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 4096
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:1fe37b641c17c765222c2b970cfb5966eb072fb3b4dae1a32409447acc963eeb"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 33544,
+      "utf8_bytes": 35291,
+      "estimated_tokens": 33576
+    },
+    "timings_ms": {
+      "total": 5227.807
+    },
+    "parsed": null
+  },
+  "budget": {
+    "budget_id": "e8a9ba9b2a0c547a66bbede9_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 35.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.024,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 5.247684,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 9751,
+    "output_tokens_used": 1799,
+    "total_tokens_used": 11550,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003089604,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "INVALID_MODEL_OUTPUT",
+  "request_id": "e8a9ba9b2a0c547a66bbede9_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+  "generation_source": {
+    "label": "EXPERIMENT_REAL_MODEL_OUTPUT",
+    "experiment_arm": "feedback_full",
+    "case": 7
+  }
+}

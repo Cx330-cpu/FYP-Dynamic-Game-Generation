@@ -1,0 +1,4057 @@
+{
+  "opening_attempt": 2,
+  "uncapped_opening": false,
+  "experiment": {
+    "arm": "blind_full",
+    "case": 1,
+    "archived_first_attempt": false,
+    "under_test": true
+  },
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "opening_completed",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__goal__opening_done": {
+          "from": null,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000001",
+      "region_id": "reg_sanctuary",
+      "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+      "target_ids": [
+        "reg_sanctuary"
+      ],
+      "world_version_after": 2,
+      "world_version_before": 1
+    },
+    "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {},
+        "encounters": {},
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {},
+        "quests": {},
+        "regions": {
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {},
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {}
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {},
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 3,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          }
+        ]
+      },
+      "world_version": 2
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": false,
+  "validation_accepted": false,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:4e045e145b4131367fa7a68308537a0377e35dbf5b2453a527b4faa5132c5383",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "9bddceeb706f4185a91c8de5a2aeb871",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。",
+      "operations": [
+        {
+          "op_id": "op_create_region_whispering_gallery",
+          "reason": "创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_whispering_gallery",
+            "name": "低语长廊",
+            "region_type": "exploration",
+            "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {},
+            "poi_anchors": {
+              "poi_gallery_chest": {
+                "x": 6,
+                "y": 2,
+                "label": "风之补给箱"
+              },
+              "poi_gallery_north_door": {
+                "x": 10,
+                "y": 1,
+                "label": "宝珠之厅入口"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_gallery",
+          "reason": "在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_to_gallery",
+          "exit": {
+            "target_region_id": "reg_whispering_gallery",
+            "entry_coords": {
+              "x": 3,
+              "y": 0
+            },
+            "target_spawn": {
+              "x": 1,
+              "y": 10
+            },
+            "locked": false
+          }
+        },
+        {
+          "op_id": "op_create_region_orb_chamber",
+          "reason": "创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_orb_chamber_of_wind",
+            "name": "风之宝珠大厅",
+            "region_type": "dungeon",
+            "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 5,
+              "y": 8
+            },
+            "managed_by": "llm_generated",
+            "status": "active",
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_orb_chest": {
+                "x": 5,
+                "y": 4,
+                "label": "风之宝珠祭台"
+              },
+              "poi_chamber_guard_post": {
+                "x": 5,
+                "y": 6,
+                "label": "守门卫士"
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_connect_gallery_chamber",
+          "reason": "连接低语长廊与风之宝珠大厅，形成从圣殿可达的完整路径。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_whispering_gallery",
+          "exit_id": "exit_gallery_to_orb_chamber",
+          "exit": {
+            "target_region_id": "reg_orb_chamber_of_wind",
+            "entry_coords": {
+              "x": 10,
+              "y": 1
+            },
+            "target_spawn": {
+              "x": 5,
+              "y": 8
+            },
+            "locked": false
+          }
+        },
+        {
+          "op_id": "op_create_encounter_gallery_guard",
+          "reason": "在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_gallery_wind_wisp",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "enc_gallery_wind_wisp",
+            "region_id": "reg_whispering_gallery",
+            "trigger_anchor": "poi_gallery_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_wind_orb_guardian",
+          "reason": "宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_orb_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "enc_wind_orb_guardian",
+            "region_id": "reg_orb_chamber_of_wind",
+            "trigger_anchor": "poi_wind_orb_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 8,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          }
+        },
+        {
+          "op_id": "op_create_dialogue_chamber_guardian",
+          "reason": "为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_chamber_guardian",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "dlg_chamber_guardian",
+            "speaker_npc_id": "$tmp_guardian_npc",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+                "choices": [
+                  {
+                    "id": "ask_guardian_about_orbs",
+                    "text": "询问其余宝珠的线索。",
+                    "next_node": "lore",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_guardian",
+                    "text": "我明白了，先去祭台。",
+                    "next_node": "farewell",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "wind_orb_route_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "lore": {
+                "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+                "choices": [
+                  {
+                    "id": "lore_back",
+                    "text": "谢过卫士。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "“去吧。宝珠会认出真正的持珠人。”",
+                "choices": []
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_npc_chamber_guardian",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "$tmp_guardian_npc",
+            "name": "守门卫士",
+            "role": "宝珠大厅守卫",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "personality": "谨慎、寡言，只对持珠人开口",
+            "home_region_id": "reg_orb_chamber_of_wind",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_chamber_guardian",
+            "inventory_stock": [],
+            "goals": [
+              "守护风之宝珠祭台",
+              "指引来访者前往其余宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialogue"
+            ],
+            "relationships": {},
+            "status": "active"
+          },
+          "runtime": {
+            "region_id": "reg_orb_chamber_of_wind",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0,
+            "alive": true
+          }
+        },
+        {
+          "op_id": "op_update_wind_orb_discovery",
+          "reason": "在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。",
+          "kind": "standard",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_wind_orb_discovery",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "patch": {
+            "id": "evt_wind_orb_discovery",
+            "title": "风之宝珠的余韵",
+            "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+            "status": "active",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_orb_chamber_of_wind"
+            },
+            "delay_turns": 0,
+            "affected_region_ids": [
+              "reg_orb_chamber_of_wind"
+            ],
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "wind_orb_chamber_reached",
+                "value": true
+              }
+            ]
+          }
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_route_flags",
+          "path": "world_flags.wind_orb_route_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。"
+        },
+        {
+          "adjustment_id": "adj_init_chamber_reached",
+          "path": "world_flags.wind_orb_chamber_reached",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。"
+        }
+      ]
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。\",\n  \"operations\": [\n    {\n      \"op_id\": \"op_create_region_whispering_gallery\",\n      \"reason\": \"创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_whispering_gallery\",\n        \"name\": \"低语长廊\",\n        \"region_type\": \"exploration\",\n        \"description\": \"圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。\",\n        \"grid_size\": {\n          \"width\": 12,\n          \"height\": 12\n        },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": {\n          \"x\": 1,\n          \"y\": 10\n        },\n        \"managed_by\": \"llm_generated\",\n        \"status\": \"active\",\n        \"exits\": {},\n        \"poi_anchors\": {\n          \"poi_gallery_chest\": {\n            \"x\": 6,\n            \"y\": 2,\n            \"label\": \"风之补给箱\"\n          },\n          \"poi_gallery_north_door\": {\n            \"x\": 10,\n            \"y\": 1,\n            \"label\": \"宝珠之厅入口\"\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_sanctuary_gallery\",\n      \"reason\": \"在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_sanctuary\",\n      \"exit_id\": \"exit_sanctuary_to_gallery\",\n      \"exit\": {\n        \"target_region_id\": \"reg_whispering_gallery\",\n        \"entry_coords\": {\n          \"x\": 3,\n          \"y\": 0\n        },\n        \"target_spawn\": {\n          \"x\": 1,\n          \"y\": 10\n        },\n        \"locked\": false\n      }\n    },\n    {\n      \"op_id\": \"op_create_region_orb_chamber\",\n      \"reason\": \"创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。\",\n      \"kind\": \"create_region\",\n      \"region\": {\n        \"id\": \"reg_orb_chamber_of_wind\",\n        \"name\": \"风之宝珠大厅\",\n        \"region_type\": \"dungeon\",\n        \"description\": \"风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。\",\n        \"grid_size\": {\n          \"width\": 10,\n          \"height\": 10\n        },\n        \"tile_theme\": \"ground_tileset\",\n        \"spawn_point\": {\n          \"x\": 5,\n          \"y\": 8\n        },\n        \"managed_by\": \"llm_generated\",\n        \"status\": \"active\",\n        \"exits\": {},\n        \"poi_anchors\": {\n          \"poi_wind_orb_chest\": {\n            \"x\": 5,\n            \"y\": 4,\n            \"label\": \"风之宝珠祭台\"\n          },\n          \"poi_chamber_guard_post\": {\n            \"x\": 5,\n            \"y\": 6,\n            \"label\": \"守门卫士\"\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_connect_gallery_chamber\",\n      \"reason\": \"连接低语长廊与风之宝珠大厅，形成从圣殿可达的完整路径。\",\n      \"kind\": \"connect_regions\",\n      \"source_region_id\": \"reg_whispering_gallery\",\n      \"exit_id\": \"exit_gallery_to_orb_chamber\",\n      \"exit\": {\n        \"target_region_id\": \"reg_orb_chamber_of_wind\",\n        \"entry_coords\": {\n          \"x\": 10,\n          \"y\": 1\n        },\n        \"target_spawn\": {\n          \"x\": 5,\n          \"y\": 8\n        },\n        \"locked\": false\n      }\n    },\n    {\n      \"op_id\": \"op_create_encounter_gallery_guard\",\n      \"reason\": \"在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_gallery_wind_wisp\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"enc_gallery_wind_wisp\",\n        \"region_id\": \"reg_whispering_gallery\",\n        \"trigger_anchor\": \"poi_gallery_chest\",\n        \"leader_npc_id\": null,\n        \"enemies\": [\n          {\n            \"archetype_prefab\": \"spike_spin\",\n            \"count\": 2,\n            \"hp\": 6,\n            \"damage\": 2\n          }\n        ],\n        \"loot_table\": [\n          \"item_coin\"\n        ],\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_encounter_wind_orb_guardian\",\n      \"reason\": \"宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"encounters\",\n      \"target_id\": \"enc_wind_orb_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"enc_wind_orb_guardian\",\n        \"region_id\": \"reg_orb_chamber_of_wind\",\n        \"trigger_anchor\": \"poi_wind_orb_chest\",\n        \"leader_npc_id\": null,\n        \"enemies\": [\n          {\n            \"archetype_prefab\": \"spike_spin\",\n            \"count\": 3,\n            \"hp\": 8,\n            \"damage\": 3\n          }\n        ],\n        \"loot_table\": [\n          \"item_coin\"\n        ],\n        \"status\": \"active\"\n      }\n    },\n    {\n      \"op_id\": \"op_create_dialogue_chamber_guardian\",\n      \"reason\": \"为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_chamber_guardian\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"dlg_chamber_guardian\",\n        \"speaker_npc_id\": \"$tmp_guardian_npc\",\n        \"entry_node\": \"greet\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"greet\": {\n            \"text\": \"守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”\",\n            \"choices\": [\n              {\n                \"id\": \"ask_guardian_about_orbs\",\n                \"text\": \"询问其余宝珠的线索。\",\n                \"next_node\": \"lore\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"leave_guardian\",\n                \"text\": \"我明白了，先去祭台。\",\n                \"next_node\": \"farewell\",\n                \"effects\": [\n                  {\n                    \"op\": \"set_flag\",\n                    \"key\": \"wind_orb_route_known\",\n                    \"value\": true\n                  }\n                ]\n              }\n            ]\n          },\n          \"lore\": {\n            \"text\": \"“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”\",\n            \"choices\": [\n              {\n                \"id\": \"lore_back\",\n                \"text\": \"谢过卫士。\",\n                \"next_node\": \"greet\",\n                \"effects\": []\n              }\n            ]\n          },\n          \"farewell\": {\n            \"text\": \"“去吧。宝珠会认出真正的持珠人。”\",\n            \"choices\": []\n          }\n        }\n      }\n    },\n    {\n      \"op_id\": \"op_create_npc_chamber_guardian\",\n      \"reason\": \"在宝珠大厅放置守门卫士，承担对话引导与世界观补充。\",\n      \"kind\": \"create_npc\",\n      \"npc\": {\n        \"id\": \"$tmp_guardian_npc\",\n        \"name\": \"守门卫士\",\n        \"role\": \"宝珠大厅守卫\",\n        \"faction\": \"sanctuary_order\",\n        \"archetype_prefab\": \"npc_guard\",\n        \"personality\": \"谨慎、寡言，只对持珠人开口\",\n        \"home_region_id\": \"reg_orb_chamber_of_wind\",\n        \"default_position\": {\n          \"x\": 5,\n          \"y\": 6\n        },\n        \"active_dialogue_id\": \"dlg_chamber_guardian\",\n        \"inventory_stock\": [],\n        \"goals\": [\n          \"守护风之宝珠祭台\",\n          \"指引来访者前往其余宝珠\"\n        ],\n        \"allowed_behaviors\": [\n          \"dialogue\"\n        ],\n        \"relationships\": {},\n        \"status\": \"active\"\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_orb_chamber_of_wind\",\n        \"position\": {\n          \"x\": 5,\n          \"y\": 6\n        },\n        \"disposition_to_player\": \"friendly\",\n        \"affinity_to_player\": 0,\n        \"alive\": true\n      }\n    },\n    {\n      \"op_id\": \"op_update_wind_orb_discovery\",\n      \"reason\": \"在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。\",\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"world_events\",\n      \"target_id\": \"evt_wind_orb_discovery\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"patch\": {\n        \"id\": \"evt_wind_orb_discovery\",\n        \"title\": \"风之宝珠的余韵\",\n        \"description\": \"当玩家踏入风之宝珠大厅，空气开始共鸣。\",\n        \"status\": \"active\",\n        \"trigger_condition\": {\n          \"predicate\": \"in_region\",\n          \"region_id\": \"reg_orb_chamber_of_wind\"\n        },\n        \"delay_turns\": 0,\n        \"affected_region_ids\": [\n          \"reg_orb_chamber_of_wind\"\n        ],\n        \"effects\": [\n          {\n            \"op\": \"set_flag\",\n            \"key\": \"wind_orb_chamber_reached\",\n            \"value\": true\n          }\n        ]\n      }\n    }\n  ],\n  \"runtime_adjustments\": [\n    {\n      \"adjustment_id\": \"adj_init_route_flags\",\n      \"path\": \"world_flags.wind_orb_route_known\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。\"\n    },\n    {\n      \"adjustment_id\": \"adj_init_chamber_reached\",\n      \"path\": \"world_flags.wind_orb_chamber_reached\",\n      \"value\": false,\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"reason\": \"初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。\"\n    }\n  ]\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "fbe171c5-080a-429a-bb16-ea54c96ab7cb",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1797318445,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "9bddceeb706f4185a91c8de5a2aeb871",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 8277,
+          "output_tokens": 2704,
+          "total_tokens": 10981,
+          "cached_input_tokens": 0,
+          "reasoning_tokens": null,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 2704,
+          "prompt_tokens": 8277,
+          "total_tokens": 10981,
+          "completion_tokens_details": null,
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 0,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 0,
+          "prompt_cache_miss_tokens": 8277
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.0057279,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.006,
+          "retry_wait_ms": 0.0,
+          "request_ms": 9156.18,
+          "extraction_ms": null,
+          "validation_ms": 2.245
+        },
+        "started_at_utc": "2026-12-15T07:07:25.697+00:00",
+        "effective_params": {
+          "max_tokens": 4096
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 4096,
+      "max_context_tokens": null,
+      "request_timeout_s": 35.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 4096
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:4e045e145b4131367fa7a68308537a0377e35dbf5b2453a527b4faa5132c5383"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 29641,
+      "utf8_bytes": 30331,
+      "estimated_tokens": 29665
+    },
+    "timings_ms": {
+      "total": 9160.281
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。",
+      "operations": [
+        {
+          "op_id": "op_create_region_whispering_gallery",
+          "reason": "创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_whispering_gallery",
+            "name": "低语长廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_gallery_chest": {
+                "x": 6,
+                "y": 2,
+                "label": "风之补给箱"
+              },
+              "poi_gallery_north_door": {
+                "x": 10,
+                "y": 1,
+                "label": "宝珠之厅入口"
+              }
+            },
+            "spatial_layout": null,
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_gallery",
+          "reason": "在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_sanctuary",
+          "exit_id": "exit_sanctuary_to_gallery",
+          "exit": {
+            "target_region_id": "reg_whispering_gallery",
+            "entry_coords": {
+              "x": 3,
+              "y": 0
+            },
+            "target_spawn": {
+              "x": 1,
+              "y": 10
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_region_orb_chamber",
+          "reason": "创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。",
+          "kind": "create_region",
+          "region": {
+            "id": "reg_orb_chamber_of_wind",
+            "name": "风之宝珠大厅",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 5,
+              "y": 8
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_orb_chest": {
+                "x": 5,
+                "y": 4,
+                "label": "风之宝珠祭台"
+              },
+              "poi_chamber_guard_post": {
+                "x": 5,
+                "y": 6,
+                "label": "守门卫士"
+              }
+            },
+            "spatial_layout": null,
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_gallery_chamber",
+          "reason": "连接低语长廊与风之宝珠大厅，形成从圣殿可达的完整路径。",
+          "kind": "connect_regions",
+          "source_region_id": "reg_whispering_gallery",
+          "exit_id": "exit_gallery_to_orb_chamber",
+          "exit": {
+            "target_region_id": "reg_orb_chamber_of_wind",
+            "entry_coords": {
+              "x": 10,
+              "y": 1
+            },
+            "target_spawn": {
+              "x": 5,
+              "y": 8
+            },
+            "locked": false,
+            "lock_item_id": null,
+            "unlock_condition": null
+          }
+        },
+        {
+          "op_id": "op_create_encounter_gallery_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_gallery_wind_wisp",
+          "patch": {
+            "id": "enc_gallery_wind_wisp",
+            "region_id": "reg_whispering_gallery",
+            "trigger_anchor": "poi_gallery_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_encounter_wind_orb_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_orb_guardian",
+          "patch": {
+            "id": "enc_wind_orb_guardian",
+            "region_id": "reg_orb_chamber_of_wind",
+            "trigger_anchor": "poi_wind_orb_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 8,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_dialogue_chamber_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_chamber_guardian",
+          "patch": {
+            "id": "dlg_chamber_guardian",
+            "speaker_npc_id": "$tmp_guardian_npc",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+                "choices": [
+                  {
+                    "id": "ask_guardian_about_orbs",
+                    "text": "询问其余宝珠的线索。",
+                    "next_node": "lore",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_guardian",
+                    "text": "我明白了，先去祭台。",
+                    "next_node": "farewell",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "wind_orb_route_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "lore": {
+                "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+                "choices": [
+                  {
+                    "id": "lore_back",
+                    "text": "谢过卫士。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "“去吧。宝珠会认出真正的持珠人。”",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        },
+        {
+          "op_id": "op_create_npc_chamber_guardian",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "$tmp_guardian_npc",
+            "name": "守门卫士",
+            "role": "宝珠大厅守卫",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "谨慎、寡言，只对持珠人开口",
+            "home_region_id": "reg_orb_chamber_of_wind",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_chamber_guardian",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠祭台",
+              "指引来访者前往其余宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialogue"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_orb_chamber_of_wind",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_update_wind_orb_discovery",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_wind_orb_discovery",
+          "patch": {
+            "id": "evt_wind_orb_discovery",
+            "title": "风之宝珠的余韵",
+            "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+            "status": "active",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_orb_chamber_of_wind"
+            },
+            "delay_turns": 0,
+            "affected_region_ids": [
+              "reg_orb_chamber_of_wind"
+            ],
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "wind_orb_chamber_reached",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_route_flags",
+          "path": "world_flags.wind_orb_route_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。"
+        },
+        {
+          "adjustment_id": "adj_init_chamber_reached",
+          "path": "world_flags.wind_orb_chamber_reached",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。"
+        }
+      ]
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_region_whispering_gallery",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_whispering_gallery"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_connect_sanctuary_gallery",
+        "outputs": [
+          {
+            "operation_id": "op_connect_sanctuary_gallery",
+            "path": "exits.exit_sanctuary_to_gallery"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "op_id": "op_create_region_orb_chamber",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_orb_chamber"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "op_id": "op_connect_gallery_chamber",
+        "outputs": [
+          {
+            "operation_id": "op_create_region_whispering_gallery",
+            "path": "exits.exit_gallery_to_orb_chamber"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "op_id": "op_create_encounter_gallery_guard",
+        "outputs": [
+          {
+            "operation_id": "op_create_encounter_gallery_guard"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "op_id": "op_create_encounter_wind_orb_guardian",
+        "outputs": [
+          {
+            "operation_id": "op_create_encounter_wind_orb_guardian"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "op_id": "op_create_dialogue_chamber_guardian",
+        "outputs": [
+          {
+            "operation_id": "op_create_dialogue_chamber_guardian"
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "op_id": "op_create_npc_chamber_guardian",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_chamber_guardian"
+          },
+          {
+            "adjustment_id": "op_create_npc_chamber_guardian__runtime",
+            "path": "npc_runtime.$tmp_guardian_npc"
+          }
+        ]
+      },
+      {
+        "index": 8,
+        "op_id": "op_update_wind_orb_discovery",
+        "outputs": [
+          {
+            "operation_id": "op_update_wind_orb_discovery"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "index": 0,
+        "adjustment_id": "adj_init_route_flags",
+        "path": "world_flags.wind_orb_route_known"
+      },
+      {
+        "index": 1,
+        "adjustment_id": "adj_init_chamber_reached",
+        "path": "world_flags.wind_orb_chamber_reached"
+      }
+    ]
+  },
+  "b0": {
+    "generation_intent": "开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。",
+    "operations": [
+      {
+        "op_id": "op_create_region_whispering_gallery",
+        "reason": "创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_whispering_gallery",
+        "patch": {
+          "id": "reg_whispering_gallery",
+          "name": "低语长廊",
+          "region_type": "exploration",
+          "status": "active",
+          "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+          "grid_size": {
+            "width": 12,
+            "height": 12
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 1,
+            "y": 10
+          },
+          "exits": {
+            "exit_gallery_to_orb_chamber": {
+              "target_region_id": "reg_orb_chamber_of_wind",
+              "entry_coords": {
+                "x": 10,
+                "y": 1
+              },
+              "target_spawn": {
+                "x": 5,
+                "y": 8
+              },
+              "locked": false
+            }
+          },
+          "poi_anchors": {
+            "poi_gallery_chest": {
+              "x": 6,
+              "y": 2,
+              "label": "风之补给箱"
+            },
+            "poi_gallery_north_door": {
+              "x": 10,
+              "y": 1,
+              "label": "宝珠之厅入口"
+            }
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_connect_sanctuary_gallery",
+        "reason": "在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "update",
+        "domain": "regions",
+        "target_id": "reg_sanctuary",
+        "patch": {
+          "exits": {
+            "exit_sanctuary_to_gallery": {
+              "target_region_id": "reg_whispering_gallery",
+              "entry_coords": {
+                "x": 3,
+                "y": 0
+              },
+              "target_spawn": {
+                "x": 1,
+                "y": 10
+              },
+              "locked": false
+            }
+          }
+        }
+      },
+      {
+        "op_id": "op_create_region_orb_chamber",
+        "reason": "创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "regions",
+        "target_id": "reg_orb_chamber_of_wind",
+        "patch": {
+          "id": "reg_orb_chamber_of_wind",
+          "name": "风之宝珠大厅",
+          "region_type": "dungeon",
+          "status": "active",
+          "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+          "grid_size": {
+            "width": 10,
+            "height": 10
+          },
+          "tile_theme": "ground_tileset",
+          "spawn_point": {
+            "x": 5,
+            "y": 8
+          },
+          "exits": {},
+          "poi_anchors": {
+            "poi_wind_orb_chest": {
+              "x": 5,
+              "y": 4,
+              "label": "风之宝珠祭台"
+            },
+            "poi_chamber_guard_post": {
+              "x": 5,
+              "y": 6,
+              "label": "守门卫士"
+            }
+          },
+          "managed_by": "llm_generated"
+        }
+      },
+      {
+        "op_id": "op_create_encounter_gallery_guard",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_gallery_wind_wisp",
+        "patch": {
+          "id": "enc_gallery_wind_wisp",
+          "region_id": "reg_whispering_gallery",
+          "trigger_anchor": "poi_gallery_chest",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 2,
+              "hp": 6,
+              "damage": 2
+            }
+          ],
+          "loot_table": [
+            "item_coin"
+          ],
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_encounter_wind_orb_guardian",
+        "op": "create",
+        "domain": "encounters",
+        "target_id": "enc_wind_orb_guardian",
+        "patch": {
+          "id": "enc_wind_orb_guardian",
+          "region_id": "reg_orb_chamber_of_wind",
+          "trigger_anchor": "poi_wind_orb_chest",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "spike_spin",
+              "count": 3,
+              "hp": 8,
+              "damage": 3
+            }
+          ],
+          "loot_table": [
+            "item_coin"
+          ],
+          "status": "active"
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_dialogue_chamber_guardian",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_chamber_guardian",
+        "patch": {
+          "id": "dlg_chamber_guardian",
+          "speaker_npc_id": "$tmp_guardian_npc",
+          "entry_node": "greet",
+          "status": "active",
+          "nodes": {
+            "greet": {
+              "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+              "choices": [
+                {
+                  "id": "ask_guardian_about_orbs",
+                  "text": "询问其余宝珠的线索。",
+                  "next_node": "lore",
+                  "effects": []
+                },
+                {
+                  "id": "leave_guardian",
+                  "text": "我明白了，先去祭台。",
+                  "next_node": "farewell",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "wind_orb_route_known",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "lore": {
+              "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+              "choices": [
+                {
+                  "id": "lore_back",
+                  "text": "谢过卫士。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "farewell": {
+              "text": "“去吧。宝珠会认出真正的持珠人。”",
+              "choices": []
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。",
+        "repaired_from_op_id": null
+      },
+      {
+        "op_id": "op_create_npc_chamber_guardian",
+        "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "$tmp_guardian_npc",
+        "patch": {
+          "id": "$tmp_guardian_npc",
+          "name": "守门卫士",
+          "role": "宝珠大厅守卫",
+          "faction": "sanctuary_order",
+          "archetype_prefab": "npc_guard",
+          "status": "active",
+          "personality": "谨慎、寡言，只对持珠人开口",
+          "home_region_id": "reg_orb_chamber_of_wind",
+          "default_position": {
+            "x": 5,
+            "y": 6
+          },
+          "active_dialogue_id": "dlg_chamber_guardian",
+          "inventory_stock": [],
+          "relationships": {},
+          "goals": [
+            "守护风之宝珠祭台",
+            "指引来访者前往其余宝珠"
+          ],
+          "allowed_behaviors": [
+            "dialogue"
+          ]
+        }
+      },
+      {
+        "op_id": "op_update_wind_orb_discovery",
+        "op": "create",
+        "domain": "world_events",
+        "target_id": "evt_wind_orb_discovery",
+        "patch": {
+          "id": "evt_wind_orb_discovery",
+          "title": "风之宝珠的余韵",
+          "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+          "status": "active",
+          "trigger_condition": {
+            "predicate": "in_region",
+            "region_id": "reg_orb_chamber_of_wind"
+          },
+          "delay_turns": 0,
+          "affected_region_ids": [
+            "reg_orb_chamber_of_wind"
+          ],
+          "effects": [
+            {
+              "op": "set_flag",
+              "key": "wind_orb_chamber_reached",
+              "value": true
+            }
+          ]
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "adj_init_route_flags",
+        "path": "world_flags.wind_orb_route_known",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。"
+      },
+      {
+        "adjustment_id": "adj_init_chamber_reached",
+        "path": "world_flags.wind_orb_chamber_reached",
+        "value": false,
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。"
+      },
+      {
+        "adjustment_id": "op_create_npc_chamber_guardian__runtime",
+        "path": "npc_runtime.$tmp_guardian_npc",
+        "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+        "value": {
+          "region_id": "reg_orb_chamber_of_wind",
+          "position": {
+            "x": 5,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+  },
+  "validation_ms": 8.622,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": false,
+    "failure_class": "CONTENT_ERROR",
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2_48dae49967ad",
+      "bundle_id": "b0_738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "world_version": 2,
+      "world_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "overall_valid": false,
+      "deterministic_valid": false,
+      "functional_status": "SKIPPED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": false,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "FAILED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "NOT_APPLICABLE: NOT_APPLICABLE: no active quest goals to check; player region valid"
+        }
+      ],
+      "conflicts": [
+        {
+          "conflict_id": "CONF-001",
+          "category": "STRUCTURAL",
+          "subtype": "DANGLING_REFERENCE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "enc_gallery_wind_wisp",
+            "item_coin"
+          ],
+          "involved_operations": [
+            "op_create_encounter_gallery_guard"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "items_reference_resolves",
+          "evidence": "content_definitions.encounters.enc_gallery_wind_wisp.loot_table[0] = 'item_coin' does not exist in items [field_path=content_definitions.encounters.enc_gallery_wind_wisp.loot_table[0]]",
+          "epistemic_note": null
+        },
+        {
+          "conflict_id": "CONF-002",
+          "category": "STRUCTURAL",
+          "subtype": "DANGLING_REFERENCE",
+          "severity": "BLOCKING",
+          "detection_layer": "LAYER_A_DETERMINISTIC",
+          "detection_mode": "REAL_DETERMINISTIC",
+          "evidence_status": "DETERMINISTICALLY_PROVEN",
+          "involved_entities": [
+            "enc_wind_orb_guardian",
+            "item_coin"
+          ],
+          "involved_operations": [
+            "op_create_encounter_wind_orb_guardian"
+          ],
+          "involved_adjustments": [],
+          "related_tasks": [
+            "g1"
+          ],
+          "violated_constraint": "items_reference_resolves",
+          "evidence": "content_definitions.encounters.enc_wind_orb_guardian.loot_table[0] = 'item_coin' does not exist in items [field_path=content_definitions.encounters.enc_wind_orb_guardian.loot_table[0]]",
+          "epistemic_note": null
+        }
+      ],
+      "read_write_overlaps": [
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "exits",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_region_whispering_gallery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_connect_sanctuary_gallery",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.entry_coords.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.entry_coords.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.locked",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_spawn.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "exits.exit_gallery_to_orb_chamber.target_spawn.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "poi_anchors.poi_gallery_north_door.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_whispering_gallery",
+          "reader_operation": "op_create_encounter_gallery_guard",
+          "writer_operation": "op_create_region_whispering_gallery",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "exits",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_encounter_wind_orb_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "relationships",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_gen_guardian_npc",
+          "reader_operation": "op_create_dialogue_chamber_guardian",
+          "writer_operation": "op_create_npc_chamber_guardian",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.farewell.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.farewell.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.lore.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "nodes.lore.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_chamber_guardian",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_dialogue_chamber_guardian",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "exits",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_create_npc_chamber_guardian",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "description",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "exits",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.height",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "grid_size.width",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "managed_by",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_chamber_guard_post.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.label",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "poi_anchors.poi_wind_orb_chest.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "region_type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "spawn_point.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "reg_orb_chamber_of_wind",
+          "reader_operation": "op_update_wind_orb_discovery",
+          "writer_operation": "op_create_region_orb_chamber",
+          "field_path": "tile_theme",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 2.298,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.011,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 4.523,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "FAILED",
+        "reason": "",
+        "duration_ms": 0.176,
+        "finding_count": 2
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.232,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.143,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "NOT_APPLICABLE",
+        "reason": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+        "duration_ms": 0.079,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。",
+      "operations": [
+        {
+          "op_id": "op_create_region_whispering_gallery",
+          "reason": "创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_whispering_gallery",
+          "patch": {
+            "id": "reg_whispering_gallery",
+            "name": "低语长廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "exits": {
+              "exit_gallery_to_orb_chamber": {
+                "target_region_id": "reg_orb_chamber_of_wind",
+                "entry_coords": {
+                  "x": 10,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 8
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_gallery_chest": {
+                "x": 6,
+                "y": 2,
+                "label": "风之补给箱"
+              },
+              "poi_gallery_north_door": {
+                "x": 10,
+                "y": 1,
+                "label": "宝珠之厅入口"
+              }
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_connect_sanctuary_gallery",
+          "reason": "在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_to_gallery": {
+                "target_region_id": "reg_whispering_gallery",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 0
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false
+              }
+            }
+          }
+        },
+        {
+          "op_id": "op_create_region_orb_chamber",
+          "reason": "创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_orb_chamber_of_wind",
+          "patch": {
+            "id": "reg_orb_chamber_of_wind",
+            "name": "风之宝珠大厅",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 5,
+              "y": 8
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_orb_chest": {
+                "x": 5,
+                "y": 4,
+                "label": "风之宝珠祭台"
+              },
+              "poi_chamber_guard_post": {
+                "x": 5,
+                "y": 6,
+                "label": "守门卫士"
+              }
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        {
+          "op_id": "op_create_encounter_gallery_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_gallery_wind_wisp",
+          "patch": {
+            "id": "enc_gallery_wind_wisp",
+            "region_id": "reg_whispering_gallery",
+            "trigger_anchor": "poi_gallery_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wind_orb_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_orb_guardian",
+          "patch": {
+            "id": "enc_wind_orb_guardian",
+            "region_id": "reg_orb_chamber_of_wind",
+            "trigger_anchor": "poi_wind_orb_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 8,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_chamber_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_chamber_guardian",
+          "patch": {
+            "id": "dlg_chamber_guardian",
+            "speaker_npc_id": "$tmp_guardian_npc",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+                "choices": [
+                  {
+                    "id": "ask_guardian_about_orbs",
+                    "text": "询问其余宝珠的线索。",
+                    "next_node": "lore",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_guardian",
+                    "text": "我明白了，先去祭台。",
+                    "next_node": "farewell",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "wind_orb_route_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "lore": {
+                "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+                "choices": [
+                  {
+                    "id": "lore_back",
+                    "text": "谢过卫士。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "“去吧。宝珠会认出真正的持珠人。”",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_chamber_guardian",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "$tmp_guardian_npc",
+          "patch": {
+            "id": "$tmp_guardian_npc",
+            "name": "守门卫士",
+            "role": "宝珠大厅守卫",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "谨慎、寡言，只对持珠人开口",
+            "home_region_id": "reg_orb_chamber_of_wind",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_chamber_guardian",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠祭台",
+              "指引来访者前往其余宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialogue"
+            ]
+          }
+        },
+        {
+          "op_id": "op_update_wind_orb_discovery",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_wind_orb_discovery",
+          "patch": {
+            "id": "evt_wind_orb_discovery",
+            "title": "风之宝珠的余韵",
+            "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+            "status": "active",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_orb_chamber_of_wind"
+            },
+            "delay_turns": 0,
+            "affected_region_ids": [
+              "reg_orb_chamber_of_wind"
+            ],
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "wind_orb_chamber_reached",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_route_flags",
+          "path": "world_flags.wind_orb_route_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。"
+        },
+        {
+          "adjustment_id": "adj_init_chamber_reached",
+          "path": "world_flags.wind_orb_chamber_reached",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。"
+        },
+        {
+          "adjustment_id": "op_create_npc_chamber_guardian__runtime",
+          "path": "npc_runtime.$tmp_guardian_npc",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+          "value": {
+            "region_id": "reg_orb_chamber_of_wind",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+      "base_world_version": 2,
+      "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+      "operations": [
+        {
+          "op_id": "op_create_region_whispering_gallery",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_whispering_gallery",
+          "patch": {
+            "id": "reg_whispering_gallery",
+            "name": "低语长廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "exits": {
+              "exit_gallery_to_orb_chamber": {
+                "target_region_id": "reg_orb_chamber_of_wind",
+                "entry_coords": {
+                  "x": 10,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 8
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_gallery_chest": {
+                "x": 6,
+                "y": 2,
+                "label": "风之补给箱"
+              },
+              "poi_gallery_north_door": {
+                "x": 10,
+                "y": 1,
+                "label": "宝珠之厅入口"
+              }
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建与序章圣殿相连的可探索区域，承载通向风之宝珠的路径。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_connect_sanctuary_gallery",
+          "op": "update",
+          "domain": "regions",
+          "target_id": "reg_sanctuary",
+          "patch": {
+            "exits": {
+              "exit_sanctuary_to_gallery": {
+                "target_region_id": "reg_whispering_gallery",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 0
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在序章圣殿开设通往低语长廊的出口，使开场后玩家能离开圣殿继续旅程。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_region_orb_chamber",
+          "op": "create",
+          "domain": "regions",
+          "target_id": "reg_orb_chamber_of_wind",
+          "patch": {
+            "id": "reg_orb_chamber_of_wind",
+            "name": "风之宝珠大厅",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 5,
+              "y": 8
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_orb_chest": {
+                "x": 5,
+                "y": 4,
+                "label": "风之宝珠祭台"
+              },
+              "poi_chamber_guard_post": {
+                "x": 5,
+                "y": 6,
+                "label": "守门卫士"
+              }
+            },
+            "managed_by": "llm_generated"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "创建风之宝珠的取得地点，并预留通往其余宝珠区域的出口。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_gallery_guard",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_gallery_wind_wisp",
+          "patch": {
+            "id": "enc_gallery_wind_wisp",
+            "region_id": "reg_whispering_gallery",
+            "trigger_anchor": "poi_gallery_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在宝珠必经之路上设置一场可战胜的遭遇，提供战斗与战斗奖励节奏。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_encounter_wind_orb_guardian",
+          "op": "create",
+          "domain": "encounters",
+          "target_id": "enc_wind_orb_guardian",
+          "patch": {
+            "id": "enc_wind_orb_guardian",
+            "region_id": "reg_orb_chamber_of_wind",
+            "trigger_anchor": "poi_wind_orb_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 8,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ],
+            "status": "active"
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "宝珠祭台前设置守护遭遇，战胜后方可取得风之宝珠。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dialogue_chamber_guardian",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_chamber_guardian",
+          "patch": {
+            "id": "dlg_chamber_guardian",
+            "speaker_npc_id": "npc_gen_guardian_npc",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+                "choices": [
+                  {
+                    "id": "ask_guardian_about_orbs",
+                    "text": "询问其余宝珠的线索。",
+                    "next_node": "lore",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_guardian",
+                    "text": "我明白了，先去祭台。",
+                    "next_node": "farewell",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "wind_orb_route_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "lore": {
+                "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+                "choices": [
+                  {
+                    "id": "lore_back",
+                    "text": "谢过卫士。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "“去吧。宝珠会认出真正的持珠人。”",
+                "choices": []
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守门卫士提供可交互对话，说明四宝珠路线并引导后续旅程。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_npc_chamber_guardian",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_gen_guardian_npc",
+          "patch": {
+            "id": "npc_gen_guardian_npc",
+            "name": "守门卫士",
+            "role": "宝珠大厅守卫",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "谨慎、寡言，只对持珠人开口",
+            "home_region_id": "reg_orb_chamber_of_wind",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_chamber_guardian",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠祭台",
+              "指引来访者前往其余宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialogue"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_update_wind_orb_discovery",
+          "op": "create",
+          "domain": "world_events",
+          "target_id": "evt_wind_orb_discovery",
+          "patch": {
+            "id": "evt_wind_orb_discovery",
+            "title": "风之宝珠的余韵",
+            "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+            "status": "active",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_orb_chamber_of_wind"
+            },
+            "delay_turns": 0,
+            "affected_region_ids": [
+              "reg_orb_chamber_of_wind"
+            ],
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "wind_orb_chamber_reached",
+                "value": true
+              }
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在玩家抵达风之宝珠祭台时标示路线进展，便于后续内容追踪。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "adj_init_route_flags",
+          "path": "world_flags.wind_orb_route_known",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化路线引导旗标为显式 false，避免未设置状态被当作其他值。"
+        },
+        {
+          "adjustment_id": "adj_init_chamber_reached",
+          "path": "world_flags.wind_orb_chamber_reached",
+          "value": false,
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "初始化宝珠大厅抵达旗标，供世界事件与后续路线判断使用。"
+        },
+        {
+          "adjustment_id": "op_create_npc_chamber_guardian__runtime",
+          "path": "npc_runtime.npc_gen_guardian_npc",
+          "value": {
+            "region_id": "reg_orb_chamber_of_wind",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "在宝珠大厅放置守门卫士，承担对话引导与世界观补充。"
+        }
+      ],
+      "temp_id_map": {
+        "$tmp_guardian_npc": "npc_gen_guardian_npc"
+      },
+      "generation_intent": "开场完成后，为玩家在序章圣殿打开一条可探索的出口，通向风之宝珠所在的低语长廊，并提供取得风之宝珠的可玩路径；在宝珠之厅前设置一名受限对话的守卫NPC，交代后续三条支线，使长线目标可逐步推进。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {
+      "$tmp_guardian_npc": "npc_gen_guardian_npc"
+    },
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 2,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:d0145d804c124a2ba2733da8329bc12e7f59b92e82615f3cd9cc686472cf005b",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_gallery": {
+                "target_region_id": "reg_whispering_gallery",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 0
+                },
+                "target_spawn": {
+                  "x": 1,
+                  "y": 10
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_whispering_gallery": {
+            "id": "reg_whispering_gallery",
+            "name": "低语长廊",
+            "region_type": "exploration",
+            "status": "active",
+            "description": "圣殿后方狭窄的风蚀长廊，风在石缝间低语，尽头是通往宝珠之厅的石门。",
+            "grid_size": {
+              "width": 12,
+              "height": 12
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 1,
+              "y": 10
+            },
+            "exits": {
+              "exit_gallery_to_orb_chamber": {
+                "target_region_id": "reg_orb_chamber_of_wind",
+                "entry_coords": {
+                  "x": 10,
+                  "y": 1
+                },
+                "target_spawn": {
+                  "x": 5,
+                  "y": 8
+                },
+                "locked": false
+              }
+            },
+            "poi_anchors": {
+              "poi_gallery_chest": {
+                "x": 6,
+                "y": 2,
+                "label": "风之补给箱"
+              },
+              "poi_gallery_north_door": {
+                "x": 10,
+                "y": 1,
+                "label": "宝珠之厅入口"
+              }
+            },
+            "managed_by": "llm_generated"
+          },
+          "reg_orb_chamber_of_wind": {
+            "id": "reg_orb_chamber_of_wind",
+            "name": "风之宝珠大厅",
+            "region_type": "dungeon",
+            "status": "active",
+            "description": "风之宝珠在大厅中央缓缓旋转，四壁的风纹指向尚未开启的远方。",
+            "grid_size": {
+              "width": 10,
+              "height": 10
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 5,
+              "y": 8
+            },
+            "exits": {},
+            "poi_anchors": {
+              "poi_wind_orb_chest": {
+                "x": 5,
+                "y": 4,
+                "label": "风之宝珠祭台"
+              },
+              "poi_chamber_guard_post": {
+                "x": 5,
+                "y": 6,
+                "label": "守门卫士"
+              }
+            },
+            "managed_by": "llm_generated"
+          }
+        },
+        "npcs": {
+          "npc_gen_guardian_npc": {
+            "id": "npc_gen_guardian_npc",
+            "name": "守门卫士",
+            "role": "宝珠大厅守卫",
+            "faction": "sanctuary_order",
+            "archetype_prefab": "npc_guard",
+            "status": "active",
+            "personality": "谨慎、寡言，只对持珠人开口",
+            "home_region_id": "reg_orb_chamber_of_wind",
+            "default_position": {
+              "x": 5,
+              "y": 6
+            },
+            "active_dialogue_id": "dlg_chamber_guardian",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "守护风之宝珠祭台",
+              "指引来访者前往其余宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialogue"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_chamber_guardian": {
+            "id": "dlg_chamber_guardian",
+            "speaker_npc_id": "npc_gen_guardian_npc",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "守门卫士低头看着你：“圣殿之风已把你送来。风之宝珠就在前方祭台，但它的守护者不会轻易放行。”",
+                "choices": [
+                  {
+                    "id": "ask_guardian_about_orbs",
+                    "text": "询问其余宝珠的线索。",
+                    "next_node": "lore",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_guardian",
+                    "text": "我明白了，先去祭台。",
+                    "next_node": "farewell",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "wind_orb_route_known",
+                        "value": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              "lore": {
+                "text": "“风之后，还有水、火、土三颗宝珠散落在被遗忘的深处。长廊尽头的门会记下你的足迹，但前路仍要靠你自己开启。”",
+                "choices": [
+                  {
+                    "id": "lore_back",
+                    "text": "谢过卫士。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "farewell": {
+                "text": "“去吧。宝珠会认出真正的持珠人。”",
+                "choices": []
+              }
+            }
+          }
+        },
+        "quests": {},
+        "encounters": {
+          "enc_gallery_wind_wisp": {
+            "id": "enc_gallery_wind_wisp",
+            "region_id": "reg_whispering_gallery",
+            "status": "active",
+            "trigger_anchor": "poi_gallery_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 2,
+                "hp": 6,
+                "damage": 2
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ]
+          },
+          "enc_wind_orb_guardian": {
+            "id": "enc_wind_orb_guardian",
+            "region_id": "reg_orb_chamber_of_wind",
+            "status": "active",
+            "trigger_anchor": "poi_wind_orb_chest",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 3,
+                "hp": 8,
+                "damage": 3
+              }
+            ],
+            "loot_table": [
+              "item_coin"
+            ]
+          }
+        },
+        "world_events": {
+          "evt_wind_orb_discovery": {
+            "id": "evt_wind_orb_discovery",
+            "title": "风之宝珠的余韵",
+            "status": "active",
+            "description": "当玩家踏入风之宝珠大厅，空气开始共鸣。",
+            "affected_region_ids": [
+              "reg_orb_chamber_of_wind"
+            ],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_orb_chamber_of_wind"
+            },
+            "effects": [
+              {
+                "op": "set_flag",
+                "key": "wind_orb_chamber_reached",
+                "value": true
+              }
+            ],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_sanctuary",
+          "position": {
+            "x": 3,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__goal__opening_done": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false,
+          "wind_orb_route_known": false,
+          "wind_orb_chamber_reached": false
+        },
+        "npc_runtime": {
+          "npc_gen_guardian_npc": {
+            "region_id": "reg_orb_chamber_of_wind",
+            "position": {
+              "x": 5,
+              "y": 6
+            },
+            "alive": true,
+            "disposition_to_player": "friendly",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:d0145d804c124a2ba2733da8329bc12e7f59b92e82615f3cd9cc686472cf005b",
+    "base_world_version": 2,
+    "base_state_hash": "sha256:ce5e4740ca8ca8d5ed6d2546fd9a5438c60c86313ed2d5cd78f0124e2852d561",
+    "bundle_sha256": "sha256:df631d75c4ca2b864f93144a9aad413235a4d54961cafa865579fe107bc1be71",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [
+      {
+        "conflict_id": "CONF-001",
+        "location_key": "sha256:9d83da8bba34e37f46e1eef23122842de8e320d42c1c2b281057bd40035df8c2",
+        "fingerprint": "sha256:418581bf7caf1c9dab7da9f76ffe5d399beccb49403c7ee9a192c897e4ad6fde",
+        "stage": "referential_integrity",
+        "field_path": "content_definitions.encounters.enc_gallery_wind_wisp.loot_table[0]",
+        "baseline": false,
+        "details": {}
+      },
+      {
+        "conflict_id": "CONF-002",
+        "location_key": "sha256:87886d202101c99ebd254df5ee2c6f929d85b1276c54a38f219ca57eb3f1bf20",
+        "fingerprint": "sha256:f7d7be1ed17ad65f4a332b5aea32e31bdf1535224ca46d26955e5589253c3ff9",
+        "stage": "referential_integrity",
+        "field_path": "content_definitions.encounters.enc_wind_orb_guardian.loot_table[0]",
+        "baseline": false,
+        "details": {}
+      }
+    ],
+    "functional": {
+      "status": "SKIPPED",
+      "detail": "NOT_APPLICABLE: no active quest goals to check; player region valid",
+      "goals": {},
+      "stats": {
+        "strict": {
+          "states": 1,
+          "transitions": 0,
+          "max_depth": 0,
+          "runtime_ms": 0.038,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_sanctuary"
+          ],
+          "unmodelled_mechanisms": []
+        }
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "9bddceeb706f4185a91c8de5a2aeb871",
+      "architecture": "G1",
+      "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2"
+    }
+  },
+  "budget": {
+    "budget_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 4096,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 35.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": 0.024,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 9.199137,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 8277,
+    "output_tokens_used": 2704,
+    "total_tokens_used": 10981,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.0057279,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "rejected",
+  "termination_status": "REJECTED_KEEP_S1",
+  "request_id": "738f56d046a05490fcccaf53_g1_req_world_goal_orbs_001_v2_obs_000001_a2_r2",
+  "generation_source": {
+    "label": "EXPERIMENT_REAL_MODEL_OUTPUT",
+    "experiment_arm": "blind_full",
+    "case": 1
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExperimentConfig",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "architecture_id",
+    "experiment_id",
+    "model_id",
+    "model_version",
+    "prompt_version",
+    "temperature",
+    "max_tokens",
+    "max_llm_calls",
+    "timeout_seconds",
+    "retry_policy",
+    "repair_policy",
+    "concurrency_limit",
+    "validation_policy",
+    "independent_evaluation_policy",
+    "shared_safety_constraints"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "architecture_id": {
+      "type": "string",
+      "enum": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "R1",
+        "R2",
+        "R3",
+        "R3_NO_DEP"
+      ]
+    },
+    "experiment_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "prompt_version": {
+      "type": "string"
+    },
+    "temperature": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "random_seed_if_supported": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "max_tokens": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "max_llm_calls": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "timeout_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "concurrency_limit": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "retry_policy": {
+      "type": "object"
+    },
+    "repair_policy": {
+      "type": "object"
+    },
+    "validation_policy": {
+      "type": "object"
+    },
+    "independent_evaluation_policy": {
+      "type": "object"
+    },
+    "shared_safety_constraints": {
+      "type": "object"
+    }
+  }
+}

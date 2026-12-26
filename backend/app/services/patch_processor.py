@@ -363,7 +363,7 @@ def _check_runtime_paths(adjustments: Iterable[RuntimeAdjustment]) -> List[Patch
     return errors
 
 
-def _collect_writes(bundle: ContentUpdateBundle) -> List[WriteRecord]:
+def collect_bundle_writes(bundle: ContentUpdateBundle) -> List[WriteRecord]:
     writes: List[WriteRecord] = []
     for op in bundle.operations:
         scope = f"content_definitions.{op.domain.value}.{op.target_id}"
@@ -405,7 +405,7 @@ def effective_protected_paths(extra: Iterable[str] = ()) -> List[str]:
 
 
 def _check_writes(bundle: ContentUpdateBundle, protected: Sequence[str]) -> None:
-    writes = _collect_writes(bundle)
+    writes = collect_bundle_writes(bundle)
     errors: List[PatchIssue] = []
     for w in writes:
         hit = first_protected_overlap(w.path, list(protected))

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/repair_execution_trace.schema.json",
+  "title": "RepairExecutionTrace",
+  "description": "Auditable step-by-step execution trace of a repair run, distinguishing real deterministic execution from synthetic/mock LLM steps.",
+  "type": "object",
+  "required": [
+    "trace_id",
+    "execution_mode",
+    "bundle_id",
+    "world_version",
+    "initial_conflict_ids",
+    "iterations",
+    "termination_reason",
+    "final_status",
+    "resource_usage"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "trace_id": { "type": "string", "minLength": 1 },
+    "execution_mode": {
+      "type": "string",
+      "enum": ["REAL_LLM_RUN", "MOCK_AGENT_EXECUTION_TRACE", "SYNTHETIC_EXECUTION_TRACE"]
+    },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "world_version": { "type": "integer", "minimum": 1 },
+    "initial_conflict_ids": { "type": "array", "items": { "type": "string" } },
+    "iterations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "iteration",
+          "scope_id",
+          "repair_plan_id",
+          "repair_patch_id",
+          "scope_check_passed",
+          "revalidation_passed",
+          "remaining_conflicts",
+          "newly_introduced_conflicts",
+          "state_fingerprint"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "iteration": { "type": "integer", "minimum": 1 },
+          "scope_id": { "type": "string" },
+          "repair_plan_id": { "type": "string" },
+          "repair_patch_id": { "type": ["string", "null"] },
+          "scope_check_passed": { "type": "boolean" },
+          "revalidation_passed": { "type": "boolean" },
+          "remaining_conflicts": { "type": "array", "items": { "type": "string" } },
+          "newly_introduced_conflicts": { "type": "array", "items": { "type": "string" } },
+          "scope_expanded": { "type": "boolean" },
+          "state_fingerprint": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "termination_reason": {
+      "type": "string",
+      "enum": [
+        "ALL_CONFLICTS_RESOLVED",
+        "MAX_ITERATIONS_REACHED",
+        "BUDGET_EXHAUSTED",
+        "OSCILLATION_DETECTED",
+        "NON_REPAIRABLE_CONFLICT",
+        "OUT_OF_SCOPE_REJECTION",
+        "WORLD_VERSION_MISMATCH"
+      ]
+    },
+    "final_status": {
+      "type": "string",
+      "enum": ["REPAIRED_CANDIDATE_READY", "REJECTED_PRESERVE_S1", "NO_REPAIR_NEEDED"]
+    },
+    "resource_usage": {
+      "type": "object",
+      "required": ["llm_calls", "input_tokens", "output_tokens", "latency_ms", "scope_expansions"],
+      "additionalProperties": false,
+      "properties": {
+        "llm_calls": { "type": "integer", "minimum": 0 },
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "latency_ms": { "type": "number", "minimum": 0 },
+        "scope_expansions": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

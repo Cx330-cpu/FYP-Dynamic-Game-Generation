@@ -1,0 +1,249 @@
+{
+  "$defs": {
+    "RepairAlternativeAnnotation": {
+      "additionalProperties": false,
+      "properties": {
+        "alt_id": {
+          "minLength": 1,
+          "title": "Alt Id",
+          "type": "string"
+        },
+        "description": {
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "exempt_candidate_ops": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Candidate Ops",
+          "type": "array"
+        },
+        "exempt_existing_entities": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exempt Existing Entities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "alt_id",
+        "description"
+      ],
+      "title": "RepairAlternativeAnnotation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Offline Ground Truth annotation — strictly forbidden from agent inputs.",
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "experiment_type": {
+      "enum": [
+        "RQ1_COORDINATION",
+        "RQ2_REPAIR"
+      ],
+      "title": "Experiment Type",
+      "type": "string"
+    },
+    "annotation_version": {
+      "minLength": 1,
+      "title": "Annotation Version",
+      "type": "string"
+    },
+    "source": {
+      "minLength": 1,
+      "title": "Source",
+      "type": "string"
+    },
+    "annotation_status": {
+      "enum": [
+        "DRAFT_REQUIRES_HUMAN_REVIEW",
+        "HUMAN_REVIEWED_FROZEN"
+      ],
+      "title": "Annotation Status",
+      "type": "string"
+    },
+    "reviewer_status": {
+      "minLength": 1,
+      "title": "Reviewer Status",
+      "type": "string"
+    },
+    "no_update_expected": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "No Update Expected"
+    },
+    "must_inspect_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Must Inspect Entities",
+      "type": "array"
+    },
+    "objectively_invalidated_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Objectively Invalidated Entities",
+      "type": "array"
+    },
+    "must_modify_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Must Modify Entities",
+      "type": "array"
+    },
+    "optionally_modifiable_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Optionally Modifiable Entities",
+      "type": "array"
+    },
+    "protected_existing_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Protected Existing Entities",
+      "type": "array"
+    },
+    "protected_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Protected Facts",
+      "type": "array"
+    },
+    "allowed_new_content_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Allowed New Content Types",
+      "type": "array"
+    },
+    "required_functional_constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Functional Constraints",
+      "type": "array"
+    },
+    "eligible_for_e2b_repair_rsr": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Eligible For E2B Repair Rsr"
+    },
+    "confirmed_conflicts": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Confirmed Conflicts",
+      "type": "array"
+    },
+    "valid_original_candidate_ops": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Valid Original Candidate Ops",
+      "type": "array"
+    },
+    "valid_existing_entities": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Valid Existing Entities",
+      "type": "array"
+    },
+    "protected_history_and_player_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Protected History And Player Facts",
+      "type": "array"
+    },
+    "allowed_repair_alternatives": {
+      "items": {
+        "$ref": "#/$defs/RepairAlternativeAnnotation"
+      },
+      "title": "Allowed Repair Alternatives",
+      "type": "array"
+    },
+    "required_post_repair_constraints": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Required Post Repair Constraints",
+      "type": "array"
+    },
+    "anti_evasion_rules": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Anti Evasion Rules",
+      "type": "array"
+    },
+    "uncertainty": {
+      "default": "low",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Uncertainty",
+      "type": "string"
+    },
+    "disagreement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disagreement"
+    }
+  },
+  "required": [
+    "scenario_id",
+    "experiment_type",
+    "annotation_version",
+    "source",
+    "annotation_status",
+    "reviewer_status"
+  ],
+  "title": "EvaluationAnnotation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/EvaluationAnnotation.schema.json",
+  "x-contract-version": "1.2.0"
+}

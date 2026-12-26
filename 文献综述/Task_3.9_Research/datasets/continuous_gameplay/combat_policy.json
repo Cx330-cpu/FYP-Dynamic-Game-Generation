@@ -1,0 +1,30 @@
+{
+  "policy_id": "pol_combat_v1",
+  "name": "Combat-Oriented High-Level Policy",
+  "contract_version": "1.1.0-task3.9-bridge",
+  "max_turns": 5,
+  "initial_world_ref": "datasets/worlds/world_irondeep_002.json",
+  "implementation_status": "POLICY_SPECIFICATION_ONLY_PENDING_GODOT_ADAPTER",
+  "priority_rules": [
+    {
+      "priority": 1,
+      "goal": "engage_active_encounter_in_current_region",
+      "fallback": "travel_to_region_with_active_encounter"
+    },
+    {
+      "priority": 2,
+      "goal": "use_healing_item_if_hp_below_50pct",
+      "fallback": "loot_defeated_encounter_rewards"
+    },
+    {
+      "priority": 3,
+      "goal": "report_combat_victory_to_quest_giver",
+      "fallback": "record_no_legal_action"
+    }
+  ],
+  "termination_conditions": [
+    "turn_count >= 5",
+    "player_hp <= 0",
+    "consecutive_policy_blocked >= 2"
+  ]
+}

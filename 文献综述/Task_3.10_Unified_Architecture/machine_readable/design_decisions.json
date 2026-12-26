@@ -1,0 +1,111 @@
+{
+  "contract_version": "1.2.0",
+  "total": 15,
+  "decisions": [
+    {
+      "decision_id": "DEC-U01",
+      "topic": "RQ1 Agent Configuration (1 Manager + 3 Specialist Agents)",
+      "choice": "llm_manager + agent_world_combat + agent_npc_narrative + agent_quest_event",
+      "source": "Task 3.7 DD-07 / User Confirmed §6.2",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U02",
+      "topic": "RQ1 Scheduler & Replanning",
+      "choice": "Deterministic Rule-based Scheduler with Runtime-generated DAG + max 1 bounded replan",
+      "source": "Task 3.7 DD-08 / User Confirmed §6.3",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U03",
+      "topic": "RQ1 Impact Identification",
+      "choice": "Explicit Dependency Graph Assistance + LLM Semantic Reasoning",
+      "source": "Task 3.7 DD-05 / User Confirmed §6.1",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U04",
+      "topic": "RQ2 Validation & Repair Reuse",
+      "choice": "3-Layer Validation (Deterministic + Semantic + Independent Oracle) + reuse existing 1 Manager + 3 Agents (zero new repair agent)",
+      "source": "Task 3.8 DEC-04/07 / User Confirmed §7.1-7.3",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U05",
+      "topic": "RQ2 Preservation Metrics",
+      "choice": "Co-primary RSR, CVOPR, EVCPR (both fixed & alternative-exempt denominators); JSPS retired as primary metric",
+      "source": "Task 3.8 Audit DEC-10 / User Confirmed §7.6",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U06",
+      "topic": "E0-E3 Experimental Design & Pilot Runs",
+      "choice": "E1 (G1 vs G4, 6x3=36, RQ2 off), E2-A (8x3=24), E2-B (R1/R2/R3, 7x3=63, global fallback off), 18 migrated scenarios",
+      "source": "Task 3.9 ED-01..ED-04 / User Confirmed §8",
+      "status": "Confirmed"
+    },
+    {
+      "decision_id": "DEC-U07",
+      "topic": "Unified Contract v1.2.0 Source of Truth",
+      "choice": "Pydantic v2 models in contracts/models/*.py exporting JSON Schema Draft 2020-12; path-scoped RuntimeAdjustments; inline provenance; two-phase $tmp_* resolution",
+      "source": "Task 3.10.3 §11",
+      "status": "Engineering Default"
+    },
+    {
+      "decision_id": "DEC-U08",
+      "topic": "Godot Checkpoint Player Interaction Policy",
+      "choice": "Soft-lock narrative/quest triggers during HTTP update with non-blocking HUD indicator; allow movement inside current region; reject stale patches if player triggers new state mutation",
+      "source": "Task 3.10.4 §12.4",
+      "status": "Engineering Default"
+    },
+    {
+      "decision_id": "DEC-U09",
+      "topic": "RQ2 Scope Expansion Budget Counting",
+      "choice": "The 1 allowed scope expansion executes inside the 3-iteration repair cap (never adds extra iterations beyond max_iterations=3)",
+      "source": "Task 3.10.6 §14.11",
+      "status": "Engineering Default"
+    },
+    {
+      "decision_id": "DEC-U10",
+      "topic": "Production LLM Model Snapshot & API Pricing",
+      "choice": "Select exact model_id / model_version before Pilot",
+      "source": "Task 3.9 ED-05",
+      "status": "Requires User Approval"
+    },
+    {
+      "decision_id": "DEC-U11",
+      "topic": "Formal Proposal Wording Alignment",
+      "choice": "Verify exact Aim/RQ1/RQ2 wording against latest formal Project Proposal PDF (not present in workspace)",
+      "source": "Task 3.9 ED-06 / §2.2",
+      "status": "Requires User Approval"
+    },
+    {
+      "decision_id": "DEC-U12",
+      "topic": "FYP Repository Current Implementation Audit",
+      "choice": "Inspect Cx330-cpu/FYP-Dynamic-Game-Generation (inaccessible in sandbox) as IMP-400 before modifying Godot code",
+      "source": "Task 3.10.1 §9.3",
+      "status": "Requires Repository Verification"
+    },
+    {
+      "decision_id": "DEC-U13",
+      "topic": "Godot 4.3 Scene-Tree Atomic Commit Verification",
+      "choice": "Verify staging, rollback, and signal isolation in live Godot 4.3 runtime",
+      "source": "Audit P3-002 / §12.5",
+      "status": "Requires Runtime Verification"
+    },
+    {
+      "decision_id": "DEC-U14",
+      "topic": "Pilot Calibration of Repair Budget & Hop Depth",
+      "choice": "Calibrate max_iterations=3, max_scope_expansions=1, and initial dependency neighborhood hops via Pilot data",
+      "source": "Task 3.8 DEC-11 / Task 3.9 ED-08",
+      "status": "Requires Pilot Verification"
+    },
+    {
+      "decision_id": "DEC-U15",
+      "topic": "Production Runtime Global Fallback Policy",
+      "choice": "Keep global fallback disabled in E2-B; decide whether normal gameplay enables optional single-shot fallback or safe S1 retention",
+      "source": "Task 3.10.6 §14.13",
+      "status": "Requires User Approval"
+    }
+  ]
+}

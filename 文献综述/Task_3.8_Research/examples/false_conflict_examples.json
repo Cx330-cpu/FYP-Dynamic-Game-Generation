@@ -1,0 +1,40 @@
+{
+  "description": "Legitimate dynamic RPG scenarios that MUST NOT be misclassified as conflicts.",
+  "cases": [
+    {
+      "case_id": "FC-001",
+      "pattern": "NPC_INCOMPLETE_KNOWLEDGE",
+      "scenario": "npc_blacksmith_torin does not yet know that Kane was defeated in reg_whispering_woods and still warns the player about bandits.",
+      "why_not_conflict": "Epistemic state (NPC subjective knowledge) differs from objective world state; information propagation has not reached Torin yet.",
+      "expected_validator_result": "NO_CONFLICT"
+    },
+    {
+      "case_id": "FC-002",
+      "pattern": "CONFLICTING_NPC_OPINIONS",
+      "scenario": "npc_elder_rowan believes the Sunken Crypt should be sealed, while npc_scout_lyra believes it should be explored.",
+      "why_not_conflict": "Divergent NPC opinions are valid narrative tension, not contradictory world-state facts.",
+      "expected_validator_result": "NO_CONFLICT"
+    },
+    {
+      "case_id": "FC-003",
+      "pattern": "LEGITIMATE_OPTIONAL_QUEST_FAILURE",
+      "scenario": "Optional quest_herbs_for_torin fails because player chose to sell the herbs elsewhere.",
+      "why_not_conflict": "Optional quest failure via legitimate gameplay mechanics is an intended irreversible narrative consequence, not functional unplayability.",
+      "expected_validator_result": "NO_CONFLICT"
+    },
+    {
+      "case_id": "FC-004",
+      "pattern": "LEGAL_CYCLIC_ENTITY_REFERENCE",
+      "scenario": "npc_elder_rowan.allies references npc_scout_lyra while npc_scout_lyra.reports_to references npc_elder_rowan.",
+      "why_not_conflict": "Task 3.6/3.7 explicitly allow cyclic content references; two-phase loading resolves both IDs cleanly.",
+      "expected_validator_result": "NO_CONFLICT"
+    },
+    {
+      "case_id": "FC-005",
+      "pattern": "DISJOINT_FIELD_UPDATES_SAME_ENTITY",
+      "scenario": "world_combat_agent updates reg_whispering_woods.threat_level='low' while npc_narrative_agent updates reg_whispering_woods.ambient_description='Calm birdsong returns'.",
+      "why_not_conflict": "Two agents writing disjoint, non-interfering fields of the same entity do not constitute a write conflict.",
+      "expected_validator_result": "NO_CONFLICT"
+    }
+  ]
+}

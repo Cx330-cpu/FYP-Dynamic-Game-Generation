@@ -1,0 +1,160 @@
+{
+  "$defs": {
+    "DependencyEdge": {
+      "additionalProperties": false,
+      "properties": {
+        "src": {
+          "minLength": 1,
+          "title": "Src",
+          "type": "string"
+        },
+        "dst": {
+          "minLength": 1,
+          "title": "Dst",
+          "type": "string"
+        },
+        "edge_type": {
+          "minLength": 1,
+          "title": "Edge Type",
+          "type": "string"
+        },
+        "dependency_kind": {
+          "default": "content_explicit",
+          "enum": [
+            "content_explicit",
+            "functional_prereq",
+            "semantic_candidate"
+          ],
+          "title": "Dependency Kind",
+          "type": "string"
+        },
+        "change_sensitivity": {
+          "default": "structural_ref",
+          "enum": [
+            "structural_ref",
+            "functional_prereq",
+            "narrative_context",
+            "soft_association"
+          ],
+          "title": "Change Sensitivity",
+          "type": "string"
+        },
+        "confidence_status": {
+          "default": "confirmed",
+          "enum": [
+            "confirmed",
+            "candidate"
+          ],
+          "title": "Confidence Status",
+          "type": "string"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "src",
+        "dst",
+        "edge_type"
+      ],
+      "title": "DependencyEdge",
+      "type": "object"
+    },
+    "DependencyNode": {
+      "additionalProperties": false,
+      "properties": {
+        "entity_id": {
+          "minLength": 1,
+          "title": "Entity Id",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/DomainName"
+        },
+        "status": {
+          "default": "active",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_id",
+        "domain"
+      ],
+      "title": "DependencyNode",
+      "type": "object"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "world_version": {
+      "minimum": 1,
+      "title": "World Version",
+      "type": "integer"
+    },
+    "world_state_hash": {
+      "title": "World State Hash",
+      "type": "string"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/DependencyNode"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "edges": {
+      "items": {
+        "$ref": "#/$defs/DependencyEdge"
+      },
+      "title": "Edges",
+      "type": "array"
+    },
+    "legal_cycles_detected": {
+      "items": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Legal Cycles Detected",
+      "type": "array"
+    }
+  },
+  "required": [
+    "world_version",
+    "world_state_hash"
+  ],
+  "title": "ContentDependencyGraph",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ContentDependencyGraph.schema.json",
+  "x-contract-version": "1.2.0"
+}

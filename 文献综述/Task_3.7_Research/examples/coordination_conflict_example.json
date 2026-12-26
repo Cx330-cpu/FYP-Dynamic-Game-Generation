@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Reference conflict evidence interface handed off from Task 3.7 OutputAggregator/CommonValidator to Task 3.8 (RQ2).",
+  "base_world_version": 2,
+  "conflicts": [
+    {
+      "conflict_id": "CONF-01",
+      "conflict_type": "WRITE_WRITE_CONFLICT",
+      "detected_at": "OutputAggregator",
+      "entity_ref": "npcs.npc_bandit_kestrel",
+      "field_path": "role",
+      "involved_operations": [
+        {
+          "op_id": "op_c1",
+          "task_id": "task_02",
+          "agent_id": "agent_npc_narrative",
+          "op": "update",
+          "proposed_value": "informant"
+        },
+        {
+          "op_id": "op_c2",
+          "task_id": "task_04",
+          "agent_id": "agent_quest_event",
+          "op": "update",
+          "proposed_value": "exiled_outlaw"
+        }
+      ],
+      "handoff_action": "REJECT_SILENT_OVERWRITE_AND_PASS_TO_TASK_3_8"
+    },
+    {
+      "conflict_id": "CONF-02",
+      "conflict_type": "DEACTIVATE_REFERENCE_CONFLICT",
+      "detected_at": "OutputAggregator",
+      "entity_ref": "encounters.enc_ruins_bandits",
+      "involved_operations": [
+        {
+          "op_id": "op_05",
+          "task_id": "task_01",
+          "agent_id": "agent_world_combat",
+          "op": "deactivate",
+          "reason": "Bandit truce agreed."
+        },
+        {
+          "op_id": "op_c3",
+          "task_id": "task_03",
+          "agent_id": "agent_quest_event",
+          "op": "create",
+          "temp_id": "$tmp_quest_conflict",
+          "references_entity": "enc_ruins_bandits",
+          "field_path": "objectives.obj_clear.completion_condition.encounter_id"
+        }
+      ],
+      "handoff_action": "PASS_DEPENDENCY_CLOSURE_TO_TASK_3_8"
+    },
+    {
+      "conflict_id": "CONF-03",
+      "conflict_type": "SEMANTIC_FACT_CONTRADICTION",
+      "detected_at": "CommonValidator_or_Task3_8_SemanticChecker",
+      "entity_ref": "flag:kestrel_spared_and_paid",
+      "involved_operations": [
+        {
+          "op_id": "op_07",
+          "task_id": "task_02",
+          "agent_id": "agent_npc_narrative",
+          "claim": "Kestrel is alive and peacefully grants passage."
+        },
+        {
+          "op_id": "op_c4",
+          "task_id": "task_04",
+          "agent_id": "agent_quest_event",
+          "claim": "World event claims Kestrel was slain in combat at Whispering Ruins."
+        }
+      ],
+      "handoff_action": "DEFERRED_TO_TASK_3_8_REPAIR_SCOPE"
+    }
+  ]
+}

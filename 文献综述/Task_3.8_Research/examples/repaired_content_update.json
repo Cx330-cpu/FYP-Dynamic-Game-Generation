@@ -1,0 +1,142 @@
+{
+  "bundle_id": "bundle_obs_001_v2",
+  "base_world_version": 2,
+  "base_state_hash": "sha256:5ad588c75193038188e69e387ae50450df5e211047f8995f8fc72e01710ee411",
+  "operations": [
+    {
+      "op_type": "update",
+      "entity_id": "reg_sunken_crypt",
+      "read_entities": [
+        "reg_whispering_woods",
+        "enc_woods_patrol"
+      ],
+      "payload": {
+        "status": "active",
+        "gate_note": "Partially crumbled by bandit retreat; still unlockable with Crypt Iron Key."
+      },
+      "operation_id": "op_wc_001",
+      "agent_id": "world_combat_agent",
+      "task_id": "task_wc_01",
+      "repair_history": [
+        {
+          "repair_action_id": "ract_01",
+          "repair_task_id": "rtask_01",
+          "executing_agent": "world_combat_agent",
+          "resolves_conflicts": [
+            "CONF-003"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "op_wc_002",
+      "agent_id": "world_combat_agent",
+      "task_id": "task_wc_01",
+      "op_type": "create",
+      "entity_id": "enc_woods_wolves",
+      "read_entities": [
+        "reg_whispering_woods"
+      ],
+      "payload": {
+        "type": "encounter",
+        "region_id": "reg_whispering_woods",
+        "status": "active",
+        "enemy_group": [
+          "timber_wolf",
+          "timber_wolf"
+        ]
+      }
+    },
+    {
+      "operation_id": "op_nn_001",
+      "agent_id": "npc_narrative_agent",
+      "task_id": "task_nn_01",
+      "op_type": "update",
+      "entity_id": "dlg_rowan_greeting",
+      "read_entities": [
+        "npc_elder_rowan",
+        "quest_clear_woods"
+      ],
+      "payload": {
+        "text": "You broke Kane's hold on the woods! Oakwatch owes you a debt."
+      }
+    },
+    {
+      "operation_id": "op_nn_003",
+      "agent_id": "npc_narrative_agent",
+      "task_id": "task_nn_01",
+      "op_type": "create",
+      "entity_id": "dlg_lyra_crypt_rumor",
+      "read_entities": [
+        "npc_scout_lyra",
+        "reg_sunken_crypt"
+      ],
+      "payload": {
+        "type": "dialogue",
+        "speaker_id": "npc_scout_lyra",
+        "status": "active",
+        "allow_posthumous": false,
+        "region_id": "reg_sunken_crypt",
+        "text": "I heard strange tremors near the Sunken Crypt after the fight."
+      }
+    },
+    {
+      "operation_id": "op_qe_001",
+      "agent_id": "quest_event_agent",
+      "task_id": "task_qe_01",
+      "op_type": "create",
+      "entity_id": "quest_explore_crypt",
+      "read_entities": [
+        "item_iron_key",
+        "reg_sunken_crypt",
+        "enc_crypt_guardian"
+      ],
+      "payload": {
+        "type": "quest",
+        "title": "Secrets of the Sunken Crypt",
+        "status": "active",
+        "optional": false,
+        "giver_npc_id": "npc_elder_rowan",
+        "objectives": [
+          {
+            "action": "unlock_passage",
+            "target_region_id": "reg_sunken_crypt",
+            "target_item_id": "item_iron_key"
+          },
+          {
+            "action": "defeat_encounter",
+            "target_region_id": "reg_sunken_crypt",
+            "target_encounter_id": "enc_crypt_guardian"
+          }
+        ]
+      }
+    },
+    {
+      "operation_id": "op_qe_002",
+      "agent_id": "quest_event_agent",
+      "task_id": "task_qe_01",
+      "op_type": "create",
+      "entity_id": "evt_oakwatch_celebration",
+      "read_entities": [
+        "reg_oakwatch_hub",
+        "quest_clear_woods"
+      ],
+      "payload": {
+        "type": "world_event",
+        "region_id": "reg_oakwatch_hub",
+        "status": "active",
+        "summary": "Oakwatch villagers celebrate the clearing of Whispering Woods."
+      }
+    }
+  ],
+  "runtime_adjustments": [
+    {
+      "adjustment_id": "rt_wc_001",
+      "agent_id": "world_combat_agent",
+      "task_id": "task_wc_01",
+      "entity_id": "reg_whispering_woods",
+      "field": "threat_level",
+      "value": "low"
+    }
+  ]
+}

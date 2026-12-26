@@ -1,0 +1,704 @@
+{
+  "contract_version": "1.2.0",
+  "total": 28,
+  "issues": [
+    {
+      "master_issue_id": "MI-001",
+      "original_issue_ids": [
+        "P0-001"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit/machine_readable/issue_register.json"
+      ],
+      "severity": "P0",
+      "problem": "Immutable history bypass via op='create' and runtime_adjustments.",
+      "evidence": "Audit A07.",
+      "affected_modules": [
+        "MOD-L4-01"
+      ],
+      "research_impact": "Violates Persistent History & S1 immutability.",
+      "resolution": "Check immutable_history_ids across ALL op types and ALL runtime_adjustments in Layer A Validator.",
+      "implementation_task_id": "IMP-602",
+      "acceptance_test_ids": [
+        "AT-PAT-002"
+      ],
+      "blocking_stage": "Phase 6 (before Pilot)",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-002",
+      "original_issue_ids": [
+        "P0-002"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit/machine_readable/issue_register.json"
+      ],
+      "severity": "P0",
+      "problem": "Player outcome reversal (dead NPC revival) bypass via runtime_adjustments.",
+      "evidence": "Audit A08.",
+      "affected_modules": [
+        "MOD-L4-01"
+      ],
+      "research_impact": "Reverses committed player combat outcomes.",
+      "resolution": "Apply S1 entity-invariant checks uniformly across operations and path-scoped runtime_adjustments.",
+      "implementation_task_id": "IMP-602",
+      "acceptance_test_ids": [
+        "AT-PAT-002"
+      ],
+      "blocking_stage": "Phase 6 (before Pilot)",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-003",
+      "original_issue_ids": [
+        "P0-003",
+        "T3.9-03"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit/machine_readable/issue_register.json",
+        "Task_3.9_Research"
+      ],
+      "severity": "P0",
+      "problem": "Repair scope enforcement bypass via payload entity_id mismatch, unchecked runtime_adjustment_paths, and parent object override.",
+      "evidence": "Audit A09, A10.",
+      "affected_modules": [
+        "MOD-L4-02"
+      ],
+      "research_impact": "Invalidates R3 deterministic scope enforcement.",
+      "resolution": "Two-stage Pre-application + Post-application State Diff check & Pydantic target_id equality validator.",
+      "implementation_task_id": "IMP-901",
+      "acceptance_test_ids": [
+        "AT-REP-001"
+      ],
+      "blocking_stage": "Phase 9 (before E2-B)",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-004",
+      "original_issue_ids": [
+        "P0-004"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit/machine_readable/issue_register.json"
+      ],
+      "severity": "P0",
+      "problem": "Delete-all-content evasion misclassified as REPAIRED_CANDIDATE_READY.",
+      "evidence": "Audit A15.",
+      "affected_modules": [
+        "MOD-L4-02"
+      ],
+      "research_impact": "Allows trivial conflict evasion by wiping all generated content.",
+      "resolution": "Deterministic IntentPreservationGate blocking effective noop wipeout unless authorized.",
+      "implementation_task_id": "IMP-901",
+      "acceptance_test_ids": [
+        "AT-REP-001"
+      ],
+      "blocking_stage": "Phase 9 (before E2-B)",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-005",
+      "original_issue_ids": [
+        "P0-005",
+        "T3.9-04"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit/machine_readable/issue_register.json",
+        "Task_3.9_Research"
+      ],
+      "severity": "P0",
+      "problem": "Missing lock-key reachability & target NPC reachability; bounded search over-claimed as full playability.",
+      "evidence": "Audit A30.",
+      "affected_modules": [
+        "MOD-L4-01"
+      ],
+      "research_impact": "Unplayable deadlocks pass Layer A; construct validity risk.",
+      "resolution": "Implement iterative lock/key fixpoint BFS + target NPC alive/reachable check; return Unknown on budget exhaustion; separate symbolic reachability from full gameplay playability.",
+      "implementation_task_id": "IMP-602",
+      "acceptance_test_ids": [
+        "AT-DEP-001"
+      ],
+      "blocking_stage": "Phase 6 (before Pilot)",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-006",
+      "original_issue_ids": [
+        "P1-002",
+        "T3.6-03",
+        "T3.7-04",
+        "T3.7-05"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit",
+        "task 3.6",
+        "Task_3.7_Research"
+      ],
+      "severity": "P1",
+      "problem": "Nested dot-path write conflicts missed, patch merge semantics underspecified, runtime_adjustments silent overwrite, runtime-only update misclassified as no-op.",
+      "evidence": "Audit A04.",
+      "affected_modules": [
+        "MOD-L2-04",
+        "MOD-L3-03",
+        "MOD-L4-01"
+      ],
+      "research_impact": "Silent lost updates and false no-op skips.",
+      "resolution": "Formalize recursive dict merge, atomic array replace, DELETE_SENTINEL, dot-path prefix overlap detection, and is_effective_noop() checking both ops & runtime_adjustments.",
+      "implementation_task_id": "IMP-601",
+      "acceptance_test_ids": [
+        "AT-PAT-001",
+        "AT-PAT-002"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-007",
+      "original_issue_ids": [
+        "P1-007",
+        "T3.7-07"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit",
+        "Task_3.7_Research"
+      ],
+      "severity": "P1",
+      "problem": "Cross-stage contract divergence (Agent IDs, op fields, runtime_adjustments, missing $tmp_* & Condition/Effect, single vs aggregated schema).",
+      "evidence": "Audit cross-file consistency check.",
+      "affected_modules": [
+        "MOD-L2-01"
+      ],
+      "research_impact": "RQ1 outputs incompatible with RQ2 and Godot.",
+      "resolution": "Freeze unified Pydantic v2 v1.2.0 contracts as single source of truth.",
+      "implementation_task_id": "IMP-601",
+      "acceptance_test_ids": [
+        "AT-CON-001",
+        "AT-CON-002"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-008",
+      "original_issue_ids": [
+        "P1-001"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "RepairPlan DAG validation and multi-task dependency execution unimplemented.",
+      "evidence": "Audit A01, A03.",
+      "affected_modules": [
+        "MOD-L4-02"
+      ],
+      "research_impact": "Cyclic or contradictory repair plans bypass checks.",
+      "resolution": "Implement validate_repair_plan() checking DAG acyclicity, budget bounds, and write/protect disjointness.",
+      "implementation_task_id": "IMP-902",
+      "acceptance_test_ids": [
+        "AT-REP-001"
+      ],
+      "blocking_stage": "Phase 9",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-009",
+      "original_issue_ids": [
+        "P1-005"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "Operations missing provenance (agent_id / task_id) accepted by validator.",
+      "evidence": "Audit A24.",
+      "affected_modules": [
+        "MOD-L2-01",
+        "MOD-L4-01"
+      ],
+      "research_impact": "Breaks structured failure attribution.",
+      "resolution": "Enforce mandatory non-empty agent_id and task_id on every ContentOperation and RuntimeAdjustment.",
+      "implementation_task_id": "IMP-601",
+      "acceptance_test_ids": [
+        "AT-PAT-002"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-010",
+      "original_issue_ids": [
+        "P1-010"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "JSON Schema rejects REAL_LLM_SEMANTIC & FIELD_LEVEL and allows ADD_OPERATION with null payload.",
+      "evidence": "Audit PROBE-01/02/03.",
+      "affected_modules": [
+        "MOD-L2-01"
+      ],
+      "research_impact": "Blocks live LLM semantic critic and field-level repair.",
+      "resolution": "Add enums and Pydantic model_validator conditional payload checks in v1.2.0.",
+      "implementation_task_id": "IMP-601",
+      "acceptance_test_ids": [
+        "AT-CON-001"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-011",
+      "original_issue_ids": [
+        "P1-003",
+        "P2-001"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "Silent removal of required (optional=False) quest passes repair; no effective global regeneration misclassification guard.",
+      "evidence": "Audit A16, A17.",
+      "affected_modules": [
+        "MOD-L4-02"
+      ],
+      "research_impact": "Reward hacking & blurred local-vs-global repair logs.",
+      "resolution": "Block required-quest silent removal and log touched_op_ratio + effective_global_regeneration_flagged.",
+      "implementation_task_id": "IMP-901",
+      "acceptance_test_ids": [
+        "AT-REP-001"
+      ],
+      "blocking_stage": "Phase 9",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-012",
+      "original_issue_ids": [
+        "P1-006",
+        "T3.9-05"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit",
+        "Task_3.9_Research"
+      ],
+      "severity": "P1",
+      "problem": "Preservation metric defects (empty JSPS=1.0, 0.50 dilution, missing disjointness check, differing denominators across alternatives).",
+      "evidence": "Audit M02/M05/M08/M09, A26.",
+      "affected_modules": [
+        "MOD-L5-03"
+      ],
+      "research_impact": "Distorts RQ2 primary evaluation.",
+      "resolution": "Retire JSPS; report co-primary RSR/CVOPR/EVCPR with fixed & alternative-exempt denominators and disjointness assertions.",
+      "implementation_task_id": "IMP-1001",
+      "acceptance_test_ids": [
+        "AT-MET-001"
+      ],
+      "blocking_stage": "Phase 10",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-013",
+      "original_issue_ids": [
+        "P2-002",
+        "P2-003"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P2",
+      "problem": "Duplicate read_write_overlaps on deactivate; apply_candidate_bundle fails to update state_stage causing hash mismatch.",
+      "evidence": "Audit C03, patch replay.",
+      "affected_modules": [
+        "MOD-L2-04",
+        "MOD-L4-01"
+      ],
+      "research_impact": "Noisy RW logs and candidate hash mismatch.",
+      "resolution": "Deduplicate RW overlaps and update state_stage=CANDIDATE_UNCOMMITTED before hashing.",
+      "implementation_task_id": "IMP-602",
+      "acceptance_test_ids": [
+        "AT-PAT-001",
+        "AT-REP-002"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-014",
+      "original_issue_ids": [
+        "P2-004"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P2",
+      "problem": "Pseudo-tests reading static JSON instead of executing live engine.",
+      "evidence": "Audit T10/T20 inspection.",
+      "affected_modules": [
+        "MOD-L4-02"
+      ],
+      "research_impact": "Overstates test coverage.",
+      "resolution": "All Task 3.10 replay and unit tests execute live engine functions directly.",
+      "implementation_task_id": "IMP-902",
+      "acceptance_test_ids": [
+        "AT-REP-002"
+      ],
+      "blocking_stage": "Phase 9",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-015",
+      "original_issue_ids": [
+        "P1-004"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "Layer B real-LLM Semantic Critic and Manager LLM scope selector unimplemented.",
+      "evidence": "Audit A12, A13 NOT VERIFIED.",
+      "affected_modules": [
+        "MOD-L3-01",
+        "MOD-L4-01"
+      ],
+      "research_impact": "Core semantic detection & Hybrid scope selection unverified.",
+      "resolution": "Implement real-LLM Layer B Critic with verbatim quote verification and Manager scope selector in Phase 9.",
+      "implementation_task_id": "IMP-901",
+      "acceptance_test_ids": [
+        "AT-LLM-001"
+      ],
+      "blocking_stage": "Phase 9 (before Pilot)",
+      "current_status": "Addressed in Design"
+    },
+    {
+      "master_issue_id": "MI-016",
+      "original_issue_ids": [
+        "T3.6-01",
+        "T3.6-02",
+        "T3.6-05",
+        "T3.6-06"
+      ],
+      "source_files": [
+        "task 3.6"
+      ],
+      "severity": "P1",
+      "problem": "Incomplete WorldContext, post-action version/hash drift, PoC test order, stale/illegal patch verification, cross-language Python/Godot hash consistency.",
+      "evidence": "Task 3.6 review.",
+      "affected_modules": [
+        "MOD-L1-01",
+        "MOD-L2-02",
+        "MOD-L2-04"
+      ],
+      "research_impact": "Invalidates S1 anchoring.",
+      "resolution": "Full inline WorldContext v1.2, canonical numeric hash spec with cross-language test vectors, CAS version check.",
+      "implementation_task_id": "IMP-401",
+      "acceptance_test_ids": [
+        "AT-CON-002",
+        "AT-GOD-001"
+      ],
+      "blocking_stage": "Phase 4",
+      "current_status": "Addressed in Design"
+    },
+    {
+      "master_issue_id": "MI-017",
+      "original_issue_ids": [
+        "T3.6-04"
+      ],
+      "source_files": [
+        "task 3.6"
+      ],
+      "severity": "P1",
+      "problem": "Confusion between legal object reference cycles and illegal task DAG cycles.",
+      "evidence": "Task 3.6 review.",
+      "affected_modules": [
+        "MOD-L2-04",
+        "MOD-L3-02"
+      ],
+      "research_impact": "Rejects valid bidirectional region exits.",
+      "resolution": "Two-phase $tmp_* registration + resolution allows legal content cycles while TaskPlan enforces strict DAG.",
+      "implementation_task_id": "IMP-601",
+      "acceptance_test_ids": [
+        "AT-PAT-001",
+        "AT-DEP-001"
+      ],
+      "blocking_stage": "Phase 6",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-018",
+      "original_issue_ids": [
+        "T3.7-01",
+        "T3.7-02",
+        "T3.7-03",
+        "T3.7-06"
+      ],
+      "source_files": [
+        "Task_3.7_Research"
+      ],
+      "severity": "P1",
+      "problem": "Scheduler executed unvalidated DAG, lacked upstream contract check, used Mock Validator, under-handled RW overlaps.",
+      "evidence": "Task 3.7 review.",
+      "affected_modules": [
+        "MOD-L3-02",
+        "MOD-L4-01"
+      ],
+      "research_impact": "Unsafe multi-agent execution.",
+      "resolution": "Mandatory validate_task_plan() at scheduler entry, upstream contract check, shared Layer A validator, RW recorded as evidence.",
+      "implementation_task_id": "IMP-801",
+      "acceptance_test_ids": [
+        "AT-SCH-001"
+      ],
+      "blocking_stage": "Phase 8",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-019",
+      "original_issue_ids": [
+        "T3.7-08",
+        "T3.7-09",
+        "T3.9-06"
+      ],
+      "source_files": [
+        "Task_3.7_Research",
+        "Task_3.9_Research"
+      ],
+      "severity": "P2",
+      "problem": "Dependency neighborhood hop depth requires Pilot calibration; single-factor RQ1/RQ2 contributions require optional ablations (G3, R3_NO_DEP).",
+      "evidence": "Task 3.7/3.9 review.",
+      "affected_modules": [
+        "MOD-L5-01",
+        "MOD-L5-02"
+      ],
+      "research_impact": "Attribution rigor in formal study.",
+      "resolution": "Parameterize hop depth; trigger G3 / R3_NO_DEP ablations conditionally post-Pilot.",
+      "implementation_task_id": "IMP-1002",
+      "acceptance_test_ids": [
+        "AT-SCH-001",
+        "AT-LLM-001"
+      ],
+      "blocking_stage": "Phase 10 (Pilot)",
+      "current_status": "Addressed in Design"
+    },
+    {
+      "master_issue_id": "MI-020",
+      "original_issue_ids": [
+        "P2-005",
+        "P3-001"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P2",
+      "problem": "Experimental budget/fallback parity across R1/R2/R3; small-world ceiling effect risk.",
+      "evidence": "Audit P2-005, P3-001.",
+      "affected_modules": [
+        "MOD-L5-02"
+      ],
+      "research_impact": "Fairness & external validity of R3 vs R2.",
+      "resolution": "Uniformly disable global fallback in E2-B; include 42-entity world_valecrest_003; log compute-matched budgets.",
+      "implementation_task_id": "IMP-1001",
+      "acceptance_test_ids": [
+        "AT-LLM-001"
+      ],
+      "blocking_stage": "Phase 10",
+      "current_status": "Addressed in Design"
+    },
+    {
+      "master_issue_id": "MI-021",
+      "original_issue_ids": [
+        "T3.9-01"
+      ],
+      "source_files": [
+        "Task_3.9_Research"
+      ],
+      "severity": "P1",
+      "problem": "Impact F1 erroneously returned null instead of 0.0 on complete miss (predicted empty, must_inspect non-empty).",
+      "evidence": "Task 3.9 compute_metrics.py lines 52-60.",
+      "affected_modules": [
+        "MOD-L5-03"
+      ],
+      "research_impact": "Silently drops worst-case recall=0 runs from F1 mean.",
+      "resolution": "Compute F1 = 2TP / (2TP + FP + FN) directly; return 0.0 when FN > 0 and TP = FP = 0.",
+      "implementation_task_id": "IMP-1001",
+      "acceptance_test_ids": [
+        "AT-MET-001"
+      ],
+      "blocking_stage": "Phase 10",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-022",
+      "original_issue_ids": [
+        "T3.9-02",
+        "T3.9-10",
+        "T3.9-11"
+      ],
+      "source_files": [
+        "Task_3.9_Research"
+      ],
+      "severity": "P1",
+      "problem": "Nested unknown GT fields risk isolation bypass; experiment cost omitted E2-A/Oracle/retries; world-family clustering in stats.",
+      "evidence": "Task 3.9 review.",
+      "affected_modules": [
+        "MOD-L5-02",
+        "MOD-L5-03"
+      ],
+      "research_impact": "Data leakage, under-reported cost, pseudoreplication.",
+      "resolution": "Strict Pydantic extra='forbid' + recursive GT scan; track runtime vs oracle tokens separately; aggregate scenario-level with world-family cluster note.",
+      "implementation_task_id": "IMP-1001",
+      "acceptance_test_ids": [
+        "AT-ISO-001",
+        "AT-MET-001"
+      ],
+      "blocking_stage": "Phase 10",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-023",
+      "original_issue_ids": [
+        "P1-008"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "Task 3.8 had only 3/16 executable scenarios and SCN-010 GT self-contradictions.",
+      "evidence": "Audit C04, C05.",
+      "affected_modules": [
+        "MOD-L5-02"
+      ],
+      "research_impact": "Pilot unexecutable on Task 3.8 fixtures.",
+      "resolution": "Superseded by 18 migrated Task 3.9 scenarios with per-alternative exemptions; all 18 validated in v1.2.0.",
+      "implementation_task_id": "IMP-1001",
+      "acceptance_test_ids": [
+        "AT-CON-002",
+        "AT-DEP-001"
+      ],
+      "blocking_stage": "Phase 10",
+      "current_status": "Unit-tested"
+    },
+    {
+      "master_issue_id": "MI-024",
+      "original_issue_ids": [
+        "T3.9-07",
+        "T3.9-08",
+        "T3.9-09"
+      ],
+      "source_files": [
+        "Task_3.9_Research"
+      ],
+      "severity": "P1",
+      "problem": "18 GT annotations unreviewed by human; natural LLM conflicts not yet collected; held-out split unbuilt.",
+      "evidence": "Task 3.9 manifest.json.",
+      "affected_modules": [
+        "MOD-L5-02"
+      ],
+      "research_impact": "Blocks formal statistical claims.",
+      "resolution": "Human review 18 GT before Pilot; harvest natural conflicts during E1 Pilot; build held-out split post-Pilot.",
+      "implementation_task_id": "IMP-1002",
+      "acceptance_test_ids": [
+        "AT-CON-002",
+        "AT-LLM-001"
+      ],
+      "blocking_stage": "Phase 10 (before Formal Study)",
+      "current_status": "Open"
+    },
+    {
+      "master_issue_id": "MI-025",
+      "original_issue_ids": [
+        "T3.9-ETHICS"
+      ],
+      "source_files": [
+        "Task_3.9_Research"
+      ],
+      "severity": "P1",
+      "problem": "Research Ethics approval scope not present in workspace for E3-B human playtest.",
+      "evidence": "Input inventory.",
+      "affected_modules": [
+        "MOD-L5-02"
+      ],
+      "research_impact": "Cannot recruit human participants.",
+      "resolution": "Verify formal ethics approval document prior to any E3-B recruitment.",
+      "implementation_task_id": "IMP-1002",
+      "acceptance_test_ids": [
+        "AT-LLM-001"
+      ],
+      "blocking_stage": "Phase 10 (E3-B only)",
+      "current_status": "Open"
+    },
+    {
+      "master_issue_id": "MI-026",
+      "original_issue_ids": [
+        "P3-002",
+        "T3.9-12"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit",
+        "Task_3.9_Research"
+      ],
+      "severity": "P2",
+      "problem": "Python deepcopy isolation does not prove Godot 4.3 scene-tree atomicity; Godot runtime not yet verified.",
+      "evidence": "Audit P3-002.",
+      "affected_modules": [
+        "MOD-L1-03",
+        "MOD-L1-04"
+      ],
+      "research_impact": "Runtime transactional safety unverified.",
+      "resolution": "Implement Preflight/Staging/Commit/Rollback in Godot 4.3 and run AT-GOD-001 smoke tests.",
+      "implementation_task_id": "IMP-501",
+      "acceptance_test_ids": [
+        "AT-GOD-001"
+      ],
+      "blocking_stage": "Phase 5",
+      "current_status": "Not Verified"
+    },
+    {
+      "master_issue_id": "MI-027",
+      "original_issue_ids": [
+        "T3.6-07",
+        "T3.6-08"
+      ],
+      "source_files": [
+        "task 3.6"
+      ],
+      "severity": "P2",
+      "problem": "Spatial map layout instantiation and full NPC/Quest/Event runtime lifecycles need Godot 4.3 implementation verification.",
+      "evidence": "Task 3.6 review.",
+      "affected_modules": [
+        "MOD-L1-04"
+      ],
+      "research_impact": "Limits 7-domain playability.",
+      "resolution": "Preserve SpatialLayout & 7-domain contracts in v1.2; implement incrementally across Phase 5 & Phase 11.",
+      "implementation_task_id": "IMP-1101",
+      "acceptance_test_ids": [
+        "AT-GOD-001"
+      ],
+      "blocking_stage": "Phase 5 / Phase 11",
+      "current_status": "Not Verified"
+    },
+    {
+      "master_issue_id": "MI-028",
+      "original_issue_ids": [
+        "P1-009",
+        "P3-003"
+      ],
+      "source_files": [
+        "Task_3.8_Independent_Audit"
+      ],
+      "severity": "P1",
+      "problem": "Thesis literature inaccuracies (IVIE 3/16 misattribution, ALAS abstract vs table discrepancy) and unrefereed 2026 preprints tagging.",
+      "evidence": "Audit 01_literature_verification.md.",
+      "affected_modules": [
+        "MOD-L5-03"
+      ],
+      "research_impact": "Academic credibility in thesis write-up.",
+      "resolution": "Correct IVIE & ALAS citations and tag arXiv preprints explicitly in final thesis bibliography.",
+      "implementation_task_id": "IMP-1101",
+      "acceptance_test_ids": [
+        "AT-LIT-001"
+      ],
+      "blocking_stage": "Phase 11 (Thesis)",
+      "current_status": "Open"
+    }
+  ]
+}

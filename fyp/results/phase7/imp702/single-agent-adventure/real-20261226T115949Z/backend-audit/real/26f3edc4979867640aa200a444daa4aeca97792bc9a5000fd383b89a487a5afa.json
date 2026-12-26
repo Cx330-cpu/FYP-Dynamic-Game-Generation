@@ -1,0 +1,2959 @@
+{
+  "world_context": {
+    "checkpoint_type": "dialogue_completed",
+    "contract_version": "1.2.1",
+    "engine_capabilities": {
+      "allowed_condition_predicates": [
+        "has_item",
+        "in_region",
+        "flag_equals",
+        "encounter_defeated",
+        "player_gold_gte",
+        "npc_affinity_gte",
+        "npc_alive",
+        "all_of",
+        "any_of"
+      ],
+      "allowed_effect_ops": [
+        "set_flag",
+        "give_item",
+        "remove_item",
+        "modify_gold",
+        "modify_npc_affinity",
+        "trigger_encounter",
+        "unlock_exit",
+        "heal_player"
+      ],
+      "allowed_patch_ops": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "immutable_paths": [
+        "world_history.recent_events",
+        "runtime_state.player_state.gold",
+        "runtime_state.player_state.inventory",
+        "runtime_state.player_state.hp"
+      ],
+      "implemented_player_actions_status": "GODOT_RUNTIME_IMP501: chest/key/coin/orb/key_door/combat/region_transition actions plus NPC dialogue choices, quest accept/turn-in/objectives, dynamic item pickups, dynamic encounters and world events are recorded; content updates are applied by AtomicPatchApplier (CAS, staging, all-or-nothing publish)",
+      "valid_enemy_prefabs": [
+        "spike_spin"
+      ],
+      "valid_item_prefabs": [
+        "bomb",
+        "coin",
+        "key",
+        "orb",
+        "treasure_chest",
+        "weapon_basic_sword",
+        "weapon_bow"
+      ],
+      "valid_npc_prefabs": [
+        "npc_guard",
+        "npc_villager"
+      ],
+      "valid_tile_themes": [
+        "ground_tileset"
+      ]
+    },
+    "player_observation": {
+      "action_type": "dialogue_choice",
+      "actor": "player",
+      "committed_state_deltas": {
+        "runtime_state.world_flags.__exit__reg_west_passage__exit_west_passage_to_ember_outpost": {
+          "from": null,
+          "to": true
+        },
+        "runtime_state.world_flags.flag_west_passage_door_ready": {
+          "from": false,
+          "to": true
+        }
+      },
+      "observation_id": "obs_000004",
+      "region_id": "reg_west_passage",
+      "summary": "玩家与守殿人阿恪对话，选择「请为我打开封印门。」",
+      "target_ids": [
+        "npc_ake",
+        "dlg_ake_intro"
+      ],
+      "world_version_after": 6,
+      "world_version_before": 5
+    },
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+    "world_snapshot": {
+      "content_definitions": {
+        "dialogues": {
+          "dlg_ake_intro": {
+            "entry_node": "greet",
+            "id": "dlg_ake_intro",
+            "nodes": {
+              "answer_door": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "flag_west_passage_door_ready",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "exit_id": "exit_west_passage_to_ember_outpost",
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage"
+                      }
+                    ],
+                    "id": "open_door_2",
+                    "next_node": "door_open",
+                    "text": "请解开封印。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "back_2",
+                    "next_node": "greet",
+                    "text": "稍后再说。"
+                  }
+                ],
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。"
+              },
+              "answer_orb": {
+                "choices": [
+                  {
+                    "effects": [
+                      {
+                        "key": "flag_west_passage_door_ready",
+                        "op": "set_flag",
+                        "value": true
+                      },
+                      {
+                        "exit_id": "exit_west_passage_to_ember_outpost",
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage"
+                      }
+                    ],
+                    "id": "open_door",
+                    "next_node": "door_open",
+                    "text": "请为我打开封印门。"
+                  },
+                  {
+                    "effects": [],
+                    "id": "back",
+                    "next_node": "greet",
+                    "text": "我再想想。"
+                  }
+                ],
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。"
+              },
+              "door_open": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "thanks",
+                    "next_node": null,
+                    "text": "多谢。"
+                  }
+                ],
+                "text": "封印已解。向东去吧，愿火光指引你。"
+              },
+              "greet": {
+                "choices": [
+                  {
+                    "effects": [],
+                    "id": "ask_orb",
+                    "next_node": "answer_orb",
+                    "text": "火之宝珠在哪里？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "ask_door",
+                    "next_node": "answer_door",
+                    "text": "那扇封印门后是什么？"
+                  },
+                  {
+                    "effects": [],
+                    "id": "leave",
+                    "next_node": null,
+                    "text": "我明白了，告辞。"
+                  }
+                ],
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。"
+              }
+            },
+            "speaker_npc_id": "npc_ake",
+            "status": "active"
+          }
+        },
+        "encounters": {
+          "enc_ember_outpost_guardian": {
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "damage": 1,
+                "hp": 8
+              }
+            ],
+            "id": "enc_ember_outpost_guardian",
+            "leader_npc_id": null,
+            "loot_table": [
+              "item_orb_fire"
+            ],
+            "region_id": "reg_ember_outpost",
+            "status": "active",
+            "trigger_anchor": "poi_ember_outpost_campfire"
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "archetype_prefab": "bomb",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "effects": [],
+            "id": "item_bomb",
+            "item_type": "weapon",
+            "name": "炸弹",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_boss_key": {
+            "archetype_prefab": "treasure_chest",
+            "description": "首领钥匙。",
+            "effects": [],
+            "id": "item_boss_key",
+            "item_type": "key",
+            "name": "首领钥匙",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_bow": {
+            "archetype_prefab": "weapon_bow",
+            "description": "远程武器。",
+            "effects": [],
+            "id": "item_bow",
+            "item_type": "weapon",
+            "name": "弓",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_key": {
+            "archetype_prefab": "key",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "effects": [],
+            "id": "item_key",
+            "item_type": "key",
+            "name": "钥匙",
+            "stackable": true,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_earth": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_earth",
+            "item_type": "relic",
+            "name": "土之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_fire": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_fire",
+            "item_type": "relic",
+            "name": "火之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_water": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_water",
+            "item_type": "relic",
+            "name": "水之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_orb_wind": {
+            "archetype_prefab": "orb",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "effects": [],
+            "id": "item_orb_wind",
+            "item_type": "relic",
+            "name": "风之宝珠",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          },
+          "item_sword": {
+            "archetype_prefab": "weapon_basic_sword",
+            "description": "近战武器，旅程开始时随身携带。",
+            "effects": [],
+            "id": "item_sword",
+            "item_type": "weapon",
+            "name": "基础剑",
+            "stackable": false,
+            "status": "active",
+            "value_gold": 0
+          }
+        },
+        "npcs": {
+          "npc_ake": {
+            "active_dialogue_id": "dlg_ake_intro",
+            "allowed_behaviors": [
+              "dialog"
+            ],
+            "archetype_prefab": "npc_guard",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "faction": "sanctuary",
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "home_region_id": "reg_west_passage",
+            "id": "npc_ake",
+            "inventory_stock": [],
+            "name": "守殿人阿恪",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "relationships": {},
+            "role": "圣殿守望者"
+          }
+        },
+        "quests": {
+          "quest_fire_orb_trace": {
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "failure_condition": null,
+            "giver_npc_id": "npc_ake",
+            "id": "quest_fire_orb_trace",
+            "objectives": {
+              "obj_fire_orb_acquired": {
+                "completion_condition": {
+                  "item_id": "item_orb_fire",
+                  "predicate": "has_item",
+                  "quantity": 1
+                },
+                "description": "将火之宝珠收入背包。",
+                "optional": false
+              },
+              "obj_fire_orb_guardian_defeated": {
+                "completion_condition": {
+                  "encounter_id": "enc_ember_outpost_guardian",
+                  "predicate": "encounter_defeated"
+                },
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "optional": false
+              }
+            },
+            "optional": false,
+            "prerequisite_quest_ids": [],
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "status": "active",
+            "title": "余烬中的火之宝珠"
+          }
+        },
+        "regions": {
+          "reg_ember_outpost": {
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_region_id": "reg_west_passage",
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 9
+            },
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "label": "焦黑徽记祭台",
+                "x": 6,
+                "y": 3
+              },
+              "poi_ember_outpost_campfire": {
+                "label": "余烬篝火",
+                "x": 4,
+                "y": 2
+              }
+            },
+            "region_type": "settlement",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "tile_theme": "ground_tileset"
+          },
+          "reg_sanctuary": {
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_west_passage",
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "grid_size": {
+              "height": 7,
+              "width": 7
+            },
+            "id": "reg_sanctuary",
+            "managed_by": "developer_base",
+            "name": "序章圣殿",
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "label": "secret_coin:Coin",
+                "x": 2,
+                "y": 5
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "label": "secret_coin:Coin",
+                "x": 4,
+                "y": 5
+              }
+            },
+            "region_type": "hub",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "status": "active",
+            "tile_theme": "ground_tileset"
+          },
+          "reg_west_passage": {
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "exits": {
+              "exit_west_passage_to_ember_outpost": {
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true,
+                "target_region_id": "reg_ember_outpost",
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                }
+              },
+              "exit_west_passage_to_sanctuary": {
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_region_id": "reg_sanctuary",
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "grid_size": {
+              "height": 9,
+              "width": 11
+            },
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "label": "四色徽记石壁",
+                "x": 7,
+                "y": 2
+              },
+              "poi_west_passage_seal": {
+                "label": "林地封印门",
+                "x": 8,
+                "y": 6
+              }
+            },
+            "region_type": "exploration",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "tile_theme": "ground_tileset"
+          }
+        },
+        "world_events": {
+          "we_ember_outpost_fire_orb_hint": {
+            "affected_npc_ids": [],
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "delay_turns": 0,
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "effects": [],
+            "id": "we_ember_outpost_fire_orb_hint",
+            "status": "active",
+            "title": "余烬中的火光",
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            }
+          }
+        }
+      },
+      "contract_version": "1.2.1",
+      "meta": {
+        "created_at": "2026-01-01T00:00:00Z",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "seed_snapshot": false,
+        "title": "奥术征途：四宝珠",
+        "world_family_id": "wf_arcane_quest",
+        "world_id": "world_goal_orbs_001"
+      },
+      "runtime_state": {
+        "encounter_runtime": {},
+        "faction_affinity": {},
+        "npc_runtime": {
+          "npc_ake": {
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "region_id": "reg_west_passage"
+          }
+        },
+        "player_state": {
+          "current_region_id": "reg_west_passage",
+          "equipped_weapon_id": "item_sword",
+          "gold": 0,
+          "hp": 20,
+          "inventory": {
+            "item_sword": 1
+          },
+          "max_hp": 20,
+          "position": {
+            "x": 4,
+            "y": 5
+          }
+        },
+        "quest_runtime": {},
+        "world_flags": {
+          "__exit__reg_west_passage__exit_west_passage_to_ember_outpost": true,
+          "__goal__opening_done": true,
+          "flag_fire_orb_hint_seen": false,
+          "flag_west_passage_door_ready": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        }
+      },
+      "schema_version": "1.2.1",
+      "state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3",
+      "state_stage": "S1_POST_PLAYER_ACTION",
+      "world_history": {
+        "compressed_summary": "",
+        "immutable_history_ids": [],
+        "recent_events": [
+          {
+            "actor": "player",
+            "event_seq": 1,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "world_version": 2
+          },
+          {
+            "actor": "system",
+            "event_seq": 2,
+            "immutable_entity_refs": [],
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（5 项操作）",
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "world_version": 3
+          },
+          {
+            "actor": "player",
+            "event_seq": 3,
+            "immutable_entity_refs": [],
+            "region_id": "reg_west_passage",
+            "summary": "玩家从序章圣殿前往曦光回廊",
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "world_version": 4
+          },
+          {
+            "actor": "system",
+            "event_seq": 4,
+            "immutable_entity_refs": [],
+            "region_id": "reg_west_passage",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3 已提交（4 项操作）",
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "world_version": 5
+          },
+          {
+            "actor": "player",
+            "event_seq": 5,
+            "immutable_entity_refs": [
+              "npc_ake"
+            ],
+            "region_id": "reg_west_passage",
+            "summary": "玩家与守殿人阿恪对话，选择「请为我打开封印门。」",
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "dialogue_choice",
+            "world_version": 6
+          }
+        ]
+      },
+      "world_version": 6
+    }
+  },
+  "rq2_repair_enabled": false,
+  "layer_b": {
+    "enabled": false,
+    "status": "NOT_EXECUTED",
+    "calls": 0,
+    "cost_usd": 0
+  },
+  "generation_success": true,
+  "validation_accepted": true,
+  "structured_proposal_received": true,
+  "engine_commit": "NOT_OBSERVED",
+  "gameplay_interaction": "NOT_OBSERVED",
+  "prompt_version": "1.3",
+  "prompt_sha256": "sha256:2532b0715de093bd408ee1939353f108a866277a81cdad4050ff8ec4fd1e6a67",
+  "output_contract": "G1ProposalV1_3",
+  "model_call": {
+    "call_id": "7a54cb422a0d42f19ba1d6203a7d492a",
+    "status": "SUCCESS",
+    "mode": "REAL_MODEL_CALL",
+    "error_class": null,
+    "error_message": null,
+    "termination_reason": "validated structured output",
+    "parsed_json": {
+      "decision": "update",
+      "generation_intent": "玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。",
+      "operations": [
+        {
+          "kind": "create_npc",
+          "op_id": "op_create_npc_ember_watcher_elay",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+          "npc": {
+            "id": "npc_elay",
+            "name": "守望者伊莱",
+            "role": "枯林前哨守望者",
+            "faction": "ember_watch",
+            "archetype_prefab": "npc_villager",
+            "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+            "home_region_id": "reg_ember_outpost",
+            "default_position": {
+              "x": 5,
+              "y": 7
+            },
+            "active_dialogue_id": "dlg_elay_outpost",
+            "allowed_behaviors": [
+              "dialog"
+            ],
+            "goals": [
+              "守住前哨的余烬篝火与焦黑徽记",
+              "指引寻珠者取回火之宝珠"
+            ],
+            "inventory_stock": [],
+            "relationships": {
+              "npc_ake": {
+                "type": "ally",
+                "affinity": 60
+              }
+            },
+            "status": "active"
+          },
+          "runtime": {
+            "region_id": "reg_ember_outpost",
+            "position": {
+              "x": 5,
+              "y": 7
+            },
+            "affinity_to_player": 0,
+            "alive": true,
+            "disposition_to_player": "neutral"
+          }
+        },
+        {
+          "kind": "standard",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_elay_outpost",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op_id": "op_create_dlg_elay_outpost",
+          "reason": "为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。",
+          "patch": {
+            "id": "dlg_elay_outpost",
+            "speaker_npc_id": "npc_elay",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+                "choices": [
+                  {
+                    "id": "ask_fire_orb",
+                    "text": "我来找火之宝珠。",
+                    "next_node": "hint_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "accept_watch",
+                    "text": "有什么我能帮上忙的？",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_guardian",
+                    "text": "前哨里有什么危险吗？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_greet",
+                    "text": "我先四处看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_orb": {
+                "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+                "choices": [
+                  {
+                    "id": "hint_orb_ask_more",
+                    "text": "我该怎么接近它？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_orb_back",
+                    "text": "我明白了。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_guardian": {
+                "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+                "choices": [
+                  {
+                    "id": "hint_guardian_accept",
+                    "text": "我会取回宝珠。",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_guardian_back",
+                    "text": "谢了，我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "quest_offer": {
+                "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+                "choices": [
+                  {
+                    "id": "accept_trace",
+                    "text": "我接下了。",
+                    "next_node": "accepted",
+                    "effects": []
+                  },
+                  {
+                    "id": "decline_trace",
+                    "text": "我还没准备好。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+                "choices": [
+                  {
+                    "id": "accepted_thanks",
+                    "text": "我会回来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "orb_taken": {
+                "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+                "choices": [
+                  {
+                    "id": "orb_taken_thanks",
+                    "text": "我这就动身。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "runtime_adjustments": []
+    },
+    "raw_text": "{\n  \"decision\": \"update\",\n  \"generation_intent\": \"玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。\",\n  \"operations\": [\n    {\n      \"kind\": \"create_npc\",\n      \"op_id\": \"op_create_npc_ember_watcher_elay\",\n      \"reason\": \"枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。\",\n      \"npc\": {\n        \"id\": \"npc_elay\",\n        \"name\": \"守望者伊莱\",\n        \"role\": \"枯林前哨守望者\",\n        \"faction\": \"ember_watch\",\n        \"archetype_prefab\": \"npc_villager\",\n        \"personality\": \"谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。\",\n        \"home_region_id\": \"reg_ember_outpost\",\n        \"default_position\": {\n          \"x\": 5,\n          \"y\": 7\n        },\n        \"active_dialogue_id\": \"dlg_elay_outpost\",\n        \"allowed_behaviors\": [\n          \"dialog\"\n        ],\n        \"goals\": [\n          \"守住前哨的余烬篝火与焦黑徽记\",\n          \"指引寻珠者取回火之宝珠\"\n        ],\n        \"inventory_stock\": [],\n        \"relationships\": {\n          \"npc_ake\": {\n            \"type\": \"ally\",\n            \"affinity\": 60\n          }\n        },\n        \"status\": \"active\"\n      },\n      \"runtime\": {\n        \"region_id\": \"reg_ember_outpost\",\n        \"position\": {\n          \"x\": 5,\n          \"y\": 7\n        },\n        \"affinity_to_player\": 0,\n        \"alive\": true,\n        \"disposition_to_player\": \"neutral\"\n      }\n    },\n    {\n      \"kind\": \"standard\",\n      \"op\": \"create\",\n      \"domain\": \"dialogues\",\n      \"target_id\": \"dlg_elay_outpost\",\n      \"agent_id\": \"single_agent_baseline\",\n      \"task_id\": \"g1\",\n      \"op_id\": \"op_create_dlg_elay_outpost\",\n      \"reason\": \"为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。\",\n      \"patch\": {\n        \"id\": \"dlg_elay_outpost\",\n        \"speaker_npc_id\": \"npc_elay\",\n        \"entry_node\": \"greet\",\n        \"status\": \"active\",\n        \"nodes\": {\n          \"greet\": {\n            \"text\": \"阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。\",\n            \"choices\": [\n              {\n                \"id\": \"ask_fire_orb\",\n                \"text\": \"我来找火之宝珠。\",\n                \"next_node\": \"hint_orb\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"accept_watch\",\n                \"text\": \"有什么我能帮上忙的？\",\n                \"next_node\": \"quest_offer\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"ask_guardian\",\n                \"text\": \"前哨里有什么危险吗？\",\n                \"next_node\": \"hint_guardian\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"leave_greet\",\n                \"text\": \"我先四处看看。\",\n                \"next_node\": null,\n                \"effects\": []\n              }\n            ]\n          },\n          \"hint_orb\": {\n            \"text\": \"火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。\",\n            \"choices\": [\n              {\n                \"id\": \"hint_orb_ask_more\",\n                \"text\": \"我该怎么接近它？\",\n                \"next_node\": \"hint_guardian\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"hint_orb_back\",\n                \"text\": \"我明白了。\",\n                \"next_node\": \"greet\",\n                \"effects\": []\n              }\n            ]\n          },\n          \"hint_guardian\": {\n            \"text\": \"余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。\",\n            \"choices\": [\n              {\n                \"id\": \"hint_guardian_accept\",\n                \"text\": \"我会取回宝珠。\",\n                \"next_node\": \"quest_offer\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"hint_guardian_back\",\n                \"text\": \"谢了，我再想想。\",\n                \"next_node\": \"greet\",\n                \"effects\": []\n              }\n            ]\n          },\n          \"quest_offer\": {\n            \"text\": \"如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。\",\n            \"choices\": [\n              {\n                \"id\": \"accept_trace\",\n                \"text\": \"我接下了。\",\n                \"next_node\": \"accepted\",\n                \"effects\": []\n              },\n              {\n                \"id\": \"decline_trace\",\n                \"text\": \"我还没准备好。\",\n                \"next_node\": \"greet\",\n                \"effects\": []\n              }\n            ]\n          },\n          \"accepted\": {\n            \"text\": \"去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。\",\n            \"choices\": [\n              {\n                \"id\": \"accepted_thanks\",\n                \"text\": \"我会回来。\",\n                \"next_node\": null,\n                \"effects\": []\n              }\n            ]\n          },\n          \"orb_taken\": {\n            \"text\": \"我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。\",\n            \"choices\": [\n              {\n                \"id\": \"orb_taken_thanks\",\n                \"text\": \"我这就动身。\",\n                \"next_node\": null,\n                \"effects\": []\n              }\n            ]\n          }\n        }\n      }\n    }\n  ],\n  \"runtime_adjustments\": []\n}",
+    "wrapper_removed": null,
+    "contract_errors": [],
+    "provider_metadata": {
+      "returned_model": "deepseek-flash",
+      "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+      "provider_request_id": null,
+      "response_id": "1ad5304e-2e45-42d3-89f3-ddbde4a10f4b",
+      "finish_reason": "stop",
+      "refusal": null,
+      "service_tier": null,
+      "created": 1798286445,
+      "reasoning_content_chars": null
+    },
+    "attempts": [
+      {
+        "call_id": "7a54cb422a0d42f19ba1d6203a7d492a",
+        "attempt": 1,
+        "attempt_kind": "initial",
+        "mode": "REAL_MODEL_CALL",
+        "provider": "openai_compatible",
+        "stage": "G1",
+        "caller": "single_agent_baseline",
+        "prompt_id": "single_agent_baseline",
+        "prompt_version": "1.3",
+        "requested_model": "deepseek-flash",
+        "returned_model": "deepseek-flash",
+        "system_fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+        "provider_request_id": null,
+        "sent": true,
+        "status": "SUCCESS",
+        "error_class": null,
+        "error_message": null,
+        "finish_reason": "stop",
+        "usage": {
+          "status": "REPORTED",
+          "input_tokens": 10390,
+          "output_tokens": 1545,
+          "total_tokens": 11935,
+          "cached_input_tokens": 6656,
+          "reasoning_tokens": 0,
+          "note": "reasoning_tokens are included in output_tokens; cached_input_tokens are included in input_tokens"
+        },
+        "raw_usage": {
+          "completion_tokens": 1545,
+          "prompt_tokens": 10390,
+          "total_tokens": 11935,
+          "completion_tokens_details": {
+            "accepted_prediction_tokens": null,
+            "audio_tokens": null,
+            "reasoning_tokens": 0,
+            "rejected_prediction_tokens": null,
+            "text_tokens": null,
+            "safety_tokens": 0
+          },
+          "prompt_tokens_details": {
+            "audio_tokens": null,
+            "cache_write_tokens": null,
+            "cached_tokens": 6656,
+            "image_tokens": null,
+            "text_tokens": null
+          },
+          "prompt_cache_hit_tokens": 6656,
+          "prompt_cache_miss_tokens": 3734
+        },
+        "cost": {
+          "status": "ESTIMATED",
+          "amount": 0.003014136,
+          "currency": "USD",
+          "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+          "pricing_effective_date": "2026-12-03",
+          "rule": "(input-cached)*input_rate + cached*cached_rate + output*output_rate, per 1M tokens"
+        },
+        "timings": {
+          "budget_wait_ms": 0.003,
+          "retry_wait_ms": 0.0,
+          "request_ms": 6495.263,
+          "extraction_ms": null,
+          "validation_ms": 0.437
+        },
+        "started_at_utc": "2026-12-26T12:00:45.242+00:00",
+        "effective_params": {
+          "max_tokens": 8192
+        }
+      }
+    ],
+    "requested_config": {
+      "profile_id": "deepseek_flash_dev",
+      "purpose": "development",
+      "provider": "openai_compatible",
+      "model_id": "deepseek-flash",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "FYP_LLM_API_KEY",
+      "temperature": null,
+      "top_p": null,
+      "seed": null,
+      "max_output_tokens": 8192,
+      "max_context_tokens": null,
+      "request_timeout_s": 90.0,
+      "structured_output_mode": "json_object",
+      "supported_params": [
+        "max_output_tokens"
+      ],
+      "output_token_param": "max_tokens",
+      "retry": {
+        "max_network_retries": 0,
+        "max_format_retries": 0,
+        "backoff_base_s": 0.5,
+        "backoff_max_s": 8.0,
+        "jitter": true
+      },
+      "concurrency_limit": 1,
+      "prompt_version": "1.3",
+      "pricing": {
+        "currency": "USD",
+        "input_per_million": 0.3,
+        "output_per_million": 1.2,
+        "cached_input_per_million": 0.006,
+        "source": "https://api-docs.deepseek.com/quick_start/pricing (deepseek-flash PEAK rates, used as an upper bound; fetched 2026-12-03)",
+        "effective_date": "2026-12-03"
+      },
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "effective_config": {
+      "params": {
+        "max_tokens": 8192
+      },
+      "response_format_type": "json_object",
+      "extra_body": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "unsupported_params": [],
+    "provider_default_params": [
+      "temperature",
+      "top_p",
+      "seed"
+    ],
+    "schema_adaptation": {
+      "requested_mode": "json_object",
+      "schema_name": "G1ProposalV1_3",
+      "effective_mode": "json_object",
+      "strict": false,
+      "unsupported_features": []
+    },
+    "prompt": {
+      "prompt_id": "single_agent_baseline",
+      "version": "1.3",
+      "sha256": "sha256:2532b0715de093bd408ee1939353f108a866277a81cdad4050ff8ec4fd1e6a67"
+    },
+    "output_contract": "G1ProposalV1_3",
+    "contract_version": "1.2.1",
+    "sdk": {
+      "name": "openai",
+      "version": "3.63.0"
+    },
+    "model_snapshot_confirmed": false,
+    "input_size": {
+      "characters": 35250,
+      "utf8_bytes": 37124,
+      "estimated_tokens": 35274
+    },
+    "timings_ms": {
+      "total": 6497.739
+    },
+    "parsed": {
+      "decision": "update",
+      "generation_intent": "玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ember_watcher_elay",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+          "kind": "create_npc",
+          "npc": {
+            "id": "npc_elay",
+            "name": "守望者伊莱",
+            "role": "枯林前哨守望者",
+            "faction": "ember_watch",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+            "home_region_id": "reg_ember_outpost",
+            "default_position": {
+              "x": 5,
+              "y": 7
+            },
+            "active_dialogue_id": "dlg_elay_outpost",
+            "inventory_stock": [],
+            "relationships": {
+              "npc_ake": {
+                "type": "ally",
+                "affinity": 60
+              }
+            },
+            "goals": [
+              "守住前哨的余烬篝火与焦黑徽记",
+              "指引寻珠者取回火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          },
+          "runtime": {
+            "region_id": "reg_ember_outpost",
+            "position": {
+              "x": 5,
+              "y": 7
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        {
+          "op_id": "op_create_dlg_elay_outpost",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_elay_outpost",
+          "patch": {
+            "id": "dlg_elay_outpost",
+            "speaker_npc_id": "npc_elay",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+                "choices": [
+                  {
+                    "id": "ask_fire_orb",
+                    "text": "我来找火之宝珠。",
+                    "next_node": "hint_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "accept_watch",
+                    "text": "有什么我能帮上忙的？",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_guardian",
+                    "text": "前哨里有什么危险吗？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_greet",
+                    "text": "我先四处看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_orb": {
+                "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+                "choices": [
+                  {
+                    "id": "hint_orb_ask_more",
+                    "text": "我该怎么接近它？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_orb_back",
+                    "text": "我明白了。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_guardian": {
+                "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+                "choices": [
+                  {
+                    "id": "hint_guardian_accept",
+                    "text": "我会取回宝珠。",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_guardian_back",
+                    "text": "谢了，我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "quest_offer": {
+                "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+                "choices": [
+                  {
+                    "id": "accept_trace",
+                    "text": "我接下了。",
+                    "next_node": "accepted",
+                    "effects": []
+                  },
+                  {
+                    "id": "decline_trace",
+                    "text": "我还没准备好。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+                "choices": [
+                  {
+                    "id": "accepted_thanks",
+                    "text": "我会回来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "orb_taken": {
+                "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+                "choices": [
+                  {
+                    "id": "orb_taken_thanks",
+                    "text": "我这就动身。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。",
+          "repaired_from_op_id": null,
+          "kind": "standard"
+        }
+      ],
+      "runtime_adjustments": []
+    }
+  },
+  "conversion": {
+    "operations": [
+      {
+        "index": 0,
+        "op_id": "op_create_npc_ember_watcher_elay",
+        "outputs": [
+          {
+            "operation_id": "op_create_npc_ember_watcher_elay"
+          },
+          {
+            "adjustment_id": "op_create_npc_ember_watcher_elay__runtime",
+            "path": "npc_runtime.npc_elay"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "op_id": "op_create_dlg_elay_outpost",
+        "outputs": [
+          {
+            "operation_id": "op_create_dlg_elay_outpost"
+          }
+        ]
+      }
+    ],
+    "runtime_adjustments": []
+  },
+  "b0": {
+    "generation_intent": "玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。",
+    "operations": [
+      {
+        "op_id": "op_create_npc_ember_watcher_elay",
+        "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "op": "create",
+        "domain": "npcs",
+        "target_id": "npc_elay",
+        "patch": {
+          "id": "npc_elay",
+          "name": "守望者伊莱",
+          "role": "枯林前哨守望者",
+          "faction": "ember_watch",
+          "archetype_prefab": "npc_villager",
+          "status": "active",
+          "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+          "home_region_id": "reg_ember_outpost",
+          "default_position": {
+            "x": 5,
+            "y": 7
+          },
+          "active_dialogue_id": "dlg_elay_outpost",
+          "inventory_stock": [],
+          "relationships": {
+            "npc_ake": {
+              "type": "ally",
+              "affinity": 60
+            }
+          },
+          "goals": [
+            "守住前哨的余烬篝火与焦黑徽记",
+            "指引寻珠者取回火之宝珠"
+          ],
+          "allowed_behaviors": [
+            "dialog"
+          ]
+        }
+      },
+      {
+        "op_id": "op_create_dlg_elay_outpost",
+        "op": "create",
+        "domain": "dialogues",
+        "target_id": "dlg_elay_outpost",
+        "patch": {
+          "id": "dlg_elay_outpost",
+          "speaker_npc_id": "npc_elay",
+          "entry_node": "greet",
+          "status": "active",
+          "nodes": {
+            "greet": {
+              "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+              "choices": [
+                {
+                  "id": "ask_fire_orb",
+                  "text": "我来找火之宝珠。",
+                  "next_node": "hint_orb",
+                  "effects": []
+                },
+                {
+                  "id": "accept_watch",
+                  "text": "有什么我能帮上忙的？",
+                  "next_node": "quest_offer",
+                  "effects": []
+                },
+                {
+                  "id": "ask_guardian",
+                  "text": "前哨里有什么危险吗？",
+                  "next_node": "hint_guardian",
+                  "effects": []
+                },
+                {
+                  "id": "leave_greet",
+                  "text": "我先四处看看。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            },
+            "hint_orb": {
+              "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+              "choices": [
+                {
+                  "id": "hint_orb_ask_more",
+                  "text": "我该怎么接近它？",
+                  "next_node": "hint_guardian",
+                  "effects": []
+                },
+                {
+                  "id": "hint_orb_back",
+                  "text": "我明白了。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "hint_guardian": {
+              "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+              "choices": [
+                {
+                  "id": "hint_guardian_accept",
+                  "text": "我会取回宝珠。",
+                  "next_node": "quest_offer",
+                  "effects": []
+                },
+                {
+                  "id": "hint_guardian_back",
+                  "text": "谢了，我再想想。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "quest_offer": {
+              "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+              "choices": [
+                {
+                  "id": "accept_trace",
+                  "text": "我接下了。",
+                  "next_node": "accepted",
+                  "effects": []
+                },
+                {
+                  "id": "decline_trace",
+                  "text": "我还没准备好。",
+                  "next_node": "greet",
+                  "effects": []
+                }
+              ]
+            },
+            "accepted": {
+              "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+              "choices": [
+                {
+                  "id": "accepted_thanks",
+                  "text": "我会回来。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            },
+            "orb_taken": {
+              "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+              "choices": [
+                {
+                  "id": "orb_taken_thanks",
+                  "text": "我这就动身。",
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1",
+        "reason": "为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。",
+        "repaired_from_op_id": null
+      }
+    ],
+    "runtime_adjustments": [
+      {
+        "adjustment_id": "op_create_npc_ember_watcher_elay__runtime",
+        "path": "npc_runtime.npc_elay",
+        "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+        "value": {
+          "region_id": "reg_ember_outpost",
+          "position": {
+            "x": 5,
+            "y": 7
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 0
+        },
+        "agent_id": "single_agent_baseline",
+        "task_id": "g1"
+      }
+    ],
+    "contract_version": "1.2.1",
+    "schema_version": "1.2.1",
+    "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+    "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+    "base_world_version": 6,
+    "base_state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3"
+  },
+  "validation_ms": 4.898,
+  "validation": {
+    "contract_version": "1.2.1",
+    "endpoint": "/v1/world/update",
+    "validation_mode": "SHARED_VALIDATOR_LAYER_A",
+    "status": "CANDIDATE_STRUCTURALLY_VALID",
+    "overall_valid": true,
+    "failure_class": null,
+    "validation_report": {
+      "contract_version": "1.2.1",
+      "report_id": "val_b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4_089a0c84c58e",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+      "world_version": 6,
+      "world_state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3",
+      "overall_valid": true,
+      "deterministic_valid": true,
+      "functional_status": "PASSED",
+      "semantic_status": "SKIPPED",
+      "checks_executed": [
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "input_contract",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "base_snapshot",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: S1 hash, stage and bundle base CAS verified by PatchProcessor"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "bundle_engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "patch_processing",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: CANDIDATE_STRUCTURALLY_VALID"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "referential_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "engine_compatibility",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_DETERMINISTIC",
+          "check_name": "world_state_integrity",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED"
+        },
+        {
+          "layer": "LAYER_A_FUNCTIONAL",
+          "check_name": "functional_validation",
+          "passed": true,
+          "mode": "REAL_DETERMINISTIC",
+          "inconclusive": false,
+          "details": "PASSED: goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]"
+        }
+      ],
+      "conflicts": [],
+      "read_write_overlaps": [
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "entry_node",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.accepted.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.accepted.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.greet.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.greet.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.hint_guardian.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.hint_guardian.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.hint_orb.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.hint_orb.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.orb_taken.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.orb_taken.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.quest_offer.choices",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "nodes.quest_offer.text",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "speaker_npc_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "dlg_elay_outpost",
+          "reader_operation": "op_create_npc_ember_watcher_elay",
+          "writer_operation": "op_create_dlg_elay_outpost",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "active_dialogue_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "allowed_behaviors",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "archetype_prefab",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "default_position.x",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "default_position.y",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "faction",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "goals",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "home_region_id",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "inventory_stock",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "name",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "personality",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "relationships.npc_ake.affinity",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "relationships.npc_ake.type",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "role",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        },
+        {
+          "entity_id": "npc_elay",
+          "reader_operation": "op_create_dlg_elay_outpost",
+          "writer_operation": "op_create_npc_ember_watcher_elay",
+          "field_path": "status",
+          "is_conflict": false,
+          "note": "evidence only: the reader references an entity the writer changes"
+        }
+      ],
+      "warnings": [
+        "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+      ]
+    },
+    "stages": [
+      {
+        "name": "input_contract",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 1.341,
+        "finding_count": 0
+      },
+      {
+        "name": "base_snapshot",
+        "status": "PASSED",
+        "reason": "S1 hash, stage and bundle base CAS verified by PatchProcessor",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      },
+      {
+        "name": "bundle_engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.002,
+        "finding_count": 0
+      },
+      {
+        "name": "patch_processing",
+        "status": "PASSED",
+        "reason": "CANDIDATE_STRUCTURALLY_VALID",
+        "duration_ms": 2.651,
+        "finding_count": 0
+      },
+      {
+        "name": "referential_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.143,
+        "finding_count": 0
+      },
+      {
+        "name": "engine_compatibility",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.033,
+        "finding_count": 0
+      },
+      {
+        "name": "world_state_integrity",
+        "status": "PASSED",
+        "reason": "",
+        "duration_ms": 0.133,
+        "finding_count": 0
+      },
+      {
+        "name": "functional_validation",
+        "status": "PASSED",
+        "reason": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+        "duration_ms": 0.261,
+        "finding_count": 0
+      },
+      {
+        "name": "semantic_validation",
+        "status": "NOT_EXECUTED",
+        "reason": "no semantic validator configured",
+        "duration_ms": 0.0,
+        "finding_count": 0
+      }
+    ],
+    "input_errors": [],
+    "warnings": [
+      "STAGE_NOT_EXECUTED:semantic_validation: no semantic validator configured"
+    ],
+    "bundle": {
+      "generation_intent": "玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ember_watcher_elay",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_elay",
+          "patch": {
+            "id": "npc_elay",
+            "name": "守望者伊莱",
+            "role": "枯林前哨守望者",
+            "faction": "ember_watch",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+            "home_region_id": "reg_ember_outpost",
+            "default_position": {
+              "x": 5,
+              "y": 7
+            },
+            "active_dialogue_id": "dlg_elay_outpost",
+            "inventory_stock": [],
+            "relationships": {
+              "npc_ake": {
+                "type": "ally",
+                "affinity": 60
+              }
+            },
+            "goals": [
+              "守住前哨的余烬篝火与焦黑徽记",
+              "指引寻珠者取回火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          }
+        },
+        {
+          "op_id": "op_create_dlg_elay_outpost",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_elay_outpost",
+          "patch": {
+            "id": "dlg_elay_outpost",
+            "speaker_npc_id": "npc_elay",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+                "choices": [
+                  {
+                    "id": "ask_fire_orb",
+                    "text": "我来找火之宝珠。",
+                    "next_node": "hint_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "accept_watch",
+                    "text": "有什么我能帮上忙的？",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_guardian",
+                    "text": "前哨里有什么危险吗？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_greet",
+                    "text": "我先四处看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_orb": {
+                "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+                "choices": [
+                  {
+                    "id": "hint_orb_ask_more",
+                    "text": "我该怎么接近它？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_orb_back",
+                    "text": "我明白了。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_guardian": {
+                "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+                "choices": [
+                  {
+                    "id": "hint_guardian_accept",
+                    "text": "我会取回宝珠。",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_guardian_back",
+                    "text": "谢了，我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "quest_offer": {
+                "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+                "choices": [
+                  {
+                    "id": "accept_trace",
+                    "text": "我接下了。",
+                    "next_node": "accepted",
+                    "effects": []
+                  },
+                  {
+                    "id": "decline_trace",
+                    "text": "我还没准备好。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+                "choices": [
+                  {
+                    "id": "accepted_thanks",
+                    "text": "我会回来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "orb_taken": {
+                "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+                "choices": [
+                  {
+                    "id": "orb_taken_thanks",
+                    "text": "我这就动身。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "op_create_npc_ember_watcher_elay__runtime",
+          "path": "npc_runtime.npc_elay",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+          "value": {
+            "region_id": "reg_ember_outpost",
+            "position": {
+              "x": 5,
+              "y": 7
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1"
+        }
+      ],
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+      "base_world_version": 6,
+      "base_state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3"
+    },
+    "resolved_bundle": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "bundle_id": "b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+      "base_world_version": 6,
+      "base_state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3",
+      "operations": [
+        {
+          "op_id": "op_create_npc_ember_watcher_elay",
+          "op": "create",
+          "domain": "npcs",
+          "target_id": "npc_elay",
+          "patch": {
+            "id": "npc_elay",
+            "name": "守望者伊莱",
+            "role": "枯林前哨守望者",
+            "faction": "ember_watch",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+            "home_region_id": "reg_ember_outpost",
+            "default_position": {
+              "x": 5,
+              "y": 7
+            },
+            "active_dialogue_id": "dlg_elay_outpost",
+            "inventory_stock": [],
+            "relationships": {
+              "npc_ake": {
+                "type": "ally",
+                "affinity": 60
+              }
+            },
+            "goals": [
+              "守住前哨的余烬篝火与焦黑徽记",
+              "指引寻珠者取回火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。",
+          "repaired_from_op_id": null
+        },
+        {
+          "op_id": "op_create_dlg_elay_outpost",
+          "op": "create",
+          "domain": "dialogues",
+          "target_id": "dlg_elay_outpost",
+          "patch": {
+            "id": "dlg_elay_outpost",
+            "speaker_npc_id": "npc_elay",
+            "entry_node": "greet",
+            "status": "active",
+            "nodes": {
+              "greet": {
+                "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+                "choices": [
+                  {
+                    "id": "ask_fire_orb",
+                    "text": "我来找火之宝珠。",
+                    "next_node": "hint_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "accept_watch",
+                    "text": "有什么我能帮上忙的？",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_guardian",
+                    "text": "前哨里有什么危险吗？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_greet",
+                    "text": "我先四处看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_orb": {
+                "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+                "choices": [
+                  {
+                    "id": "hint_orb_ask_more",
+                    "text": "我该怎么接近它？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_orb_back",
+                    "text": "我明白了。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_guardian": {
+                "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+                "choices": [
+                  {
+                    "id": "hint_guardian_accept",
+                    "text": "我会取回宝珠。",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_guardian_back",
+                    "text": "谢了，我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "quest_offer": {
+                "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+                "choices": [
+                  {
+                    "id": "accept_trace",
+                    "text": "我接下了。",
+                    "next_node": "accepted",
+                    "effects": []
+                  },
+                  {
+                    "id": "decline_trace",
+                    "text": "我还没准备好。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+                "choices": [
+                  {
+                    "id": "accepted_thanks",
+                    "text": "我会回来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "orb_taken": {
+                "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+                "choices": [
+                  {
+                    "id": "orb_taken_thanks",
+                    "text": "我这就动身。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "为守望者伊莱提供可完成的对话，说明火之宝珠、接引任务、提示守卫并辨认任务进度。",
+          "repaired_from_op_id": null
+        }
+      ],
+      "runtime_adjustments": [
+        {
+          "adjustment_id": "op_create_npc_ember_watcher_elay__runtime",
+          "path": "npc_runtime.npc_elay",
+          "value": {
+            "region_id": "reg_ember_outpost",
+            "position": {
+              "x": 5,
+              "y": 7
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "agent_id": "single_agent_baseline",
+          "task_id": "g1",
+          "reason": "枯林前哨需要一个可对话的守望者，让封印门后的新区域具有可交互内容并承接火之宝珠线索。"
+        }
+      ],
+      "temp_id_map": {},
+      "generation_intent": "玩家已选择解开封印门，通往枯林前哨的道路已经开启。为了让这条新路立刻可玩并推进火之宝珠主线，在枯林前哨设置一位守望者伊莱，她与阿恪有旧识关系，亲眼见过余烬篝火的异象，能向玩家解释被尖刺守卫守护的火之宝珠、接引玩家承接追踪任务，并在击败守卫后根据任务进度给出下一步线索。所有新增内容都落在既有可达区域内，不改动玩家已提交的状态、金币、背包、地点或历史。",
+      "is_repaired": false,
+      "repair_iterations_used": 0
+    },
+    "temp_id_map": {},
+    "candidate_world": {
+      "contract_version": "1.2.1",
+      "schema_version": "1.2.1",
+      "world_version": 6,
+      "state_stage": "CANDIDATE_UNCOMMITTED",
+      "state_hash": "sha256:913d86646fb4cc0be3c875db37a65f2b5bf049263530fa0d8478b547e8e7b74e",
+      "meta": {
+        "world_id": "world_goal_orbs_001",
+        "world_family_id": "wf_arcane_quest",
+        "title": "奥术征途：四宝珠",
+        "macro_goal": "集齐火之宝珠（item_orb_fire）、水之宝珠（item_orb_water）、风之宝珠（item_orb_wind）与土之宝珠（item_orb_earth），拯救世界。宝珠的位置、持有者、获取方式与收集顺序尚未确定；当玩家的已提交背包中同时拥有这四颗宝珠时，游戏引擎判定胜利。",
+        "created_at": "2026-01-01T00:00:00Z",
+        "seed_snapshot": false
+      },
+      "content_definitions": {
+        "regions": {
+          "reg_ember_outpost": {
+            "id": "reg_ember_outpost",
+            "name": "枯林前哨",
+            "region_type": "settlement",
+            "description": "林地边缘的破旧前哨，篝火余烬未冷。墙上挂着焦黑的徽记，似与火之宝珠有关。余烬篝火旁游荡着一只被旧日火光吸引的尖刺守卫，似乎守着前哨里最深的秘密。",
+            "grid_size": {
+              "width": 9,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 4,
+              "y": 7
+            },
+            "exits": {
+              "exit_ember_outpost_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 8,
+                  "y": 6
+                },
+                "target_spawn": {
+                  "x": 8,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_ember_outpost_ash_altar": {
+                "x": 6,
+                "y": 3,
+                "label": "焦黑徽记祭台"
+              },
+              "poi_ember_outpost_campfire": {
+                "x": 4,
+                "y": 2,
+                "label": "余烬篝火"
+              }
+            }
+          },
+          "reg_sanctuary": {
+            "id": "reg_sanctuary",
+            "name": "序章圣殿",
+            "region_type": "hub",
+            "status": "active",
+            "description": "旅程开始的圣殿。圣殿之声在此交代收集四颗宝珠、拯救世界的使命。",
+            "grid_size": {
+              "width": 7,
+              "height": 7
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 3,
+              "y": 5
+            },
+            "exits": {
+              "exit_sanctuary_to_west_passage": {
+                "target_region_id": "reg_west_passage",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 2,
+                  "y": 6
+                }
+              }
+            },
+            "poi_anchors": {
+              "obj_sanctuary_secretcoins_coinmarker1_coin": {
+                "x": 2,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              },
+              "obj_sanctuary_secretcoins_coinmarker2_coin": {
+                "x": 4,
+                "y": 5,
+                "label": "secret_coin:Coin"
+              }
+            },
+            "managed_by": "developer_base"
+          },
+          "reg_west_passage": {
+            "id": "reg_west_passage",
+            "name": "曦光回廊",
+            "region_type": "exploration",
+            "description": "圣殿西侧的古老回廊，石壁上残留着四色徽记。回廊尽头有一扇通往林地的小门，守殿人阿恪在此等待。",
+            "grid_size": {
+              "width": 11,
+              "height": 9
+            },
+            "tile_theme": "ground_tileset",
+            "spawn_point": {
+              "x": 2,
+              "y": 6
+            },
+            "exits": {
+              "exit_west_passage_to_ember_outpost": {
+                "target_region_id": "reg_ember_outpost",
+                "entry_coords": {
+                  "x": 4,
+                  "y": 7
+                },
+                "target_spawn": {
+                  "x": 4,
+                  "y": 7
+                },
+                "locked": true
+              },
+              "exit_west_passage_to_sanctuary": {
+                "target_region_id": "reg_sanctuary",
+                "entry_coords": {
+                  "x": 3,
+                  "y": 4
+                },
+                "target_spawn": {
+                  "x": 3,
+                  "y": 5
+                }
+              }
+            },
+            "poi_anchors": {
+              "poi_west_passage_relief": {
+                "x": 7,
+                "y": 2,
+                "label": "四色徽记石壁"
+              },
+              "poi_west_passage_seal": {
+                "x": 8,
+                "y": 6,
+                "label": "林地封印门"
+              }
+            }
+          }
+        },
+        "npcs": {
+          "npc_ake": {
+            "id": "npc_ake",
+            "name": "守殿人阿恪",
+            "role": "圣殿守望者",
+            "faction": "sanctuary",
+            "archetype_prefab": "npc_guard",
+            "personality": "沉稳寡言，对四宝珠的传说知之甚多，愿意指引有缘人。",
+            "home_region_id": "reg_west_passage",
+            "default_position": {
+              "x": 5,
+              "y": 5
+            },
+            "active_dialogue_id": "dlg_ake_intro",
+            "inventory_stock": [],
+            "relationships": {},
+            "goals": [
+              "指引寻珠者前往森林前哨",
+              "守护回廊的封印门"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          },
+          "npc_elay": {
+            "id": "npc_elay",
+            "name": "守望者伊莱",
+            "role": "枯林前哨守望者",
+            "faction": "ember_watch",
+            "archetype_prefab": "npc_villager",
+            "status": "active",
+            "personality": "谨慎而念旧，守着前哨的余烬不肯离去，相信火之宝珠仍在前哨深处等着值得托付的人。",
+            "home_region_id": "reg_ember_outpost",
+            "default_position": {
+              "x": 5,
+              "y": 7
+            },
+            "active_dialogue_id": "dlg_elay_outpost",
+            "inventory_stock": [],
+            "relationships": {
+              "npc_ake": {
+                "type": "ally",
+                "affinity": 60
+              }
+            },
+            "goals": [
+              "守住前哨的余烬篝火与焦黑徽记",
+              "指引寻珠者取回火之宝珠"
+            ],
+            "allowed_behaviors": [
+              "dialog"
+            ]
+          }
+        },
+        "items": {
+          "item_bomb": {
+            "id": "item_bomb",
+            "name": "炸弹",
+            "item_type": "weapon",
+            "archetype_prefab": "bomb",
+            "status": "active",
+            "description": "可放置的炸弹，能炸开可破坏墙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_boss_key": {
+            "id": "item_boss_key",
+            "name": "首领钥匙",
+            "item_type": "key",
+            "archetype_prefab": "treasure_chest",
+            "status": "active",
+            "description": "首领钥匙。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_bow": {
+            "id": "item_bow",
+            "name": "弓",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_bow",
+            "status": "active",
+            "description": "远程武器。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_key": {
+            "id": "item_key",
+            "name": "钥匙",
+            "item_type": "key",
+            "archetype_prefab": "key",
+            "status": "active",
+            "description": "打开钥匙门，使用后消耗；最多持有 8 把。",
+            "value_gold": 0,
+            "stackable": true,
+            "effects": []
+          },
+          "item_orb_earth": {
+            "id": "item_orb_earth",
+            "name": "土之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_fire": {
+            "id": "item_orb_fire",
+            "name": "火之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_water": {
+            "id": "item_orb_water",
+            "name": "水之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_orb_wind": {
+            "id": "item_orb_wind",
+            "name": "风之宝珠",
+            "item_type": "relic",
+            "archetype_prefab": "orb",
+            "status": "active",
+            "description": "四颗远古宝珠之一，拯救世界所需。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          },
+          "item_sword": {
+            "id": "item_sword",
+            "name": "基础剑",
+            "item_type": "weapon",
+            "archetype_prefab": "weapon_basic_sword",
+            "status": "active",
+            "description": "近战武器，旅程开始时随身携带。",
+            "value_gold": 0,
+            "stackable": false,
+            "effects": []
+          }
+        },
+        "dialogues": {
+          "dlg_ake_intro": {
+            "id": "dlg_ake_intro",
+            "speaker_npc_id": "npc_ake",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "answer_door": {
+                "text": "门后是枯林前哨，曾有人在那里见过火光。若你决意寻珠，我可以为你解封印。",
+                "choices": [
+                  {
+                    "id": "open_door_2",
+                    "text": "请解开封印。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back_2",
+                    "text": "稍后再说。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "answer_orb": {
+                "text": "沿这条回廊向东，穿过封印门便是枯林前哨。前哨的守望者知道火之宝珠的旧事。路我已为你留好。",
+                "choices": [
+                  {
+                    "id": "open_door",
+                    "text": "请为我打开封印门。",
+                    "next_node": "door_open",
+                    "effects": [
+                      {
+                        "op": "set_flag",
+                        "key": "flag_west_passage_door_ready",
+                        "value": true
+                      },
+                      {
+                        "op": "unlock_exit",
+                        "region_id": "reg_west_passage",
+                        "exit_id": "exit_west_passage_to_ember_outpost"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "back",
+                    "text": "我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "door_open": {
+                "text": "封印已解。向东去吧，愿火光指引你。",
+                "choices": [
+                  {
+                    "id": "thanks",
+                    "text": "多谢。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "greet": {
+                "text": "你身上的光还未熄灭。圣殿之声的嘱托，我也听见了。四颗宝珠散落于世，其中火之宝珠的线索，指向东面的枯林前哨。",
+                "choices": [
+                  {
+                    "id": "ask_orb",
+                    "text": "火之宝珠在哪里？",
+                    "next_node": "answer_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_door",
+                    "text": "那扇封印门后是什么？",
+                    "next_node": "answer_door",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave",
+                    "text": "我明白了，告辞。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          },
+          "dlg_elay_outpost": {
+            "id": "dlg_elay_outpost",
+            "speaker_npc_id": "npc_elay",
+            "status": "active",
+            "entry_node": "greet",
+            "nodes": {
+              "greet": {
+                "text": "阿恪终于把封印门打开了？我叫伊莱，守着这座前哨的余烬篝火。你身上的光，和当年圣殿的嘱托很像。",
+                "choices": [
+                  {
+                    "id": "ask_fire_orb",
+                    "text": "我来找火之宝珠。",
+                    "next_node": "hint_orb",
+                    "effects": []
+                  },
+                  {
+                    "id": "accept_watch",
+                    "text": "有什么我能帮上忙的？",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "ask_guardian",
+                    "text": "前哨里有什么危险吗？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "leave_greet",
+                    "text": "我先四处看看。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_orb": {
+                "text": "火之宝珠在前哨深处的守望者手里，守卫不认得外人，只认得余烬的颜色。篝火旁那股赤光，就是它的呼吸。",
+                "choices": [
+                  {
+                    "id": "hint_orb_ask_more",
+                    "text": "我该怎么接近它？",
+                    "next_node": "hint_guardian",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_orb_back",
+                    "text": "我明白了。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "hint_guardian": {
+                "text": "余烬篝火边盘着一只尖刺守卫。它只在你靠近篝火时醒来，动作不快，但会转着刺撞人。别硬拼，绕开它的刺，等它停下的空当再出手。",
+                "choices": [
+                  {
+                    "id": "hint_guardian_accept",
+                    "text": "我会取回宝珠。",
+                    "next_node": "quest_offer",
+                    "effects": []
+                  },
+                  {
+                    "id": "hint_guardian_back",
+                    "text": "谢了，我再想想。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "quest_offer": {
+                "text": "如果你愿意，帮我把那枚火之宝珠从守卫身边带走。它盘踞在余烬篝火旁，前哨的旧事都跟着它一起封在这里。",
+                "choices": [
+                  {
+                    "id": "accept_trace",
+                    "text": "我接下了。",
+                    "next_node": "accepted",
+                    "effects": []
+                  },
+                  {
+                    "id": "decline_trace",
+                    "text": "我还没准备好。",
+                    "next_node": "greet",
+                    "effects": []
+                  }
+                ]
+              },
+              "accepted": {
+                "text": "去吧。记住，火不在刺上，而在它停下来的那一刻。宝珠取到后，再回来找我。",
+                "choices": [
+                  {
+                    "id": "accepted_thanks",
+                    "text": "我会回来。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              },
+              "orb_taken": {
+                "text": "我听见篝火的声音变了。你取回了火之宝珠，前哨的余烬终于能安息。带着它去下一处吧，水、风、土还在别处等着。",
+                "choices": [
+                  {
+                    "id": "orb_taken_thanks",
+                    "text": "我这就动身。",
+                    "next_node": null,
+                    "effects": []
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "quests": {
+          "quest_fire_orb_trace": {
+            "id": "quest_fire_orb_trace",
+            "title": "余烬中的火之宝珠",
+            "giver_npc_id": "npc_ake",
+            "status": "active",
+            "optional": false,
+            "description": "阿恪说枯林前哨的守望者知道火之宝珠的旧事。前哨的余烬篝火旁似乎仍有什么在守护着旧日遗物。",
+            "objectives": {
+              "obj_fire_orb_acquired": {
+                "description": "将火之宝珠收入背包。",
+                "completion_condition": {
+                  "predicate": "has_item",
+                  "item_id": "item_orb_fire",
+                  "quantity": 1
+                },
+                "optional": false
+              },
+              "obj_fire_orb_guardian_defeated": {
+                "description": "击败盘踞在枯林前哨余烬篝火旁的余烬守护者，取得火之宝珠。",
+                "completion_condition": {
+                  "predicate": "encounter_defeated",
+                  "encounter_id": "enc_ember_outpost_guardian"
+                },
+                "optional": false
+              }
+            },
+            "rewards": {
+              "gold": 0,
+              "items": []
+            },
+            "prerequisite_quest_ids": [],
+            "failure_condition": null
+          }
+        },
+        "encounters": {
+          "enc_ember_outpost_guardian": {
+            "id": "enc_ember_outpost_guardian",
+            "region_id": "reg_ember_outpost",
+            "status": "active",
+            "trigger_anchor": "poi_ember_outpost_campfire",
+            "leader_npc_id": null,
+            "enemies": [
+              {
+                "archetype_prefab": "spike_spin",
+                "count": 1,
+                "hp": 8,
+                "damage": 1
+              }
+            ],
+            "loot_table": [
+              "item_orb_fire"
+            ]
+          }
+        },
+        "world_events": {
+          "we_ember_outpost_fire_orb_hint": {
+            "id": "we_ember_outpost_fire_orb_hint",
+            "title": "余烬中的火光",
+            "status": "active",
+            "description": "枯林前哨的篝火余烬忽然跳动，焦黑徽记映出一缕赤光，像是在指引守卫身后的旧物。",
+            "affected_region_ids": [
+              "reg_ember_outpost"
+            ],
+            "affected_npc_ids": [],
+            "trigger_condition": {
+              "predicate": "in_region",
+              "region_id": "reg_ember_outpost"
+            },
+            "effects": [],
+            "delay_turns": 0
+          }
+        }
+      },
+      "runtime_state": {
+        "player_state": {
+          "current_region_id": "reg_west_passage",
+          "position": {
+            "x": 4,
+            "y": 5
+          },
+          "hp": 20,
+          "max_hp": 20,
+          "gold": 0,
+          "equipped_weapon_id": "item_sword",
+          "inventory": {
+            "item_sword": 1
+          }
+        },
+        "world_flags": {
+          "__exit__reg_west_passage__exit_west_passage_to_ember_outpost": true,
+          "__goal__opening_done": true,
+          "flag_fire_orb_hint_seen": false,
+          "flag_west_passage_door_ready": true,
+          "obj_sanctuary_secretcoins_coinmarker1_coin__collected": false,
+          "obj_sanctuary_secretcoins_coinmarker2_coin__collected": false
+        },
+        "npc_runtime": {
+          "npc_ake": {
+            "region_id": "reg_west_passage",
+            "position": {
+              "x": 5,
+              "y": 5
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          },
+          "npc_elay": {
+            "region_id": "reg_ember_outpost",
+            "position": {
+              "x": 5,
+              "y": 7
+            },
+            "alive": true,
+            "disposition_to_player": "neutral",
+            "affinity_to_player": 0
+          }
+        },
+        "quest_runtime": {},
+        "encounter_runtime": {},
+        "faction_affinity": {}
+      },
+      "world_history": {
+        "compressed_summary": "",
+        "recent_events": [
+          {
+            "event_seq": 1,
+            "world_version": 2,
+            "timestamp": "2026-01-01T00:00:01Z",
+            "type": "opening_completed",
+            "actor": "player",
+            "region_id": "reg_sanctuary",
+            "summary": "玩家听完圣殿之声的开场：集齐火、水、风、土四颗宝珠即可拯救世界",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 2,
+            "world_version": 3,
+            "timestamp": "2026-01-01T00:00:02Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_sanctuary",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v2_obs_000001_a1_r1 已提交（5 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 3,
+            "world_version": 4,
+            "timestamp": "2026-01-01T00:00:03Z",
+            "type": "region_transition",
+            "actor": "player",
+            "region_id": "reg_west_passage",
+            "summary": "玩家从序章圣殿前往曦光回廊",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 4,
+            "world_version": 5,
+            "timestamp": "2026-01-01T00:00:04Z",
+            "type": "content_update",
+            "actor": "system",
+            "region_id": "reg_west_passage",
+            "summary": "内容更新 b0_ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v4_obs_000002_a2_r3 已提交（4 项操作）",
+            "immutable_entity_refs": []
+          },
+          {
+            "event_seq": 5,
+            "world_version": 6,
+            "timestamp": "2026-01-01T00:00:05Z",
+            "type": "dialogue_choice",
+            "actor": "player",
+            "region_id": "reg_west_passage",
+            "summary": "玩家与守殿人阿恪对话，选择「请为我打开封印门。」",
+            "immutable_entity_refs": [
+              "npc_ake"
+            ]
+          }
+        ],
+        "immutable_history_ids": []
+      }
+    },
+    "candidate_state_hash": "sha256:913d86646fb4cc0be3c875db37a65f2b5bf049263530fa0d8478b547e8e7b74e",
+    "base_world_version": 6,
+    "base_state_hash": "sha256:460407c24b8c44f012f9f93813a855ae23883265c2e0ab2572e6b21b66b775b3",
+    "bundle_sha256": "sha256:6aba49e7236bbf2403ea35e3e723f799673c7e206611e711b1d6475e9ac34419",
+    "capabilities_sha256": "sha256:9309cde6469ead410dd09016c1784a1162bb58b661917c8f527cf5c3afc2fff0",
+    "semantic_validation": "NOT_EXECUTED: no semantic validator configured",
+    "conflict_traces": [],
+    "functional": {
+      "status": "PASSED",
+      "detail": "goals=1 required=1 joint=FOUND; unmodelled=[] (outcome-relevant=[]); budget_hits=[]",
+      "goals": {
+        "quest_fire_orb_trace": {
+          "required": true,
+          "outcome": "FOUND"
+        }
+      },
+      "stats": {
+        "strict": {
+          "states": 23,
+          "transitions": 45,
+          "max_depth": 4,
+          "runtime_ms": 0.225,
+          "budget_hit": null,
+          "regions_reached": [
+            "reg_ember_outpost",
+            "reg_sanctuary",
+            "reg_west_passage"
+          ],
+          "unmodelled_mechanisms": []
+        },
+        "joint_outcome": "FOUND",
+        "relevant_unmodelled": []
+      },
+      "levels": {
+        "spatial_reachability": "CHECKED_IN_MODEL",
+        "required_object_accessibility": "CHECKED_IN_MODEL",
+        "condition_effect_reachability": "CHECKED_IN_MODEL",
+        "quest_completion_feasibility": "CHECKED_IN_MODEL",
+        "actual_runtime_executability": "NOT_VERIFIED_REQUIRES_GODOT",
+        "actual_gameplay_playability": "NOT_VERIFIED_REQUIRES_GODOT"
+      }
+    },
+    "config_fingerprint": "sha256:eaf29a23cbe61931386f4fca20830b91ac31c3c5e2a8433180784e90f7770720",
+    "provenance": {
+      "label": "REAL_MODEL_CALL",
+      "call_id": "7a54cb422a0d42f19ba1d6203a7d492a",
+      "architecture": "G1",
+      "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4"
+    }
+  },
+  "budget": {
+    "budget_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+    "limits": {
+      "max_calls": 1,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_wall_clock_s": 60.0,
+      "max_api_retries": 0,
+      "max_concurrent_calls": null,
+      "max_cost": null,
+      "cost_currency": "USD",
+      "stage_call_limits": {},
+      "max_rq1_replans": null,
+      "max_rq2_repair_iterations": 0,
+      "max_rq2_scope_expansions": null
+    },
+    "elapsed_s": 6.51523,
+    "calls_reserved": 1,
+    "calls_sent": 1,
+    "active": 0,
+    "retries": 0,
+    "input_tokens_used": 10390,
+    "output_tokens_used": 1545,
+    "total_tokens_used": 11935,
+    "input_tokens_reserved": 0,
+    "output_tokens_reserved": 0,
+    "cost_used": 0.003014136,
+    "unknown_usage_calls": 0,
+    "stage_calls": {
+      "G1": 1
+    },
+    "overruns": [],
+    "refusals": {},
+    "special_counters": {},
+    "token_enforcement": "pre-request reservation with input estimate and output ceiling; settled with provider usage"
+  },
+  "status": "completed",
+  "termination_status": "VALIDATED_UPDATE",
+  "request_id": "ddf4044662968de55ef15608_g1_req_world_goal_orbs_001_v6_obs_000004_a1_r4",
+  "generation_source": {
+    "label": "REAL_MODEL_OUTPUT"
+  }
+}

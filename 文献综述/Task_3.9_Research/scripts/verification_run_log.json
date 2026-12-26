@@ -1,0 +1,90 @@
+{
+  "executed_at_utc": "2026-12-02T13:07:30.519908+00:00",
+  "python_version": "3.9.6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "runnable_passed": 5,
+  "runnable_total": 5,
+  "unrunnable_count": 5,
+  "checks": [
+    {
+      "check_id": "validate_dataset",
+      "script": "scripts/validate_dataset.py",
+      "description": "Dataset JSON, paths, hashes, world refs & GT schema",
+      "status": "PASS",
+      "exit_code": 0,
+      "output_summary": "STATUS: PASS (26 dataset/world/GT/policy checks passed, 0 errors)"
+    },
+    {
+      "check_id": "validate_experiment_configs",
+      "script": "scripts/validate_experiment_configs.py",
+      "description": "Experiment config schema, fairness parity & ablation isolation",
+      "status": "PASS",
+      "exit_code": 0,
+      "output_summary": "STATUS: PASS (8 architecture configs + pilot configs validated with 0 fairness/isolation errors)"
+    },
+    {
+      "check_id": "verify_ground_truth_isolation",
+      "script": "scripts/verify_ground_truth_isolation.py",
+      "description": "Static GT scan + whitelist builder + adversarial leakage guard",
+      "status": "PASS",
+      "exit_code": 0,
+      "output_summary": "STATUS: PASS (18 scenarios scanned + 3/3 adversarial leakage counterexamples caught; note: live LLM Runner prompt assembly remains NOT VERIFIED until Task 3.10+ implementation)"
+    },
+    {
+      "check_id": "verify_scenario_consistency",
+      "script": "scripts/verify_scenario_consistency.py",
+      "description": "RQ1 S0->S1 consistency + RQ2 actual deterministic conflict reproduction",
+      "status": "PASS",
+      "exit_code": 0,
+      "output_summary": "STATUS: PASS (RQ1 S0->S1 consistency verified on 8 scenarios; RQ2 actual conflict reproduction verified on 10 scenarios including negative control & lock-key BFS)"
+    },
+    {
+      "check_id": "test_metrics",
+      "script": "scripts/test_metrics.py",
+      "description": "16 synthetic unit tests for RQ1/RQ2 metrics & bootstrap CI",
+      "status": "PASS",
+      "exit_code": 0,
+      "output_summary": "STATUS: PASS (16/16 synthetic metric unit tests passed)"
+    },
+    {
+      "check_id": "godot_runtime_replay",
+      "script": null,
+      "description": "Godot 4.3 repository/runtime not connected in current workspace; deferred to post-Task 3.10 integration.",
+      "status": "BLOCKED",
+      "exit_code": null,
+      "output_summary": "Godot 4.3 repository/runtime not connected in current workspace; deferred to post-Task 3.10 integration."
+    },
+    {
+      "check_id": "live_llm_pilot_execution",
+      "script": null,
+      "description": "Live LLM API credentials and frozen model snapshot not executed in Task 3.9 design stage.",
+      "status": "NOT VERIFIED",
+      "exit_code": null,
+      "output_summary": "Live LLM API credentials and frozen model snapshot not executed in Task 3.9 design stage."
+    },
+    {
+      "check_id": "natural_conflict_collection",
+      "script": null,
+      "description": "Natural Conflicts require live RQ1 multi-agent runs; all current RQ2 fixtures are explicitly labeled Injected.",
+      "status": "NOT IMPLEMENTED",
+      "exit_code": null,
+      "output_summary": "Natural Conflicts require live RQ1 multi-agent runs; all current RQ2 fixtures are explicitly labeled Injected."
+    },
+    {
+      "check_id": "human_gt_review_and_iaa",
+      "script": null,
+      "description": "All 18 Ground Truth files are LLM-assisted Draft Annotations awaiting human researcher review.",
+      "status": "NOT VERIFIED",
+      "exit_code": null,
+      "output_summary": "All 18 Ground Truth files are LLM-assisted Draft Annotations awaiting human researcher review."
+    },
+    {
+      "check_id": "human_playtest_ethics",
+      "script": null,
+      "description": "Ethics approval documents not found in workspace; E3-B requires formal ethics approval confirmation.",
+      "status": "BLOCKED",
+      "exit_code": null,
+      "output_summary": "Ethics approval documents not found in workspace; E3-B requires formal ethics approval confirmation."
+    }
+  ]
+}

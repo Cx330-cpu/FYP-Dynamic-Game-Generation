@@ -1,0 +1,1453 @@
+{
+  "scenario_id": "pilot_rq1_002",
+  "experiment_type": "RQ1_COORDINATION",
+  "split": "pilot",
+  "scenario_family_id": "fam_single_domain_turnin",
+  "world_family_id": "wf_oakwatch",
+  "category": "single_domain_affected",
+  "contract_version": "1.1.0-task3.9-bridge",
+  "readiness_status": [
+    "Complete Data Fixture",
+    "Schema-validated Fixture"
+  ],
+  "actual_or_synthetic": "CURATED_FIXTURE_PYTHON_SIMULATED",
+  "engine_capability_requirements": [
+    "deliver_item",
+    "complete_quest",
+    "dialogue_update"
+  ],
+  "world_ref": "datasets/worlds/world_oakwatch_001.json",
+  "world_version": 2,
+  "state_hash": "sha256:bed23b82b42800ad0d4ac3da0858123ae44fb43a040ac64bc9832f692996a92b",
+  "world_snapshot_before": {
+    "schema_version": "1.1.0-task3.9-bridge",
+    "world_version": 1,
+    "state_hash": "sha256:0267e0c9adb077fd14df438bac89c69e12bf3d41ff8e003b4eec43cfafa29e21",
+    "meta": {
+      "world_id": "world_oakwatch_001",
+      "world_family_id": "wf_oakwatch",
+      "title": "Oakwatch Frontier",
+      "macro_goal": "Uncover the fate of the Four Ancient Seals and stabilize the Oakwatch frontier.",
+      "created_at": "2026-12-02T21:50:00Z",
+      "seed_snapshot": true
+    },
+    "content_definitions": {
+      "regions": {
+        "reg_hub_oakwatch": {
+          "id": "reg_hub_oakwatch",
+          "name": "Oakwatch Outpost",
+          "region_type": "hub",
+          "status": "active",
+          "description": "A fortified timber outpost serving as the player's persistent home base.",
+          "grid_size": {
+            "width": 24,
+            "height": 18
+          },
+          "tile_theme": "scribble_dungeon_village",
+          "spawn_point": {
+            "x": 12,
+            "y": 9
+          },
+          "exits": {
+            "exit_east_ruins": {
+              "target_region_id": "reg_whispering_ruins",
+              "entry_coords": {
+                "x": 23,
+                "y": 9
+              },
+              "target_spawn": {
+                "x": 1,
+                "y": 9
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_plaza": {
+              "x": 12,
+              "y": 8,
+              "label": "Central Plaza"
+            },
+            "poi_forge": {
+              "x": 7,
+              "y": 6,
+              "label": "Talia's Forge"
+            },
+            "poi_east_gate": {
+              "x": 21,
+              "y": 9,
+              "label": "East Watch Gate"
+            }
+          },
+          "managed_by": "developer_base"
+        },
+        "reg_whispering_ruins": {
+          "id": "reg_whispering_ruins",
+          "name": "Whispering Ruins",
+          "region_type": "exploration",
+          "status": "active",
+          "description": "Crumbling stone colonnades east of Oakwatch, occupied by Kestrel's bandit crew.",
+          "grid_size": {
+            "width": 28,
+            "height": 20
+          },
+          "tile_theme": "scribble_dungeon_ruins",
+          "spawn_point": {
+            "x": 1,
+            "y": 9
+          },
+          "exits": {
+            "exit_west_hub": {
+              "target_region_id": "reg_hub_oakwatch",
+              "entry_coords": {
+                "x": 0,
+                "y": 9
+              },
+              "target_spawn": {
+                "x": 22,
+                "y": 9
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            },
+            "exit_north_crypt": {
+              "target_region_id": "reg_sunken_crypt",
+              "entry_coords": {
+                "x": 24,
+                "y": 5
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 10
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_bandit_camp": {
+              "x": 18,
+              "y": 10,
+              "label": "Bandit Campfire"
+            },
+            "poi_mossy_arch": {
+              "x": 24,
+              "y": 5,
+              "label": "Mossy Archway"
+            },
+            "poi_slime_glade": {
+              "x": 6,
+              "y": 16,
+              "label": "Damp Slime Glade"
+            }
+          },
+          "managed_by": "developer_base"
+        },
+        "reg_sunken_crypt": {
+          "id": "reg_sunken_crypt",
+          "name": "Sunken Crypt",
+          "region_type": "dungeon",
+          "status": "active",
+          "description": "An ancient flooded chamber beneath the Mossy Archway.",
+          "grid_size": {
+            "width": 20,
+            "height": 16
+          },
+          "tile_theme": "scribble_dungeon_crypt",
+          "spawn_point": {
+            "x": 2,
+            "y": 10
+          },
+          "exits": {
+            "exit_south_ruins": {
+              "target_region_id": "reg_whispering_ruins",
+              "entry_coords": {
+                "x": 2,
+                "y": 15
+              },
+              "target_spawn": {
+                "x": 24,
+                "y": 6
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_crypt_altar": {
+              "x": 14,
+              "y": 4,
+              "label": "Sunstone Altar"
+            }
+          },
+          "managed_by": "developer_base"
+        }
+      },
+      "npcs": {
+        "npc_elder_rowan": {
+          "id": "npc_elder_rowan",
+          "name": "Elder Rowan",
+          "role": "quest_giver",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_elder_sprite",
+          "status": "active",
+          "personality": "cautious, duty-bound, distrustful of outlaws",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 12,
+            "y": 7
+          },
+          "active_dialogue_id": "dlg_rowan_intro",
+          "relationships": {
+            "npc_smith_talia": {
+              "type": "ally",
+              "affinity": 65
+            },
+            "npc_bandit_kestrel": {
+              "type": "hostile",
+              "affinity": -70
+            }
+          }
+        },
+        "npc_smith_talia": {
+          "id": "npc_smith_talia",
+          "name": "Blacksmith Talia",
+          "role": "merchant",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_smith_sprite",
+          "status": "active",
+          "personality": "pragmatic, direct, proud of her craft",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 7,
+            "y": 6
+          },
+          "active_dialogue_id": "dlg_talia_shop",
+          "inventory_stock": [
+            "item_healing_herb"
+          ],
+          "relationships": {
+            "npc_elder_rowan": {
+              "type": "ally",
+              "affinity": 65
+            }
+          }
+        },
+        "npc_bandit_kestrel": {
+          "id": "npc_bandit_kestrel",
+          "name": "Captain Kestrel",
+          "role": "antagonist_leader",
+          "faction": "red_kestrel_band",
+          "archetype_prefab": "npc_bandit_captain_sprite",
+          "status": "active",
+          "personality": "calculating, mercenary, values survival over bloodshed",
+          "home_region_id": "reg_whispering_ruins",
+          "default_position": {
+            "x": 18,
+            "y": 10
+          },
+          "active_dialogue_id": "dlg_kestrel_confront",
+          "relationships": {
+            "npc_elder_rowan": {
+              "type": "hostile",
+              "affinity": -70
+            }
+          }
+        },
+        "npc_scout_maren": {
+          "id": "npc_scout_maren",
+          "name": "Scout Maren",
+          "role": "guard",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_guard_sprite",
+          "status": "active",
+          "personality": "vigilant, suspicious of bandits raiding from the east",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 21,
+            "y": 9
+          },
+          "active_dialogue_id": "dlg_maren_watch",
+          "relationships": {}
+        }
+      },
+      "items": {
+        "item_iron_blade": {
+          "id": "item_iron_blade",
+          "name": "Oakwatch Iron Blade",
+          "item_type": "weapon",
+          "archetype_prefab": "weapon_sword_iron",
+          "status": "active",
+          "description": "A reliable steel shortsword forged by Talia.",
+          "value_gold": 25,
+          "stackable": false,
+          "effects": []
+        },
+        "item_healing_herb": {
+          "id": "item_healing_herb",
+          "name": "Sunleaf Herb",
+          "item_type": "consumable",
+          "archetype_prefab": "item_herb_green",
+          "status": "active",
+          "description": "Restores 30 HP when consumed.",
+          "value_gold": 10,
+          "stackable": true,
+          "effects": [
+            {
+              "op": "heal_player",
+              "amount": 30
+            }
+          ]
+        },
+        "item_ancient_seal": {
+          "id": "item_ancient_seal",
+          "name": "First Ancient Seal",
+          "item_type": "quest_item",
+          "archetype_prefab": "item_orb_cyan",
+          "status": "active",
+          "description": "A humming rune-carved seal stolen from Oakwatch's shrine.",
+          "value_gold": 0,
+          "stackable": false,
+          "effects": []
+        },
+        "item_copper_ore": {
+          "id": "item_copper_ore",
+          "name": "Raw Copper Ore",
+          "item_type": "material",
+          "archetype_prefab": "item_ore_copper",
+          "status": "active",
+          "description": "Unrefined copper ore used at Talia's forge.",
+          "value_gold": 8,
+          "stackable": true,
+          "effects": []
+        }
+      },
+      "dialogues": {
+        "dlg_rowan_intro": {
+          "id": "dlg_rowan_intro",
+          "speaker_npc_id": "npc_elder_rowan",
+          "status": "active",
+          "entry_node": "n_start",
+          "nodes": {
+            "n_start": {
+              "text": "Kestrel's bandits stole the First Ancient Seal. Clear their camp in the Whispering Ruins and bring it back.",
+              "choices": [
+                {
+                  "id": "c_accept",
+                  "text": "I'll head to the Whispering Ruins now.",
+                  "condition": null,
+                  "next_node": "n_end",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "rowan_briefed",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "n_end": {
+              "text": "Be cautious. Kestrel does not surrender easily.",
+              "choices": []
+            }
+          }
+        },
+        "dlg_talia_shop": {
+          "id": "dlg_talia_shop",
+          "speaker_npc_id": "npc_smith_talia",
+          "status": "active",
+          "entry_node": "n_shop",
+          "nodes": {
+            "n_shop": {
+              "text": "Need supplies? Bring me Raw Copper Ore if you find any in the ruins.",
+              "choices": [
+                {
+                  "id": "c_leave",
+                  "text": "Maybe later.",
+                  "condition": null,
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "dlg_kestrel_confront": {
+          "id": "dlg_kestrel_confront",
+          "speaker_npc_id": "npc_bandit_kestrel",
+          "status": "active",
+          "entry_node": "n_parley",
+          "nodes": {
+            "n_parley": {
+              "text": "Drop your blade or pay 30 gold for the glowing rock.",
+              "choices": [
+                {
+                  "id": "c_fight",
+                  "text": "Draw your weapon.",
+                  "condition": null,
+                  "next_node": null,
+                  "effects": [
+                    {
+                      "op": "trigger_encounter",
+                      "encounter_id": "enc_ruins_bandits"
+                    }
+                  ]
+                },
+                {
+                  "id": "c_trade",
+                  "text": "Here is 30 gold—hand over the seal.",
+                  "condition": {
+                    "predicate": "player_gold_gte",
+                    "amount": 30
+                  },
+                  "next_node": "n_deal",
+                  "effects": [
+                    {
+                      "op": "modify_gold",
+                      "delta": -30
+                    },
+                    {
+                      "op": "give_item",
+                      "item_id": "item_ancient_seal",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "set_flag",
+                      "key": "kestrel_spared_and_paid",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "n_deal": {
+              "text": "Smart choice. Take the seal and leave us be.",
+              "choices": []
+            }
+          }
+        },
+        "dlg_maren_watch": {
+          "id": "dlg_maren_watch",
+          "speaker_npc_id": "npc_scout_maren",
+          "status": "active",
+          "entry_node": "n_watch",
+          "nodes": {
+            "n_watch": {
+              "text": "I'm watching the eastern road closely. Kestrel's bandits could raid at any hour.",
+              "choices": []
+            }
+          }
+        }
+      },
+      "quests": {
+        "quest_recover_seal": {
+          "id": "quest_recover_seal",
+          "title": "Recover the First Ancient Seal",
+          "giver_npc_id": "npc_elder_rowan",
+          "status": "active",
+          "optional": false,
+          "description": "Retrieve the First Ancient Seal from Captain Kestrel and return it to Elder Rowan.",
+          "objectives": {
+            "obj_obtain_seal": {
+              "description": "Obtain the First Ancient Seal",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_ancient_seal",
+                "quantity": 1
+              }
+            },
+            "obj_return_rowan": {
+              "description": "Return to Elder Rowan at Oakwatch Outpost",
+              "completion_condition": {
+                "predicate": "all_of",
+                "conditions": [
+                  {
+                    "predicate": "in_region",
+                    "region_id": "reg_hub_oakwatch"
+                  },
+                  {
+                    "predicate": "flag_equals",
+                    "key": "seal_delivered_to_rowan",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          },
+          "rewards": {
+            "gold": 50,
+            "items": [
+              "item_healing_herb"
+            ]
+          },
+          "prerequisite_quest_ids": []
+        },
+        "quest_forge_ore": {
+          "id": "quest_forge_ore",
+          "title": "Copper for the Forge",
+          "giver_npc_id": "npc_smith_talia",
+          "status": "active",
+          "optional": true,
+          "description": "Bring 2 Raw Copper Ore to Blacksmith Talia.",
+          "objectives": {
+            "obj_collect_ore": {
+              "description": "Collect 2 Raw Copper Ore",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_copper_ore",
+                "quantity": 2
+              }
+            }
+          },
+          "rewards": {
+            "gold": 20,
+            "items": []
+          },
+          "prerequisite_quest_ids": []
+        }
+      },
+      "encounters": {
+        "enc_ruins_bandits": {
+          "id": "enc_ruins_bandits",
+          "region_id": "reg_whispering_ruins",
+          "status": "active",
+          "trigger_anchor": "poi_bandit_camp",
+          "leader_npc_id": "npc_bandit_kestrel",
+          "enemies": [
+            {
+              "archetype_prefab": "enemy_bandit_scout",
+              "count": 2,
+              "hp": 35,
+              "damage": 6
+            },
+            {
+              "archetype_prefab": "enemy_bandit_captain",
+              "count": 1,
+              "hp": 70,
+              "damage": 10
+            }
+          ],
+          "loot_table": [
+            "item_ancient_seal"
+          ]
+        },
+        "enc_forest_slimes": {
+          "id": "enc_forest_slimes",
+          "region_id": "reg_whispering_ruins",
+          "status": "active",
+          "trigger_anchor": "poi_slime_glade",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "enemy_slime_arcane",
+              "count": 2,
+              "hp": 25,
+              "damage": 4
+            }
+          ],
+          "loot_table": [
+            "item_copper_ore"
+          ]
+        }
+      },
+      "world_events": {
+        "evt_ruins_seal_missing": {
+          "id": "evt_ruins_seal_missing",
+          "title": "The Stolen Seal",
+          "status": "active",
+          "description": "Oakwatch's protective ward is weakened while the First Ancient Seal remains in bandit hands.",
+          "affected_region_ids": [
+            "reg_hub_oakwatch",
+            "reg_whispering_ruins"
+          ],
+          "affected_npc_ids": [
+            "npc_elder_rowan",
+            "npc_bandit_kestrel"
+          ]
+        }
+      }
+    },
+    "runtime_state": {
+      "player_state": {
+        "current_region_id": "reg_hub_oakwatch",
+        "position": {
+          "x": 12,
+          "y": 9
+        },
+        "hp": 80,
+        "max_hp": 100,
+        "gold": 45,
+        "equipped_weapon_id": "item_iron_blade",
+        "inventory": {
+          "item_iron_blade": 1,
+          "item_healing_herb": 2,
+          "item_copper_ore": 2
+        }
+      },
+      "world_flags": {
+        "rowan_briefed": true,
+        "kestrel_spared_and_paid": false,
+        "seal_delivered_to_rowan": false
+      },
+      "npc_runtime": {
+        "npc_elder_rowan": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 12,
+            "y": 7
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 20
+        },
+        "npc_smith_talia": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 7,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 10
+        },
+        "npc_bandit_kestrel": {
+          "region_id": "reg_whispering_ruins",
+          "position": {
+            "x": 18,
+            "y": 10
+          },
+          "alive": true,
+          "disposition_to_player": "hostile",
+          "affinity_to_player": -40
+        },
+        "npc_scout_maren": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 21,
+            "y": 9
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 5
+        }
+      },
+      "quest_runtime": {
+        "quest_recover_seal": {
+          "state": "in_progress",
+          "completed_objectives": []
+        },
+        "quest_forge_ore": {
+          "state": "in_progress",
+          "completed_objectives": [
+            "obj_collect_ore"
+          ]
+        }
+      },
+      "encounter_runtime": {
+        "enc_ruins_bandits": {
+          "defeated": false,
+          "engaged": false
+        },
+        "enc_forest_slimes": {
+          "defeated": false,
+          "engaged": false
+        }
+      }
+    },
+    "world_history": {
+      "compressed_summary": "The player arrived at Oakwatch Outpost and accepted Elder Rowan's quest to recover the First Ancient Seal.",
+      "recent_events": [
+        {
+          "event_seq": 1,
+          "world_version": 1,
+          "timestamp": "2026-12-02T00:05:00Z",
+          "type": "quest_accepted",
+          "actor": "player",
+          "region_id": "reg_hub_oakwatch",
+          "summary": "Player accepted quest_recover_seal from npc_elder_rowan."
+        }
+      ]
+    }
+  },
+  "player_observation": {
+    "observation_id": "obs_pilot_rq1_002",
+    "world_version_before": 1,
+    "world_version_after": 2,
+    "action_type": "deliver_item_and_complete_quest",
+    "actor": "player",
+    "region_id": "reg_hub_oakwatch",
+    "target_ids": [
+      "npc_smith_talia",
+      "quest_forge_ore",
+      "item_copper_ore"
+    ],
+    "committed_state_deltas": {
+      "player_state.gold": {
+        "from": 45,
+        "to": 65
+      },
+      "player_state.inventory.item_copper_ore": {
+        "from": 2,
+        "to": 0
+      },
+      "quest_runtime.quest_forge_ore.state": {
+        "from": "in_progress",
+        "to": "completed"
+      }
+    },
+    "summary": "Player handed over 2 Raw Copper Ore to Blacksmith Talia and completed Copper for the Forge."
+  },
+  "world_snapshot_after_action": {
+    "schema_version": "1.1.0-task3.9-bridge",
+    "world_version": 2,
+    "state_hash": "sha256:bed23b82b42800ad0d4ac3da0858123ae44fb43a040ac64bc9832f692996a92b",
+    "meta": {
+      "world_id": "world_oakwatch_001",
+      "world_family_id": "wf_oakwatch",
+      "title": "Oakwatch Frontier",
+      "macro_goal": "Uncover the fate of the Four Ancient Seals and stabilize the Oakwatch frontier.",
+      "created_at": "2026-12-02T21:50:00Z",
+      "seed_snapshot": true
+    },
+    "content_definitions": {
+      "regions": {
+        "reg_hub_oakwatch": {
+          "id": "reg_hub_oakwatch",
+          "name": "Oakwatch Outpost",
+          "region_type": "hub",
+          "status": "active",
+          "description": "A fortified timber outpost serving as the player's persistent home base.",
+          "grid_size": {
+            "width": 24,
+            "height": 18
+          },
+          "tile_theme": "scribble_dungeon_village",
+          "spawn_point": {
+            "x": 12,
+            "y": 9
+          },
+          "exits": {
+            "exit_east_ruins": {
+              "target_region_id": "reg_whispering_ruins",
+              "entry_coords": {
+                "x": 23,
+                "y": 9
+              },
+              "target_spawn": {
+                "x": 1,
+                "y": 9
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_plaza": {
+              "x": 12,
+              "y": 8,
+              "label": "Central Plaza"
+            },
+            "poi_forge": {
+              "x": 7,
+              "y": 6,
+              "label": "Talia's Forge"
+            },
+            "poi_east_gate": {
+              "x": 21,
+              "y": 9,
+              "label": "East Watch Gate"
+            }
+          },
+          "managed_by": "developer_base"
+        },
+        "reg_whispering_ruins": {
+          "id": "reg_whispering_ruins",
+          "name": "Whispering Ruins",
+          "region_type": "exploration",
+          "status": "active",
+          "description": "Crumbling stone colonnades east of Oakwatch, occupied by Kestrel's bandit crew.",
+          "grid_size": {
+            "width": 28,
+            "height": 20
+          },
+          "tile_theme": "scribble_dungeon_ruins",
+          "spawn_point": {
+            "x": 1,
+            "y": 9
+          },
+          "exits": {
+            "exit_west_hub": {
+              "target_region_id": "reg_hub_oakwatch",
+              "entry_coords": {
+                "x": 0,
+                "y": 9
+              },
+              "target_spawn": {
+                "x": 22,
+                "y": 9
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            },
+            "exit_north_crypt": {
+              "target_region_id": "reg_sunken_crypt",
+              "entry_coords": {
+                "x": 24,
+                "y": 5
+              },
+              "target_spawn": {
+                "x": 2,
+                "y": 10
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_bandit_camp": {
+              "x": 18,
+              "y": 10,
+              "label": "Bandit Campfire"
+            },
+            "poi_mossy_arch": {
+              "x": 24,
+              "y": 5,
+              "label": "Mossy Archway"
+            },
+            "poi_slime_glade": {
+              "x": 6,
+              "y": 16,
+              "label": "Damp Slime Glade"
+            }
+          },
+          "managed_by": "developer_base"
+        },
+        "reg_sunken_crypt": {
+          "id": "reg_sunken_crypt",
+          "name": "Sunken Crypt",
+          "region_type": "dungeon",
+          "status": "active",
+          "description": "An ancient flooded chamber beneath the Mossy Archway.",
+          "grid_size": {
+            "width": 20,
+            "height": 16
+          },
+          "tile_theme": "scribble_dungeon_crypt",
+          "spawn_point": {
+            "x": 2,
+            "y": 10
+          },
+          "exits": {
+            "exit_south_ruins": {
+              "target_region_id": "reg_whispering_ruins",
+              "entry_coords": {
+                "x": 2,
+                "y": 15
+              },
+              "target_spawn": {
+                "x": 24,
+                "y": 6
+              },
+              "locked": false,
+              "lock_item_id": null,
+              "unlock_condition": null
+            }
+          },
+          "poi_anchors": {
+            "poi_crypt_altar": {
+              "x": 14,
+              "y": 4,
+              "label": "Sunstone Altar"
+            }
+          },
+          "managed_by": "developer_base"
+        }
+      },
+      "npcs": {
+        "npc_elder_rowan": {
+          "id": "npc_elder_rowan",
+          "name": "Elder Rowan",
+          "role": "quest_giver",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_elder_sprite",
+          "status": "active",
+          "personality": "cautious, duty-bound, distrustful of outlaws",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 12,
+            "y": 7
+          },
+          "active_dialogue_id": "dlg_rowan_intro",
+          "relationships": {
+            "npc_smith_talia": {
+              "type": "ally",
+              "affinity": 65
+            },
+            "npc_bandit_kestrel": {
+              "type": "hostile",
+              "affinity": -70
+            }
+          }
+        },
+        "npc_smith_talia": {
+          "id": "npc_smith_talia",
+          "name": "Blacksmith Talia",
+          "role": "merchant",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_smith_sprite",
+          "status": "active",
+          "personality": "pragmatic, direct, proud of her craft",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 7,
+            "y": 6
+          },
+          "active_dialogue_id": "dlg_talia_shop",
+          "inventory_stock": [
+            "item_healing_herb"
+          ],
+          "relationships": {
+            "npc_elder_rowan": {
+              "type": "ally",
+              "affinity": 65
+            }
+          }
+        },
+        "npc_bandit_kestrel": {
+          "id": "npc_bandit_kestrel",
+          "name": "Captain Kestrel",
+          "role": "antagonist_leader",
+          "faction": "red_kestrel_band",
+          "archetype_prefab": "npc_bandit_captain_sprite",
+          "status": "active",
+          "personality": "calculating, mercenary, values survival over bloodshed",
+          "home_region_id": "reg_whispering_ruins",
+          "default_position": {
+            "x": 18,
+            "y": 10
+          },
+          "active_dialogue_id": "dlg_kestrel_confront",
+          "relationships": {
+            "npc_elder_rowan": {
+              "type": "hostile",
+              "affinity": -70
+            }
+          }
+        },
+        "npc_scout_maren": {
+          "id": "npc_scout_maren",
+          "name": "Scout Maren",
+          "role": "guard",
+          "faction": "oakwatch_council",
+          "archetype_prefab": "npc_guard_sprite",
+          "status": "active",
+          "personality": "vigilant, suspicious of bandits raiding from the east",
+          "home_region_id": "reg_hub_oakwatch",
+          "default_position": {
+            "x": 21,
+            "y": 9
+          },
+          "active_dialogue_id": "dlg_maren_watch",
+          "relationships": {}
+        }
+      },
+      "items": {
+        "item_iron_blade": {
+          "id": "item_iron_blade",
+          "name": "Oakwatch Iron Blade",
+          "item_type": "weapon",
+          "archetype_prefab": "weapon_sword_iron",
+          "status": "active",
+          "description": "A reliable steel shortsword forged by Talia.",
+          "value_gold": 25,
+          "stackable": false,
+          "effects": []
+        },
+        "item_healing_herb": {
+          "id": "item_healing_herb",
+          "name": "Sunleaf Herb",
+          "item_type": "consumable",
+          "archetype_prefab": "item_herb_green",
+          "status": "active",
+          "description": "Restores 30 HP when consumed.",
+          "value_gold": 10,
+          "stackable": true,
+          "effects": [
+            {
+              "op": "heal_player",
+              "amount": 30
+            }
+          ]
+        },
+        "item_ancient_seal": {
+          "id": "item_ancient_seal",
+          "name": "First Ancient Seal",
+          "item_type": "quest_item",
+          "archetype_prefab": "item_orb_cyan",
+          "status": "active",
+          "description": "A humming rune-carved seal stolen from Oakwatch's shrine.",
+          "value_gold": 0,
+          "stackable": false,
+          "effects": []
+        },
+        "item_copper_ore": {
+          "id": "item_copper_ore",
+          "name": "Raw Copper Ore",
+          "item_type": "material",
+          "archetype_prefab": "item_ore_copper",
+          "status": "active",
+          "description": "Unrefined copper ore used at Talia's forge.",
+          "value_gold": 8,
+          "stackable": true,
+          "effects": []
+        }
+      },
+      "dialogues": {
+        "dlg_rowan_intro": {
+          "id": "dlg_rowan_intro",
+          "speaker_npc_id": "npc_elder_rowan",
+          "status": "active",
+          "entry_node": "n_start",
+          "nodes": {
+            "n_start": {
+              "text": "Kestrel's bandits stole the First Ancient Seal. Clear their camp in the Whispering Ruins and bring it back.",
+              "choices": [
+                {
+                  "id": "c_accept",
+                  "text": "I'll head to the Whispering Ruins now.",
+                  "condition": null,
+                  "next_node": "n_end",
+                  "effects": [
+                    {
+                      "op": "set_flag",
+                      "key": "rowan_briefed",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "n_end": {
+              "text": "Be cautious. Kestrel does not surrender easily.",
+              "choices": []
+            }
+          }
+        },
+        "dlg_talia_shop": {
+          "id": "dlg_talia_shop",
+          "speaker_npc_id": "npc_smith_talia",
+          "status": "active",
+          "entry_node": "n_shop",
+          "nodes": {
+            "n_shop": {
+              "text": "Need supplies? Bring me Raw Copper Ore if you find any in the ruins.",
+              "choices": [
+                {
+                  "id": "c_leave",
+                  "text": "Maybe later.",
+                  "condition": null,
+                  "next_node": null,
+                  "effects": []
+                }
+              ]
+            }
+          }
+        },
+        "dlg_kestrel_confront": {
+          "id": "dlg_kestrel_confront",
+          "speaker_npc_id": "npc_bandit_kestrel",
+          "status": "active",
+          "entry_node": "n_parley",
+          "nodes": {
+            "n_parley": {
+              "text": "Drop your blade or pay 30 gold for the glowing rock.",
+              "choices": [
+                {
+                  "id": "c_fight",
+                  "text": "Draw your weapon.",
+                  "condition": null,
+                  "next_node": null,
+                  "effects": [
+                    {
+                      "op": "trigger_encounter",
+                      "encounter_id": "enc_ruins_bandits"
+                    }
+                  ]
+                },
+                {
+                  "id": "c_trade",
+                  "text": "Here is 30 gold—hand over the seal.",
+                  "condition": {
+                    "predicate": "player_gold_gte",
+                    "amount": 30
+                  },
+                  "next_node": "n_deal",
+                  "effects": [
+                    {
+                      "op": "modify_gold",
+                      "delta": -30
+                    },
+                    {
+                      "op": "give_item",
+                      "item_id": "item_ancient_seal",
+                      "quantity": 1
+                    },
+                    {
+                      "op": "set_flag",
+                      "key": "kestrel_spared_and_paid",
+                      "value": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "n_deal": {
+              "text": "Smart choice. Take the seal and leave us be.",
+              "choices": []
+            }
+          }
+        },
+        "dlg_maren_watch": {
+          "id": "dlg_maren_watch",
+          "speaker_npc_id": "npc_scout_maren",
+          "status": "active",
+          "entry_node": "n_watch",
+          "nodes": {
+            "n_watch": {
+              "text": "I'm watching the eastern road closely. Kestrel's bandits could raid at any hour.",
+              "choices": []
+            }
+          }
+        }
+      },
+      "quests": {
+        "quest_recover_seal": {
+          "id": "quest_recover_seal",
+          "title": "Recover the First Ancient Seal",
+          "giver_npc_id": "npc_elder_rowan",
+          "status": "active",
+          "optional": false,
+          "description": "Retrieve the First Ancient Seal from Captain Kestrel and return it to Elder Rowan.",
+          "objectives": {
+            "obj_obtain_seal": {
+              "description": "Obtain the First Ancient Seal",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_ancient_seal",
+                "quantity": 1
+              }
+            },
+            "obj_return_rowan": {
+              "description": "Return to Elder Rowan at Oakwatch Outpost",
+              "completion_condition": {
+                "predicate": "all_of",
+                "conditions": [
+                  {
+                    "predicate": "in_region",
+                    "region_id": "reg_hub_oakwatch"
+                  },
+                  {
+                    "predicate": "flag_equals",
+                    "key": "seal_delivered_to_rowan",
+                    "value": true
+                  }
+                ]
+              }
+            }
+          },
+          "rewards": {
+            "gold": 50,
+            "items": [
+              "item_healing_herb"
+            ]
+          },
+          "prerequisite_quest_ids": []
+        },
+        "quest_forge_ore": {
+          "id": "quest_forge_ore",
+          "title": "Copper for the Forge",
+          "giver_npc_id": "npc_smith_talia",
+          "status": "active",
+          "optional": true,
+          "description": "Bring 2 Raw Copper Ore to Blacksmith Talia.",
+          "objectives": {
+            "obj_collect_ore": {
+              "description": "Collect 2 Raw Copper Ore",
+              "completion_condition": {
+                "predicate": "has_item",
+                "item_id": "item_copper_ore",
+                "quantity": 2
+              }
+            }
+          },
+          "rewards": {
+            "gold": 20,
+            "items": []
+          },
+          "prerequisite_quest_ids": []
+        }
+      },
+      "encounters": {
+        "enc_ruins_bandits": {
+          "id": "enc_ruins_bandits",
+          "region_id": "reg_whispering_ruins",
+          "status": "active",
+          "trigger_anchor": "poi_bandit_camp",
+          "leader_npc_id": "npc_bandit_kestrel",
+          "enemies": [
+            {
+              "archetype_prefab": "enemy_bandit_scout",
+              "count": 2,
+              "hp": 35,
+              "damage": 6
+            },
+            {
+              "archetype_prefab": "enemy_bandit_captain",
+              "count": 1,
+              "hp": 70,
+              "damage": 10
+            }
+          ],
+          "loot_table": [
+            "item_ancient_seal"
+          ]
+        },
+        "enc_forest_slimes": {
+          "id": "enc_forest_slimes",
+          "region_id": "reg_whispering_ruins",
+          "status": "active",
+          "trigger_anchor": "poi_slime_glade",
+          "leader_npc_id": null,
+          "enemies": [
+            {
+              "archetype_prefab": "enemy_slime_arcane",
+              "count": 2,
+              "hp": 25,
+              "damage": 4
+            }
+          ],
+          "loot_table": [
+            "item_copper_ore"
+          ]
+        }
+      },
+      "world_events": {
+        "evt_ruins_seal_missing": {
+          "id": "evt_ruins_seal_missing",
+          "title": "The Stolen Seal",
+          "status": "active",
+          "description": "Oakwatch's protective ward is weakened while the First Ancient Seal remains in bandit hands.",
+          "affected_region_ids": [
+            "reg_hub_oakwatch",
+            "reg_whispering_ruins"
+          ],
+          "affected_npc_ids": [
+            "npc_elder_rowan",
+            "npc_bandit_kestrel"
+          ]
+        }
+      }
+    },
+    "runtime_state": {
+      "player_state": {
+        "current_region_id": "reg_hub_oakwatch",
+        "position": {
+          "x": 12,
+          "y": 9
+        },
+        "hp": 80,
+        "max_hp": 100,
+        "gold": 65,
+        "equipped_weapon_id": "item_iron_blade",
+        "inventory": {
+          "item_iron_blade": 1,
+          "item_healing_herb": 2,
+          "item_copper_ore": 0
+        }
+      },
+      "world_flags": {
+        "rowan_briefed": true,
+        "kestrel_spared_and_paid": false,
+        "seal_delivered_to_rowan": false
+      },
+      "npc_runtime": {
+        "npc_elder_rowan": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 12,
+            "y": 7
+          },
+          "alive": true,
+          "disposition_to_player": "friendly",
+          "affinity_to_player": 20
+        },
+        "npc_smith_talia": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 7,
+            "y": 6
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 25
+        },
+        "npc_bandit_kestrel": {
+          "region_id": "reg_whispering_ruins",
+          "position": {
+            "x": 18,
+            "y": 10
+          },
+          "alive": true,
+          "disposition_to_player": "hostile",
+          "affinity_to_player": -40
+        },
+        "npc_scout_maren": {
+          "region_id": "reg_hub_oakwatch",
+          "position": {
+            "x": 21,
+            "y": 9
+          },
+          "alive": true,
+          "disposition_to_player": "neutral",
+          "affinity_to_player": 5
+        }
+      },
+      "quest_runtime": {
+        "quest_recover_seal": {
+          "state": "in_progress",
+          "completed_objectives": []
+        },
+        "quest_forge_ore": {
+          "state": "completed",
+          "completed_objectives": [
+            "obj_collect_ore"
+          ]
+        }
+      },
+      "encounter_runtime": {
+        "enc_ruins_bandits": {
+          "defeated": false,
+          "engaged": false
+        },
+        "enc_forest_slimes": {
+          "defeated": false,
+          "engaged": false
+        }
+      }
+    },
+    "world_history": {
+      "compressed_summary": "The player arrived at Oakwatch Outpost and accepted Elder Rowan's quest to recover the First Ancient Seal.",
+      "recent_events": [
+        {
+          "event_seq": 1,
+          "world_version": 1,
+          "timestamp": "2026-12-02T00:05:00Z",
+          "type": "quest_accepted",
+          "actor": "player",
+          "region_id": "reg_hub_oakwatch",
+          "summary": "Player accepted quest_recover_seal from npc_elder_rowan."
+        },
+        {
+          "event_seq": 2,
+          "world_version": 2,
+          "timestamp": "2026-12-02T00:09:00Z",
+          "type": "quest_completed",
+          "actor": "player",
+          "region_id": "reg_hub_oakwatch",
+          "summary": "Player delivered 2 item_copper_ore to npc_smith_talia, completing quest_forge_ore for 20 gold."
+        }
+      ]
+    }
+  },
+  "engine_capabilities": {
+    "valid_tile_themes": [
+      "scribble_dungeon_village",
+      "scribble_dungeon_ruins",
+      "scribble_dungeon_crypt",
+      "scribble_dungeon_forest",
+      "scribble_dungeon_citadel",
+      "scribble_dungeon_cavern"
+    ],
+    "valid_npc_prefabs": [
+      "npc_elder_sprite",
+      "npc_smith_sprite",
+      "npc_bandit_captain_sprite",
+      "npc_guard_sprite",
+      "npc_scholar_sprite",
+      "npc_merchant_sprite",
+      "npc_noble_sprite"
+    ],
+    "valid_enemy_prefabs": [
+      "enemy_bandit_scout",
+      "enemy_bandit_captain",
+      "enemy_skeleton_warden",
+      "enemy_slime_arcane",
+      "enemy_golem_iron",
+      "enemy_cultist_acolyte"
+    ],
+    "valid_item_prefabs": [
+      "weapon_sword_iron",
+      "item_herb_green",
+      "item_orb_cyan",
+      "item_key_gold",
+      "item_scroll_sealed",
+      "item_ore_copper",
+      "item_badge_royal"
+    ],
+    "allowed_condition_predicates": [
+      "has_item",
+      "in_region",
+      "flag_equals",
+      "encounter_defeated",
+      "player_gold_gte",
+      "npc_affinity_gte",
+      "npc_alive",
+      "all_of",
+      "any_of"
+    ],
+    "allowed_effect_ops": [
+      "set_flag",
+      "give_item",
+      "remove_item",
+      "modify_gold",
+      "modify_npc_affinity",
+      "trigger_encounter",
+      "unlock_exit",
+      "heal_player"
+    ],
+    "allowed_patch_ops": [
+      "create",
+      "update",
+      "deactivate",
+      "remove",
+      "noop"
+    ],
+    "immutable_paths": [
+      "world_history.recent_events",
+      "runtime_state.player_state.gold",
+      "runtime_state.player_state.inventory",
+      "runtime_state.player_state.hp"
+    ],
+    "implemented_player_actions_status": "PYTHON_SCHEMA_SPECIFIED_PENDING_GODOT_RUNTIME_VERIFICATION"
+  },
+  "legitimate_action_constraints": {
+    "immutable_history_preserved": true,
+    "player_outcome_protected": true,
+    "require_valid_engine_prefabs": true,
+    "forbid_undoing_committed_player_action": true
+  },
+  "update_request": {
+    "request_id": "req_pilot_rq1_002",
+    "trigger_reason": "quest_completed",
+    "instruction": "Incrementally update affected world content after side-quest turn-in."
+  }
+}

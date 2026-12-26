@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentOutputsEnvelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "plan_id",
+    "base_world_version",
+    "outputs"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "plan_id": {
+      "type": "string"
+    },
+    "base_world_version": {
+      "type": "integer"
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "agent_id",
+          "input_world_version",
+          "upstream_refs_consumed",
+          "operations"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "agent_id": {
+            "type": "string",
+            "enum": [
+              "agent_world_combat",
+              "agent_npc_narrative",
+              "agent_quest_event"
+            ]
+          },
+          "input_world_version": {
+            "type": "integer"
+          },
+          "upstream_refs_consumed": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created_temp_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "operations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "op_id",
+                "op",
+                "domain"
+              ]
+            }
+          },
+          "runtime_adjustments": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

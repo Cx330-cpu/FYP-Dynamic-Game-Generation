@@ -1,0 +1,228 @@
+{
+  "$defs": {
+    "AgentId": {
+      "enum": [
+        "llm_manager",
+        "agent_world_combat",
+        "agent_npc_narrative",
+        "agent_quest_event",
+        "single_agent_baseline",
+        "system_deterministic"
+      ],
+      "title": "AgentId",
+      "type": "string"
+    },
+    "ContentOperation": {
+      "additionalProperties": false,
+      "description": "Canonical unified operation (resolves Task 3.6/3.7/3.8 divergence & P1-005).",
+      "properties": {
+        "op_id": {
+          "minLength": 1,
+          "title": "Op Id",
+          "type": "string"
+        },
+        "op": {
+          "$ref": "#/$defs/PatchOp"
+        },
+        "domain": {
+          "$ref": "#/$defs/DomainName"
+        },
+        "target_id": {
+          "minLength": 1,
+          "title": "Target Id",
+          "type": "string"
+        },
+        "patch": {
+          "additionalProperties": true,
+          "title": "Patch",
+          "type": "object"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "repaired_from_op_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repaired From Op Id"
+        }
+      },
+      "required": [
+        "op_id",
+        "op",
+        "domain",
+        "target_id",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "ContentOperation",
+      "type": "object"
+    },
+    "DomainName": {
+      "enum": [
+        "regions",
+        "npcs",
+        "items",
+        "dialogues",
+        "quests",
+        "encounters",
+        "world_events"
+      ],
+      "title": "DomainName",
+      "type": "string"
+    },
+    "PatchOp": {
+      "enum": [
+        "create",
+        "update",
+        "deactivate",
+        "remove",
+        "noop"
+      ],
+      "title": "PatchOp",
+      "type": "string"
+    },
+    "RuntimeAdjustment": {
+      "additionalProperties": false,
+      "description": "Unified path-scoped runtime adjustment with mandatory provenance (fixes P0-001, P0-002, P1-002, P1-005).",
+      "properties": {
+        "adjustment_id": {
+          "minLength": 1,
+          "title": "Adjustment Id",
+          "type": "string"
+        },
+        "path": {
+          "description": "Canonical dot-path under runtime_state, e.g. 'world_flags.quest_unlocked'",
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "task_id": {
+          "minLength": 1,
+          "title": "Task Id",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "adjustment_id",
+        "path",
+        "value",
+        "agent_id",
+        "task_id",
+        "reason"
+      ],
+      "title": "RuntimeAdjustment",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Aggregated candidate update bundle validated by Layer A/B and committed atomically by Godot.",
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.2.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "bundle_id": {
+      "minLength": 1,
+      "title": "Bundle Id",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "base_world_version": {
+      "minimum": 1,
+      "title": "Base World Version",
+      "type": "integer"
+    },
+    "base_state_hash": {
+      "title": "Base State Hash",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "$ref": "#/$defs/ContentOperation"
+      },
+      "title": "Operations",
+      "type": "array"
+    },
+    "runtime_adjustments": {
+      "items": {
+        "$ref": "#/$defs/RuntimeAdjustment"
+      },
+      "title": "Runtime Adjustments",
+      "type": "array"
+    },
+    "temp_id_map": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Temp Id Map",
+      "type": "object"
+    },
+    "generation_intent": {
+      "minLength": 1,
+      "title": "Generation Intent",
+      "type": "string"
+    },
+    "is_repaired": {
+      "default": false,
+      "title": "Is Repaired",
+      "type": "boolean"
+    },
+    "repair_iterations_used": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Repair Iterations Used",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "bundle_id",
+    "request_id",
+    "base_world_version",
+    "base_state_hash",
+    "generation_intent"
+  ],
+  "title": "ContentUpdateBundle",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/ContentUpdateBundle.schema.json",
+  "x-contract-version": "1.2.0"
+}

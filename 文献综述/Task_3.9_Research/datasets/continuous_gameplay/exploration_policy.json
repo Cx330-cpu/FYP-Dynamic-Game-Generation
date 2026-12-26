@@ -1,0 +1,30 @@
+{
+  "policy_id": "pol_exploration_v1",
+  "name": "Exploration-Oriented High-Level Policy",
+  "contract_version": "1.1.0-task3.9-bridge",
+  "max_turns": 5,
+  "initial_world_ref": "datasets/worlds/world_oakwatch_001.json",
+  "implementation_status": "POLICY_SPECIFICATION_ONLY_PENDING_GODOT_ADAPTER",
+  "priority_rules": [
+    {
+      "priority": 1,
+      "goal": "travel_to_unvisited_reachable_region",
+      "fallback": "interact_with_unvisited_poi"
+    },
+    {
+      "priority": 2,
+      "goal": "unlock_locked_exit_if_key_in_inventory",
+      "fallback": "talk_to_nearest_living_npc"
+    },
+    {
+      "priority": 3,
+      "goal": "talk_to_nearest_living_npc",
+      "fallback": "record_no_legal_action"
+    }
+  ],
+  "termination_conditions": [
+    "turn_count >= 5",
+    "consecutive_policy_blocked >= 2",
+    "fatal_world_inconsistency"
+  ]
+}

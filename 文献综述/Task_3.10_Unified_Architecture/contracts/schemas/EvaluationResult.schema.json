@@ -1,0 +1,184 @@
+{
+  "$defs": {
+    "MetricResult": {
+      "additionalProperties": false,
+      "properties": {
+        "metric_name": {
+          "minLength": 1,
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "numerator": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Numerator"
+        },
+        "denominator": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Denominator"
+        },
+        "denominator_mode": {
+          "default": "fixed",
+          "enum": [
+            "fixed",
+            "alternative_exempt",
+            "all_runs",
+            "success_only",
+            "na"
+          ],
+          "title": "Denominator Mode",
+          "type": "string"
+        },
+        "status": {
+          "default": "COMPUTED",
+          "enum": [
+            "COMPUTED",
+            "NA_ZERO_DENOMINATOR",
+            "NA_NOT_ELIGIBLE",
+            "FAILED_RUN"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "metric_name"
+      ],
+      "title": "MetricResult",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "contract_version": {
+      "default": "1.2.0",
+      "title": "Contract Version",
+      "type": "string"
+    },
+    "eval_id": {
+      "minLength": 1,
+      "title": "Eval Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "architecture_id": {
+      "minLength": 1,
+      "title": "Architecture Id",
+      "type": "string"
+    },
+    "is_synthetic": {
+      "default": false,
+      "title": "Is Synthetic",
+      "type": "boolean"
+    },
+    "oracle_mode": {
+      "default": "REAL_DETERMINISTIC",
+      "enum": [
+        "REAL_DETERMINISTIC",
+        "OFFLINE_ORACLE",
+        "MOCK_SYNTHETIC"
+      ],
+      "title": "Oracle Mode",
+      "type": "string"
+    },
+    "repair_success": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Repair Success"
+    },
+    "candidate_rejected": {
+      "default": false,
+      "title": "Candidate Rejected",
+      "type": "boolean"
+    },
+    "s1_preserved": {
+      "default": true,
+      "title": "S1 Preserved",
+      "type": "boolean"
+    },
+    "chosen_alternative_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Chosen Alternative Id"
+    },
+    "metrics": {
+      "items": {
+        "$ref": "#/$defs/MetricResult"
+      },
+      "title": "Metrics",
+      "type": "array"
+    },
+    "summary": {
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    }
+  },
+  "required": [
+    "eval_id",
+    "run_id",
+    "scenario_id",
+    "architecture_id",
+    "summary"
+  ],
+  "title": "EvaluationResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fyp-dgg.local/schemas/v1.2.0/EvaluationResult.schema.json",
+  "x-contract-version": "1.2.0"
+}

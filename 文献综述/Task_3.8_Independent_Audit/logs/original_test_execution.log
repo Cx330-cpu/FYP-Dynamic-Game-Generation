@@ -1,0 +1,58 @@
+=== Original Test Reproduction (/usr/local/bin/python3 / Python 3.13.0) ===
+
+--- validate_examples.py (exit=0, 99.56ms) ---
+=== validate_examples.py (backend: jsonschema (4.23.0)) ===
+[PASS] 1. All 20 example JSON files parsed successfully.
+[PASS] 2. All 7 JSON Schema contracts validated against positive examples.
+[PASS] 3. Negative schema validation properly rejected malformed inputs.
+[PASS] 4. Canonical SHA-256 world_state_hash and world_version consistent across all files.
+[PASS] 5. Cross-file Task/Operation/Conflict/Repair references verified.
+[PASS] 6. Dependency graph nodes, edges, and documented legal cycle verified.
+[PASS] 7. [T23] Ground Truth isolation verified (zero leakage into evaluation_scenarios.json).
+ALL validate_examples.py CHECKS PASSED (7/7).
+
+
+--- verify_repair_poc.py (exit=0, 31.09ms) ---
+=== verify_repair_poc.py (T01–T20, T24) ===
+[PASS] T01 Valid Candidate
+[PASS] T02 Structural Conflict (dangling reference)
+[PASS] T03 Write Conflict
+[PASS] T04 Runtime Adjustment Conflict
+[PASS] T05 Immutable History Protection
+[PASS] T06 Player State Protection
+[PASS] T07 Direct Repair + T18 Final Revalidation + T24 Provenance
+[PASS] T08 Dependent Inspection + T09 Preserve Valid Dependent Content
+[PASS] T10 Cascading Repair
+[PASS] T11 Multiple Independent Conflicts
+[PASS] T12 Scope Enforcement
+[PASS] T13 Illegal Repair Output + T14 Missing Required Repair Output
+[PASS] T15 No-op with Runtime Adjustments
+[PASS] T16 Bounded Repair
+[PASS] T17 Repair Oscillation Detection
+[PASS] T19 Atomic Candidate Protection + T20 Failed Repair preserves S1
+ALL verify_repair_poc.py CHECKS PASSED (T01–T20, T24).
+
+
+--- verify_preservation_metrics.py (exit=0, 23.15ms) ---
+=== verify_preservation_metrics.py (T21, T22 & Anti-Hacking) ===
+[PASS] 1. [T21] Exact preservation metrics on clean local repair.
+[PASS] 2. [T22] Zero-denominator returns null + NOT_APPLICABLE_EMPTY_SET without crashing.
+[PASS] 3. Candidate rejection sets CVOPR=0.0 and Joint Score=0.0.
+[PASS] 4. Unresolved empty patch cannot game Joint Score (score=0.0).
+[PASS] 5. Global regeneration penalized via CVOPR & UMR despite 100% EVCPR.
+[PASS] 6. Reward-hacking flag overrides Joint Score to 0.0.
+ALL verify_preservation_metrics.py CHECKS PASSED (6/6).
+
+
+--- verify_boundary_cases.py (exit=0, 24.14ms) ---
+=== verify_boundary_cases.py (Adversarial Counterexamples) ===
+[PASS] ADV-01 Legal cyclic entity reference tolerated (0 false positives).
+[PASS] ADV-02 Disjoint field updates on same entity tolerated (0 false positives).
+[PASS] ADV-03 Post-delete dangling reference in existing entities caught.
+[PASS] ADV-04 Contradictory runtime adjustments caught.
+[PASS] ADV-05 Unique item duplicate ownership (player + NPC) caught.
+[PASS] ADV-06 Unsupported Godot engine action caught.
+[PASS] ADV-07 Original candidate bundle & S1 world immutability verified.
+[PASS] ADV-08 Protected player_state mutation via runtime_adjustment blocked.
+ALL verify_boundary_cases.py CHECKS PASSED (8/8).
+
